@@ -1,0 +1,286 @@
+{
+  "source": "https://www.asus.com/in/deals/outlet/",
+  "checked_at": "2026-12-17T11:19:21.639206+00:00",
+  "products": {
+    "90NB0VR1-M00170-RF": {
+      "part_number": "90NB0VR1-M00170-RF",
+      "name": "Asus ZenBook Pro Duo 15 OLED UX582ZM-H901WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html",
+      "price_inr": 153993.0,
+      "availability": "sold_out_or_notify",
+      "category": "zenbook"
+    },
+    "90NB14Y1-M004N0-RF": {
+      "part_number": "90NB14Y1-M004N0-RF",
+      "name": "ASUS Vivobook 14 Flip OLED TP3407SA-QL025WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html",
+      "price_inr": 76293.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NB16J1-M003B0-RF": {
+      "part_number": "90NB16J1-M003B0-RF",
+      "name": "ASUS Vivobook S14 S3407CA-LY060WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html",
+      "price_inr": 64792.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NR0M53-M00680-RF": {
+      "part_number": "90NR0M53-M00680-RF",
+      "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html",
+      "price_inr": 195993.0,
+      "availability": "sold_out_or_notify",
+      "category": "rog"
+    },
+    "90NB1602-M006R0-RF": {
+      "part_number": "90NB1602-M006R0-RF",
+      "name": "ASUS Vivobook 14 X1407QA-LY088WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+      "price_inr": 52792.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB17T2-M000D0-RF": {
+      "part_number": "90NB17T2-M000D0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
+      "price_inr": 55992.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB0ZR1-M04J40-RF": {
+      "part_number": "90NB0ZR1-M04J40-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "price_inr": 59493.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB16Q5-M00JL0-RF": {
+      "part_number": "90NB16Q5-M00JL0-RF",
+      "name": "ASUS Zenbook S14 UX5406AA-SU361WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-touchscreen-oled-copilot-pc-refurbished-laptop.html",
+      "price_inr": 137592.0,
+      "availability": "available",
+      "category": "zenbook"
+    },
+    "90PT03X1-M05KV0-RF": {
+      "part_number": "90PT03X1-M05KV0-RF",
+      "name": "ASUS AIO V440VA-TWPD017WS (Refurbished All-In-One)",
+      "url": "https://in.store.asus.com/all-in-one-asus-aio-v440va-twpd017ws-refurbished-all-in-one.html",
+      "price_inr": 72792.0,
+      "availability": "available",
+      "category": "aio"
+    },
+    "90NB14W3-M01H50-RF": {
+      "part_number": "90NB14W3-M01H50-RF",
+      "name": "ASUS Zenbook 14 UX3405CA-QL1014WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+      "price_inr": 88193.0,
+      "availability": "sold_out_or_notify",
+      "category": "zenbook"
+    },
+    "90NB16G1-M004W0-RF": {
+      "part_number": "90NB16G1-M004W0-RF",
+      "name": "ASUS Zenbook A14 UX3407RA-QD054WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html",
+      "price_inr": 83993.0,
+      "availability": "available",
+      "category": "zenbook"
+    },
+    "90NR0L81-M00710-RF": {
+      "part_number": "90NR0L81-M00710-RF",
+      "name": "ROG Strix SCAR 16 G635LX-RW158WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/gaming-laptop-rog-strix-scar-16-g635lx-rw158ws-refurbished-laptop.html",
+      "price_inr": 314993.0,
+      "availability": "sold_out_or_notify",
+      "category": "rog"
+    },
+    "90NR0MZ6-M009N0-RF": {
+      "part_number": "90NR0MZ6-M009N0-RF",
+      "name": "ASUS TUF Gaming F16 FX607VJB-RL179WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html",
+      "price_inr": 62293.0,
+      "availability": "sold_out_or_notify",
+      "category": "tuf"
+    },
+    "90NB17T1-M000E0-RF": {
+      "part_number": "90NB17T1-M000E0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "price_inr": 55992.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB0ZR2-M04J50-RF": {
+      "part_number": "90NB0ZR2-M04J50-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2116WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "price_inr": 59493.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90PT03W1-M00FP0-RF": {
+      "part_number": "90PT03W1-M00FP0-RF",
+      "name": "ASUS AiO V470 V470VA-KWPE005WS (Refurbished All-In-One)",
+      "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
+      "price_inr": 66392.0,
+      "availability": "available",
+      "category": "aio"
+    },
+    "90NB15Z2-M005U0-RF": {
+      "part_number": "90NB15Z2-M005U0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB050WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+      "price_inr": 49592.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB14I2-M00070-RF": {
+      "part_number": "90NB14I2-M00070-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2490WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
+      "price_inr": 34392.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NB15H3-M006K0-RF": {
+      "part_number": "90NB15H3-M006K0-RF",
+      "name": "ASUS Vivobook 14 M1407KA-LY131WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html",
+      "price_inr": 52792.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NR0KX7-M00330-RF": {
+      "part_number": "90NR0KX7-M00330-RF",
+      "name": "ROG Strix G16 G614PH-RV073WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html",
+      "price_inr": 152593.0,
+      "availability": "sold_out_or_notify",
+      "category": "rog"
+    },
+    "90NB17R2-M005U0-RF": {
+      "part_number": "90NB17R2-M005U0-RF",
+      "name": "ASUS Zenbook 14 UM3406GA-QL119WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-zenbook-14-um3406ga-ql119ws-thin-light-weight-touchscreen-ai-laptop-html-refurbished-laptop.html",
+      "price_inr": 86992.0,
+      "availability": "available",
+      "category": "zenbook"
+    },
+    "90NB17T2-M00070-RF": {
+      "part_number": "90NB17T2-M00070-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN005WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
+      "price_inr": 45592.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90PT0455-M00CW0-RF": {
+      "part_number": "90PT0455-M00CW0-RF",
+      "name": "ASUS AIO VM670KA-WPF004WS (Refurbished All-In-One)",
+      "url": "https://in.store.asus.com/all-in-one-asus-aio-vm670ka-wpf004ws-refurbished-all-in-one.html",
+      "price_inr": 105592.0,
+      "availability": "available",
+      "category": "aio"
+    },
+    "90NB15Z1-M003H0-RF": {
+      "part_number": "90NB15Z1-M003H0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "price_inr": 49592.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB0ZR3-M05810-RF": {
+      "part_number": "90NB0ZR3-M05810-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "price_inr": 44242.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB10W1-M00SK0-RF": {
+      "part_number": "90NB10W1-M00SK0-RF",
+      "name": "ASUS Vivobook S14 Flip TP3402VAO-LZ619WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html",
+      "price_inr": 53592.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NB1582-M006U0-RF": {
+      "part_number": "90NB1582-M006U0-RF",
+      "name": "ASUS Vivobook 14 X1407CA-LY1581WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html",
+      "price_inr": 59992.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NB16J2-M00330-RF": {
+      "part_number": "90NB16J2-M00330-RF",
+      "name": "ASUS Vivobook S14 S3407CA-LY057WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html",
+      "price_inr": 64792.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NR0MD1-M000M0-RF": {
+      "part_number": "90NR0MD1-M000M0-RF",
+      "name": "ASUS TUF Gaming A16 FA608PP-QT014WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-a16-fa608pp-qt014ws-refurbished-laptop.html",
+      "price_inr": 164493.0,
+      "availability": "sold_out_or_notify",
+      "category": "tuf"
+    },
+    "90NB17T1-M00080-RF": {
+      "part_number": "90NB17T1-M00080-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "price_inr": 45592.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB16V1-M00810-RF": {
+      "part_number": "90NB16V1-M00810-RF",
+      "name": "ASUS Zenbook Duo UX8407AA-SN183WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-zenbook-duo-ux8407aa-sn183ws-dual-screen-oled-copilot-pc-refurbished-laptop.html",
+      "price_inr": 209993.0,
+      "availability": "available",
+      "category": "zenbook"
+    },
+    "90NB1502-M00FL0-RF": {
+      "part_number": "90NB1502-M00FL0-RF",
+      "name": "ASUS Zenbook A14 OLED UX3407QA-QD259WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
+      "price_inr": 65093.0,
+      "availability": "available",
+      "category": "zenbook"
+    },
+    "90NB17I3-M00RU0-RF": {
+      "part_number": "90NB17I3-M00RU0-RF",
+      "name": "ASUS Vivobook 15 X1504MA-BQ424WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop-refurbished-laptop.html",
+      "price_inr": 50392.0,
+      "availability": "available",
+      "category": "vivobook"
+    },
+    "90NB16T2-M00660-RF": {
+      "part_number": "90NB16T2-M00660-RF",
+      "name": "ASUS Vivobook S16 M3607KA-SH099WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html",
+      "price_inr": 63742.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    },
+    "90NB16T2-M007Z0-RF": {
+      "part_number": "90NB16T2-M007Z0-RF",
+      "name": "ASUS Vivobook S16 M3607KA-SH115WS; Copilot+ PC (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html",
+      "price_inr": 57393.0,
+      "availability": "sold_out_or_notify",
+      "category": "vivobook"
+    }
+  }
+}
