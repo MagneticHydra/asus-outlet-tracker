@@ -38,7 +38,7 @@ def make_embed(event):
     category = str(product.get("category") or "other").lower()
     url = product.get("url") or ""
     parsed = urlparse(url) if isinstance(url,str) else urlparse("")
-    safe_url = url if parsed.scheme == "https" and (parsed.hostname or "").lower().endswith("asus.com") else None
+    safe_url = url if parsed.scheme == "https" and ((parsed.hostname or "").lower() == "asus.com" or (parsed.hostname or "").lower().endswith(".asus.com")) else None
     details = []
     if kind in {"price_drop","price_hike"}:
         details.extend([f"Previous: {money(event.get('old_price_inr'))}",f"Current: {money(event.get('new_price_inr'))}",f"Difference: {money(event.get('difference_inr'))}"])
