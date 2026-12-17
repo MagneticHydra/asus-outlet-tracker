@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Route ASUS outlet events to Discord category webhooks."""
+"""Route ASUS outlet events to Discord category and event channels."""
 from __future__ import annotations
 import json, os, sys
 from collections import defaultdict
@@ -18,6 +18,13 @@ EVENT_CHANNELS = {
     "price_drop": "PRICE_DROPS",
     "price_hike": "PRICE_HIKES",
     "became_unavailable_or_notify": "UNAVAILABLE",
+}
+
+EVENT_ROLES = {
+    "new_listing": "NEW_LISTINGS_RESTOCKS",
+    "restock": "NEW_LISTINGS_RESTOCKS",
+    "price_drop": "PRICE_DROPS",
+    "price_hike": "PRICE_HIKES",
 }
 
 def validate_webhook(value, label):
@@ -42,6 +49,12 @@ def role_for(category, environ=None):
     env = environ if environ is not None else os.environ
     category = category if category in CATEGORIES else "other"
     role_id = env.get(f"DISCORD_ROLE_{category.upper()}","").strip()
+    return role_id if role_id.isdigit() else None
+
+def event_role_for(event_type, environ=None):
+    env = environ if environ is not None else os.environ
+    key = EVENT_ROLES.get(event_type)
+    role_id = env.get(f"DISCORD_ROLE_{key}", "").strip() if key else ""
     return role_id if role_id.isdigit() else None
 
 def money(value):
@@ -123,7 +136,7 @@ def send_events(events, environ=None):
         if webhook in delivered_urls:
             print(f"General {event_type} alert skipped because it shares an already-used webhook.")
             continue
-        sent += post_batches(webhook, typed_events, "other", None)
+        sent += post_batches(webhook, typed_events, "other", event_role_for(event_type, env))
         delivered_urls.add(webhook)
     return sent
 
