@@ -12,15 +12,31 @@ CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 TITLES = {"new_listing":"New refurbished listing","price_drop":"Price drop","price_hike":"Price increase","restock":"Back in stock","became_unavailable_or_notify":"Now unavailable / Notify Me"}
 COLORS = {"new_listing":0x3498DB,"price_drop":0x2ECC71,"price_hike":0xE67E22,"restock":0x1ABC9C,"became_unavailable_or_notify":0x95A5A6}
 
+EVENT_CHANNELS = {
+    "new_listing": "NEW_LISTINGS_RESTOCKS",
+    "restock": "NEW_LISTINGS_RESTOCKS",
+    "price_drop": "PRICE_DROPS",
+    "price_hike": "PRICE_HIKES",
+    "became_unavailable_or_notify": "UNAVAILABLE",
+}
+
+def validate_webhook(value, label):
+    parsed = urlparse(value)
+    if parsed.scheme != "https" or parsed.hostname not in {"discord.com", "discordapp.com"} or not parsed.path.startswith("/api/webhooks/"):
+        raise ValueError(f"Invalid Discord webhook URL configured for {label}")
+    return value
+
 def webhook_for(category, environ=None):
     env = environ if environ is not None else os.environ
     category = category if category in CATEGORIES else "other"
     value = env.get(f"DISCORD_WEBHOOK_{category.upper()}") or env.get("DISCORD_WEBHOOK_URL")
-    if not value: return None
-    parsed = urlparse(value)
-    if parsed.scheme != "https" or parsed.hostname not in {"discord.com","discordapp.com"} or not parsed.path.startswith("/api/webhooks/"):
-        raise ValueError(f"Invalid Discord webhook URL configured for {category}")
-    return value
+    return validate_webhook(value, category) if value else None
+
+def event_webhook_for(event_type, environ=None):
+    env = environ if environ is not None else os.environ
+    key = EVENT_CHANNELS.get(event_type)
+    value = env.get(f"DISCORD_WEBHOOK_{key}") if key else None
+    return validate_webhook(value, key) if value else None
 
 def role_for(category, environ=None):
     env = environ if environ is not None else os.environ
@@ -62,26 +78,53 @@ def build_payload(events, category, role_id=None):
         payload["allowed_mentions"]["roles"] = [role_id]
     return payload
 
+def post_batches(webhook, events, category, role_id=None):
+    sent = 0
+    for start in range(0, len(events), 10):
+        batch = events[start:start + 10]
+        response = requests.post(
+            webhook,
+            params={"wait": "true"},
+            json=build_payload(batch, category, role_id),
+            timeout=20,
+        )
+        if response.status_code == 429:
+            raise RuntimeError("Discord rate limit reached; retry on the next scheduled run.")
+        response.raise_for_status()
+        sent += len(batch)
+    return sent
+
 def send_events(events, environ=None):
     env = environ if environ is not None else os.environ
-    grouped = defaultdict(list)
+    by_category = defaultdict(list)
+    by_event_type = defaultdict(list)
     for event in events:
         product = event.get("product") or {}
         category = str(product.get("category") or "other").lower()
-        grouped[category if category in CATEGORIES else "other"].append(event)
+        category = category if category in CATEGORIES else "other"
+        by_category[category].append(event)
+        by_event_type[event.get("type", "unknown")].append(event)
+
     sent = 0
-    for category, category_events in grouped.items():
-        webhook = webhook_for(category,env)
+    delivered_urls = set()
+    for category, category_events in by_category.items():
+        webhook = webhook_for(category, env)
         if not webhook:
-            print(f"No Discord webhook configured for {category}; skipped {len(category_events)} event(s).")
+            print(f"No category webhook configured for {category}; category alert skipped.")
             continue
-        role_id = role_for(category,env)
-        for start in range(0,len(category_events),10):
-            batch = category_events[start:start+10]
-            response = requests.post(webhook,params={"wait":"true"},json=build_payload(batch,category,role_id),timeout=20)
-            if response.status_code == 429: raise RuntimeError("Discord rate limit reached; retry on the next scheduled run.")
-            response.raise_for_status()
-            sent += len(batch)
+        sent += post_batches(webhook, category_events, category, role_for(category, env))
+        delivered_urls.add(webhook)
+
+    for event_type, typed_events in by_event_type.items():
+        webhook = event_webhook_for(event_type, env)
+        if not webhook:
+            print(f"No general event webhook configured for {event_type}; general alert skipped.")
+            continue
+        if webhook in delivered_urls:
+            print(f"General {event_type} alert skipped because it shares an already-used webhook.")
+            continue
+        sent += post_batches(webhook, typed_events, "other", None)
+        delivered_urls.add(webhook)
     return sent
 
 def main():
