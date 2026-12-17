@@ -31,6 +31,24 @@ jobs:
       - name: Scrape outlet and detect changes
         run: python scraper.py --debug
 
+      - name: Send Discord notifications
+        if: success()
+        run: python discord_notifier.py
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_VIVOBOOK: ${{ secrets.DISCORD_WEBHOOK_VIVOBOOK }}
+          DISCORD_WEBHOOK_ZENBOOK: ${{ secrets.DISCORD_WEBHOOK_ZENBOOK }}
+          DISCORD_WEBHOOK_TUF: ${{ secrets.DISCORD_WEBHOOK_TUF }}
+          DISCORD_WEBHOOK_ROG: ${{ secrets.DISCORD_WEBHOOK_ROG }}
+          DISCORD_WEBHOOK_AIO: ${{ secrets.DISCORD_WEBHOOK_AIO }}
+          DISCORD_WEBHOOK_OTHER: ${{ secrets.DISCORD_WEBHOOK_OTHER }}
+          DISCORD_ROLE_VIVOBOOK: ${{ secrets.DISCORD_ROLE_VIVOBOOK }}
+          DISCORD_ROLE_ZENBOOK: ${{ secrets.DISCORD_ROLE_ZENBOOK }}
+          DISCORD_ROLE_TUF: ${{ secrets.DISCORD_ROLE_TUF }}
+          DISCORD_ROLE_ROG: ${{ secrets.DISCORD_ROLE_ROG }}
+          DISCORD_ROLE_AIO: ${{ secrets.DISCORD_ROLE_AIO }}
+          DISCORD_ROLE_OTHER: ${{ secrets.DISCORD_ROLE_OTHER }}
+
       - name: Save historical baseline
         run: |
           git config user.name "github-actions[bot]"
