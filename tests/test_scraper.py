@@ -55,7 +55,7 @@ if __name__ == "__main__":
     unittest.main()
 
 
-from discord_notifier import build_payload, make_embed, role_for, webhook_for
+from discord_notifier import build_payload, event_webhook_for, make_embed, role_for, webhook_for
 
 
 class DiscordNotifierTests(unittest.TestCase):
@@ -101,3 +101,18 @@ class DiscordNotifierTests(unittest.TestCase):
     def test_invalid_webhook_is_rejected(self):
         with self.assertRaises(ValueError):
             webhook_for("vivobook", {"DISCORD_WEBHOOK_VIVOBOOK": "https://example.com/hook"})
+
+
+    def test_general_event_webhook_mapping(self):
+        url = "https://discord.com/api/webhooks/789/xyz"
+        self.assertEqual(
+            event_webhook_for("price_drop", {"DISCORD_WEBHOOK_PRICE_DROPS": url}),
+            url,
+        )
+        self.assertEqual(
+            event_webhook_for("restock", {"DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": url}),
+            url,
+        )
+
+    def test_unknown_event_has_no_general_webhook(self):
+        self.assertIsNone(event_webhook_for("unknown", {}))
