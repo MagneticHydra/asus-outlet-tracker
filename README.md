@@ -51,7 +51,7 @@ Create the following secrets using Discord webhook URLs:
 Each URL should be a webhook for the matching Discord channel. You may instead configure
 one `DISCORD_WEBHOOK_URL` as a shared fallback channel.
 
-Optional role mentions can be configured with numeric Discord role IDs:
+Optional category-role mentions can be configured with numeric Discord role IDs:
 
 - `DISCORD_ROLE_VIVOBOOK`
 - `DISCORD_ROLE_ZENBOOK`
@@ -60,25 +60,31 @@ Optional role mentions can be configured with numeric Discord role IDs:
 - `DISCORD_ROLE_AIO`
 - `DISCORD_ROLE_OTHER`
 
-Only the explicitly configured role is allowed to be mentioned. Do not commit webhook URLs,
-bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
-that webhook in Discord immediately.
+### General alert channels and event roles
 
-The notifier batches up to 10 event embeds per Discord message and validates webhook URLs
-before sending. It does not create Discord servers or channels; those must exist before
-their webhooks can be configured.
-
-
-### General alert channels
-
-In addition to the six category channels, the notifier can mirror events into four general
-alert channels. Add these repository secrets, each containing the webhook URL for its channel:
+The notifier can mirror events into four general alert channels. These webhook secrets should
+contain the URL for their matching channel:
 
 - `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS` → `#new-listings-restocks`
 - `DISCORD_WEBHOOK_PRICE_DROPS` → `#price-drops`
 - `DISCORD_WEBHOOK_PRICE_HIKES` → `#price-hikes`
 - `DISCORD_WEBHOOK_UNAVAILABLE` → `#unavailable`
 
-Each event is sent to its category channel (with that category's optional role mention)
-and its matching general alert channel (without an extra role ping). This avoids duplicate
-role notifications. Configure the category and general channel webhook secrets separately.
+Users can optionally subscribe to the first three event types with separate Discord roles.
+Create these roles in Discord, then add their numeric role IDs as repository Actions secrets:
+
+- `DISCORD_ROLE_NEW_LISTINGS_RESTOCKS` → role for `#new-listings-restocks` (new listings and restocks)
+- `DISCORD_ROLE_PRICE_DROPS` → role for `#price-drops`
+- `DISCORD_ROLE_PRICE_HIKES` → role for `#price-hikes`
+
+When configured, the notifier pings the matching event role in its general alert channel.
+Category roles continue to be pinged separately in product-category channels. The `#unavailable`
+channel currently receives alerts without a dedicated event-role ping.
+
+Only explicitly configured numeric role IDs are allowed to be mentioned. Do not commit webhook
+URLs, bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
+that webhook in Discord immediately.
+
+The notifier batches up to 10 event embeds per Discord message and validates webhook URLs
+before sending. It does not create Discord servers or channels; those must exist before
+their webhooks can be configured.
