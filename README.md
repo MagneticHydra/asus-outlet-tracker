@@ -28,3 +28,42 @@ It makes one request each time you run it.
 2. Add SQLite history and reliable change detection.
 3. Add Discord bot + role subscriptions.
 4. Deploy scheduled checks on a free hosting option, subject to that provider's current limits.
+
+
+## Discord notifications
+
+The GitHub Actions workflow can send event embeds to category-specific Discord channels.
+It sends notifications only for detected changes; the initial baseline and no-change runs
+do not send alerts. If no webhook is configured, notifications are safely skipped.
+
+### Configure GitHub Actions secrets
+
+In the repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+Create the following secrets using Discord webhook URLs:
+
+- `DISCORD_WEBHOOK_VIVOBOOK`
+- `DISCORD_WEBHOOK_ZENBOOK`
+- `DISCORD_WEBHOOK_TUF`
+- `DISCORD_WEBHOOK_ROG`
+- `DISCORD_WEBHOOK_AIO`
+- `DISCORD_WEBHOOK_OTHER`
+
+Each URL should be a webhook for the matching Discord channel. You may instead configure
+one `DISCORD_WEBHOOK_URL` as a shared fallback channel.
+
+Optional role mentions can be configured with numeric Discord role IDs:
+
+- `DISCORD_ROLE_VIVOBOOK`
+- `DISCORD_ROLE_ZENBOOK`
+- `DISCORD_ROLE_TUF`
+- `DISCORD_ROLE_ROG`
+- `DISCORD_ROLE_AIO`
+- `DISCORD_ROLE_OTHER`
+
+Only the explicitly configured role is allowed to be mentioned. Do not commit webhook URLs,
+bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
+that webhook in Discord immediately.
+
+The notifier batches up to 10 event embeds per Discord message and validates webhook URLs
+before sending. It does not create Discord servers or channels; those must exist before
+their webhooks can be configured.
