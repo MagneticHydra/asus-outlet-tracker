@@ -1,21 +1,5 @@
 #!/usr/bin/env python3
-"""
-ASUS India Outlet Tracker — first scraper prototype.
-
-This is a diagnostic MVP, not yet the production Discord bot.
-It fetches the official ASUS India outlet page, extracts product cards
-where possible, and saves a JSON snapshot for later change detection.
-
-Run:
-    py -m pip install -r requirements.txt
-    py scraper.py
-
-Optional:
-    py scraper.py --url https://www.asus.com/in/deals/outlet/ --debug
-
-The script makes one request per run and does not attempt to bypass
-CAPTCHAs, login walls, bot checks, or other access controls.
-"""
+"""ASUS India refurbished outlet scraper with persistent change detection."""
 
 from __future__ import annotations
 
@@ -23,7 +7,6 @@ import argparse
 import json
 import re
 import sys
-import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -33,12 +16,15 @@ from bs4 import BeautifulSoup
 
 DEFAULT_URL = "https://www.asus.com/in/deals/outlet/"
 OUT_DIR = Path("data")
+HISTORY_FILE = OUT_DIR / "history.json"
+LATEST_FILE = OUT_DIR / "latest.json"
+EVENTS_FILE = OUT_DIR / "events.json"
 PRODUCT_LINK_HOSTS = ("asus.com",)
 PART_RE = re.compile(r"\b\d{2}[A-Z0-9]{2,}(?:-[A-Z0-9]+){1,3}-RF\b", re.I)
 PRICE_RE = re.compile(r"₹\s*([\d,]+(?:\.\d{1,2})?)")
 USER_AGENT = (
-    "Mozilla/5.0 (compatible; ASUSOutletTrackerPrototype/0.1; "
-    "+https://www.asus.com/)"
+    "Mozilla/5.0 (compatible; ASUSOutletTracker/0.2; "
+    "+https://github.com/MagneticHydra/asus-outlet-tracker)"
 )
 
 
@@ -64,7 +50,6 @@ def is_product_url(href: str, page_url: str) -> bool:
 
 
 def get_card_for_anchor(anchor):
-    """Walk up the DOM and choose the smallest ancestor containing card signals."""
     node = anchor
     best = anchor.parent
     for _ in range(9):
@@ -83,7 +68,6 @@ def get_card_for_anchor(anchor):
 
 
 def parse_status(card_text: str) -> str:
-    # Prefer the explicit CTA. If both labels occur, leave status unknown.
     has_buy = bool(re.search(r"\bBuy\b", card_text, re.I))
     has_notify = bool(re.search(r"\bNotify\s*me\b", card_text, re.I))
     if has_buy and not has_notify:
@@ -93,22 +77,31 @@ def parse_status(card_text: str) -> str:
     return "unknown"
 
 
+def classify_category(name: str) -> str:
+    value = name.lower()
+    if "vivobook" in value:
+        return "vivobook"
+    if "zenbook" in value:
+        return "zenbook"
+    if re.search(r"\brog\b", value):
+        return "rog"
+    if re.search(r"\btuf\b", value):
+        return "tuf"
+    if "aio" in value or "all-in-one" in value:
+        return "aio"
+    return "other"
+
+
 def parse_card(anchor, page_url: str) -> dict | None:
     card = get_card_for_anchor(anchor)
     card_text = clean_text(card)
     part_match = PART_RE.search(card_text)
     prices = [float(x.replace(",", "")) for x in PRICE_RE.findall(card_text)]
 
-    # The product title is usually the linked product name, not the CTA.
     name = clean_text(anchor)
     if not name or name.lower() in {"buy", "notify me"}:
         return None
 
-    # The official outlet page uses two rupee values: current and original.
-    current_price = prices[0] if len(prices) >= 1 else None
-    original_price = prices[1] if len(prices) >= 2 else None
-
-    # Capture a concise description without copying the whole page.
     description = ""
     if card:
         paragraphs = [
@@ -119,21 +112,20 @@ def parse_card(anchor, page_url: str) -> dict | None:
             description = max(paragraphs, key=len)[:700]
 
     url = urljoin(page_url, anchor.get("href", ""))
-    part_number = part_match.group(0).upper() if part_match else None
-
-    return {
-        "part_number": part_number,
+    product = {
+        "part_number": part_match.group(0).upper() if part_match else None,
         "name": name,
         "url": url,
-        "price_inr": current_price,
-        "original_price_inr": original_price,
+        "price_inr": prices[0] if prices else None,
+        "original_price_inr": prices[1] if len(prices) >= 2 else None,
         "availability": parse_status(card_text),
         "description": description,
     }
+    product["category"] = classify_category(name)
+    return product
 
 
 def parse_json_ld(soup: BeautifulSoup) -> list[dict]:
-    """Fallback: extract Product objects from JSON-LD if ASUS publishes them."""
     found = []
 
     def walk(obj):
@@ -144,15 +136,18 @@ def parse_json_ld(soup: BeautifulSoup) -> list[dict]:
                 if isinstance(offers, list):
                     offers = offers[0] if offers else {}
                 price = offers.get("price") if isinstance(offers, dict) else None
+                name = obj.get("name") or ""
                 found.append({
                     "part_number": obj.get("sku") or obj.get("mpn"),
-                    "name": obj.get("name"),
+                    "name": name,
                     "url": obj.get("url"),
                     "price_inr": float(price) if price not in (None, "") else None,
                     "original_price_inr": None,
-                    "availability": str(offers.get("availability", "unknown")).split("/")[-1].lower()
-                    if isinstance(offers, dict) else "unknown",
+                    "availability": str(
+                        offers.get("availability", "unknown")
+                    ).split("/")[-1].lower() if isinstance(offers, dict) else "unknown",
                     "description": (obj.get("description") or "")[:700],
+                    "category": classify_category(name),
                 })
             for value in obj.values():
                 walk(value)
@@ -162,93 +157,227 @@ def parse_json_ld(soup: BeautifulSoup) -> list[dict]:
 
     for tag in soup.find_all("script", attrs={"type": "application/ld+json"}):
         raw = tag.string or tag.get_text()
-        if not raw:
-            continue
-        try:
-            walk(json.loads(raw))
-        except (json.JSONDecodeError, TypeError):
-            continue
+        if raw:
+            try:
+                walk(json.loads(raw))
+            except (json.JSONDecodeError, TypeError):
+                continue
     return found
+
+
+def product_key(product: dict) -> str:
+    return product.get("part_number") or product.get("url") or product.get("name", "")
+
+
+def load_history() -> dict | None:
+    if not HISTORY_FILE.exists():
+        return None
+    try:
+        data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) and isinstance(data.get("products"), dict) else None
+    except (json.JSONDecodeError, OSError):
+        return None
+
+
+def compact_product(product: dict) -> dict:
+    """Keep history small; descriptions and original prices are not needed for diffs."""
+    return {
+        "part_number": product.get("part_number"),
+        "name": product.get("name"),
+        "url": product.get("url"),
+        "price_inr": product.get("price_inr"),
+        "availability": product.get("availability", "unknown"),
+        "category": product.get("category", "other"),
+    }
+
+
+def detect_events(previous: dict, current: dict, checked_at: str) -> list[dict]:
+    events = []
+    for key, now in current.items():
+        before = previous.get(key)
+        if before is None:
+            events.append({
+                "type": "new_listing",
+                "product_key": key,
+                "product": now,
+                "checked_at": checked_at,
+            })
+            continue
+
+        old_price = before.get("price_inr")
+        new_price = now.get("price_inr")
+        if isinstance(old_price, (int, float)) and isinstance(new_price, (int, float)):
+            if new_price < old_price:
+                events.append({
+                    "type": "price_drop",
+                    "product_key": key,
+                    "product": now,
+                    "old_price_inr": old_price,
+                    "new_price_inr": new_price,
+                    "difference_inr": round(old_price - new_price, 2),
+                    "checked_at": checked_at,
+                })
+            elif new_price > old_price:
+                events.append({
+                    "type": "price_hike",
+                    "product_key": key,
+                    "product": now,
+                    "old_price_inr": old_price,
+                    "new_price_inr": new_price,
+                    "difference_inr": round(new_price - old_price, 2),
+                    "checked_at": checked_at,
+                })
+
+        old_status = before.get("availability", "unknown")
+        new_status = now.get("availability", "unknown")
+        if old_status == "sold_out_or_notify" and new_status == "available":
+            events.append({
+                "type": "restock",
+                "product_key": key,
+                "product": now,
+                "checked_at": checked_at,
+            })
+        elif old_status == "available" and new_status == "sold_out_or_notify":
+            events.append({
+                "type": "became_unavailable_or_notify",
+                "product_key": key,
+                "product": now,
+                "checked_at": checked_at,
+            })
+    return events
 
 
 def scrape(url: str, debug: bool = False) -> dict:
     html, final_url = fetch_page(url)
     soup = BeautifulSoup(html, "html.parser")
-
     products_by_key = {}
+
     for anchor in soup.find_all("a", href=True):
         if not is_product_url(anchor["href"], final_url):
             continue
         product = parse_card(anchor, final_url)
         if not product:
             continue
-        # Product title anchors are the best candidates; ignore CTA anchors.
         if not product["part_number"] and not product["price_inr"]:
             continue
-        key = product["part_number"] or product["url"]
+        key = product_key(product)
         if key:
             previous = products_by_key.get(key)
-            # Keep the richer candidate when multiple anchors share a card.
             score = sum(v not in (None, "", "unknown") for v in product.values())
-            old_score = sum(v not in (None, "", "unknown") for v in previous.values()) if previous else -1
+            old_score = (
+                sum(v not in (None, "", "unknown") for v in previous.values())
+                if previous else -1
+            )
             if score > old_score:
                 products_by_key[key] = product
 
     products = list(products_by_key.values())
+    parser_note = "HTML card extraction" if products else "No products parsed"
     if not products:
         products = parse_json_ld(soup)
+        parser_note = "JSON-LD fallback" if products else (
+            "No products parsed; inspect debug files and adjust selectors."
+        )
 
+    checked_at = datetime.now(timezone.utc).isoformat()
     result = {
         "source": final_url,
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "checked_at": checked_at,
         "product_count": len(products),
         "products": products,
-        "parser_note": (
-            "HTML card extraction" if products and products_by_key
-            else "JSON-LD fallback" if products
-            else "No products parsed; inspect debug files and adjust selectors."
-        ),
+        "parser_note": parser_note,
     }
 
     OUT_DIR.mkdir(exist_ok=True)
-    (OUT_DIR / "latest.json").write_text(
+    LATEST_FILE.write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    previous_history = load_history()
+    current_compact = {
+        product_key(p): compact_product(p)
+        for p in products if product_key(p)
+    }
+
+    if previous_history is None:
+        events = []
+        baseline_created = True
+        print("Baseline initialized; no alerts generated on the first run.")
+    else:
+        events = detect_events(
+            previous_history["products"], current_compact, checked_at
+        )
+        baseline_created = False
+
+    EVENTS_FILE.write_text(
+        json.dumps({
+            "checked_at": checked_at,
+            "baseline_created": baseline_created,
+            "event_count": len(events),
+            "events": events,
+        }, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    HISTORY_FILE.write_text(
+        json.dumps({
+            "source": final_url,
+            "checked_at": checked_at,
+            "products": current_compact,
+        }, indent=2, ensure_ascii=False),
+        encoding="utf-8",
     )
 
     if debug:
         (OUT_DIR / "outlet_debug.html").write_text(html, encoding="utf-8")
         with (OUT_DIR / "links_debug.txt").open("w", encoding="utf-8") as f:
-            for a in soup.find_all("a", href=True):
-                label = clean_text(a)
+            for anchor in soup.find_all("a", href=True):
+                label = clean_text(anchor)
                 if label:
-                    f.write(f"{label[:120]} | {urljoin(final_url, a['href'])}\n")
+                    f.write(
+                        f"{label[:120]} | {urljoin(final_url, anchor['href'])}\n"
+                    )
 
+    result["event_count"] = len(events)
+    result["baseline_created"] = baseline_created
     return result
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Scrape ASUS India's refurbished outlet.")
+    parser = argparse.ArgumentParser(
+        description="Scrape ASUS India's refurbished outlet and detect changes."
+    )
     parser.add_argument("--url", default=DEFAULT_URL)
-    parser.add_argument("--debug", action="store_true", help="Save HTML and link diagnostics.")
+    parser.add_argument("--debug", action="store_true")
     args = parser.parse_args()
 
     try:
         result = scrape(args.url, args.debug)
     except requests.RequestException as exc:
         print(f"Request failed: {exc}", file=sys.stderr)
-        print("Check your connection. The site may also block automated requests.", file=sys.stderr)
+        print(
+            "Check the connection. ASUS may also block automated requests.",
+            file=sys.stderr,
+        )
         sys.exit(1)
 
     print(f"Checked: {result['checked_at']}")
     print(f"Products parsed: {result['product_count']}")
     print(f"Parser: {result['parser_note']}")
-    print(f"Saved: {OUT_DIR / 'latest.json'}")
+    print(f"Events detected: {result['event_count']}")
+    if result["baseline_created"]:
+        print("This run created the first baseline; no product alerts were generated.")
+    print(f"Saved: {LATEST_FILE}, {HISTORY_FILE}, {EVENTS_FILE}")
     for product in result["products"][:8]:
         price = product.get("price_inr")
-        price_text = f"₹{price:,.0f}" if isinstance(price, (int, float)) else "price unknown"
-        print(f"- {product.get('name')} | {price_text} | {product.get('availability')}")
-    if result["product_count"] == 0:
-        print("Run again with --debug and share data/outlet_debug.html or links_debug.txt.")
+        price_text = (
+            f"₹{price:,.0f}" if isinstance(price, (int, float))
+            else "price unknown"
+        )
+        print(
+            f"- {product.get('name')} | {price_text} | "
+            f"{product.get('availability')}"
+        )
 
 
 if __name__ == "__main__":
