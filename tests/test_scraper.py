@@ -55,7 +55,9 @@ if __name__ == "__main__":
     unittest.main()
 
 
-from discord_notifier import build_payload, event_webhook_for, make_embed, role_for, webhook_for
+from discord_notifier import (
+    build_payload, event_role_for, event_webhook_for, make_embed, role_for, webhook_for
+)
 
 
 class DiscordNotifierTests(unittest.TestCase):
@@ -102,7 +104,6 @@ class DiscordNotifierTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             webhook_for("vivobook", {"DISCORD_WEBHOOK_VIVOBOOK": "https://example.com/hook"})
 
-
     def test_general_event_webhook_mapping(self):
         url = "https://discord.com/api/webhooks/789/xyz"
         self.assertEqual(
@@ -116,3 +117,26 @@ class DiscordNotifierTests(unittest.TestCase):
 
     def test_unknown_event_has_no_general_webhook(self):
         self.assertIsNone(event_webhook_for("unknown", {}))
+
+    def test_event_roles_map_to_their_channels(self):
+        env = {
+            "DISCORD_ROLE_NEW_LISTINGS_RESTOCKS": "111111111",
+            "DISCORD_ROLE_PRICE_DROPS": "222222222",
+            "DISCORD_ROLE_PRICE_HIKES": "333333333",
+        }
+        self.assertEqual(event_role_for("new_listing", env), "111111111")
+        self.assertEqual(event_role_for("restock", env), "111111111")
+        self.assertEqual(event_role_for("price_drop", env), "222222222")
+        self.assertEqual(event_role_for("price_hike", env), "333333333")
+        self.assertIsNone(event_role_for("became_unavailable_or_notify", env))
+
+    def test_invalid_event_role_is_ignored(self):
+        self.assertIsNone(event_role_for("price_drop", {"DISCORD_ROLE_PRICE_DROPS": "@everyone"}))
+
+    def test_event_role_payload_allows_only_that_role(self):
+        payload = build_payload([self.event], "other", event_role_for(
+            "price_drop", {"DISCORD_ROLE_PRICE_DROPS": "222222222"}
+        ))
+        self.assertEqual(payload["content"], "<@&222222222>")
+        self.assertEqual(payload["allowed_mentions"]["roles"], ["222222222"])
+        self.assertEqual(payload["allowed_mentions"]["parse"], [])
