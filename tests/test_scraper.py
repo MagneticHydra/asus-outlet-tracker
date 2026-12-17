@@ -1,0 +1,55 @@
+import unittest
+
+from scraper import detect_events
+
+
+class DetectEventsTests(unittest.TestCase):
+    def setUp(self):
+        self.now = "2026-12-18T00:00:00+00:00"
+        self.product = {
+            "part_number": "TEST-PART-RF",
+            "name": "ASUS Test Vivobook",
+            "url": "https://www.asus.com/in/test",
+            "price_inr": 50000,
+            "availability": "available",
+            "category": "vivobook",
+        }
+
+    def test_no_change_creates_no_events(self):
+        self.assertEqual(
+            detect_events({"p1": self.product}, {"p1": dict(self.product)}, self.now),
+            [],
+        )
+
+    def test_new_listing(self):
+        events = detect_events({}, {"p1": self.product}, self.now)
+        self.assertEqual([event["type"] for event in events], ["new_listing"])
+
+    def test_price_drop(self):
+        old = dict(self.product, price_inr=55000)
+        events = detect_events({"p1": old}, {"p1": self.product}, self.now)
+        self.assertEqual([event["type"] for event in events], ["price_drop"])
+        self.assertEqual(events[0]["difference_inr"], 5000)
+
+    def test_price_hike(self):
+        old = dict(self.product, price_inr=45000)
+        events = detect_events({"p1": old}, {"p1": self.product}, self.now)
+        self.assertEqual([event["type"] for event in events], ["price_hike"])
+        self.assertEqual(events[0]["difference_inr"], 5000)
+
+    def test_restock(self):
+        old = dict(self.product, availability="sold_out_or_notify")
+        events = detect_events({"p1": old}, {"p1": self.product}, self.now)
+        self.assertEqual([event["type"] for event in events], ["restock"])
+
+    def test_became_unavailable_or_notify(self):
+        new = dict(self.product, availability="sold_out_or_notify")
+        events = detect_events({"p1": self.product}, {"p1": new}, self.now)
+        self.assertEqual(
+            [event["type"] for event in events],
+            ["became_unavailable_or_notify"],
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
