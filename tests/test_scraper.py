@@ -53,3 +53,51 @@ class DetectEventsTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+from discord_notifier import build_payload, make_embed, role_for, webhook_for
+
+
+class DiscordNotifierTests(unittest.TestCase):
+    def setUp(self):
+        self.event = {
+            "type": "price_drop",
+            "old_price_inr": 55000,
+            "new_price_inr": 50000,
+            "difference_inr": 5000,
+            "checked_at": "2026-12-18T00:00:00+00:00",
+            "product": {
+                "name": "ASUS Vivobook Test",
+                "category": "vivobook",
+                "part_number": "TEST-RF",
+                "price_inr": 50000,
+                "url": "https://www.asus.com/in/test",
+            },
+        }
+
+    def test_price_drop_embed_contains_prices(self):
+        embed = make_embed(self.event)
+        self.assertIn("₹55,000", embed["description"])
+        self.assertIn("₹50,000", embed["description"])
+        self.assertEqual(embed["url"], "https://www.asus.com/in/test")
+
+    def test_role_mentions_are_explicitly_allowed(self):
+        payload = build_payload([self.event], "vivobook", "123456789")
+        self.assertEqual(payload["content"], "<@&123456789>")
+        self.assertEqual(payload["allowed_mentions"]["roles"], ["123456789"])
+        self.assertEqual(payload["allowed_mentions"]["parse"], [])
+
+    def test_unconfigured_role_is_ignored(self):
+        self.assertIsNone(role_for("vivobook", {"DISCORD_ROLE_VIVOBOOK": "@everyone"}))
+
+    def test_category_webhook_precedes_fallback(self):
+        specific = "https://discord.com/api/webhooks/123/abc"
+        fallback = "https://discord.com/api/webhooks/456/def"
+        self.assertEqual(webhook_for("vivobook", {
+            "DISCORD_WEBHOOK_VIVOBOOK": specific,
+            "DISCORD_WEBHOOK_URL": fallback,
+        }), specific)
+
+    def test_invalid_webhook_is_rejected(self):
+        with self.assertRaises(ValueError):
+            webhook_for("vivobook", {"DISCORD_WEBHOOK_VIVOBOOK": "https://example.com/hook"})
