@@ -322,7 +322,6 @@ def scrape(url: str, debug: bool = False) -> dict:
     HISTORY_FILE.write_text(
         json.dumps({
             "source": final_url,
-            "checked_at": checked_at,
             "products": current_compact,
         }, indent=2, ensure_ascii=False),
         encoding="utf-8",
