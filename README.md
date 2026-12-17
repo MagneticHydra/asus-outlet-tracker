@@ -67,3 +67,18 @@ that webhook in Discord immediately.
 The notifier batches up to 10 event embeds per Discord message and validates webhook URLs
 before sending. It does not create Discord servers or channels; those must exist before
 their webhooks can be configured.
+
+
+### General alert channels
+
+In addition to the six category channels, the notifier can mirror events into four general
+alert channels. Add these repository secrets, each containing the webhook URL for its channel:
+
+- `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS` → `#new-listings-restocks`
+- `DISCORD_WEBHOOK_PRICE_DROPS` → `#price-drops`
+- `DISCORD_WEBHOOK_PRICE_HIKES` → `#price-hikes`
+- `DISCORD_WEBHOOK_UNAVAILABLE` → `#unavailable`
+
+Each event is sent to its category channel (with that category's optional role mention)
+and its matching general alert channel (without an extra role ping). This avoids duplicate
+role notifications. Configure the category and general channel webhook secrets separately.
