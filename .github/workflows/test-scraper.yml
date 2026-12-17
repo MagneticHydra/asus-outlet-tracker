@@ -1,10 +1,13 @@
 
-name: Test ASUS scraper
+name: ASUS outlet tracker
 
 on:
   workflow_dispatch:
   schedule:
     - cron: "0 */6 * * *"
+
+permissions:
+  contents: write
 
 jobs:
   scrape:
@@ -22,8 +25,20 @@ jobs:
       - name: Install requirements
         run: pip install -r requirements.txt
 
-      - name: Run ASUS scraper
+      - name: Scrape outlet and detect changes
         run: python scraper.py --debug
+
+      - name: Save historical baseline
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if git diff --cached --quiet; then
+            echo "History has not changed."
+          else
+            git commit -m "Update outlet tracking history"
+            git push
+          fi
 
       - name: Save scraper output
         if: always()
