@@ -1,4 +1,3 @@
-
 name: ASUS outlet tracker
 
 on:
@@ -52,6 +51,9 @@ jobs:
           DISCORD_ROLE_ROG: ${{ secrets.DISCORD_ROLE_ROG }}
           DISCORD_ROLE_AIO: ${{ secrets.DISCORD_ROLE_AIO }}
           DISCORD_ROLE_OTHER: ${{ secrets.DISCORD_ROLE_OTHER }}
+          DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
+          DISCORD_ROLE_PRICE_DROPS: ${{ secrets.DISCORD_ROLE_PRICE_DROPS }}
+          DISCORD_ROLE_PRICE_HIKES: ${{ secrets.DISCORD_ROLE_PRICE_HIKES }}
 
       - name: Save historical baseline
         run: |
