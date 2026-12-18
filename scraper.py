@@ -19,6 +19,7 @@ OUT_DIR = Path("data")
 HISTORY_FILE = OUT_DIR / "history.json"
 LATEST_FILE = OUT_DIR / "latest.json"
 EVENTS_FILE = OUT_DIR / "events.json"
+PRICE_HISTORY_FILE = OUT_DIR / "price_history.json"
 PRODUCT_LINK_HOSTS = ("asus.com",)
 PART_RE = re.compile(r"\b\d{2}[A-Z0-9]{2,}(?:-[A-Z0-9]+){1,3}-RF\b", re.I)
 PRICE_RE = re.compile(r"₹\s*([\d,]+(?:\.\d{1,2})?)")
@@ -221,6 +222,77 @@ def compact_product(product: dict) -> dict:
     }
 
 
+def load_price_history() -> dict:
+    """Load the long-term price archive without silently replacing corrupt data."""
+    if not PRICE_HISTORY_FILE.exists():
+        return {"products": {}}
+    try:
+        data = json.loads(PRICE_HISTORY_FILE.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        raise RuntimeError(f"Could not read price history safely: {exc}") from exc
+    if not isinstance(data, dict) or not isinstance(data.get("products"), dict):
+        raise RuntimeError("Price history has an invalid structure; refusing to overwrite it.")
+    return data
+
+
+def update_price_history(history: dict, products: dict, checked_at: str) -> dict:
+    """Record price changes and one daily checkpoint per product.
+
+    This keeps a useful long-term trend without writing an identical sample
+    every 15 minutes. Products missing from the outlet are not sampled.
+    """
+    if not isinstance(history, dict) or not isinstance(history.get("products"), dict):
+        raise ValueError("history must contain a products dictionary")
+    archive = history["products"]
+    try:
+        checked = datetime.fromisoformat(checked_at.replace("Z", "+00:00"))
+        if checked.tzinfo is None:
+            checked = checked.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("checked_at must be a valid ISO 8601 timestamp") from exc
+
+    for key, product in products.items():
+        if product.get("missing_from_outlet"):
+            continue
+        price = product.get("price_inr")
+        if not isinstance(price, (int, float)) or price <= 0:
+            continue
+
+        record = archive.setdefault(key, {
+            "part_number": product.get("part_number"),
+            "name": product.get("name"),
+            "observations": [],
+            "lowest_price_inr": price,
+            "highest_price_inr": price,
+        })
+        observations = record.setdefault("observations", [])
+        last = observations[-1] if observations else None
+        should_record = last is None
+        if last:
+            last_price = last.get("price_inr")
+            if last_price != price:
+                should_record = True
+            else:
+                try:
+                    last_checked = datetime.fromisoformat(
+                        last.get("checked_at", "").replace("Z", "+00:00")
+                    )
+                    if last_checked.tzinfo is None:
+                        last_checked = last_checked.replace(tzinfo=timezone.utc)
+                    should_record = (checked - last_checked).total_seconds() >= 86400
+                except (TypeError, ValueError):
+                    should_record = True
+
+        record["part_number"] = product.get("part_number") or record.get("part_number")
+        record["name"] = product.get("name") or record.get("name")
+        record["lowest_price_inr"] = min(record.get("lowest_price_inr", price), price)
+        record["highest_price_inr"] = max(record.get("highest_price_inr", price), price)
+        if should_record:
+            observations.append({"checked_at": checked_at, "price_inr": price})
+            record["last_recorded_at"] = checked_at
+    return history
+
+
 def detect_events(previous: dict, current: dict, checked_at: str) -> list[dict]:
     events = []
     for key, now in current.items():
@@ -376,6 +448,13 @@ def scrape(url: str, debug: bool = False) -> dict:
         encoding="utf-8",
     )
 
+    price_history = load_price_history()
+    update_price_history(price_history, current_compact, checked_at)
+    PRICE_HISTORY_FILE.write_text(
+        json.dumps(price_history, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
     HISTORY_FILE.write_text(
         json.dumps({
             "source": final_url,
@@ -423,7 +502,7 @@ def main():
     print(f"Events detected: {result['event_count']}")
     if result["baseline_created"]:
         print("This run created the first baseline; no product alerts were generated.")
-    print(f"Saved: {LATEST_FILE}, {HISTORY_FILE}, {EVENTS_FILE}")
+    print(f"Saved: {LATEST_FILE}, {HISTORY_FILE}, {EVENTS_FILE}, {PRICE_HISTORY_FILE}")
     for product in result["products"][:8]:
         price = product.get("price_inr")
         price_text = (
