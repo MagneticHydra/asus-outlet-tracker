@@ -1,9 +1,7 @@
 import unittest
 from unittest.mock import Mock, patch
 
-from bs4 import BeautifulSoup
-
-from product_details import map_specs, pairs_from_page
+from product_details import extract_specs_from_text
 from discord_notifier import (
     apply_events_to_state,
     card_targets,
@@ -14,22 +12,33 @@ from discord_notifier import (
 
 
 class ProductDetailsTests(unittest.TestCase):
-    def test_extracts_technical_specs_from_rows(self):
-        soup = BeautifulSoup("""
-        <table>
-          <tr><th>Processor</th><td>Intel Core i9-12900H</td></tr>
-          <tr><th>Graphics Card</th><td>NVIDIA GeForce RTX 3060 6GB</td></tr>
-          <tr><th>Memory</th><td>32GB LPDDR5</td></tr>
-          <tr><th>Storage</th><td>1TB M.2 NVMe SSD</td></tr>
-          <tr><th>Display</th><td>15.6 inch 4K OLED</td></tr>
-        </table>
-        """, "html.parser")
-        specs = map_specs(pairs_from_page(soup))
-        self.assertEqual(specs["cpu"], "Intel Core i9-12900H")
-        self.assertEqual(specs["gpu"], "NVIDIA GeForce RTX 3060 6GB")
-        self.assertEqual(specs["ram"], "32GB LPDDR5")
-        self.assertEqual(specs["storage"], "1TB M.2 NVMe SSD")
-        self.assertEqual(specs["display"], "15.6 inch 4K OLED")
+    def test_extracts_only_specs_explicitly_stated_in_outlet_description(self):
+        description = (
+            "Featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and "
+            "16GB LPDDR5X RAM. The 16:10 FHD+ NanoEdge display with Dolby Atmos "
+            "audio delivers stunning visuals. Stay connected with WiFi 6E."
+        )
+        specs = extract_specs_from_text(description)
+        self.assertEqual(specs["cpu"], "Snapdragon® X Series CPU")
+        self.assertEqual(specs["ram"], "16GB LPDDR5X")
+        self.assertEqual(specs["storage"], "512GB PCIe SSD")
+        self.assertIn("16:10 FHD+ NanoEdge display", specs["display"])
+        self.assertEqual(specs["wifi"], "Wi-Fi 6E")
+
+    def test_extracts_amd_cpu_and_nvidia_gpu(self):
+        description = (
+            "Powered by the AMD Ryzen™ 9 8940HX processor and the "
+            "NVIDIA® GeForce RTX™ 5050 Laptop GPU."
+        )
+        specs = extract_specs_from_text(description)
+        self.assertEqual(specs["cpu"], "AMD Ryzen™ 9 8940HX processor")
+        self.assertEqual(specs["gpu"], "NVIDIA® GeForce RTX™ 5050 Laptop")
+
+    def test_does_not_invent_missing_specs(self):
+        specs = extract_specs_from_text(
+            "A slim refurbished notebook for everyday work and study."
+        )
+        self.assertEqual(specs, {})
 
 
 class PersistentCardTests(unittest.TestCase):
@@ -38,7 +47,7 @@ class PersistentCardTests(unittest.TestCase):
             "part_number": "90NB-TEST-RF",
             "name": "ASUS Vivobook Test",
             "url": "https://in.store.asus.com/test-product.html",
-            "image_url": "https://dlcdnwebimgs.asus.com/test-product.jpg",
+            "image_url": "https://in.store.asus.com/media/test-product.jpg",
             "price_inr": 50000,
             "original_price_inr": 65000,
             "availability": "available",
