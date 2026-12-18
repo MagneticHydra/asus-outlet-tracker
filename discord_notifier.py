@@ -19,7 +19,6 @@ EVENTS_FILE = Path("data/events.json")
 MESSAGES_FILE = Path("data/discord_messages.json")
 PRICE_HISTORY_FILE = Path("data/price_history.json")
 PRODUCT_DETAILS_FILE = Path("data/product_details.json")
-OFFERS_FILE = Path("data/offers.json")
 OUTLET_URL = "https://www.asus.com/in/deals/outlet/"
 CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 
@@ -86,12 +85,6 @@ def event_webhook_for(event_type: str, environ=None) -> str | None:
     return validate_webhook(value, key) if value else None
 
 
-def offer_webhook_for(environ=None) -> str | None:
-    env = environ if environ is not None else os.environ
-    value = env.get("DISCORD_WEBHOOK_OFFERS")
-    return validate_webhook(value, "offers") if value else None
-
-
 def role_for(category: str, environ=None) -> str | None:
     env = environ if environ is not None else os.environ
     category = category if category in CATEGORIES else "other"
@@ -150,20 +143,6 @@ def safe_asus_url(value: str | None) -> str | None:
         parsed.scheme == "https"
         and (host == "asus.com" or host.endswith(".asus.com"))
     ) else None
-
-
-def safe_offer_url(value: str | None) -> str | None:
-    if not value:
-        return None
-    parsed = urlparse(value)
-    host = (parsed.hostname or "").lower()
-    allowed = (
-        host == "asus.com"
-        or host.endswith(".asus.com")
-        or host == "hdfc.bank.in"
-        or host.endswith(".hdfc.bank.in")
-    )
-    return value if parsed.scheme == "https" and allowed else None
 
 
 def event_product_key(event: dict) -> str:
@@ -314,79 +293,11 @@ def price_sparkline(observations: list[dict], limit: int = 12) -> str:
     bars = "▁▂▃▄▅▆▇█"
     return ''.join(bars[round((value - low) / (high - low) * (len(bars) - 1))] for value in values)
 
-def matching_product_offers(product: dict, offers: list[dict]) -> list[dict]:
-    """Return only offers that plausibly match this product, with scope kept explicit."""
-    category = str(product.get("category") or "other").lower()
-    search_text = " ".join(
-        str(product.get(key) or "") for key in ("name", "part_number", "description")
-    ).lower()
-    matched = []
-    laptop_categories = {"vivobook", "zenbook", "tuf", "rog"}
-    for offer in offers:
-        if not isinstance(offer, dict) or not offer.get("active", True):
-            continue
-        scope = offer.get("scope")
-        terms = [str(term).lower() for term in offer.get("match_terms", [])]
-        if scope in {"all_refurbished", "refurbished_models", "asus_notebooks"}:
-            if category in laptop_categories:
-                matched.append(offer)
-        elif scope == "asus_families":
-            if category in terms:
-                matched.append(offer)
-        elif scope == "model_specific":
-            if any(term and term.lower() in search_text for term in terms):
-                matched.append(offer)
-    # Explicit refurbished offers first, then payment/general notebook promotions.
-    matched.sort(key=lambda item: (
-        0 if item.get("scope") in {"all_refurbished", "refurbished_models"} else 1,
-        str(item.get("title") or "").lower(),
-    ))
-    return matched[:3]
-
-
-def make_offer_embed(offer: dict) -> dict:
-    active = bool(offer.get("active", True))
-    status = "🏷️ PUBLIC OFFER FOUND" if active else "⚪ OFFER NO LONGER LISTED"
-    embed = {
-        "title": status,
-        "description": str(offer.get("details") or offer.get("title") or "ASUS offer")[:4000],
-        "color": 0x2ECC71 if active else 0x95A5A6,
-        "fields": [],
-        "footer": {
-            "text": f"{offer.get('source_name') or 'Official offer source'} • Verify terms before purchase"
-        },
-        "timestamp": offer.get("last_seen_at") or offer.get("first_seen_at"),
-    }
-    source_url = safe_offer_url(offer.get("source_url"))
-    if source_url:
-        embed["url"] = source_url
-    add_field(embed["fields"], "Offer Type", str(offer.get("kind") or "promotion").replace("_", " ").title())
-    add_field(embed["fields"], "Eligibility", offer.get("eligibility_note"))
-    if offer.get("coupon_code"):
-        add_field(embed["fields"], "Coupon Code", f"||{offer['coupon_code']}||")
-    else:
-        add_field(
-            embed["fields"],
-            "Coupon Code",
-            "No public code is shown on this source. Do not assume a code exists; check the official offer terms.",
-        )
-    add_field(embed["fields"], "Valid Until", offer.get("valid_until"))
-    if not active:
-        add_field(
-            embed["fields"],
-            "Status",
-            "This offer is no longer visible on its source page or its stated validity date has passed.",
-        )
-    add_field(embed["fields"], "Source", f"[Open official offer page]({source_url})" if source_url else "Source link unavailable")
-    return embed
-
-
 def make_product_embed(
     product: dict,
     state: dict,
     checked_at: str,
     price_history: dict | None = None,
-    offers: list[dict] | None = None,
 ) -> dict:
     title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
@@ -436,17 +347,18 @@ def make_product_embed(
                 history_lines.append(f"Trend (old → new): {sparkline}")
             if len(observations) > 1 and isinstance(price, (int, float)) and price == lowest:
                 history_lines.append("🏆 At the lowest price recorded by this tracker")
-        add_field(embed["fields"], "📉 Price History", "\\n".join(history_lines))
+        add_field(embed["fields"], "📉 Price History", "\n".join(history_lines))
     add_field(embed["fields"], "📦 Condition", product.get("condition") or "ASUS refurbished")
     add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
+    add_field(embed["fields"], "🎟️ Includes", product.get("included_benefit"))
 
     specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
-    not_listed = "Not specified in the ASUS outlet description"
-    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu") or not_listed, True)
-    add_field(embed["fields"], "🎮 GPU", specs.get("gpu") or not_listed, True)
-    add_field(embed["fields"], "💾 RAM", specs.get("ram") or not_listed, True)
-    add_field(embed["fields"], "💽 Storage", specs.get("storage") or not_listed, True)
-    add_field(embed["fields"], "🖥️ Display", specs.get("display") or not_listed)
+    # Show only details explicitly found in this exact SKU's copy or verified page.
+    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu"), True)
+    add_field(embed["fields"], "🎮 GPU", specs.get("gpu"), True)
+    add_field(embed["fields"], "💾 RAM", specs.get("ram"), True)
+    add_field(embed["fields"], "💽 Storage", specs.get("storage"), True)
+    add_field(embed["fields"], "🖥️ Display", specs.get("display"))
     other_specs = []
     if specs.get("os"):
         other_specs.append(f"OS: {specs['os']}")
@@ -454,6 +366,8 @@ def make_product_embed(
         other_specs.append(f"Wi-Fi: {specs['wifi']}")
     if specs.get("weight"):
         other_specs.append(f"Weight: {specs['weight']}")
+    if specs.get("npu"):
+        other_specs.append(f"NPU: {specs['npu']}")
     if other_specs:
         add_field(embed["fields"], "Additional Specs", "\n".join(other_specs))
 
@@ -480,22 +394,6 @@ def make_product_embed(
         add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text}")
     else:
         add_field(embed["fields"], "⏱️ Availability", "ASUS did not expose a clear Buy or Notify Me state during this check.")
-
-    offer_lines = []
-    for offer in matching_product_offers(product, offers or []):
-        title = str(offer.get("title") or "ASUS offer")
-        scope = offer.get("scope")
-        confidence = (
-            "✅ Refurbished-product offer"
-            if scope in {"all_refurbished", "refurbished_models"}
-            else "⚠️ Check refurbished eligibility"
-        )
-        code = f" • Code: {offer['coupon_code']}" if offer.get("coupon_code") else ""
-        note = str(offer.get("eligibility_note") or "").strip()
-        suffix = f"\n{note[:240]}" if note else ""
-        offer_lines.append(f"{confidence}: {title[:180]}{code}{suffix}")
-    if offer_lines:
-        add_field(embed["fields"], "🏷️ Offers / Coupons", "\n".join(offer_lines))
 
     last_price = state.get("last_price_event")
     if isinstance(last_price, dict):
@@ -978,7 +876,6 @@ def sync_product_cards(
     checked_at: str,
     environ=None,
     price_history: dict | None = None,
-    offers: list[dict] | None = None,
 ) -> tuple[int, int]:
     env = environ if environ is not None else os.environ
     store = read_json(MESSAGES_FILE, {"products": {}})
@@ -1011,7 +908,6 @@ def sync_product_cards(
             record["state"],
             checked_at,
             price_history=price_history,
-            offers=offers,
         )
         embed_hash = hashlib.sha256(json.dumps(embed, sort_keys=True).encode("utf-8")).hexdigest()
 
@@ -1039,87 +935,6 @@ def sync_product_cards(
 
 
 
-def sync_offer_cards(
-    offer_store: dict,
-    checked_at: str,
-    environ=None,
-) -> tuple[int, int]:
-    """Keep one editable Discord embed for every discovered public offer."""
-    env = environ if environ is not None else os.environ
-    webhook = offer_webhook_for(env)
-    if not webhook:
-        print("Offer cards skipped: no offers or new-listings webhook is configured.")
-        return 0, 0
-
-    store = read_json(MESSAGES_FILE, {"products": {}})
-    if not isinstance(store, dict):
-        store = {"products": {}}
-    messages = store.setdefault("offers", {})
-    if not isinstance(messages, dict):
-        messages = {}
-        store["offers"] = messages
-
-    offers = offer_store.get("offers", {}) if isinstance(offer_store, dict) else {}
-    initial_baseline = bool(offer_store.get("initial_baseline")) if isinstance(offer_store, dict) else False
-    role_id = event_role_for("new_listing", env)
-    created = 0
-    edited = 0
-
-    observed_at = offer_store.get("checked_at") if isinstance(offer_store, dict) else None
-    for offer_id, offer in sorted(offers.items()):
-        if not isinstance(offer, dict):
-            continue
-        existing = messages.get(offer_id) or {}
-        old_id = existing.get("message_id")
-        seen_this_run = bool(observed_at and offer.get("last_seen_at") == observed_at)
-        if offer.get("active", True) and not seen_this_run and not old_id:
-            continue
-        if offer.get("active", True) and not seen_this_run:
-            # A failed or empty source parse must not refresh or re-announce a stale offer.
-            continue
-        if not offer.get("active", True) and not old_id:
-            continue
-        embed = make_offer_embed(offer)
-        embed_hash = hashlib.sha256(
-            json.dumps(embed, sort_keys=True, ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
-        existing = messages.get(offer_id) or {}
-        old_id = existing.get("message_id")
-        if old_id and existing.get("embed_hash") == embed_hash:
-            continue
-        if old_id and edit_card(webhook, str(old_id), embed):
-            messages[offer_id] = {
-                "message_id": str(old_id),
-                "embed_hash": embed_hash,
-                "active": bool(offer.get("active", True)),
-                "destination": "offers",
-            }
-            edited += 1
-        else:
-            content = None
-            if not initial_baseline:
-                content = "🏷️ A new public ASUS offer was detected."
-            new_id = create_card(
-                webhook,
-                embed,
-                content=content,
-                role_id=role_id if content else None,
-            )
-            messages[offer_id] = {
-                "message_id": new_id,
-                "embed_hash": embed_hash,
-                "active": bool(offer.get("active", True)),
-                "destination": "offers",
-            }
-            created += 1
-        write_store(store)
-
-    store["offers_baseline_initialized"] = True
-    write_store(store)
-    print(f"Public offer cards created: {created}")
-    print(f"Public offer cards edited: {edited}")
-    return created, edited
-
 def main() -> None:
     latest = read_json(LATEST_FILE, None)
     if not isinstance(latest, dict) or not isinstance(latest.get("products"), list):
@@ -1145,17 +960,6 @@ def main() -> None:
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
-    offer_store = read_json(OFFERS_FILE, {"offers": {}})
-    offer_checked_at = offer_store.get("checked_at") if isinstance(offer_store, dict) else None
-    active_offers = [
-        item for item in (offer_store.get("offers", {}) or {}).values()
-        if (
-            isinstance(item, dict)
-            and item.get("active", True)
-            and offer_checked_at
-            and item.get("last_seen_at") == offer_checked_at
-        )
-    ] if isinstance(offer_store, dict) else []
     leaderboard_data = build_price_leaderboard_data(latest['products'], price_history, checked_at)
     product_details = read_json(PRODUCT_DETAILS_FILE, {})
     if isinstance(product_details, dict):
@@ -1175,13 +979,10 @@ def main() -> None:
         events,
         checked_at,
         price_history=price_history,
-        offers=active_offers,
     )
-    offer_created, offer_edited = sync_offer_cards(offer_store, checked_at)
     print(f"Event notification deliveries: {sent}")
     print(f"Category product cards synced: {created} created, {edited} edited.")
-    print(f"Dedicated offer cards synced: {offer_created} created, {offer_edited} edited.")
-    print("Price leaderboard is kept out of Discord event channels.")
+    print("New-listing/restock feed contains event notices only.")
     if delivery_error:
         raise delivery_error
 
