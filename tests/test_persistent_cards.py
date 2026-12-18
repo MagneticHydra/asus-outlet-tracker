@@ -311,6 +311,7 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(data['cheapest_available'][0]['savings_inr'], 10000)
         self.assertTrue(data['cheapest_available'][0]['at_recorded_low'])
         self.assertEqual(data['cheapest_available'][0]['observations'], 2)
+        self.assertEqual(data['cheapest_available'][0]['price_trend'], [35000, 30000])
         self.assertEqual(len(data['at_or_below_recorded_low']), 1)
         self.assertNotIn('Unavailable ASUS', str(data))
     def test_price_leaderboard_handles_empty_confirmed_catalogue(self):
