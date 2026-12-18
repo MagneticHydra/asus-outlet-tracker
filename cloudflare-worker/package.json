@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:worker": "node --test cloudflare-worker/test/*.test.js"
+    "test:worker": "node --test test/*.test.js"
   }
 }
