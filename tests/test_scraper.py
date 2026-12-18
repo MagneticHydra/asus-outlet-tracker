@@ -42,6 +42,25 @@ class DetectEventsTests(unittest.TestCase):
         events = detect_events({"p1": old}, {"p1": self.product}, self.now)
         self.assertEqual([event["type"] for event in events], ["restock"])
 
+    def test_return_after_single_missed_check_is_not_a_restock(self):
+        previous = dict(self.product, missing_from_outlet=True, missing_checks=1)
+        current = dict(self.product, missing_from_outlet=False, missing_checks=0)
+        self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
+
+    def test_missing_listing_does_not_become_confirmed_unavailable(self):
+        missing = dict(self.product, missing_from_outlet=True, missing_checks=2)
+        self.assertEqual(detect_events({"p1": self.product}, {"p1": missing}, self.now), [])
+
+    def test_reappearance_after_missing_listing_is_not_a_restock(self):
+        missing = dict(self.product, missing_from_outlet=True, missing_checks=2)
+        current = dict(self.product, missing_from_outlet=False, missing_checks=0)
+        self.assertEqual(detect_events({"p1": missing}, {"p1": current}, self.now), [])
+
+    def test_reappearance_after_explicit_notify_me_is_a_restock(self):
+        old = dict(self.product, availability="sold_out_or_notify", missing_from_outlet=True)
+        events = detect_events({"p1": old}, {"p1": self.product}, self.now)
+        self.assertEqual([event["type"] for event in events], ["restock"])
+
     def test_became_unavailable_or_notify(self):
         new = dict(self.product, availability="sold_out_or_notify")
         events = detect_events({"p1": self.product}, {"p1": new}, self.now)
@@ -69,10 +88,6 @@ class ProductCountSafetyTests(unittest.TestCase):
     def test_allows_first_baseline(self):
         validate_product_count(None, 1)
 
-    def test_return_after_single_missed_check_is_not_a_restock(self):
-        previous = dict(self.product, missing_from_outlet=True, missing_checks=1)
-        current = dict(self.product, missing_from_outlet=False, missing_checks=0)
-        self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
 
 
 if __name__ == "__main__":
