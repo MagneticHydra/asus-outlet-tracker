@@ -206,6 +206,7 @@ def main() -> None:
             age_seconds is not None
             and (
                 (cached.get("status") == "ok" and age_seconds < CACHE_DAYS * 86400)
+                or (cached.get("status") == "partial" and age_seconds < 24 * 60 * 60)
                 or (cached.get("status") == "error" and age_seconds < 6 * 60 * 60)
             )
         )
@@ -213,7 +214,8 @@ def main() -> None:
         if not cache_is_fresh and product.get("url"):
             try:
                 details = fetch_details(product["url"])
-                cache[key] = {"status": "ok", **details}
+                cache_status = "ok" if details.get("specs") else "partial"
+                cache[key] = {"status": cache_status, **details}
                 fetched += 1
                 time.sleep(PAUSE_SECONDS)
             except (requests.RequestException, ValueError) as exc:
@@ -226,7 +228,7 @@ def main() -> None:
                 print(f"Details unavailable for {key}: {exc}")
 
         cached = cache.get(key, {})
-        if cached.get("status") == "ok":
+        if cached.get("status") in {"ok", "partial"}:
             for field in ("specs", "image_url", "detail_description", "condition", "details_checked_at"):
                 value = cached.get(field)
                 if value not in (None, "", {}):
