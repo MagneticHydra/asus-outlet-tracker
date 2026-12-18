@@ -117,11 +117,13 @@ The tracker maintains `data/price_history.json` separately from the latest compa
 
 ## Public price dashboard
 
-A responsive static dashboard lives in `docs/index.html`. It reads the generated
-`docs/data/price_leaderboard.json` snapshot and provides product search, category filters,
-price sorting, listed savings, and tracker-recorded-low markers. The scheduled scraper
-copies the latest catalogue snapshot into the dashboard data folder after a successful scrape.
+A responsive static dashboard lives in `docs/index.html` and is published with GitHub
+Pages using the **GitHub Actions** source. The scheduled ASUS outlet workflow uploads and
+deploys the `docs/` site after a successful scrape; it also copies the newest generated
+`data/price_leaderboard.json` into `docs/data/price_leaderboard.json`.
 
-To publish it, open **Repository Settings → Pages** and set **Build and deployment → Source**
-to **GitHub Actions**. The `Publish ASUS Outlet Radar` workflow then deploys the dashboard
-whenever files under `docs/` change. The site is static and uses no paid hosting or API key.
+The dashboard provides product search, category filters, price and savings sorting, recorded-low
+markers, and individual product detail views. Detail views include available extracted specs,
+the ASUS product overview, dated price-history charts, and recent observations. Price history
+is limited to what the tracker has actually observed since its archive began. The static site
+uses no paid hosting, API key, or third-party analytics.
