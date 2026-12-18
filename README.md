@@ -108,3 +108,8 @@ that webhook in Discord immediately.
 The notifier creates one rich editable card per product in its category channel and the main restocks channel. It sends short event pings to the configured category and event channels and validates webhook URLs
 before sending. It does not create Discord servers or channels; those must exist before
 their webhooks can be configured.
+
+
+## Long-term price history
+
+The tracker maintains `data/price_history.json` separately from the latest comparison snapshot. It records an initial price, every observed price change, and a daily checkpoint when the price has stayed unchanged. Each product archive keeps its lowest and highest recorded prices. Persistent Discord cards use this archive to show the recorded low, the gap from today's price, the number of observations, and a compact recent-price sparkline. These are tracker-recorded values from the date the archive began; they are not a claim of ASUS's full historical pricing.
