@@ -1,0 +1,25 @@
+name: Cloudflare Worker checks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "cloudflare-worker/**"
+      - "wrangler.toml"
+      - ".github/workflows/worker-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Worker tests
+        run: node --test cloudflare-worker/test/*.test.js
