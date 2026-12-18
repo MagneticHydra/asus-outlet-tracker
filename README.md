@@ -32,7 +32,7 @@ RAM, storage, display, image and direct ASUS links. Hardware fields are populate
 the official outlet description explicitly includes them; otherwise the card says the detail
 was not specified in the outlet description.
 
-The card is edited in place when its price, description or availability changes. A product
+The card is edited in place when its price, extracted specifications, image or availability changes. A product
 that disappears from the outlet listing is retained as unavailable; if it returns with the
 same product code, the existing card turns green again. A missing listing is shown in yellow
 as recently removed for two hours, then red as temporarily unavailable. A product still shown
@@ -51,9 +51,10 @@ schedule delays or missed runs during periods of high load.
 
 ## Discord notifications
 
-The GitHub Actions workflow can send event embeds to category-specific Discord channels.
-It sends notifications only for detected changes; the initial baseline and no-change runs
-do not send alerts. If no webhook is configured, notifications are safely skipped.
+The GitHub Actions workflow maintains product cards in the category channels and
+`#new-listings-restocks`. Detected changes also create short event notifications in the
+relevant category and event channels. The initial baseline and no-change runs do not send
+event notifications. If no webhook is configured, that destination is safely skipped.
 
 ### Configure GitHub Actions secrets
 
