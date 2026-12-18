@@ -186,6 +186,23 @@ def load_history() -> dict | None:
         return None
 
 
+def validate_product_count(previous_history: dict | None, observed_count: int) -> None:
+    """Fail closed if extraction suddenly loses most of the known outlet catalogue."""
+    if not previous_history:
+        return
+    previous_products = previous_history.get("products", {})
+    previous_count = len(previous_products) if isinstance(previous_products, dict) else 0
+    if previous_count < 10:
+        return
+    minimum_expected = max(5, int(previous_count * 0.35))
+    if observed_count < minimum_expected:
+        raise RuntimeError(
+            f"Only {observed_count} products were parsed, versus {previous_count} "
+            f"in the previous baseline. Refusing to mark missing products unavailable "
+            f"(minimum safe count: {minimum_expected})."
+        )
+
+
 def compact_product(product: dict) -> dict:
     """Keep fields needed for change detection and retained product cards."""
     return {
@@ -299,6 +316,7 @@ def scrape(url: str, debug: bool = False) -> dict:
     checked_at = datetime.now(timezone.utc).isoformat()
     previous_history = load_history()
     observed_product_count = len(products)
+    validate_product_count(previous_history, observed_product_count)
     current_compact = {
         product_key(p): compact_product(p)
         for p in products if product_key(p)
