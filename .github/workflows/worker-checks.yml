@@ -22,4 +22,5 @@ jobs:
         with:
           node-version: "22"
       - name: Run Worker tests
-        run: node --test cloudflare-worker/test/*.test.js
+        working-directory: cloudflare-worker
+        run: npm run test:worker
