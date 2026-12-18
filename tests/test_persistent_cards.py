@@ -7,6 +7,7 @@ from product_details import extract_specs_from_text
 from discord_notifier import (
     apply_events_to_state,
     card_targets,
+    cleanup_legacy_master_feed_posts,
     build_price_leaderboard_embed,
     build_price_leaderboard_data,
     current_status,
@@ -323,18 +324,14 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn('No currently available products', embed['fields'][0]['value'])
         self.assertIn('No products have reached a recorded low', embed['fields'][1]['value'])
 
-    def test_card_targets_include_category_and_master_channel(self):
+    def test_card_targets_keep_persistent_cards_out_of_master_event_feed(self):
         hooks = {
             "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
             "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": "https://discord.com/api/webhooks/222/def",
         }
-        targets = card_targets(self.product, hooks)
         self.assertEqual(
-            targets,
-            [
-                ("category_vivobook", hooks["DISCORD_WEBHOOK_VIVOBOOK"]),
-                ("master_listings", hooks["DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS"]),
-            ],
+            card_targets(self.product, hooks),
+            [("category_vivobook", hooks["DISCORD_WEBHOOK_VIVOBOOK"])],
         )
 
     @patch("discord_notifier.write_store")
@@ -452,6 +449,68 @@ class PersistentCardTests(unittest.TestCase):
             mock_patch.call_args.args[0],
             webhook + "/messages/987654321",
         )
+
+
+    def test_leaderboard_uses_real_line_breaks_and_splits_long_fields(self):
+        products = [
+            dict(
+                self.product,
+                part_number=f"PART-{index}-RF",
+                name=f"ASUS Vivobook model {index} with a deliberately long product title",
+                url=f"https://www.asus.com/in/product/model-{index}",
+                price_inr=30000 + index,
+            )
+            for index in range(12)
+        ]
+        embed = build_price_leaderboard_embed(products, {"products": {}}, self.now, limit=12)
+        self.assertGreater(len(embed["fields"]), 2)
+        for field in embed["fields"]:
+            self.assertLessEqual(len(field["value"]), 1024)
+            self.assertNotIn("\\\\n", field["value"])
+        self.assertIn("\n", embed["fields"][0]["value"])
+
+    @patch("discord_notifier.write_store")
+    @patch("discord_notifier.delete_card")
+    @patch("discord_notifier.read_json")
+    def test_cleanup_removes_only_legacy_posts_from_master_feed(
+        self, mock_read, mock_delete, _mock_write
+    ):
+        master = "https://discord.com/api/webhooks/222/master"
+        store = {
+            "products": {
+                "PART-RF": {
+                    "messages": {
+                        "category_vivobook": {"message_id": "category-1"},
+                        "master_listings": {"message_id": "master-1"},
+                    }
+                }
+            },
+            "offers": {
+                "offer-a": {"message_id": "offer-1"},
+                "offer-b": {"message_id": "offer-2"},
+            },
+            "price_leaderboard": {"message_id": "leaderboard-1"},
+        }
+        mock_read.return_value = store
+
+        result = cleanup_legacy_master_feed_posts({
+            "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master,
+        })
+
+        self.assertEqual(result, (4, 0))
+        self.assertEqual(
+            [call.args for call in mock_delete.call_args_list],
+            [
+                (master, "master-1"),
+                (master, "offer-1"),
+                (master, "offer-2"),
+                (master, "leaderboard-1"),
+            ],
+        )
+        self.assertIn("category_vivobook", store["products"]["PART-RF"]["messages"])
+        self.assertNotIn("master_listings", store["products"]["PART-RF"]["messages"])
+        self.assertEqual(store["offers"], {})
+        self.assertNotIn("price_leaderboard", store)
 
 
 class OfferCardTests(unittest.TestCase):
