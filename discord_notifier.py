@@ -145,12 +145,13 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
     key = str(product.get("part_number") or product.get("url") or product.get("name") or "")
     current_availability = product.get("availability", "unknown")
     if not state:
+        known_status = current_availability in {"available", "sold_out_or_notify"}
         state = {
             "first_seen_at": checked_at,
             "availability": current_availability,
-            "status_changed_at": checked_at,
+            "status_changed_at": checked_at if known_status else None,
             "available_since": checked_at if current_availability == "available" else None,
-            "unavailable_since": checked_at if current_availability != "available" else None,
+            "unavailable_since": checked_at if current_availability == "sold_out_or_notify" else None,
             "last_transition": "baseline",
             "last_transition_at": checked_at,
         }
@@ -193,17 +194,23 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
                 "checked_at": when,
             }
 
-    if current_availability != state.get("availability"):
-        # Fallback for older histories that did not produce a typed event.
+    # Unknown is not the same as unavailable. Preserve the last confirmed
+    # lifecycle state so a missing Buy button cannot create a false restock.
+    if current_availability in {"available", "sold_out_or_notify"} and current_availability != state.get("availability"):
+        previous_status = state.get("availability")
         if current_availability == "available":
-            previous_unavailable = state.get("unavailable_since") or state.get("status_changed_at")
-            state["restocked_after_seconds"] = elapsed_seconds(previous_unavailable, checked_at)
-            state["last_transition"] = "restock"
+            if previous_status == "sold_out_or_notify":
+                previous_unavailable = state.get("unavailable_since") or state.get("status_changed_at")
+                state["restocked_after_seconds"] = elapsed_seconds(previous_unavailable, checked_at)
+                state["last_transition"] = "restock"
+            elif previous_status not in {"available", "sold_out_or_notify"}:
+                state["last_transition"] = "status_confirmed"
             state["available_since"] = checked_at
             state["unavailable_since"] = None
         else:
-            previous_available = state.get("available_since") or state.get("first_seen_at")
-            state["listed_for_seconds"] = elapsed_seconds(previous_available, checked_at)
+            if previous_status == "available":
+                previous_available = state.get("available_since") or state.get("first_seen_at")
+                state["listed_for_seconds"] = elapsed_seconds(previous_available, checked_at)
             state["last_transition"] = "unavailable"
             state["available_since"] = None
             state["unavailable_since"] = checked_at
@@ -215,9 +222,11 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
     if current_availability == "available":
         state.setdefault("available_since", checked_at)
         state["unavailable_since"] = None
-    else:
+        state["availability"] = "available"
+    elif current_availability == "sold_out_or_notify":
         state.setdefault("unavailable_since", checked_at)
         state["available_since"] = None
+        state["availability"] = "sold_out_or_notify"
     return state
 
 
