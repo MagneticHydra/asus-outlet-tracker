@@ -124,7 +124,7 @@ def infer_scope(source_id: str, text: str) -> tuple[str, list[str], str]:
         return (
             "asus_notebooks",
             [],
-            "ASUS notebook/payment offer. Confirm that refurbished outlet purchases qualify in the terms.",
+            "ASUS notebook/payment offer. Refurbished-outlet eligibility is not confirmed; check the terms before purchase.",
         )
     return (
         "general",
