@@ -8,6 +8,7 @@ from discord_notifier import (
     apply_events_to_state,
     card_targets,
     build_price_leaderboard_embed,
+    build_price_leaderboard_data,
     current_status,
     edit_card,
     make_product_embed,
@@ -297,6 +298,19 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn('ASUS Vivobook Cheap', records)
         self.assertNotIn('ASUS Zenbook Expensive', records)
 
+    def test_machine_readable_leaderboard_exports_sorted_safe_snapshot(self):
+        cheap = dict(self.product, part_number='CHEAP-RF', name='Cheap ASUS', price_inr=30000, original_price_inr=40000)
+        pricey = dict(self.product, part_number='PRICEY-RF', name='Pricey ASUS', price_inr=70000)
+        hidden = dict(self.product, part_number='HIDDEN-RF', name='Unavailable ASUS', availability='unknown')
+        archive = {'products': {'CHEAP-RF': {'lowest_price_inr': 30000, 'observations': [{'price_inr': 35000}, {'price_inr': 30000}]}}}
+        data = build_price_leaderboard_data([pricey, hidden, cheap], archive, self.now)
+        self.assertEqual(data['available_priced_count'], 2)
+        self.assertEqual(data['cheapest_available'][0]['part_number'], 'CHEAP-RF')
+        self.assertEqual(data['cheapest_available'][0]['savings_inr'], 10000)
+        self.assertTrue(data['cheapest_available'][0]['at_recorded_low'])
+        self.assertEqual(data['cheapest_available'][0]['observations'], 2)
+        self.assertEqual(len(data['at_or_below_recorded_low']), 1)
+        self.assertNotIn('Unavailable ASUS', str(data))
     def test_price_leaderboard_handles_empty_confirmed_catalogue(self):
         unavailable = dict(self.product, availability='unknown')
         embed = build_price_leaderboard_embed([unavailable], {'products': {}}, self.now)
