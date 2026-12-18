@@ -58,23 +58,27 @@ STORAGE_PATTERNS = (
 
 DISPLAY_PATTERNS = (
     re.compile(
-        r"\b\d{2,3}(?:\.\d+)?\s?cms?\s*\(\d{1,2}(?:\.\d+)?\)\s*(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,50}?(?:display|OLED|IPS|NanoEdge|touchscreen)",
+        r"\b\d{2,3}(?:\.\d+)?\s?cms?\s*\(\d{1,2}(?:\.\d+)?\)\s*(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,70}?\bdisplay\b",
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^.!?]{0,70}?(?:display|OLED|IPS|NanoEdge|touchscreen)",
+        r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^.!?]{0,85}?\bdisplay\b",
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}:\d{1,2}\s+(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,55}?(?:display|OLED|IPS|NanoEdge|touchscreen)",
+        r"\b\d{1,2}:\d{1,2}\s+(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,70}?\bdisplay\b",
         re.I,
     ),
     re.compile(
-        r"\b(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)\s+\d{2,3}\s?Hz\s+(?:OLED|IPS)?[^.!?]{0,40}?(?:display|touchscreen)",
+        r"\b(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)\s+\d{2,3}\s?Hz\s+(?:OLED|IPS)?[^.!?]{0,60}?(?:display|touchscreens?)\b",
         re.I,
     ),
     re.compile(
-        r"\b(?:3K|2\.5K|4K)\s+\d{2,3}\s?Hz\s+OLED\s+touchscreen\b",
+        r"\b(?:3K|2\.5K|4K)\s+\d{2,3}\s?Hz\s+OLED\s+touchscreens?\b",
+        re.I,
+    ),
+    re.compile(
+        r"\b(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)\s+(?:OLED|IPS)\s+display\b",
         re.I,
     ),
 )
