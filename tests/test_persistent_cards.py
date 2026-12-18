@@ -8,6 +8,7 @@ from discord_notifier import (
     apply_events_to_state,
     card_targets,
     cleanup_legacy_master_feed_posts,
+    discord_configuration_status,
     build_price_leaderboard_embed,
     build_price_leaderboard_data,
     current_status,
@@ -600,6 +601,28 @@ class PersistentCardTests(unittest.TestCase):
         self.assertNotIn("master_listings", store["products"]["PART-RF"]["messages"])
         self.assertEqual(store["offers"], {"offer-b": {"message_id": "offer-2", "destination": "offers"}})
         self.assertNotIn("price_leaderboard", store)
+
+
+    def test_discord_configuration_status_checks_webhooks_and_numeric_roles(self):
+        env = {
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/123/token",
+            "DISCORD_ROLE_VIVOBOOK": "111111111",
+            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/456/token",
+            "DISCORD_ROLE_PRICE_DROPS": "222222222",
+            "DISCORD_WEBHOOK_PRICE_HIKES": "not-a-webhook",
+            "DISCORD_ROLE_PRICE_HIKES": "@Price Hikes",
+        }
+        status = {
+            item["destination"]: item
+            for item in discord_configuration_status(env)
+        }
+        self.assertEqual(status["#vivobook"]["webhook"], "valid")
+        self.assertEqual(status["#vivobook"]["role"], "numeric ID configured")
+        self.assertEqual(status["#price-drops"]["webhook"], "valid")
+        self.assertEqual(status["#price-drops"]["role"], "numeric ID configured")
+        self.assertEqual(status["#price-hikes"]["webhook"], "invalid")
+        self.assertEqual(status["#price-hikes"]["role"], "not configured")
+        self.assertEqual(status["#unavailable"]["role"], "not configured")
 
 
 if __name__ == "__main__":
