@@ -140,6 +140,13 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("Recently Removed", label)
         self.assertEqual(color, 0xF1C40F)
 
+    def test_first_missing_check_shows_recently_removed_even_if_last_status_was_available(self):
+        product = dict(self.product, availability="available", missing_from_outlet=True)
+        state = {"availability": "available", "unavailable_since": None}
+        label, color = current_status(product, state, self.now)
+        self.assertIn("Recently Removed", label)
+        self.assertEqual(color, 0xF1C40F)
+
     def test_notify_me_state_is_not_mislabelled_recently_removed(self):
         product = dict(self.product, availability="sold_out_or_notify")
         state = {
