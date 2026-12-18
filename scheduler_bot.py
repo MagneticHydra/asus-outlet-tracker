@@ -37,7 +37,19 @@ except ValueError as exc:
 intents = discord.Intents.none()
 intents.guilds = True
 
-bot = commands.Bot(command_prefix="!", intents=intents)
+class TrackerBot(commands.Bot):
+    async def setup_hook(self) -> None:
+        if GUILD_ID:
+            guild = discord.Object(id=GUILD_ID)
+            self.tree.copy_global_to(guild=guild)
+            synced = await self.tree.sync(guild=guild)
+            log.info("Synced %d slash commands to Discord server %s.", len(synced), GUILD_ID)
+        else:
+            synced = await self.tree.sync()
+            log.info("Synced %d global slash commands.", len(synced))
+
+
+bot = TrackerBot(command_prefix="!", intents=intents)
 dispatch_lock = asyncio.Lock()
 
 
@@ -69,18 +81,6 @@ async def scheduled_tracker_check() -> None:
 @scheduled_tracker_check.before_loop
 async def before_scheduled_tracker_check() -> None:
     await bot.wait_until_ready()
-
-
-@bot.event
-async def setup_hook() -> None:
-    if GUILD_ID:
-        guild = discord.Object(id=GUILD_ID)
-        bot.tree.copy_global_to(guild=guild)
-        synced = await bot.tree.sync(guild=guild)
-        log.info("Synced %d slash commands to Discord server %s.", len(synced), GUILD_ID)
-    else:
-        synced = await bot.tree.sync()
-        log.info("Synced %d global slash commands.", len(synced))
 
 
 @bot.event
