@@ -81,7 +81,11 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(updated["last_transition"], "restock")
 
     def test_recently_removed_uses_yellow_state(self):
-        product = dict(self.product, availability="sold_out_or_notify")
+        product = dict(
+            self.product,
+            availability="sold_out_or_notify",
+            missing_from_outlet=True,
+        )
         state = {
             "availability": "sold_out_or_notify",
             "unavailable_since": "2026-12-18T10:00:00+00:00",
@@ -89,6 +93,16 @@ class PersistentCardTests(unittest.TestCase):
         label, color = current_status(product, state, self.now)
         self.assertIn("Recently Removed", label)
         self.assertEqual(color, 0xF1C40F)
+
+    def test_notify_me_state_is_not_mislabelled_recently_removed(self):
+        product = dict(self.product, availability="sold_out_or_notify")
+        state = {
+            "availability": "sold_out_or_notify",
+            "unavailable_since": "2026-12-18T10:00:00+00:00",
+        }
+        label, color = current_status(product, state, self.now)
+        self.assertIn("Temporarily Unavailable", label)
+        self.assertEqual(color, 0xE74C3C)
 
     def test_long_unavailability_uses_red_state(self):
         product = dict(self.product, availability="sold_out_or_notify")
