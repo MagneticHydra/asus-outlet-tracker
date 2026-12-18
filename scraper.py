@@ -187,14 +187,18 @@ def load_history() -> dict | None:
 
 
 def compact_product(product: dict) -> dict:
-    """Keep history small; descriptions and original prices are not needed for diffs."""
+    """Keep fields needed for change detection and retained product cards."""
     return {
         "part_number": product.get("part_number"),
         "name": product.get("name"),
         "url": product.get("url"),
+        "image_url": product.get("image_url"),
         "price_inr": product.get("price_inr"),
+        "original_price_inr": product.get("original_price_inr"),
         "availability": product.get("availability", "unknown"),
         "category": product.get("category", "other"),
+        "description": product.get("description"),
+        "missing_from_outlet": bool(product.get("missing_from_outlet", False)),
     }
 
 
