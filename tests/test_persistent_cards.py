@@ -66,6 +66,37 @@ class PersistentCardTests(unittest.TestCase):
         }
         self.now = "2026-12-18T10:15:00+00:00"
 
+    def test_unknown_initial_availability_does_not_create_fake_restock(self):
+        product = dict(self.product, availability="unknown")
+        state = apply_events_to_state({}, product, [], self.now)
+        self.assertIsNone(state["unavailable_since"])
+
+        available = dict(self.product, availability="available")
+        confirmed = apply_events_to_state(state, available, [], "2026-12-18T10:30:00+00:00")
+        self.assertNotIn("restocked_after_seconds", confirmed)
+        self.assertEqual(confirmed["availability"], "available")
+        self.assertEqual(confirmed["last_transition"], "status_confirmed")
+
+    def test_temporary_unknown_check_does_not_reset_available_since(self):
+        state = {
+            "availability": "available",
+            "first_seen_at": "2026-12-18T09:00:00+00:00",
+            "available_since": "2026-12-18T09:00:00+00:00",
+            "unavailable_since": None,
+            "last_transition": "baseline",
+        }
+        unknown = dict(self.product, availability="unknown")
+        during_unknown = apply_events_to_state(state, unknown, [], self.now)
+        self.assertEqual(during_unknown["available_since"], "2026-12-18T09:00:00+00:00")
+        self.assertIsNone(during_unknown["unavailable_since"])
+
+        available = dict(self.product, availability="available")
+        confirmed = apply_events_to_state(
+            during_unknown, available, [], "2026-12-18T10:30:00+00:00"
+        )
+        self.assertNotIn("restocked_after_seconds", confirmed)
+        self.assertEqual(confirmed["last_transition"], "baseline")
+
     def test_restock_duration_is_calculated(self):
         state = {
             "availability": "sold_out_or_notify",
