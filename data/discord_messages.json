@@ -1,0 +1,739 @@
+{
+  "products": {
+    "90NB0VR1-M00170-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387705574821982",
+          "embed_hash": "5d12d8676daba66f0ad8944b85d6ea98470c4ae608135acee958f10bf78e618d"
+        },
+        "master_listings": {
+          "message_id": "1583387709072998432",
+          "embed_hash": "5d12d8676daba66f0ad8944b85d6ea98470c4ae608135acee958f10bf78e618d"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB14Y1-M004N0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387712646422619",
+          "embed_hash": "64e1d4bc5b36afd1081a510e2d42d594800ea59e87ad552f50fb444c5efb9319"
+        },
+        "master_listings": {
+          "message_id": "1583387715704197191",
+          "embed_hash": "64e1d4bc5b36afd1081a510e2d42d594800ea59e87ad552f50fb444c5efb9319"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16J1-M003B0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387718879289415",
+          "embed_hash": "72757dbb7b0e23d674ed3eb9f180052fe1abfb80b48186d4a3b4937a56ed07eb"
+        },
+        "master_listings": {
+          "message_id": "1583387721911636010",
+          "embed_hash": "72757dbb7b0e23d674ed3eb9f180052fe1abfb80b48186d4a3b4937a56ed07eb"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NR0M53-M00680-RF": {
+      "messages": {
+        "category_rog": {
+          "message_id": "1583387724977545247",
+          "embed_hash": "370977f95f19e4821dc6cfeb29886106501472562bc2630e93370dca465800d7"
+        },
+        "master_listings": {
+          "message_id": "1583387728303751299",
+          "embed_hash": "370977f95f19e4821dc6cfeb29886106501472562bc2630e93370dca465800d7"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB1602-M006R0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387731143168083",
+          "embed_hash": "76a90981cd7b12214a885db83c71177440ef694a00bb8326cef1ca1beb8232e1"
+        },
+        "master_listings": {
+          "message_id": "1583387734226239560",
+          "embed_hash": "76a90981cd7b12214a885db83c71177440ef694a00bb8326cef1ca1beb8232e1"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17T2-M000D0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387739712258079",
+          "embed_hash": "15a5580afec5568d2e02842ea14c244a92340f0d17fd745c29517b78473c5abd"
+        },
+        "master_listings": {
+          "message_id": "1583387742706864301",
+          "embed_hash": "15a5580afec5568d2e02842ea14c244a92340f0d17fd745c29517b78473c5abd"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB0ZR1-M04J40-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387745789673533",
+          "embed_hash": "f400bdc4f87469bda572bd03d31219928ae5ea1beb215a7de53a84cdba5215ff"
+        },
+        "master_listings": {
+          "message_id": "1583387749027684403",
+          "embed_hash": "f400bdc4f87469bda572bd03d31219928ae5ea1beb215a7de53a84cdba5215ff"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16Q5-M00JL0-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387752391770174",
+          "embed_hash": "37c1de125e9c4c86deed591d5691b2f625c352fff4dc13268654a43db20eb70f"
+        },
+        "master_listings": {
+          "message_id": "1583387755583639613",
+          "embed_hash": "37c1de125e9c4c86deed591d5691b2f625c352fff4dc13268654a43db20eb70f"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90PT03X1-M05KV0-RF": {
+      "messages": {
+        "category_aio": {
+          "message_id": "1583387758162870366",
+          "embed_hash": "df6ad450856224ab19b37d3ba0f05a84aa92d6d0c290ffc42acb4016a80fc4dc"
+        },
+        "master_listings": {
+          "message_id": "1583387761644277771",
+          "embed_hash": "df6ad450856224ab19b37d3ba0f05a84aa92d6d0c290ffc42acb4016a80fc4dc"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB14W3-M01H50-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387765041664161",
+          "embed_hash": "b63ad7dca7cd2e67bc5ac59cb9257bc6d47ba9cd146d990e031ad79b1cf8040c"
+        },
+        "master_listings": {
+          "message_id": "1583387768250441729",
+          "embed_hash": "b63ad7dca7cd2e67bc5ac59cb9257bc6d47ba9cd146d990e031ad79b1cf8040c"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16G1-M004W0-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387771744161975",
+          "embed_hash": "0aac88c9a66b2ef328f640dfadd1a97c87d3b3861df572ccfe8be7fbe0cd4bce"
+        },
+        "master_listings": {
+          "message_id": "1583387774319595635",
+          "embed_hash": "0aac88c9a66b2ef328f640dfadd1a97c87d3b3861df572ccfe8be7fbe0cd4bce"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NR0L81-M00710-RF": {
+      "messages": {
+        "category_rog": {
+          "message_id": "1583387777897201686",
+          "embed_hash": "070aab123ee934c3ee401fe17f73a33714dc54f4c8db8399c1f0dc97c03bbcf2"
+        },
+        "master_listings": {
+          "message_id": "1583387781554507859",
+          "embed_hash": "070aab123ee934c3ee401fe17f73a33714dc54f4c8db8399c1f0dc97c03bbcf2"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NR0MZ6-M009N0-RF": {
+      "messages": {
+        "category_tuf": {
+          "message_id": "1583387784901820469",
+          "embed_hash": "e6807688b81ddcefe34c580dfdefb09e012531159d292eb3e43e5b324a69ebd1"
+        },
+        "master_listings": {
+          "message_id": "1583387788189900851",
+          "embed_hash": "e6807688b81ddcefe34c580dfdefb09e012531159d292eb3e43e5b324a69ebd1"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17T1-M000E0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387791415443549",
+          "embed_hash": "6547fbedb5352dca69d9d54504f1c49a14f50ac82551f4c0cd492334ba0696d0"
+        },
+        "master_listings": {
+          "message_id": "1583387794959499305",
+          "embed_hash": "6547fbedb5352dca69d9d54504f1c49a14f50ac82551f4c0cd492334ba0696d0"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB0ZR2-M04J50-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387798205894777",
+          "embed_hash": "d2ecfc6fe6500d011ef0b3f92074665c8c3202e622d5c0dd4c3f240575639c97"
+        },
+        "master_listings": {
+          "message_id": "1583387801552945183",
+          "embed_hash": "d2ecfc6fe6500d011ef0b3f92074665c8c3202e622d5c0dd4c3f240575639c97"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90PT03W1-M00FP0-RF": {
+      "messages": {
+        "category_aio": {
+          "message_id": "1583387805067780279",
+          "embed_hash": "05149270134815b71d3bf830331a76acd064c4d6b9b940a71b07cb231ed5a129"
+        },
+        "master_listings": {
+          "message_id": "1583387808469352560",
+          "embed_hash": "05149270134815b71d3bf830331a76acd064c4d6b9b940a71b07cb231ed5a129"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB15Z2-M005U0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387811376005284",
+          "embed_hash": "43b3ead349b78af714bfaae8c8a7616d3f279dc54956845341238ad0c0c83e5b"
+        },
+        "master_listings": {
+          "message_id": "1583387814765133885",
+          "embed_hash": "43b3ead349b78af714bfaae8c8a7616d3f279dc54956845341238ad0c0c83e5b"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB14I2-M00070-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387818405658735",
+          "embed_hash": "45a43c535af2f0df7e042905916fda76427f5fdc741a9b878f1b0d38a12de231"
+        },
+        "master_listings": {
+          "message_id": "1583387821505519668",
+          "embed_hash": "45a43c535af2f0df7e042905916fda76427f5fdc741a9b878f1b0d38a12de231"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB15H3-M006K0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387824613363733",
+          "embed_hash": "1c23c5f863b53b62c97a57f426433e9682d6ff085b13d9190a15a9a54757d6d3"
+        },
+        "master_listings": {
+          "message_id": "1583387827780198441",
+          "embed_hash": "1c23c5f863b53b62c97a57f426433e9682d6ff085b13d9190a15a9a54757d6d3"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NR0KX7-M00330-RF": {
+      "messages": {
+        "category_rog": {
+          "message_id": "1583387832549122099",
+          "embed_hash": "8c2e117c759dfdbbaba7c6bd69b98de3a757bd367157b25f761dc1468f32fbcb"
+        },
+        "master_listings": {
+          "message_id": "1583387835606638646",
+          "embed_hash": "8c2e117c759dfdbbaba7c6bd69b98de3a757bd367157b25f761dc1468f32fbcb"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17R2-M005U0-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387838983053353",
+          "embed_hash": "391652008186127a9f6ac89c7dae6c39a4eb853811158f386252d6784e5245eb"
+        },
+        "master_listings": {
+          "message_id": "1583387842065989693",
+          "embed_hash": "391652008186127a9f6ac89c7dae6c39a4eb853811158f386252d6784e5245eb"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17T2-M00070-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387844762673277",
+          "embed_hash": "7eee008b7f371596a8e7475ceb4b495b4b9a2f7854c9c69db740aae8930bde56"
+        },
+        "master_listings": {
+          "message_id": "1583387849225543761",
+          "embed_hash": "7eee008b7f371596a8e7475ceb4b495b4b9a2f7854c9c69db740aae8930bde56"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90PT0455-M00CW0-RF": {
+      "messages": {
+        "category_aio": {
+          "message_id": "1583387853000282113",
+          "embed_hash": "0ee9fc566843fbd3d59b4b4ae81510427780c44cc8330f290377c92e71efa558"
+        },
+        "master_listings": {
+          "message_id": "1583387857454899281",
+          "embed_hash": "0ee9fc566843fbd3d59b4b4ae81510427780c44cc8330f290377c92e71efa558"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB15Z1-M003H0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387861707784476",
+          "embed_hash": "f718fb7fd1e2c19df84abd85eab72d888efd7a68714f74be14e9c3f8164ec843"
+        },
+        "master_listings": {
+          "message_id": "1583387865331798107",
+          "embed_hash": "f718fb7fd1e2c19df84abd85eab72d888efd7a68714f74be14e9c3f8164ec843"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB0ZR3-M05810-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387868447899660",
+          "embed_hash": "18b4da10ebcb1c8051acd09a4b34f5cbabc52352f7f80470b7dcb27e519daedd"
+        },
+        "master_listings": {
+          "message_id": "1583387871790895185",
+          "embed_hash": "18b4da10ebcb1c8051acd09a4b34f5cbabc52352f7f80470b7dcb27e519daedd"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB10W1-M00SK0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387875083292694",
+          "embed_hash": "d84c7896b1b34e8c1982a8e00d288fa91ee0f673b9a7cb9be913aa1937c59d9e"
+        },
+        "master_listings": {
+          "message_id": "1583387878141206681",
+          "embed_hash": "d84c7896b1b34e8c1982a8e00d288fa91ee0f673b9a7cb9be913aa1937c59d9e"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB1582-M006U0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387881261629510",
+          "embed_hash": "79e66c6843e93801106640915feec7411d8518c51d8114b25af48df302b94fc0"
+        },
+        "master_listings": {
+          "message_id": "1583387884134604865",
+          "embed_hash": "79e66c6843e93801106640915feec7411d8518c51d8114b25af48df302b94fc0"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16J2-M00330-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387887544828067",
+          "embed_hash": "101ef08f4ffbe5d23a6e10e68c35a9667c26db498744428362ed68b63b94605a"
+        },
+        "master_listings": {
+          "message_id": "1583387891198070898",
+          "embed_hash": "101ef08f4ffbe5d23a6e10e68c35a9667c26db498744428362ed68b63b94605a"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NR0MD1-M000M0-RF": {
+      "messages": {
+        "category_tuf": {
+          "message_id": "1583387893961859090",
+          "embed_hash": "fc08759aed0134cf0d63ab9914ecea9e1c46e471d52989ffff27751bf10e9cc0"
+        },
+        "master_listings": {
+          "message_id": "1583387897657041011",
+          "embed_hash": "fc08759aed0134cf0d63ab9914ecea9e1c46e471d52989ffff27751bf10e9cc0"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17T1-M00080-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387903277539402",
+          "embed_hash": "b1a2a92c1676daad9c18af603fcde71fab477bc160d9df53e6f86f84b2705c27"
+        },
+        "master_listings": {
+          "message_id": "1583387906423128115",
+          "embed_hash": "b1a2a92c1676daad9c18af603fcde71fab477bc160d9df53e6f86f84b2705c27"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16V1-M00810-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387909594021917",
+          "embed_hash": "5b37ecc300e13f0fb0f8a90a39a4e8a3b7df84dd35e2e322d1b47942432e8e3a"
+        },
+        "master_listings": {
+          "message_id": "1583387913327083584",
+          "embed_hash": "5b37ecc300e13f0fb0f8a90a39a4e8a3b7df84dd35e2e322d1b47942432e8e3a"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB1502-M00FL0-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1583387921220636854",
+          "embed_hash": "76936ea60b32543878cdbf76341c8d898877b426f9ef3a7d528529051e784baa"
+        },
+        "master_listings": {
+          "message_id": "1583387924563755110",
+          "embed_hash": "76936ea60b32543878cdbf76341c8d898877b426f9ef3a7d528529051e784baa"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB17I3-M00RU0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387927894040657",
+          "embed_hash": "7c3195cf31b512bf592eaa82fddd43786df7c82bcaddd66028340a9c3e7d0e2a"
+        },
+        "master_listings": {
+          "message_id": "1583387931408605267",
+          "embed_hash": "7c3195cf31b512bf592eaa82fddd43786df7c82bcaddd66028340a9c3e7d0e2a"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "available",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": "2026-12-18T07:37:24.261641+00:00",
+        "unavailable_since": null,
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16T2-M00660-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387934407659551",
+          "embed_hash": "0fd1cfa77d35be34e76ec260dcf91ab40691bad29e63882d0660168cfc5fc4d2"
+        },
+        "master_listings": {
+          "message_id": "1583387937222168742",
+          "embed_hash": "0fd1cfa77d35be34e76ec260dcf91ab40691bad29e63882d0660168cfc5fc4d2"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    },
+    "90NB16T2-M007Z0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1583387940556644455",
+          "embed_hash": "1d706a912b6ef34d84232435167d0e83c4df92cf3c9c208fc18202434c8b018b"
+        },
+        "master_listings": {
+          "message_id": "1583387943559630969",
+          "embed_hash": "1d706a912b6ef34d84232435167d0e83c4df92cf3c9c208fc18202434c8b018b"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
+        "last_transition": "baseline",
+        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "90NB0VR1-M00170-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.507106+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html"
+  },
+  "90NB14Y1-M004N0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.545896+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html"
+  },
+  "90NB16J1-M003B0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.601297+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html"
+  },
+  "90NR0M53-M00680-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.639381+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html"
+  },
+  "90NB1602-M006R0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.700392+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html"
+  },
+  "90NB17T2-M000D0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.743735+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html"
+  },
+  "90NB0ZR1-M04J40-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.783916+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+  },
+  "90NB16Q5-M00JL0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.824820+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-touchscreen-oled-copilot-pc-refurbished-laptop.html"
+  },
+  "90PT03X1-M05KV0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.881372+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/all-in-one-asus-aio-v440va-twpd017ws-refurbished-all-in-one.html"
+  },
+  "90NB14W3-M01H50-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:24.981309+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html"
+  },
+  "90NB16G1-M004W0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.097780+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html"
+  },
+  "90NR0L81-M00710-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.137851+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-strix-scar-16-g635lx-rw158ws-refurbished-laptop.html"
+  },
+  "90NR0MZ6-M009N0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.178039+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html"
+  },
+  "90NB17T1-M000E0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.217906+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html"
+  },
+  "90NB0ZR2-M04J50-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.254786+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+  },
+  "90PT03W1-M00FP0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.353121+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html"
+  },
+  "90NB15Z2-M005U0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.391410+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html"
+  },
+  "90NB14I2-M00070-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.432650+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html"
+  },
+  "90NB15H3-M006K0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.538948+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html"
+  },
+  "90NR0KX7-M00330-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.579134+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html"
+  },
+  "90NB17R2-M005U0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.621783+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-um3406ga-ql119ws-thin-light-weight-touchscreen-ai-laptop-html-refurbished-laptop.html"
+  },
+  "90NB17T2-M00070-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.882378+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html"
+  },
+  "90PT0455-M00CW0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.922254+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/all-in-one-asus-aio-vm670ka-wpf004ws-refurbished-all-in-one.html"
+  },
+  "90NB15Z1-M003H0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:25.979195+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html"
+  },
+  "90NB0ZR3-M05810-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.080314+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+  },
+  "90NB10W1-M00SK0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.120372+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html"
+  },
+  "90NB1582-M006U0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.209754+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html"
+  },
+  "90NB16J2-M00330-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.250549+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html"
+  },
+  "90NR0MD1-M000M0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.291438+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-a16-fa608pp-qt014ws-refurbished-laptop.html"
+  },
+  "90NB17T1-M00080-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.342577+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html"
+  },
+  "90NB16V1-M00810-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.380670+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-duo-ux8407aa-sn183ws-dual-screen-oled-copilot-pc-refurbished-laptop.html"
+  },
+  "90NB1502-M00FL0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.490365+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html"
+  },
+  "90NB17I3-M00RU0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.535051+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop-refurbished-laptop.html"
+  },
+  "90NB16T2-M00660-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.638403+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html"
+  },
+  "90NB16T2-M007Z0-RF": {
+    "status": "error",
+    "details_checked_at": "2026-12-18T07:37:26.739129+00:00",
+    "error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html"
+  }
+}
