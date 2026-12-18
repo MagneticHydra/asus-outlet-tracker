@@ -30,6 +30,48 @@ class OfferParsingTests(unittest.TestCase):
         self.assertEqual(offers[0]["scope"], "all_refurbished")
         self.assertEqual(offers[0]["kind"], "refurbished_offer")
 
+    def test_hdfc_parser_keeps_only_real_asus_cashback_offer(self):
+        html = """
+        <html><body>
+          <div>
+            <h2>Get up to Rs 3,000 Instant Cashback on ASUS Laptops</h2>
+            <p>ALL CREDIT/DEBIT CARDS (EXCEPT CO-BRANDED)</p>
+            <p>Valid till: 31 Dec 2026</p>
+          </div>
+          <div><h2>Car Loan EMI Calculator</h2></div>
+          <div><h2>Credit Card EMI Calculator</h2></div>
+          <div><h2>Why wait? Shop Now and Pay the EasyEMI Way</h2></div>
+        </body></html>
+        """
+        source = {
+            "id": "hdfc_asus",
+            "name": "HDFC Bank ASUS Offers",
+            "url": "https://www.hdfc.bank.in/ps/offers/electronics/asus",
+        }
+        offers = parse_offer_candidates(html, source)
+        self.assertEqual(len(offers), 1)
+        self.assertIn("₹3,000", offers[0]["title"])
+        self.assertEqual(offers[0]["scope"], "asus_notebooks")
+        self.assertEqual(offers[0]["valid_until"], "2026-12-31")
+
+    def test_refurbished_page_ignores_form_instructions_without_a_specific_benefit(self):
+        html = """
+        <ul>
+          <li>Goodies: Get an exclusive watch at ₹499/-</li>
+          <li>You can choose either one of the goodies or both for the purchase</li>
+          <li>Offers will not be applicable on bulk purchases.</li>
+        </ul>
+        """
+        source = {
+            "id": "asus_refurbished",
+            "name": "ASUS Refurbished Offers",
+            "url": "https://www.asus.com/in/microsite/promo/refurbished-offers.html",
+        }
+        offers = parse_offer_candidates(html, source)
+        self.assertEqual(len(offers), 1)
+        self.assertIn("₹499", offers[0]["title"])
+        self.assertEqual(offers[0]["scope"], "refurbished_models")
+
     def test_classifies_bank_notebook_offer_as_unconfirmed_for_refurbished(self):
         scope, matches, note = infer_scope(
             "hdfc_asus", "Get up to Rs 3,000 Instant Cashback on ASUS Laptops"
