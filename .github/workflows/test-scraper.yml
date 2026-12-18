@@ -9,7 +9,7 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "11,26,41,56 * * * *"
 
 permissions:
   contents: write
@@ -76,7 +76,6 @@ jobs:
           DISCORD_ROLE_PRICE_DROPS: ${{ secrets.DISCORD_ROLE_PRICE_DROPS }}
           DISCORD_ROLE_PRICE_HIKES: ${{ secrets.DISCORD_ROLE_PRICE_HIKES }}
 
-
       - name: Send isolated Discord delivery test
         if: inputs.test_discord == true
         run: python discord_delivery_test.py
@@ -90,7 +89,7 @@ jobs:
         if: always() && steps.scrape.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+users.noreply.github.com"
           mkdir -p docs/data
           if [ -f data/price_leaderboard.json ]; then cp data/price_leaderboard.json docs/data/price_leaderboard.json; fi
           git add data/history.json data/product_details.json data/price_history.json data/price_leaderboard.json docs/data/price_leaderboard.json
