@@ -1,18 +1,32 @@
 #!/usr/bin/env python3
-"""Extract only specifications explicitly stated on the official ASUS outlet cards.
+"""Enrich ASUS refurbished listings from their exact official product pages.
 
-Individual product detail pages are not fetched. This keeps the scheduled checker
-within the public outlet listing and avoids treating blocked pages as missing specs.
+The outlet description is the first source. Missing specs may be filled only from
+the linked ASUS India product page after the page's refurbished part number and
+model number are verified. Unverified pages never contribute specifications.
 """
 from __future__ import annotations
 
 import json
 import re
+import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlparse
+
+import requests
+from bs4 import BeautifulSoup
 
 LATEST_FILE = Path("data/latest.json")
 CACHE_FILE = Path("data/product_details.json")
-
+USER_AGENT = (
+    "Mozilla/5.0 (compatible; ASUSOutletTracker/0.4; "
+    "+https://github.com/MagneticHydra/asus-outlet-tracker)"
+)
+ALLOWED_PRODUCT_HOSTS = {"in.store.asus.com"}
+REFRESH_DAYS = 30
+FAILED_RETRY_HOURS = 6
+REQUEST_PAUSE_SECONDS = 0.25
 
 CPU_PATTERNS = (
     re.compile(
@@ -58,30 +72,36 @@ STORAGE_PATTERNS = (
 
 DISPLAY_PATTERNS = (
     re.compile(
-        r"\b\d{2,3}(?:\.\d+)?\s?cms?\s*\(\d{1,2}(?:\.\d+)?\)\s*(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,70}?\bdisplay\b",
+        r"\b\d{2,3}(?:\.\d+)?\s?cms?\s*\(\d{1,2}(?:\.\d+)?\)\s*(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,90}",
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}(?:\.\d)?\s*(?:- |-)??inch(?:es)?\b[^!?]{0,85}?\bdisplay\b",
+        r"\b\d{1,2}(?:\.\d)?\s*(?:- |-)??inch(?:es)?\b[^!?]{0,85}?(?:display|screen)",
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}:\d{1,2}\s+(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,70}?\bdisplay\b",
-        re.I,
-    ),
-    re.compile(
-        r"\b(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)\s+\d{2,3}\s?Hz\s+(?:OLED|IPS)?[^.!?]{0,60}?(?:display|touchscreens?)\b",
-        re.I,
-    ),
-    re.compile(
-        r"\b(?:3K|2\.5K|4K)\s+\d{2,3}\s?Hz\s+OLED\s+touchscreens?\b",
-        re.I,
-    ),
-    re.compile(
-        r"\b(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)\s+(?:OLED|IPS)\s+display\b",
+        r"\b\d{1,2}:\d{1,2}\s+(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,70}",
         re.I,
     ),
 )
+
+LABEL_ALIASES = {
+    "processor": "cpu",
+    "cpu": "cpu",
+    "graphics card": "gpu",
+    "graphics": "gpu",
+    "integrated gpu": "gpu_integrated",
+    "display": "display",
+    "memory": "ram",
+    "ram": "ram",
+    "storage": "storage",
+    "wifi": "wifi",
+    "wi-fi": "wifi",
+    "weight (kg)": "weight",
+    "weight": "weight",
+    "operating system": "os",
+    "neural processor": "npu",
+}
 
 
 def first_match(text: str, patterns: tuple[re.Pattern, ...]) -> str | None:
@@ -121,6 +141,85 @@ def extract_specs_from_text(description: str, name: str = "") -> dict[str, str]:
     return specs
 
 
+def extract_model_number(name: str) -> str | None:
+    """Find the laptop/AIO model code in the listing name (not the refurb part code)."""
+    matches = re.findall(r"\b[A-Z0-9]{3,10}-[A-Z0-9]{3,15}\b", str(name or ""), re.I)
+    return matches[0].upper() if matches else None
+
+
+def normalize_label(value: str) -> str:
+    return re.sub(r"\s+", " ", value.strip().lower())
+
+
+def parse_labeled_specs(page_text: str) -> dict[str, str]:
+    """Read labelled values from ASUS's Tech Specs table and description bullets."""
+    lines = [" ".join(line.split()).strip() for line in page_text.splitlines()]
+    fields: dict[str, str] = {}
+
+    for index, line in enumerate(lines):
+        if not line:
+            continue
+
+        label = ""
+        value = ""
+        match = re.match(r"^([^|:：]{2,40}?)\s*(?:\||:|：)\s*(.*)$", line)
+        if match:
+            label = normalize_label(match.group(1))
+            value = match.group(2).strip()
+        else:
+            possible_label = normalize_label(line).rstrip(":：")
+            if possible_label in LABEL_ALIASES and index + 1 < len(lines):
+                label = possible_label
+                value = lines[index + 1].strip()
+
+        if label in LABEL_ALIASES and value:
+            fields[LABEL_ALIASES[label]] = value[:300]
+
+    specs: dict[str, str] = {}
+    for key in ("cpu", "gpu", "ram", "storage", "display", "wifi", "os", "npu"):
+        value = fields.get(key)
+        if value:
+            specs[key] = value
+
+    if not specs.get("gpu") and fields.get("gpu_integrated"):
+        specs["gpu"] = fields["gpu_integrated"]
+
+    if fields.get("weight"):
+        weight = fields["weight"]
+        specs["weight"] = weight if re.search(r"\bkg\b", weight, re.I) else f"{weight} kg"
+
+    return specs
+
+
+def extract_included_benefit(page_text: str) -> str | None:
+    """Capture a product-specific included code only when the page explicitly shows it."""
+    lines = [" ".join(line.split()).strip() for line in page_text.splitlines()]
+
+    # Typical format:
+    # Includes
+    # PROMOCODE (-₹12,345)
+    for index, line in enumerate(lines):
+        if normalize_label(line).rstrip(":：") not in {"include", "includes"}:
+            continue
+        for candidate in lines[index + 1:index + 4]:
+            match = re.match(
+                r"^([A-Z][A-Z0-9_-]{5,24})\s*\(([^)]{1,70}(?:₹|rs\.?)[^)]{0,70})\)$",
+                candidate,
+                re.I,
+            )
+            if match:
+                return f"{match.group(1)} ({match.group(2)})"
+
+    explicit = re.search(
+        r"\b(?:coupon|promo)\s+code\s*[:：-]\s*([A-Z0-9_-]{5,24})\b",
+        page_text,
+        re.I,
+    )
+    if explicit:
+        return explicit.group(1).upper()
+    return None
+
+
 def load_json(path: Path, default):
     if not path.exists():
         return default
@@ -134,14 +233,131 @@ def product_key(product: dict) -> str:
     return str(product.get("part_number") or product.get("url") or product.get("name") or "")
 
 
+def trusted_product_url(value: str | None) -> bool:
+    if not value:
+        return False
+    parsed = urlparse(value)
+    return parsed.scheme == "https" and parsed.hostname in ALLOWED_PRODUCT_HOSTS
+
+
+def parse_official_product_page(
+    html: str,
+    expected_part_number: str,
+    expected_model_number: str | None,
+) -> tuple[dict[str, str], str | None]:
+    soup = BeautifulSoup(html, "html.parser")
+    page_text = soup.get_text("\n", strip=True)
+    upper_text = page_text.upper()
+
+    # Do not trust a similarly named product page. The refurbished ASUS part
+    # number must be present, and when available the exact model must match too.
+    if expected_part_number.upper() not in upper_text:
+        raise ValueError("Official product page did not contain the exact refurbished part number.")
+    if expected_model_number and expected_model_number.upper() not in upper_text:
+        raise ValueError("Official product page did not contain the exact model number.")
+
+    specs = parse_labeled_specs(page_text)
+    if not specs:
+        specs = extract_specs_from_text(page_text)
+    included_benefit = extract_included_benefit(page_text)
+    return specs, included_benefit
+
+
+def parse_time(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def should_fetch_page(
+    cached: dict,
+    product_url: str | None,
+    part_number: str,
+    now: datetime,
+) -> bool:
+    if not trusted_product_url(product_url):
+        return False
+
+    same_source = cached.get("source_url") == product_url
+    same_part = cached.get("verified_part_number") == part_number
+    fetched_at = parse_time(cached.get("fetched_at"))
+    if same_source and same_part and fetched_at:
+        return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
+
+    attempted_at = parse_time(cached.get("last_attempt_at"))
+    if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
+        return False
+    return True
+
+
+def fetch_official_specs(
+    product: dict,
+    cached: dict,
+    now: datetime,
+    session: requests.Session,
+) -> dict:
+    part_number = str(product.get("part_number") or "").strip()
+    model_number = extract_model_number(str(product.get("name") or ""))
+    product_url = product.get("url")
+    if not part_number or not trusted_product_url(product_url):
+        return cached
+
+    cached["last_attempt_at"] = now.isoformat()
+    try:
+        response = session.get(
+            product_url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml",
+                "Accept-Language": "en-IN,en;q=0.9",
+            },
+            timeout=20,
+        )
+        response.raise_for_status()
+        final_host = urlparse(response.url).hostname
+        if final_host not in ALLOWED_PRODUCT_HOSTS:
+            raise ValueError("ASUS product page redirected outside the official ASUS Store host.")
+
+        page_specs, included_benefit = parse_official_product_page(
+            response.text,
+            expected_part_number=part_number,
+            expected_model_number=model_number,
+        )
+        cached.update({
+            "source_url": product_url,
+            "verified_part_number": part_number,
+            "verified_model_number": model_number,
+            "fetched_at": now.isoformat(),
+            "last_error": None,
+            "official_specs": page_specs,
+            "included_benefit": included_benefit,
+        })
+    except (requests.RequestException, ValueError) as exc:
+        cached["last_error"] = str(exc)[:300]
+    finally:
+        time.sleep(REQUEST_PAUSE_SECONDS)
+    return cached
+
+
 def main() -> None:
     snapshot = load_json(LATEST_FILE, None)
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("products"), list):
         raise SystemExit("data/latest.json is missing or invalid.")
 
-    cache = {}
+    cache = load_json(CACHE_FILE, {})
+    if not isinstance(cache, dict):
+        cache = {}
+
+    now = datetime.now(timezone.utc)
+    session = requests.Session()
     enriched = 0
     partial = 0
+    official_pages = 0
+    verified_pages = 0
 
     for product in snapshot["products"]:
         key = product_key(product)
@@ -149,23 +365,47 @@ def main() -> None:
             continue
 
         description = str(product.get("description") or product.get("detail_description") or "")
-        specs = extract_specs_from_text(description, str(product.get("name") or ""))
+        base_specs = extract_specs_from_text(description, str(product.get("name") or ""))
+        existing = cache.get(key, {})
+        if not isinstance(existing, dict):
+            existing = {}
+
+        if should_fetch_page(existing, product.get("url"), str(product.get("part_number") or ""), now):
+            existing = fetch_official_specs(product, existing, now, session)
+            if existing.get("fetched_at") == now.isoformat():
+                official_pages += 1
+
+        official_specs = existing.get("official_specs")
+        if not isinstance(official_specs, dict):
+            official_specs = {}
+        # Verified exact-model product page values take precedence over the shorter
+        # outlet summary. Missing fields remain missing; no model-family guessing.
+        specs = {**base_specs, **official_specs}
+
         product["specs"] = specs
         product["condition"] = "ASUS refurbished"
         if description:
             product["detail_description"] = description[:700]
+        if existing.get("included_benefit"):
+            product["included_benefit"] = existing["included_benefit"]
+        else:
+            product.pop("included_benefit", None)
 
-        cache[key] = {
+        existing.update({
             "status": "ok" if specs else "partial",
             "specs": specs,
             "description": description[:700] or None,
             "image_url": product.get("image_url"),
             "condition": product["condition"],
-        }
+        })
+        cache[key] = existing
+
         if specs:
             enriched += 1
         else:
             partial += 1
+        if existing.get("verified_part_number") == product.get("part_number"):
+            verified_pages += 1
 
     CACHE_FILE.parent.mkdir(exist_ok=True)
     CACHE_FILE.write_text(
@@ -176,10 +416,11 @@ def main() -> None:
         json.dumps(snapshot, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-
     print(f"Products with at least one explicit spec: {enriched}")
-    print(f"Products with no extractable specs in listing copy: {partial}")
-    print("No individual product pages were requested.")
+    print(f"Products with no verified specs: {partial}")
+    print(f"Official exact-SKU pages refreshed: {official_pages}")
+    print(f"Products with a previously verified ASUS page: {verified_pages}")
+    print("Specs are copied only after the ASUS refurbished part number and model match.")
 
 
 if __name__ == "__main__":
