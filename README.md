@@ -1,10 +1,13 @@
 # ASUS India Outlet Tracker — scraper prototype
 
-## What this first version does
-- Fetches the official ASUS India refurbished outlet once per run.
-- Attempts to extract product name, part number, current/original price, product URL and Buy/Notify Me state.
-- Saves a JSON snapshot to `data/latest.json`.
-- Optional `--debug` saves the fetched HTML and links for selector debugging.
+## Current tracker features
+- Checks the official ASUS India refurbished outlet on a 15-minute GitHub Actions schedule (best effort).
+- Tracks product name, product code, category, current/original price, listing description, product image and availability.
+- Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight only when the official outlet description explicitly states them.
+- Detects new listings, price drops, price increases, restocks and unavailable/removal changes.
+- Retains products that disappear from the page so a returning product can be recognised by its product code.
+- Maintains editable Discord product cards and separate event notifications.
+- Saves the current snapshot in `data/latest.json`, comparison state in `data/history.json`, and Discord message IDs in `data/discord_messages.json`.
 
 ## Run on Windows
 1. Install Python 3.11 or newer.
@@ -16,38 +19,30 @@
    ```
 
 ## Important limitations
-This is a first-pass diagnostic scraper. ASUS may change its page markup or render some fields dynamically.
-The script has not yet been validated against a live run from your computer. If it reports zero products or misses fields,
-share `data/links_debug.txt` and the product-card portion of `data/outlet_debug.html` (remove any personal/session data first).
+ASUS can change its page markup or the information included in each product description. Missing hardware specifications are left blank or labelled as not specified; the tracker does not guess them. Product images and product copy are taken from the official outlet listing. The tracker does not request individual product pages, log in, bypass CAPTCHAs, or evade bot protections.
 
-The script does not log in, bypass CAPTCHAs, evade bot protections, or make repeated rapid requests.
-It makes one request each time you run it.
-
-## Next milestones
-1. Validate extraction against a real response.
-2. Add SQLite history and reliable change detection.
-3. Add Discord bot + role subscriptions.
-4. Deploy scheduled checks on a free hosting option, subject to that provider's current limits.
+Availability times are based on when the tracker observed a change, not an exact ASUS inventory timestamp. GitHub Actions schedules are best effort and can run late during platform load.
 
 
 ## Persistent Discord product cards
 
 The tracker keeps one editable product card per item in its matching category channel and in
-`#new-listings-restocks`. The cards show the current price and discount, ASUS refurbished
-condition, product code, CPU, GPU, RAM, storage, display, product image, and direct ASUS links
-when those details are available from the official product page.
+`#new-listings-restocks`. The cards show price and discount, ASUS refurbished condition, product code, CPU, GPU,
+RAM, storage, display, image and direct ASUS links. Hardware fields are populated only when
+the official outlet description explicitly includes them; otherwise the card says the detail
+was not specified in the outlet description.
 
-The card is edited in place when its price or availability changes. A product that disappears
-from the outlet listing is retained as unavailable; if it returns with the same product code,
-the existing card turns green again. The first two hours after an unavailable transition are
-shown in yellow as recently removed; later checks show the unavailable state in red. These
-elapsed times are observed by the tracker, not exact ASUS stock timestamps.
+The card is edited in place when its price, description or availability changes. A product
+that disappears from the outlet listing is retained as unavailable; if it returns with the
+same product code, the existing card turns green again. A missing listing is shown in yellow
+as recently removed for two hours, then red as temporarily unavailable. A product still shown
+on ASUS with a Notify Me/unavailable state is shown red immediately. All transition times are
+based on tracker observations, not exact ASUS inventory timestamps.
 
-Technical details are cached in `data/product_details.json` for up to 90 days. Discord message
-IDs and lifecycle timestamps are stored in `data/discord_messages.json` so future runs can edit
-the same messages. The first run after this feature is deployed creates cards for all products
-currently tracked; older alert messages cannot be edited because their message IDs were not
-saved by the previous notifier.
+Derived specifications are saved in `data/product_details.json`. Discord message IDs and
+lifecycle timestamps are stored in `data/discord_messages.json`, allowing future runs to edit
+the same messages. Existing alert messages created before the persistent message index was
+saved cannot be edited by the tracker.
 
 The category channels and `#new-listings-restocks` hold the persistent cards. The dedicated
 price-drop, price-hike, and unavailable channels receive short event notifications with the
@@ -109,6 +104,6 @@ Only explicitly configured numeric role IDs are allowed to be mentioned. Do not 
 URLs, bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
 that webhook in Discord immediately.
 
-The notifier batches up to 10 event embeds per Discord message and validates webhook URLs
+The notifier creates one rich editable card per product in its category channel and the main restocks channel. It sends short event pings to the configured category and event channels and validates webhook URLs
 before sending. It does not create Discord servers or channels; those must exist before
 their webhooks can be configured.
