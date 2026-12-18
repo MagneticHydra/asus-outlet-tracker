@@ -291,11 +291,33 @@ def scrape(url: str, debug: bool = False) -> dict:
         )
 
     checked_at = datetime.now(timezone.utc).isoformat()
+    previous_history = load_history()
+    observed_product_count = len(products)
+    current_compact = {
+        product_key(p): compact_product(p)
+        for p in products if product_key(p)
+    }
+
+    # Keep products that disappear from the outlet page in the tracked snapshot.
+    # If they return later, their existing product key can be recognised as a restock.
+    retained_products = []
+    if previous_history is not None:
+        for key, before in previous_history["products"].items():
+            if key in current_compact:
+                continue
+            retained = dict(before)
+            retained["availability"] = "sold_out_or_notify"
+            retained["missing_from_outlet"] = True
+            current_compact[key] = retained
+            retained_products.append(retained)
+
+    all_products = products + retained_products
     result = {
         "source": final_url,
         "checked_at": checked_at,
-        "product_count": len(products),
-        "products": products,
+        "product_count": observed_product_count,
+        "tracked_product_count": len(all_products),
+        "products": all_products,
         "parser_note": parser_note,
     }
 
@@ -303,12 +325,6 @@ def scrape(url: str, debug: bool = False) -> dict:
     LATEST_FILE.write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8"
     )
-
-    previous_history = load_history()
-    current_compact = {
-        product_key(p): compact_product(p)
-        for p in products if product_key(p)
-    }
 
     if previous_history is None:
         events = []
