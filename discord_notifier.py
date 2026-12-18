@@ -496,7 +496,9 @@ def make_product_embed(
             else "⚠️ Check refurbished eligibility"
         )
         code = f" • Code: {offer['coupon_code']}" if offer.get("coupon_code") else ""
-        offer_lines.append(f"{confidence}: {title[:180]}{code}")
+        note = str(offer.get("eligibility_note") or "").strip()
+        suffix = f"\n{note[:240]}" if note else ""
+        offer_lines.append(f"{confidence}: {title[:180]}{code}{suffix}")
     if offer_lines:
         add_field(embed["fields"], "🏷️ Offers / Coupons", "\n".join(offer_lines))
 
