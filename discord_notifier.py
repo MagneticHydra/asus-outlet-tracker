@@ -25,19 +25,24 @@ CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 EVENT_CHANNELS = {
     "new_listing": "NEW_LISTINGS_RESTOCKS",
     "restock": "NEW_LISTINGS_RESTOCKS",
+    "listing_reappeared": "NEW_LISTINGS_RESTOCKS",
     "price_drop": "PRICE_DROPS",
     "price_hike": "PRICE_HIKES",
     "became_unavailable_or_notify": "UNAVAILABLE",
+    "listing_removed": "UNAVAILABLE",
 }
 EVENT_ROLES = {
     "new_listing": "NEW_LISTINGS_RESTOCKS",
     "restock": "NEW_LISTINGS_RESTOCKS",
+    "listing_reappeared": "NEW_LISTINGS_RESTOCKS",
     "price_drop": "PRICE_DROPS",
     "price_hike": "PRICE_HIKES",
 }
 EVENT_LABELS = {
     "new_listing": "NEW LISTING",
     "restock": "BACK IN STOCK",
+    "listing_reappeared": "LISTING BACK ON OUTLET",
+    "listing_removed": "REMOVED FROM OUTLET",
     "price_drop": "PRICE DROP",
     "price_hike": "PRICE INCREASE",
     "became_unavailable_or_notify": "NOW UNAVAILABLE",
@@ -45,6 +50,8 @@ EVENT_LABELS = {
 EVENT_EMOJI = {
     "new_listing": "🆕",
     "restock": "🟢",
+    "listing_reappeared": "🔄",
+    "listing_removed": "⚪",
     "price_drop": "📉",
     "price_hike": "📈",
     "became_unavailable_or_notify": "⚠️",
@@ -170,6 +177,13 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
             state["availability"] = "available"
             state["available_since"] = when
             state["unavailable_since"] = None
+        elif kind == "listing_removed":
+            # Catalogue removal is not proof of a sold-out inventory state.
+            state["last_transition"] = "listing_removed"
+            state["last_transition_at"] = when
+        elif kind == "listing_reappeared":
+            state["last_transition"] = "listing_reappeared"
+            state["last_transition_at"] = when
         elif kind == "restock":
             previous_unavailable = state.get("unavailable_since") or state.get("status_changed_at")
             state["restocked_after_seconds"] = elapsed_seconds(previous_unavailable, when)
@@ -244,6 +258,8 @@ def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, in
         transition_age = elapsed_seconds(state.get("last_transition_at"), checked_at)
         if transition == "restock" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
             return "🟢 Product Back in Stock", 0x2ECC71
+        if transition == "listing_reappeared" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
+            return "🟢 Listing Back on Outlet", 0x2ECC71
         if transition == "new_listing" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
             return "🟢 Product Added", 0x2ECC71
         return "🟢 Product Available", 0x2ECC71
