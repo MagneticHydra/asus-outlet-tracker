@@ -217,6 +217,7 @@ def compact_product(product: dict) -> dict:
         "description": product.get("description"),
         "missing_from_outlet": bool(product.get("missing_from_outlet", False)),
         "missing_checks": int(product.get("missing_checks", 0) or 0),
+        "missing_since": product.get("missing_since"),
     }
 
 
@@ -334,8 +335,9 @@ def scrape(url: str, debug: bool = False) -> dict:
             # Confirm removal only after two consecutive successful catalogue checks.
             retained["missing_checks"] = int(before.get("missing_checks", 0) or 0) + 1
             retained["missing_from_outlet"] = True
-            if retained["missing_checks"] >= 2:
-                retained["availability"] = "sold_out_or_notify"
+            retained["missing_since"] = before.get("missing_since") or checked_at
+            # Absence from the catalogue is not proof of a Notify Me / sold-out state.
+            # Preserve the last explicit availability and only label the listing as missing.
             current_compact[key] = retained
             retained_products.append(retained)
 
