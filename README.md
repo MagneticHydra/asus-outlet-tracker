@@ -99,9 +99,7 @@ Only explicitly configured numeric role IDs are allowed to be mentioned. Do not 
 URLs, bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
 that webhook in Discord immediately.
 
-The notifier creates one rich editable card per product in its category channel and the main restocks channel. It sends short event pings to the configured category and event channels and validates webhook URLs
-before sending. It does not create Discord servers or channels; those must exist before
-their webhooks can be configured.
+The notifier creates one rich editable card per product in its category channel only. The main `#new-listings-restocks` channel is an event-only feed for new listings, restocks and listing returns. Event notices are sent to the configured category and event channels. It validates webhook URLs before sending. It does not create Discord servers or channels; those must exist before their webhooks can be configured.
 
 
 ## Long-term price history
@@ -133,7 +131,7 @@ offer_monitor.py checks public offer information on:
 - ASUS refurbished offers: https://www.asus.com/in/microsite/promo/refurbished-offers.html
 - HDFC Bank ASUS offers: https://www.hdfc.bank.in/ps/offers/electronics/asus
 
-Offer cards are kept in Discord and edited in place. Matching offers are also shown on product cards. A public coupon code is displayed only when the source page explicitly publishes one. The tracker does not generate or guess codes.
+Offer cards are kept in Discord and edited in place only when a dedicated offers webhook is configured. Matching offers are shown on relevant category product cards. A public coupon code is displayed only when the source page explicitly publishes one. The tracker does not generate or guess codes.
 
 Offer eligibility is labelled carefully:
 - A promotion that explicitly says it applies to any refurbished laptop can be shown as a refurbished-product offer.
@@ -142,4 +140,4 @@ Offer eligibility is labelled carefully:
 - A source that fails to load or returns no parseable offer text does not cause its stored offers to be retired.
 - An offer is marked no longer listed only after two successful non-empty source parses fail to find it, or after its explicitly stated validity date has passed.
 
-Offer cards use DISCORD_WEBHOOK_OFFERS when configured. Otherwise they fall back to DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS, so no new webhook is required. To separate them from listing alerts, create an #offers-coupons channel, create a webhook for it, and add its URL as the repository Actions secret DISCORD_WEBHOOK_OFFERS.
+Offer cards are disabled unless DISCORD_WEBHOOK_OFFERS is configured. They never fall back to #new-listings-restocks. To publish offer cards separately, create an #offers-coupons channel, create a webhook for it, and add its URL as the repository Actions secret DISCORD_WEBHOOK_OFFERS.
