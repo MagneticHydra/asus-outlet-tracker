@@ -18,6 +18,7 @@ LATEST_FILE = Path("data/latest.json")
 EVENTS_FILE = Path("data/events.json")
 MESSAGES_FILE = Path("data/discord_messages.json")
 PRICE_HISTORY_FILE = Path("data/price_history.json")
+PRODUCT_DETAILS_FILE = Path("data/product_details.json")
 OUTLET_URL = "https://www.asus.com/in/deals/outlet/"
 CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 
@@ -808,6 +809,15 @@ def main() -> None:
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
     leaderboard_data = build_price_leaderboard_data(latest['products'], price_history, checked_at)
+    product_details = read_json(PRODUCT_DETAILS_FILE, {})
+    if isinstance(product_details, dict):
+        for item in leaderboard_data['products']:
+            detail = product_details.get(str(item.get('part_number') or ''), {})
+            if isinstance(detail, dict):
+                specs = detail.get('specs', {})
+                item['specs'] = specs if isinstance(specs, dict) else {}
+                item['description'] = detail.get('description') if isinstance(detail.get('description'), str) else None
+                item['condition'] = detail.get('condition') if isinstance(detail.get('condition'), str) else None
     Path('data').mkdir(exist_ok=True)
     Path('data/price_leaderboard.json').write_text(json.dumps(leaderboard_data, indent=2, ensure_ascii=False), encoding='utf-8')
     if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
