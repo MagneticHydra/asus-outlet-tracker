@@ -45,7 +45,7 @@ jobs:
       - name: Scrape outlet and detect changes
         run: python scraper.py
 
-      - name: Enrich products from official ASUS product pages
+      - name: Extract specs from official ASUS outlet descriptions
         run: python product_details.py
 
       - name: Send Discord notifications
