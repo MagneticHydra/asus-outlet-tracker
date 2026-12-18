@@ -11,7 +11,10 @@ from discord_notifier import (
     build_price_leaderboard_data,
     current_status,
     edit_card,
+    make_offer_embed,
     make_product_embed,
+    matching_product_offers,
+    offer_webhook_for,
     sync_product_cards,
 )
 
@@ -448,6 +451,79 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(
             mock_patch.call_args.args[0],
             webhook + "/messages/987654321",
+        )
+
+
+class OfferCardTests(unittest.TestCase):
+    def setUp(self):
+        self.refurb_offer = {
+            "id": "refurb-offer",
+            "title": "Get an ASUS mouse at ₹499 with any Refurbished Laptop",
+            "details": "Get an ASUS mouse at ₹499 with any Refurbished Laptop",
+            "source_name": "ASUS Official Store",
+            "source_url": "https://www.asus.com/in/store/",
+            "kind": "refurbished_offer",
+            "scope": "all_refurbished",
+            "match_terms": [],
+            "eligibility_note": "The text explicitly says any refurbished laptop.",
+            "coupon_code": None,
+            "valid_until": None,
+            "active": True,
+        }
+
+    def test_refurbished_offer_matches_laptop_but_not_aio(self):
+        self.assertEqual(
+            matching_product_offers(self.product, [self.refurb_offer]),
+            [self.refurb_offer],
+        )
+        aio = dict(self.product, category="aio")
+        self.assertEqual(matching_product_offers(aio, [self.refurb_offer]), [])
+
+    def test_bank_offer_is_shown_as_possible_not_confirmed(self):
+        bank = dict(
+            self.refurb_offer,
+            id="bank",
+            title="HDFC cashback on ASUS laptops",
+            scope="asus_notebooks",
+            eligibility_note="Confirm refurbished-outlet eligibility in the terms.",
+        )
+        embed = make_product_embed(
+            self.product,
+            {"availability": "available"},
+            self.now,
+            offers=[bank],
+        )
+        offer_field = next(
+            field for field in embed["fields"] if field["name"] == "🏷️ Offers / Coupons"
+        )
+        self.assertIn("Check refurbished eligibility", offer_field["value"])
+        self.assertIn("Confirm refurbished-outlet eligibility", offer_field["value"])
+
+    def test_offer_embed_only_displays_a_real_extracted_code(self):
+        offer = dict(self.refurb_offer, coupon_code="SAVE10")
+        embed = make_offer_embed(offer)
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(fields["Coupon Code"], "||SAVE10||")
+        self.assertIn("Verify terms", embed["footer"]["text"])
+        self.assertEqual(embed["url"], "https://www.asus.com/in/store/")
+
+        no_code = make_offer_embed(dict(self.refurb_offer, coupon_code=None))
+        no_code_fields = {field["name"]: field["value"] for field in no_code["fields"]}
+        self.assertIn("No public code", no_code_fields["Coupon Code"])
+
+    def test_offer_webhook_uses_dedicated_channel_then_master_fallback(self):
+        offers = "https://discord.com/api/webhooks/123/offer"
+        master = "https://discord.com/api/webhooks/456/master"
+        self.assertEqual(
+            offer_webhook_for({
+                "DISCORD_WEBHOOK_OFFERS": offers,
+                "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master,
+            }),
+            offers,
+        )
+        self.assertEqual(
+            offer_webhook_for({"DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master}),
+            master,
         )
 
 
