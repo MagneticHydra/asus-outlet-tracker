@@ -696,6 +696,7 @@ def build_price_leaderboard_data(products: list[dict], price_history: dict, chec
         'source': OUTLET_URL,
         'currency': 'INR',
         'available_priced_count': len(entries),
+        'products': entries,
         'cheapest_available': entries[:limit],
         'at_or_below_recorded_low': lows[:limit],
         'note': 'Recorded lows reflect this tracker archive only, not ASUS full historical pricing.',
