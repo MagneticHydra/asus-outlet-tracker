@@ -234,6 +234,9 @@ def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, in
     if availability != "sold_out_or_notify":
         return "⚪ Availability Unconfirmed", 0x95A5A6
 
+    if not product.get("missing_from_outlet"):
+        return "❌ Product Temporarily Unavailable", 0xE74C3C
+
     unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
     if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
         return "⚠️ Product Recently Removed", 0xF1C40F
@@ -284,11 +287,12 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
     add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
 
     specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
-    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu"), True)
-    add_field(embed["fields"], "🎮 GPU", specs.get("gpu"), True)
-    add_field(embed["fields"], "💾 RAM", specs.get("ram"), True)
-    add_field(embed["fields"], "💽 Storage", specs.get("storage"), True)
-    add_field(embed["fields"], "🖥️ Display", specs.get("display"))
+    not_listed = "Not specified in the ASUS outlet description"
+    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu") or not_listed, True)
+    add_field(embed["fields"], "🎮 GPU", specs.get("gpu") or not_listed, True)
+    add_field(embed["fields"], "💾 RAM", specs.get("ram") or not_listed, True)
+    add_field(embed["fields"], "💽 Storage", specs.get("storage") or not_listed, True)
+    add_field(embed["fields"], "🖥️ Display", specs.get("display") or not_listed)
     other_specs = []
     if specs.get("os"):
         other_specs.append(f"OS: {specs['os']}")
