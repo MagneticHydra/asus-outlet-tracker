@@ -88,7 +88,7 @@ def event_webhook_for(event_type: str, environ=None) -> str | None:
 
 def offer_webhook_for(environ=None) -> str | None:
     env = environ if environ is not None else os.environ
-    value = env.get("DISCORD_WEBHOOK_OFFERS") or env.get("DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS")
+    value = env.get("DISCORD_WEBHOOK_OFFERS")
     return validate_webhook(value, "offers") if value else None
 
 
@@ -321,25 +321,20 @@ def matching_product_offers(product: dict, offers: list[dict]) -> list[dict]:
         str(product.get(key) or "") for key in ("name", "part_number", "description")
     ).lower()
     matched = []
+    laptop_categories = {"vivobook", "zenbook", "tuf", "rog"}
     for offer in offers:
         if not isinstance(offer, dict) or not offer.get("active", True):
             continue
         scope = offer.get("scope")
         terms = [str(term).lower() for term in offer.get("match_terms", [])]
-        if scope == "all_refurbished":
-            if category != "aio":
-                matched.append(offer)
-        elif scope == "refurbished_models":
-            if category != "aio":
-                matched.append(offer)
-        elif scope == "asus_notebooks":
-            if category != "aio":
+        if scope in {"all_refurbished", "refurbished_models", "asus_notebooks"}:
+            if category in laptop_categories:
                 matched.append(offer)
         elif scope == "asus_families":
             if category in terms:
                 matched.append(offer)
         elif scope == "model_specific":
-            if any(term and term in search_text for term in terms):
+            if any(term and term.lower() in search_text for term in terms):
                 matched.append(offer)
     # Explicit refurbished offers first, then payment/general notebook promotions.
     matched.sort(key=lambda item: (
@@ -697,24 +692,16 @@ def send_events(events: list[dict], environ=None, store: dict | None = None) -> 
 
 
 def card_targets(product: dict, environ=None) -> list[tuple[str, str]]:
+    """Persistent product cards live only in category channels.
+
+    #new-listings-restocks is an event feed, not a catalogue mirror. New-listing
+    and restock notices are sent there by send_events().
+    """
     env = environ if environ is not None else os.environ
     category = str(product.get("category") or "other").lower()
     category = category if category in CATEGORIES else "other"
-    targets = []
     category_hook = webhook_for(category, env)
-    master_hook = event_webhook_for("new_listing", env)
-    if category_hook:
-        targets.append((f"category_{category}", category_hook))
-    if master_hook:
-        targets.append(("master_listings", master_hook))
-
-    unique = []
-    seen_urls = set()
-    for key, hook in targets:
-        if hook not in seen_urls:
-            unique.append((key, hook))
-            seen_urls.add(hook)
-    return unique
+    return [(f"category_{category}", category_hook)] if category_hook else []
 
 
 def create_card(
@@ -757,6 +744,84 @@ def edit_card(webhook: str, message_id: str, embed: dict) -> bool:
     return True
 
 
+def delete_card(webhook: str, message_id: str) -> bool:
+    """Delete one message previously created by this webhook; 404 means already gone."""
+    response = request_with_retry(
+        requests.delete,
+        f"{webhook}/messages/{message_id}",
+    )
+    if response.status_code == 404:
+        return True
+    response.raise_for_status()
+    time.sleep(REQUEST_PAUSE_SECONDS)
+    return True
+
+
+def cleanup_legacy_master_feed_posts(environ=None) -> tuple[int, int]:
+    """Remove catalogue cards, offer cards and leaderboard from the event-only feed."""
+    env = environ if environ is not None else os.environ
+    master_webhook = event_webhook_for("new_listing", env)
+    if not master_webhook:
+        print("Legacy master-feed cleanup skipped: no new-listings webhook configured.")
+        return 0, 0
+
+    store = read_json(MESSAGES_FILE, {"products": {}})
+    if not isinstance(store, dict):
+        store = {"products": {}}
+    deleted = 0
+    pending = 0
+
+    products = store.get("products", {})
+    if isinstance(products, dict):
+        for record in products.values():
+            if not isinstance(record, dict):
+                continue
+            messages = record.get("messages", {})
+            if not isinstance(messages, dict):
+                continue
+            old_card = messages.get("master_listings")
+            if not isinstance(old_card, dict) or not old_card.get("message_id"):
+                continue
+            try:
+                delete_card(master_webhook, str(old_card["message_id"]))
+                messages.pop("master_listings", None)
+                deleted += 1
+            except Exception as exc:
+                pending += 1
+                print(f"Could not remove one legacy master product card: {exc}", file=sys.stderr)
+
+    # Before the dedicated offers webhook exists, all saved offer cards were
+    # created through the old master-channel fallback. Remove those old posts.
+    if not env.get("DISCORD_WEBHOOK_OFFERS"):
+        old_offers = store.get("offers", {})
+        if isinstance(old_offers, dict):
+            for offer_id, record in list(old_offers.items()):
+                message_id = record.get("message_id") if isinstance(record, dict) else None
+                if not message_id:
+                    continue
+                try:
+                    delete_card(master_webhook, str(message_id))
+                    old_offers.pop(offer_id, None)
+                    deleted += 1
+                except Exception as exc:
+                    pending += 1
+                    print(f"Could not remove one legacy offer card: {exc}", file=sys.stderr)
+
+    leaderboard = store.get("price_leaderboard")
+    if isinstance(leaderboard, dict) and leaderboard.get("message_id"):
+        try:
+            delete_card(master_webhook, str(leaderboard["message_id"]))
+            store.pop("price_leaderboard", None)
+            deleted += 1
+        except Exception as exc:
+            pending += 1
+            print(f"Could not remove the legacy price leaderboard: {exc}", file=sys.stderr)
+
+    write_store(store)
+    print(f"Legacy master-feed posts removed: {deleted}; pending cleanup: {pending}.")
+    return deleted, pending
+
+
 def build_price_leaderboard_embed(products: list[dict], price_history: dict, checked_at: str, limit: int = 10) -> dict:
     """Build a catalogue snapshot from currently available listings and tracked lows."""
     archive = price_history.get('products', {}) if isinstance(price_history, dict) else {}
@@ -790,16 +855,47 @@ def build_price_leaderboard_embed(products: list[dict], price_history: dict, che
         cheapest_lines = ['No currently available products with a confirmed price.']
     if not low_lines:
         low_lines = ['No products have reached a recorded low yet.']
+    def split_field_values(lines: list[str], max_length: int = 950) -> list[str]:
+        chunks = []
+        current = []
+        current_length = 0
+        for entry in lines:
+            extra = len(entry) + (1 if current else 0)
+            if current and current_length + extra > max_length:
+                chunks.append("\n".join(current))
+                current = []
+                current_length = 0
+            current.append(entry)
+            current_length += len(entry) + (1 if len(current) > 1 else 0)
+        if current:
+            chunks.append("\n".join(current))
+        return chunks or ["No entries."]
+
+    cheapest_chunks = split_field_values(cheapest_lines)
+    low_chunks = split_field_values(low_lines)
+    fields = []
+    for index, value in enumerate(cheapest_chunks, 1):
+        suffix = f" ({index}/{len(cheapest_chunks)})" if len(cheapest_chunks) > 1 else ""
+        fields.append({
+            "name": f"💸 Cheapest available{suffix} ({min(limit, len(available))}/{len(available)})",
+            "value": value,
+            "inline": False,
+        })
+    for index, value in enumerate(low_chunks, 1):
+        suffix = f" ({index}/{len(low_chunks)})" if len(low_chunks) > 1 else ""
+        fields.append({
+            "name": f"🏆 At or below recorded low{suffix} ({len(record_lows)})",
+            "value": value,
+            "inline": False,
+        })
+
     return {
-        'title': '🏷️ ASUS Refurbished Price Leaderboard',
-        'description': 'Cheapest currently available listings on the ASUS India refurbished outlet. Prices and records are based on tracker observations only.',
-        'color': 0x3498DB,
-        'fields': [
-            {'name': f'💸 Cheapest available ({min(limit, len(available))}/{len(available)})', 'value': '\\n'.join(cheapest_lines)[:1024], 'inline': False},
-            {'name': f'🏆 At or below recorded low ({len(record_lows)})', 'value': '\\n'.join(low_lines)[:1024], 'inline': False},
-        ],
-        'footer': {'text': f'ASUS India • Refurbished Outlet Tracker • {len(available)} priced available products'},
-        'timestamp': checked_at,
+        "title": "🏷️ ASUS Refurbished Price Leaderboard",
+        "description": "Cheapest currently available listings on the ASUS India refurbished outlet. Prices and records are based on tracker observations only.",
+        "color": 0x3498DB,
+        "fields": fields,
+        "footer": {"text": f"ASUS India • Refurbished Outlet Tracker • {len(available)} priced available products"},
+        "timestamp": checked_at,
     }
 
 
@@ -970,6 +1066,10 @@ def sync_offer_cards(
     for offer_id, offer in sorted(offers.items()):
         if not isinstance(offer, dict):
             continue
+        existing = messages.get(offer_id) or {}
+        old_id = existing.get("message_id")
+        if not offer.get("active", True) and not old_id:
+            continue
         embed = make_offer_embed(offer)
         embed_hash = hashlib.sha256(
             json.dumps(embed, sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -1022,6 +1122,7 @@ def main() -> None:
         print("Initial baseline; event pings suppressed.")
 
     checked_at = latest.get("checked_at") or datetime.now(timezone.utc).isoformat()
+    cleanup_legacy_master_feed_posts()
     delivery_error = None
     try:
         sent = send_events(events)
@@ -1060,11 +1161,10 @@ def main() -> None:
         offers=active_offers,
     )
     offer_created, offer_edited = sync_offer_cards(offer_store, checked_at)
-    leaderboard_created, leaderboard_edited = sync_price_leaderboard(latest['products'], price_history, checked_at)
     print(f"Event notification deliveries: {sent}")
-    print(f"Product cards synced: {created} created, {edited} edited.")
-    print(f"Offer cards synced: {offer_created} created, {offer_edited} edited.")
-    print(f"Price leaderboard synced: {leaderboard_created} created, {leaderboard_edited} edited.")
+    print(f"Category product cards synced: {created} created, {edited} edited.")
+    print(f"Dedicated offer cards synced: {offer_created} created, {offer_edited} edited.")
+    print("Price leaderboard is kept out of Discord event channels.")
     if delivery_error:
         raise delivery_error
 
