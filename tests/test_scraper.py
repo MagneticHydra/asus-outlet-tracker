@@ -1,6 +1,6 @@
 import unittest
 
-from scraper import detect_events, validate_product_count
+from scraper import detect_events, update_price_history, validate_product_count
 
 
 class DetectEventsTests(unittest.TestCase):
@@ -99,6 +99,75 @@ class DetectEventsTests(unittest.TestCase):
             [event["type"] for event in events],
             ["became_unavailable_or_notify"],
         )
+
+
+class PriceHistoryTests(unittest.TestCase):
+    def setUp(self):
+        self.product = {
+            "part_number": "TEST-PART-RF",
+            "name": "ASUS Test Vivobook",
+            "price_inr": 52792,
+            "missing_from_outlet": False,
+        }
+        self.history = {"products": {}}
+
+    def test_records_initial_price_and_extremes(self):
+        update_price_history(
+            self.history, {"p1": self.product}, "2026-12-18T00:00:00+00:00"
+        )
+        record = self.history["products"]["p1"]
+        self.assertEqual(record["lowest_price_inr"], 52792)
+        self.assertEqual(record["highest_price_inr"], 52792)
+        self.assertEqual(len(record["observations"]), 1)
+
+    def test_records_price_changes_and_updates_lowest_highest(self):
+        update_price_history(
+            self.history, {"p1": self.product}, "2026-12-18T00:00:00+00:00"
+        )
+        lower = dict(self.product, price_inr=49992)
+        update_price_history(
+            self.history, {"p1": lower}, "2026-12-18T01:00:00+00:00"
+        )
+        higher = dict(self.product, price_inr=54992)
+        update_price_history(
+            self.history, {"p1": higher}, "2026-12-18T02:00:00+00:00"
+        )
+        record = self.history["products"]["p1"]
+        self.assertEqual([x["price_inr"] for x in record["observations"]], [52792, 49992, 54992])
+        self.assertEqual(record["lowest_price_inr"], 49992)
+        self.assertEqual(record["highest_price_inr"], 54992)
+
+    def test_same_price_is_not_recorded_every_run(self):
+        for hour in range(6):
+            update_price_history(
+                self.history,
+                {"p1": self.product},
+                f"2026-12-18T{hour:02d}:00:00+00:00",
+            )
+        self.assertEqual(len(self.history["products"]["p1"]["observations"]), 1)
+
+    def test_same_price_gets_daily_checkpoint(self):
+        update_price_history(
+            self.history, {"p1": self.product}, "2026-12-18T00:00:00+00:00"
+        )
+        update_price_history(
+            self.history, {"p1": self.product}, "2026-12-19T00:00:00+00:00"
+        )
+        self.assertEqual(len(self.history["products"]["p1"]["observations"]), 2)
+
+    def test_missing_products_are_not_sampled(self):
+        missing = dict(self.product, missing_from_outlet=True)
+        update_price_history(
+            self.history, {"p1": missing}, "2026-12-18T00:00:00+00:00"
+        )
+        self.assertEqual(self.history["products"], {})
+
+    def test_unknown_or_invalid_prices_are_skipped(self):
+        invalid = dict(self.product, price_inr=None)
+        update_price_history(
+            self.history, {"p1": invalid}, "2026-12-18T00:00:00+00:00"
+        )
+        self.assertEqual(self.history["products"], {})
 
 
 class ProductCountSafetyTests(unittest.TestCase):
