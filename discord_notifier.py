@@ -1063,11 +1063,18 @@ def sync_offer_cards(
     created = 0
     edited = 0
 
+    observed_at = offer_store.get("checked_at") if isinstance(offer_store, dict) else None
     for offer_id, offer in sorted(offers.items()):
         if not isinstance(offer, dict):
             continue
         existing = messages.get(offer_id) or {}
         old_id = existing.get("message_id")
+        seen_this_run = bool(observed_at and offer.get("last_seen_at") == observed_at)
+        if offer.get("active", True) and not seen_this_run and not old_id:
+            continue
+        if offer.get("active", True) and not seen_this_run:
+            # A failed or empty source parse must not refresh or re-announce a stale offer.
+            continue
         if not offer.get("active", True) and not old_id:
             continue
         embed = make_offer_embed(offer)
@@ -1135,9 +1142,15 @@ def main() -> None:
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
     offer_store = read_json(OFFERS_FILE, {"offers": {}})
+    offer_checked_at = offer_store.get("checked_at") if isinstance(offer_store, dict) else None
     active_offers = [
         item for item in (offer_store.get("offers", {}) or {}).values()
-        if isinstance(item, dict) and item.get("active", True)
+        if (
+            isinstance(item, dict)
+            and item.get("active", True)
+            and offer_checked_at
+            and item.get("last_seen_at") == offer_checked_at
+        )
     ] if isinstance(offer_store, dict) else []
     leaderboard_data = build_price_leaderboard_data(latest['products'], price_history, checked_at)
     product_details = read_json(PRODUCT_DETAILS_FILE, {})
