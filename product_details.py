@@ -62,7 +62,7 @@ DISPLAY_PATTERNS = (
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^.!?]{0,85}?\bdisplay\b",
+        r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^!?]{0,85}?\bdisplay\b",
         re.I,
     ),
     re.compile(
