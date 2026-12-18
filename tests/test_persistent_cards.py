@@ -32,7 +32,7 @@ class ProductDetailsTests(unittest.TestCase):
         )
         specs = extract_specs_from_text(description)
         self.assertEqual(specs["cpu"], "AMD Ryzen™ 9 8940HX processor")
-        self.assertEqual(specs["gpu"], "NVIDIA® GeForce RTX™ 5050 Laptop")
+        self.assertEqual(specs["gpu"], "NVIDIA® GeForce RTX™ 5050 Laptop GPU")
 
     def test_does_not_invent_missing_specs(self):
         specs = extract_specs_from_text(
