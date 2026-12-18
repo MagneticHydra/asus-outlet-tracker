@@ -487,7 +487,7 @@ class PersistentCardTests(unittest.TestCase):
             },
             "offers": {
                 "offer-a": {"message_id": "offer-1"},
-                "offer-b": {"message_id": "offer-2"},
+                "offer-b": {"message_id": "offer-2", "destination": "offers"},
             },
             "price_leaderboard": {"message_id": "leaderboard-1"},
         }
@@ -497,19 +497,18 @@ class PersistentCardTests(unittest.TestCase):
             "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master,
         })
 
-        self.assertEqual(result, (4, 0))
+        self.assertEqual(result, (3, 0))
         self.assertEqual(
             [call.args for call in mock_delete.call_args_list],
             [
                 (master, "master-1"),
                 (master, "offer-1"),
-                (master, "offer-2"),
                 (master, "leaderboard-1"),
             ],
         )
         self.assertIn("category_vivobook", store["products"]["PART-RF"]["messages"])
         self.assertNotIn("master_listings", store["products"]["PART-RF"]["messages"])
-        self.assertEqual(store["offers"], {})
+        self.assertEqual(store["offers"], {"offer-b": {"message_id": "offer-2", "destination": "offers"}})
         self.assertNotIn("price_leaderboard", store)
 
 
