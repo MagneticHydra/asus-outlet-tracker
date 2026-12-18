@@ -89,7 +89,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json data/product_details.json
+          git add data/history.json data/product_details.json data/price_history.json
           if [ -f data/discord_messages.json ]; then
             git add data/discord_messages.json
           fi
