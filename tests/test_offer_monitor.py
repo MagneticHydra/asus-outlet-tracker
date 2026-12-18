@@ -14,7 +14,7 @@ class OfferParsingTests(unittest.TestCase):
     def test_parses_refurbished_laptop_offer_once(self):
         html = """
         <html><body>
-          <a>Seasonal Deal Get ASUS MW203 Mouse worth ₹3990 at ₹499
+          <a href="https://asuspromo.in/mw203">Seasonal Deal Get ASUS MW203 Mouse worth ₹3990 at ₹499
           when you purchase any Refurbished Laptop!</a>
           <p>Seasonal Deal Get ASUS MW203 Mouse worth ₹3990 at ₹499
           when you purchase any Refurbished Laptop!</p>
@@ -50,7 +50,7 @@ class OfferParsingTests(unittest.TestCase):
         }
         offers = parse_offer_candidates(html, source)
         self.assertEqual(len(offers), 1)
-        self.assertIn("₹3,000", offers[0]["title"])
+        self.assertIn("Rs 3,000", offers[0]["title"])
         self.assertEqual(offers[0]["scope"], "asus_notebooks")
         self.assertEqual(offers[0]["valid_until"], "2026-12-31")
 
