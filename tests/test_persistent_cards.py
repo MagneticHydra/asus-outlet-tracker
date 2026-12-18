@@ -147,6 +147,49 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("Recently Removed", label)
         self.assertEqual(color, 0xF1C40F)
 
+    def test_old_missing_listing_uses_grey_unconfirmed_state(self):
+        product = dict(
+            self.product,
+            availability="available",
+            missing_from_outlet=True,
+            missing_since="2026-12-18T07:00:00+00:00",
+        )
+        label, color = current_status(product, {}, self.now)
+        self.assertIn("Availability Unconfirmed", label)
+        self.assertEqual(color, 0x95A5A6)
+
+    def test_recent_missing_listing_embed_explains_uncertainty(self):
+        product = dict(
+            self.product,
+            availability="available",
+            missing_from_outlet=True,
+            missing_since=self.now,
+        )
+        embed = make_product_embed(product, {"availability": "available"}, self.now)
+        availability = next(
+            field["value"] for field in embed["fields"]
+            if field["name"] == "⏱️ Availability"
+        )
+        self.assertIn("Recently removed", availability)
+        self.assertIn("may return", availability)
+        self.assertEqual(embed["color"], 0xF1C40F)
+
+    def test_old_missing_listing_embed_does_not_claim_sold_out(self):
+        product = dict(
+            self.product,
+            availability="available",
+            missing_from_outlet=True,
+            missing_since="2026-12-18T07:00:00+00:00",
+        )
+        embed = make_product_embed(product, {"availability": "available"}, self.now)
+        availability = next(
+            field["value"] for field in embed["fields"]
+            if field["name"] == "⏱️ Availability"
+        )
+        self.assertIn("stock unconfirmed", availability)
+        self.assertNotIn("unavailable", availability.lower())
+        self.assertEqual(embed["color"], 0x95A5A6)
+
     def test_notify_me_state_is_not_mislabelled_recently_removed(self):
         product = dict(self.product, availability="sold_out_or_notify")
         state = {
