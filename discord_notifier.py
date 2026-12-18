@@ -262,6 +262,20 @@ def add_field(fields: list, name: str, value, inline: bool = False) -> None:
     })
 
 
+def price_sparkline(observations: list[dict], limit: int = 12) -> str:
+    """Render recent recorded prices as a compact text sparkline."""
+    values = [
+        item.get('price_inr') for item in observations[-limit:]
+        if isinstance(item, dict) and isinstance(item.get('price_inr'), (int, float))
+    ]
+    if len(values) < 2:
+        return ""
+    low, high = min(values), max(values)
+    if high == low:
+        return "▅" * len(values)
+    bars = "▁▂▃▄▅▆▇█"
+    return ''.join(bars[round((value - low) / (high - low) * (len(bars) - 1))] for value in values)
+
 def make_product_embed(product: dict, state: dict, checked_at: str, price_history: dict | None = None) -> dict:
     title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
@@ -306,6 +320,11 @@ def make_product_embed(product: dict, state: dict, checked_at: str, price_histor
                 history_lines.append("Current price matches the recorded low")
         if isinstance(observations, list):
             history_lines.append(f"Tracked observations: {len(observations)}")
+            sparkline = price_sparkline(observations)
+            if sparkline:
+                history_lines.append(f"Trend (old → new): {sparkline}")
+            if len(observations) > 1 and isinstance(price, (int, float)) and price == lowest:
+                history_lines.append("🏆 At the lowest price recorded by this tracker")
         add_field(embed["fields"], "📉 Price History", "\\n".join(history_lines))
     add_field(embed["fields"], "📦 Condition", product.get("condition") or "ASUS refurbished")
     add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
