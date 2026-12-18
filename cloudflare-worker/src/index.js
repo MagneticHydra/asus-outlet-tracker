@@ -11,9 +11,24 @@ function json(data, status = 200) {
   });
 }
 
-function hexToBytes(hex) {
-  if (!/^[0-9a-f]{128}$/i.test(hex)) throw new Error("Invalid signature format");
-  const out = new Uint8Array(hex.length / 2);
+function hexToBytes(hex, expectedBytes) {
+  if (typeof hex !== "string" || !new RegExp(`^[0-9a-f]{${expectedBytes * 2}}const API = "https://api.github.com";
+const OWNER = "MagneticHydra";
+const REPOSITORY = "asus-outlet-tracker";
+const WORKFLOW = "test-scraper.yml";
+const BRANCH = "main";
+
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8" },
+  });
+}
+
+, "i").test(hex)) {
+    throw new Error("Invalid hexadecimal value");
+  }
+  const out = new Uint8Array(expectedBytes);
   for (let i = 0; i < out.length; i++) out[i] = parseInt(hex.slice(i * 2, i * 2 + 2), 16);
   return out;
 }
@@ -25,7 +40,7 @@ async function verifyDiscordRequest(request, rawBody, publicKey) {
   try {
     const key = await crypto.subtle.importKey(
       "raw",
-      hexToBytes(publicKey),
+      hexToBytes(publicKey, 32),
       { name: "Ed25519" },
       false,
       ["verify"],
@@ -34,7 +49,7 @@ async function verifyDiscordRequest(request, rawBody, publicKey) {
     return await crypto.subtle.verify(
       { name: "Ed25519" },
       key,
-      hexToBytes(signature),
+      hexToBytes(signature, 64),
       message,
     );
   } catch {
