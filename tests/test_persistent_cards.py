@@ -250,6 +250,28 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("₹5,000 above", history)
         self.assertIn("2", history)
 
+    def test_price_sparkline_shows_recent_direction(self):
+        from discord_notifier import price_sparkline
+
+        observations = [{'price_inr': 60000}, {'price_inr': 55000}, {'price_inr': 50000}]
+        sparkline = price_sparkline(observations)
+        self.assertEqual(len(sparkline), 3)
+        self.assertGreater(sparkline[0], sparkline[-1])
+
+    def test_embed_marks_recorded_low_and_includes_trend(self):
+        state = {'availability': 'available', 'first_seen_at': self.now}
+        archive = {'products': {'90NB-TEST-RF': {
+            'lowest_price_inr': 50000,
+            'observations': [
+                {'checked_at': '2026-12-17T10:00:00+00:00', 'price_inr': 60000},
+                {'checked_at': self.now, 'price_inr': 50000},
+            ],
+        }}}
+        embed = make_product_embed(self.product, state, self.now, archive)
+        history = next(field['value'] for field in embed['fields'] if field['name'] == '📉 Price History')
+        self.assertIn('Trend (old → new)', history)
+        self.assertIn('At the lowest price recorded', history)
+
     def test_embed_omits_price_history_when_no_archive_exists(self):
         state = {"availability": "available", "first_seen_at": self.now}
         embed = make_product_embed(self.product, state, self.now)
