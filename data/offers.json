@@ -1,7 +1,7 @@
 {
-  "checked_at": "2026-12-18T18:00:39.999369+00:00",
+  "checked_at": "2026-12-18T18:57:18.140783+00:00",
   "baseline_initialized": true,
-  "initial_baseline": true,
+  "initial_baseline": false,
   "offers": {
     "ad0f48038ad8d9f0a699": {
       "id": "ad0f48038ad8d9f0a699",
@@ -18,7 +18,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -37,7 +37,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -56,7 +56,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -75,7 +75,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -94,7 +94,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -113,7 +113,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -132,7 +132,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -151,7 +151,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -169,7 +169,7 @@
       "coupon_code": null,
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
       "missed_checks": 0,
       "active": true,
       "removed_at": null
@@ -191,7 +191,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -212,7 +212,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -231,7 +231,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -250,7 +250,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -271,7 +271,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -290,7 +290,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -313,7 +313,7 @@
       "coupon_code": null,
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
       "missed_checks": 0,
       "active": true,
       "removed_at": null
@@ -332,7 +332,7 @@
       "coupon_code": null,
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
       "missed_checks": 0,
       "active": true,
       "removed_at": null
@@ -354,7 +354,7 @@
       "coupon_code": null,
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
       "missed_checks": 0,
       "active": true,
       "removed_at": null
@@ -374,7 +374,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -395,7 +395,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -414,7 +414,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -433,7 +433,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -454,7 +454,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -473,7 +473,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -492,7 +492,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -511,7 +511,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -530,7 +530,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -549,7 +549,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -568,7 +568,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -587,7 +587,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -606,7 +606,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -625,7 +625,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -644,7 +644,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -663,7 +663,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -682,7 +682,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -701,7 +701,7 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
-      "missed_checks": 0,
+      "missed_checks": 1,
       "active": true,
       "removed_at": null
     },
@@ -720,6 +720,44 @@
       "valid_until": null,
       "first_seen_at": "2026-12-18T18:00:39.999369+00:00",
       "last_seen_at": "2026-12-18T18:00:39.999369+00:00",
+      "missed_checks": 1,
+      "active": true,
+      "removed_at": null
+    },
+    "add5c75eef02d22ca7c1": {
+      "id": "add5c75eef02d22ca7c1",
+      "source_id": "asus_refurbished",
+      "source_name": "ASUS Refurbished Offers",
+      "title": "Goodies : Get an exclusive watch at ₹499/-",
+      "details": "Goodies : Get an exclusive watch at ₹499/-",
+      "source_url": "https://www.asus.com/in/microsite/promo/refurbished-offers.html",
+      "kind": "refurbished_offer",
+      "scope": "refurbished_models",
+      "match_terms": [],
+      "eligibility_note": "Listed on ASUS's refurbished-offers page. Check the selected model and registration terms.",
+      "coupon_code": null,
+      "valid_until": null,
+      "first_seen_at": "2026-12-18T18:57:18.140783+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
+      "missed_checks": 0,
+      "active": true,
+      "removed_at": null
+    },
+    "2573be254a3ff04a495b": {
+      "id": "2573be254a3ff04a495b",
+      "source_id": "hdfc_asus",
+      "source_name": "HDFC Bank ASUS Offers",
+      "title": "Get up to Rs 3,000 Instant Cashback on ASUS Laptops ALL CREDIT/DEBIT CARDS (EXCEPT CO-BRANDED)",
+      "details": "Get up to Rs 3,000 Instant Cashback on ASUS Laptops ALL CREDIT/DEBIT CARDS (EXCEPT CO-BRANDED)",
+      "source_url": "https://www.hdfc.bank.in/ps/offers/electronics/asus",
+      "kind": "bank_offer",
+      "scope": "asus_notebooks",
+      "match_terms": [],
+      "eligibility_note": "ASUS notebook/payment offer. Refurbished-outlet eligibility is not confirmed; check the terms before purchase.",
+      "coupon_code": null,
+      "valid_until": null,
+      "first_seen_at": "2026-12-18T18:57:18.140783+00:00",
+      "last_seen_at": "2026-12-18T18:57:18.140783+00:00",
       "missed_checks": 0,
       "active": true,
       "removed_at": null
