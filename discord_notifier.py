@@ -17,6 +17,7 @@ import requests
 LATEST_FILE = Path("data/latest.json")
 EVENTS_FILE = Path("data/events.json")
 MESSAGES_FILE = Path("data/discord_messages.json")
+PRICE_HISTORY_FILE = Path("data/price_history.json")
 OUTLET_URL = "https://www.asus.com/in/deals/outlet/"
 CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 
@@ -261,7 +262,7 @@ def add_field(fields: list, name: str, value, inline: bool = False) -> None:
     })
 
 
-def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
+def make_product_embed(product: dict, state: dict, checked_at: str, price_history: dict | None = None) -> dict:
     title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
     url = safe_asus_url(product.get("url"))
@@ -291,6 +292,21 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
     elif isinstance(original, (int, float)):
         price_text += f" (list {money(original)})"
     add_field(embed["fields"], "💰 Price", price_text)
+    archived = (price_history or {}).get("products", {}).get(
+        str(product.get("part_number") or product.get("url") or product.get("name") or ""), {}
+    )
+    if isinstance(archived, dict) and isinstance(archived.get("lowest_price_inr"), (int, float)):
+        lowest = archived["lowest_price_inr"]
+        observations = archived.get("observations", [])
+        history_lines = [f"Lowest recorded: **{money(lowest)}**"]
+        if isinstance(price, (int, float)):
+            if price > lowest:
+                history_lines.append(f"Current is {money(price - lowest)} above that low")
+            elif price == lowest:
+                history_lines.append("Current price matches the recorded low")
+        if isinstance(observations, list):
+            history_lines.append(f"Tracked observations: {len(observations)}")
+        add_field(embed["fields"], "📉 Price History", "\\n".join(history_lines))
     add_field(embed["fields"], "📦 Condition", product.get("condition") or "ASUS refurbished")
     add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
 
@@ -579,7 +595,7 @@ def edit_card(webhook: str, message_id: str, embed: dict) -> bool:
     return True
 
 
-def sync_product_cards(products: list[dict], events: list[dict], checked_at: str, environ=None) -> tuple[int, int]:
+def sync_product_cards(products: list[dict], events: list[dict], checked_at: str, environ=None, price_history: dict | None = None) -> tuple[int, int]:
     env = environ if environ is not None else os.environ
     store = read_json(MESSAGES_FILE, {"products": {}})
     if not isinstance(store, dict):
@@ -606,7 +622,7 @@ def sync_product_cards(products: list[dict], events: list[dict], checked_at: str
             events_by_key.get(key, []),
             checked_at,
         )
-        embed = make_product_embed(product, record["state"], checked_at)
+        embed = make_product_embed(product, record["state"], checked_at, price_history=price_history)
         embed_hash = hashlib.sha256(json.dumps(embed, sort_keys=True).encode("utf-8")).hexdigest()
 
         messages = record.setdefault("messages", {})
@@ -655,7 +671,10 @@ def main() -> None:
         delivery_error = exc
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
 
-    created, edited = sync_product_cards(latest["products"], events, checked_at)
+    price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
+    if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
+        price_history = {"products": {}}
+    created, edited = sync_product_cards(latest["products"], events, checked_at, price_history=price_history)
     print(f"Event notification deliveries: {sent}")
     print(f"Product cards synced: {created} created, {edited} edited.")
     if delivery_error:
