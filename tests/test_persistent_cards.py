@@ -23,7 +23,7 @@ class ProductDetailsTests(unittest.TestCase):
         )
         specs = extract_specs_from_text(description)
         self.assertEqual(specs["cpu"], "Snapdragon® X Series CPU")
-        self.assertEqual(specs["ram"], "16GB LPDDR5X")
+        self.assertEqual(specs["ram"], "16GB LPDDR5X RAM")
         self.assertEqual(specs["storage"], "512GB PCIe SSD")
         self.assertIn("16:10 FHD+ NanoEdge display", specs["display"])
         self.assertEqual(specs["wifi"], "Wi-Fi 6E")
