@@ -216,6 +216,7 @@ def compact_product(product: dict) -> dict:
         "category": product.get("category", "other"),
         "description": product.get("description"),
         "missing_from_outlet": bool(product.get("missing_from_outlet", False)),
+        "missing_checks": int(product.get("missing_checks", 0) or 0),
     }
 
 
@@ -330,8 +331,11 @@ def scrape(url: str, debug: bool = False) -> dict:
             if key in current_compact:
                 continue
             retained = dict(before)
-            retained["availability"] = "sold_out_or_notify"
+            # Confirm removal only after two consecutive successful catalogue checks.
+            retained["missing_checks"] = int(before.get("missing_checks", 0) or 0) + 1
             retained["missing_from_outlet"] = True
+            if retained["missing_checks"] >= 2:
+                retained["availability"] = "sold_out_or_notify"
             current_compact[key] = retained
             retained_products.append(retained)
 
