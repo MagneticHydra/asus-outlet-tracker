@@ -1,6 +1,14 @@
 name: ASUS outlet tracker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "*.py"
+      - "tests/**"
+      - ".github/workflows/**"
+      - "requirements.txt"
+      - "README.md"
   workflow_dispatch:
     inputs:
       test_discord:
@@ -22,6 +30,7 @@ concurrency:
 jobs:
   scrape:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: Get repository files
@@ -34,6 +43,9 @@ jobs:
 
       - name: Install requirements
         run: pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q .
 
       - name: Run event detection tests
         run: python -m unittest discover -s tests -v
