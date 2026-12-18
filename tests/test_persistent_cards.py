@@ -456,6 +456,15 @@ class PersistentCardTests(unittest.TestCase):
 
 class OfferCardTests(unittest.TestCase):
     def setUp(self):
+        self.product = {
+            "part_number": "90NB-TEST-RF",
+            "name": "ASUS Vivobook Test",
+            "url": "https://www.asus.com/in/test",
+            "price_inr": 50000,
+            "availability": "available",
+            "category": "vivobook",
+        }
+        self.now = "2026-12-18T17:00:00+00:00"
         self.refurb_offer = {
             "id": "refurb-offer",
             "title": "Get an ASUS mouse at ₹499 with any Refurbished Laptop",
