@@ -1,0 +1,44 @@
+name: Python checks
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".python-version"
+      - "requirements.txt"
+      - "main.py"
+      - "scheduler_bot.py"
+      - "github_workflow.py"
+      - "tests/**"
+      - ".github/workflows/python-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: python-checks
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+
+      - name: Compile Python source
+        run: python -m compileall -q .
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
