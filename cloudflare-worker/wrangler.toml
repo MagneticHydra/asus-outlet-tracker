@@ -1,6 +1,0 @@
-name = "asus-outlet-tracker-scheduler"
-main = "cloudflare-worker/src/index.js"
-compatibility_date = "2026-12-19"
-
-[triggers]
-crons = ["*/15 * * * *"]
