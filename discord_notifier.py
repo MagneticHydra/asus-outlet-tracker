@@ -660,6 +660,47 @@ def build_price_leaderboard_embed(products: list[dict], price_history: dict, che
     }
 
 
+def build_price_leaderboard_data(products: list[dict], price_history: dict, checked_at: str, limit: int = 10) -> dict:
+    """Create a machine-readable snapshot of confirmed available listings."""
+    archive = price_history.get('products', {}) if isinstance(price_history, dict) else {}
+    entries = []
+    for product in products:
+        price = product.get('price_inr')
+        if product.get('missing_from_outlet') or product.get('availability') != 'available':
+            continue
+        if not isinstance(price, (int, float)) or price <= 0:
+            continue
+        key = str(product.get('part_number') or product.get('url') or product.get('name') or '')
+        record = archive.get(key, {}) if isinstance(archive, dict) else {}
+        lowest = record.get('lowest_price_inr') if isinstance(record, dict) else None
+        observations = record.get('observations', []) if isinstance(record, dict) else []
+        original = product.get('original_price_inr')
+        entries.append({
+            'part_number': product.get('part_number'),
+            'name': product.get('name'),
+            'category': product.get('category') or 'other',
+            'price_inr': price,
+            'original_price_inr': original if isinstance(original, (int, float)) else None,
+            'savings_inr': round(original - price, 2) if isinstance(original, (int, float)) and original > price else None,
+            'recorded_low_inr': lowest if isinstance(lowest, (int, float)) else None,
+            'above_recorded_low_inr': round(price - lowest, 2) if isinstance(lowest, (int, float)) else None,
+            'at_recorded_low': isinstance(lowest, (int, float)) and price <= lowest,
+            'observations': len(observations) if isinstance(observations, list) else 0,
+            'url': safe_asus_url(product.get('url')),
+            'image_url': product.get('image_url'),
+        })
+    entries.sort(key=lambda item: (item['price_inr'], str(item.get('name') or '').lower()))
+    lows = [item for item in entries if item['at_recorded_low']]
+    return {
+        'generated_at': checked_at,
+        'source': OUTLET_URL,
+        'currency': 'INR',
+        'available_priced_count': len(entries),
+        'cheapest_available': entries[:limit],
+        'at_or_below_recorded_low': lows[:limit],
+        'note': 'Recorded lows reflect this tracker archive only, not ASUS full historical pricing.',
+    }
+
 def sync_price_leaderboard(products: list[dict], price_history: dict, checked_at: str, environ=None, store: dict | None = None) -> tuple[int, int]:
     env = environ if environ is not None else os.environ
     webhook = event_webhook_for('new_listing', env)
@@ -762,6 +803,9 @@ def main() -> None:
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
+    leaderboard_data = build_price_leaderboard_data(latest['products'], price_history, checked_at)
+    Path('data').mkdir(exist_ok=True)
+    Path('data/price_leaderboard.json').write_text(json.dumps(leaderboard_data, indent=2, ensure_ascii=False), encoding='utf-8')
     if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
         price_history = {"products": {}}
     created, edited = sync_product_cards(latest["products"], events, checked_at, price_history=price_history)
