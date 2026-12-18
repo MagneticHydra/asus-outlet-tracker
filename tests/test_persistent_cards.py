@@ -224,6 +224,37 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("512GB PCIe SSD", str(embed["fields"]))
         self.assertEqual(embed["color"], 0x2ECC71)
 
+    def test_embed_shows_lowest_recorded_price_and_observation_count(self):
+        state = {
+            "availability": "available",
+            "first_seen_at": self.now,
+            "last_transition": "baseline",
+        }
+        archive = {
+            "products": {
+                "90NB-TEST-RF": {
+                    "lowest_price_inr": 45000,
+                    "observations": [
+                        {"checked_at": self.now, "price_inr": 50000},
+                        {"checked_at": self.now, "price_inr": 45000},
+                    ],
+                }
+            }
+        }
+        embed = make_product_embed(self.product, state, self.now, archive)
+        history = next(
+            field["value"] for field in embed["fields"]
+            if field["name"] == "📉 Price History"
+        )
+        self.assertIn("₹45,000", history)
+        self.assertIn("₹5,000 above", history)
+        self.assertIn("2", history)
+
+    def test_embed_omits_price_history_when_no_archive_exists(self):
+        state = {"availability": "available", "first_seen_at": self.now}
+        embed = make_product_embed(self.product, state, self.now)
+        self.assertNotIn("📉 Price History", [field["name"] for field in embed["fields"]])
+
     def test_card_targets_include_category_and_master_channel(self):
         hooks = {
             "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
