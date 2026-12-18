@@ -2,6 +2,12 @@ name: ASUS outlet tracker
 
 on:
   workflow_dispatch:
+    inputs:
+      test_discord:
+        description: "Send a TEST ONLY Discord message and role ping"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "0 */6 * * *"
 
@@ -54,6 +60,16 @@ jobs:
           DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
           DISCORD_ROLE_PRICE_DROPS: ${{ secrets.DISCORD_ROLE_PRICE_DROPS }}
           DISCORD_ROLE_PRICE_HIKES: ${{ secrets.DISCORD_ROLE_PRICE_HIKES }}
+
+
+      - name: Send isolated Discord delivery test
+        if: inputs.test_discord == true
+        run: python discord_delivery_test.py
+        env:
+          DISCORD_WEBHOOK_VIVOBOOK: ${{ secrets.DISCORD_WEBHOOK_VIVOBOOK }}
+          DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS }}
+          DISCORD_ROLE_VIVOBOOK: ${{ secrets.DISCORD_ROLE_VIVOBOOK }}
+          DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
 
       - name: Save historical baseline
         run: |
