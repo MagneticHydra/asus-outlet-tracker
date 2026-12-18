@@ -119,25 +119,3 @@ markers, and individual product detail views. Detail views include available ext
 the ASUS product overview, dated price-history charts, and recent observations. Price history
 is limited to what the tracker has actually observed since its archive began. The static site
 uses no paid hosting, API key, or third-party analytics.
-
-## Discord-first listing and offer alerts
-
-The Discord tracker also sends a dedicated **REMOVED FROM OUTLET** event to #unavailable after a product is absent from two consecutive successful catalogue checks. A single missed check is ignored. If the product later returns to the outlet, the tracker sends **LISTING BACK ON OUTLET** to #new-listings-restocks. This is separate from a true **BACK IN STOCK** event, which is reserved for an observed Notify Me/unavailable → Buy transition.
-
-### Public offers and coupon monitoring
-
-offer_monitor.py checks public offer information on:
-- ASUS India Store: https://www.asus.com/in/store/
-- ASUS refurbished offers: https://www.asus.com/in/microsite/promo/refurbished-offers.html
-- HDFC Bank ASUS offers: https://www.hdfc.bank.in/ps/offers/electronics/asus
-
-Offer cards are kept in Discord and edited in place only when a dedicated offers webhook is configured. Matching offers are shown on relevant category product cards. A public coupon code is displayed only when the source page explicitly publishes one. The tracker does not generate or guess codes.
-
-Offer eligibility is labelled carefully:
-- A promotion that explicitly says it applies to any refurbished laptop can be shown as a refurbished-product offer.
-- Offers from a refurbished-specific programme are shown with a reminder to check model and registration terms.
-- Bank, EMI, family and model-specific promotions are shown with their scope and a warning when refurbished eligibility is not confirmed.
-- A source that fails to load or returns no parseable offer text does not cause its stored offers to be retired.
-- An offer is marked no longer listed only after two successful non-empty source parses fail to find it, or after its explicitly stated validity date has passed.
-
-Offer cards are disabled unless DISCORD_WEBHOOK_OFFERS is configured. They never fall back to #new-listings-restocks. To publish offer cards separately, create an #offers-coupons channel, create a webhook for it, and add its URL as the repository Actions secret DISCORD_WEBHOOK_OFFERS.
