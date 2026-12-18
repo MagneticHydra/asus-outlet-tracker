@@ -112,10 +112,17 @@ def parse_card(anchor, page_url: str) -> dict | None:
             description = max(paragraphs, key=len)[:700]
 
     url = urljoin(page_url, anchor.get("href", ""))
+    image_url = None
+    image = card.find("img") if card else None
+    if image:
+        image_url = image.get("data-src") or image.get("data-original") or image.get("src")
+        if image_url:
+            image_url = urljoin(page_url, image_url)
     product = {
         "part_number": part_match.group(0).upper() if part_match else None,
         "name": name,
         "url": url,
+        "image_url": image_url,
         "price_inr": prices[0] if prices else None,
         "original_price_inr": prices[1] if len(prices) >= 2 else None,
         "availability": parse_status(card_text),
