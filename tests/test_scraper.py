@@ -78,12 +78,29 @@ class DetectEventsTests(unittest.TestCase):
         current = dict(self.product, missing_from_outlet=False, missing_checks=0)
         self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
 
-    def test_missing_listing_does_not_become_confirmed_unavailable(self):
-        missing = dict(self.product, missing_from_outlet=True, missing_checks=2)
-        self.assertEqual(detect_events({"p1": self.product}, {"p1": missing}, self.now), [])
+    def test_listing_removed_alert_waits_for_two_successful_missing_checks(self):
+        first_missing = dict(self.product, missing_from_outlet=True, missing_checks=1)
+        confirmed_missing = dict(self.product, missing_from_outlet=True, missing_checks=2)
+        self.assertEqual(
+            detect_events({"p1": self.product}, {"p1": first_missing}, self.now), []
+        )
+        events = detect_events({"p1": first_missing}, {"p1": confirmed_missing}, self.now)
+        self.assertEqual([event["type"] for event in events], ["listing_removed"])
+        self.assertEqual(events[0]["product"]["availability"], "available")
 
-    def test_reappearance_after_missing_listing_is_not_a_restock(self):
+    def test_confirmed_missing_listing_does_not_repeat_removal_alert(self):
+        before = dict(self.product, missing_from_outlet=True, missing_checks=2)
+        after = dict(self.product, missing_from_outlet=True, missing_checks=3)
+        self.assertEqual(detect_events({"p1": before}, {"p1": after}, self.now), [])
+
+    def test_reappearance_after_confirmed_removal_is_reported_separately_from_restock(self):
         missing = dict(self.product, missing_from_outlet=True, missing_checks=2)
+        current = dict(self.product, missing_from_outlet=False, missing_checks=0)
+        events = detect_events({"p1": missing}, {"p1": current}, self.now)
+        self.assertEqual([event["type"] for event in events], ["listing_reappeared"])
+
+    def test_reappearance_after_only_one_missing_check_is_not_alerted(self):
+        missing = dict(self.product, missing_from_outlet=True, missing_checks=1)
         current = dict(self.product, missing_from_outlet=False, missing_checks=0)
         self.assertEqual(detect_events({"p1": missing}, {"p1": current}, self.now), [])
 
