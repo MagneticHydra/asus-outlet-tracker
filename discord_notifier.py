@@ -686,7 +686,7 @@ def build_price_leaderboard_data(products: list[dict], price_history: dict, chec
             'above_recorded_low_inr': round(price - lowest, 2) if isinstance(lowest, (int, float)) else None,
             'at_recorded_low': isinstance(lowest, (int, float)) and price <= lowest,
             'observations': len(observations) if isinstance(observations, list) else 0,
-            'price_trend': ([item.get('price_inr') for item in observations[-11:] if isinstance(item, dict) and isinstance(item.get('price_inr'), (int, float))] + ([price] if not observations or observations[-1].get('price_inr') != price else []))[-12:],
+            'price_trend': (([item.get('price_inr') for item in observations[-11:] if isinstance(item, dict) and isinstance(item.get('price_inr'), (int, float))] + ([price] if not observations or not isinstance(observations[-1], dict) or observations[-1].get('price_inr') != price else []))[-12:] if isinstance(observations, list) else [price]),
             'url': safe_asus_url(product.get('url')),
             'image_url': product.get('image_url'),
         })
