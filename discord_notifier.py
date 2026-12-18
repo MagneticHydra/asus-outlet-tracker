@@ -645,10 +645,21 @@ def main() -> None:
         print("Initial baseline; event pings suppressed.")
 
     checked_at = latest.get("checked_at") or datetime.now(timezone.utc).isoformat()
-    sent = send_events(events)
+    delivery_error = None
+    try:
+        sent = send_events(events)
+    except Exception as exc:
+        # The outbox records successful destinations before propagating failure.
+        # Still sync editable cards so the product state is not held back.
+        sent = 0
+        delivery_error = exc
+        print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
+
     created, edited = sync_product_cards(latest["products"], events, checked_at)
     print(f"Event notification deliveries: {sent}")
     print(f"Product cards synced: {created} created, {edited} edited.")
+    if delivery_error:
+        raise delivery_error
 
 
 if __name__ == "__main__":
