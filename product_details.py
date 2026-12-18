@@ -135,9 +135,6 @@ def main() -> None:
     if not isinstance(snapshot, dict) or not isinstance(snapshot.get("products"), list):
         raise SystemExit("data/latest.json is missing or invalid.")
 
-    old_cache = load_json(CACHE_FILE, {})
-    if not isinstance(old_cache, dict):
-        old_cache = {}
     cache = {}
     enriched = 0
     partial = 0
@@ -180,7 +177,6 @@ def main() -> None:
     print(f"Products with at least one explicit spec: {enriched}")
     print(f"Products with no extractable specs in listing copy: {partial}")
     print("No individual product pages were requested.")
-    print(f"Previous cached records replaced: {len(old_cache)}")
 
 
 if __name__ == "__main__":
