@@ -290,6 +290,12 @@ def scrape(url: str, debug: bool = False) -> dict:
             "No products parsed; inspect debug files and adjust selectors."
         )
 
+    if not products:
+        raise RuntimeError(
+            "No ASUS products could be parsed. Existing history was left untouched "
+            "to avoid false unavailable alerts."
+        )
+
     checked_at = datetime.now(timezone.utc).isoformat()
     previous_history = load_history()
     observed_product_count = len(products)
@@ -379,8 +385,8 @@ def main():
 
     try:
         result = scrape(args.url, args.debug)
-    except requests.RequestException as exc:
-        print(f"Request failed: {exc}", file=sys.stderr)
+    except (requests.RequestException, RuntimeError) as exc:
+        print(f"Scrape failed safely: {exc}", file=sys.stderr)
         print(
             "Check the connection. ASUS may also block automated requests.",
             file=sys.stderr,
