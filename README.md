@@ -124,6 +124,8 @@ uses no paid hosting, API key, or third-party analytics.
 
 The repository includes a small Discord control bot that keeps a Gateway connection open and dispatches the existing GitHub Actions workflow every 15 minutes. This replaces reliance on GitHub's best-effort `schedule` trigger while preserving the existing Python scraper, product enrichment, webhook routing, message IDs, history and GitHub Pages dashboard.
 
+**Migration status:** this first deployment stage adds the real Discord bot as the online scheduler and admin control surface. Existing product cards and alert messages are still sent/edited by the current Discord webhooks inside GitHub Actions, so their message IDs and channels remain untouched. Switching those notification messages to the bot account is a separate migration step; it requires a one-time card re-post/migration and is not claimed to be completed by this scheduler.
+
 The bot exposes two administrator-only slash commands:
 - `/check` dispatches a check immediately, unless a tracker run is already queued or running.
 - `/trackerstatus` reports the latest workflow run.
