@@ -1,6 +1,6 @@
 import unittest
 
-from scraper import detect_events
+from scraper import detect_events, validate_product_count
 
 
 class DetectEventsTests(unittest.TestCase):
@@ -49,6 +49,25 @@ class DetectEventsTests(unittest.TestCase):
             [event["type"] for event in events],
             ["became_unavailable_or_notify"],
         )
+
+
+class ProductCountSafetyTests(unittest.TestCase):
+    def test_allows_normal_product_count(self):
+        history = {"products": {f"p{i}": {} for i in range(35)}}
+        validate_product_count(history, 35)
+        validate_product_count(history, 20)
+
+    def test_rejects_sudden_large_drop_in_parsed_products(self):
+        history = {"products": {f"p{i}": {} for i in range(35)}}
+        with self.assertRaisesRegex(RuntimeError, "Refusing to mark missing products unavailable"):
+            validate_product_count(history, 8)
+
+    def test_does_not_apply_large_catalogue_guard_to_small_baselines(self):
+        history = {"products": {f"p{i}": {} for i in range(5)}}
+        validate_product_count(history, 1)
+
+    def test_allows_first_baseline(self):
+        validate_product_count(None, 1)
 
 
 if __name__ == "__main__":
