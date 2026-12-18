@@ -47,7 +47,7 @@ EVENT_EMOJI = {
     "price_hike": "📈",
     "became_unavailable_or_notify": "⚠️",
 }
-UNAVAILABLE_GRACE_SECONDS = 24 * 60 * 60
+UNAVAILABLE_GRACE_SECONDS = 2 * 60 * 60
 REQUEST_PAUSE_SECONDS = 0.5
 
 
@@ -295,14 +295,14 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
 
     if product.get("availability") == "available":
         if state.get("last_transition") == "restock" and state.get("restocked_after_seconds") is not None:
-            add_field(embed["fields"], "⏱️ Restocked after", duration(state["restocked_after_seconds"]))
+            add_field(embed["fields"], "⏱️ Restocked after (observed)", duration(state["restocked_after_seconds"]))
         elif state.get("last_transition") == "new_listing":
             add_field(embed["fields"], "⏱️ Tracked for", duration(elapsed_seconds(state.get("first_seen_at"), checked_at)))
         else:
             add_field(embed["fields"], "⏱️ First seen by tracker", state.get("first_seen_at"))
     elif product.get("availability") == "sold_out_or_notify":
         if state.get("listed_for_seconds") is not None:
-            add_field(embed["fields"], "⏱️ Listed for", duration(state["listed_for_seconds"]))
+            add_field(embed["fields"], "⏱️ Available for (observed)", duration(state["listed_for_seconds"]))
         unavailable_since = state.get("unavailable_since") or state.get("status_changed_at")
         age = elapsed_seconds(unavailable_since, checked_at)
         if product.get("missing_from_outlet"):
