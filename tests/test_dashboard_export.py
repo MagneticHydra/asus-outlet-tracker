@@ -10,7 +10,7 @@ class DashboardExportTests(unittest.TestCase):
             "name": "ASUS Test Vivobook",
             "category": "vivobook",
             "availability": "available",
-            "price_inr": 42000,
+            "price_inr": 40000,
             "original_price_inr": 50000,
             "url": "https://in.store.asus.com/test-product.html",
         }]
