@@ -89,7 +89,7 @@ jobs:
         if: always() && steps.scrape.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p docs/data
           if [ -f data/price_leaderboard.json ]; then cp data/price_leaderboard.json docs/data/price_leaderboard.json; fi
           git add data/history.json data/product_details.json data/price_history.json data/price_leaderboard.json docs/data/price_leaderboard.json
