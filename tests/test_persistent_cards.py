@@ -285,6 +285,59 @@ class PersistentCardTests(unittest.TestCase):
         mock_create.assert_not_called()
         self.assertNotEqual(embed_hash, "old-hash")
 
+    @patch("discord_notifier.write_store")
+    @patch("discord_notifier.send_notice")
+    def test_event_outbox_does_not_send_same_event_twice(self, mock_send, _mock_write):
+        from discord_notifier import send_events
+
+        event = {
+            "type": "price_drop",
+            "product_key": "90NB-TEST-RF",
+            "checked_at": self.now,
+            "old_price_inr": 55000,
+            "new_price_inr": 50000,
+            "product": dict(self.product),
+        }
+        env = {
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
+            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/222/def",
+            "DISCORD_ROLE_VIVOBOOK": "1111",
+            "DISCORD_ROLE_PRICE_DROPS": "2222",
+        }
+        store = {"products": {}}
+        first = send_events([event], env, store)
+        second = send_events([event], env, store)
+        self.assertEqual(first, 2)
+        self.assertEqual(second, 0)
+        self.assertEqual(mock_send.call_count, 2)
+
+    @patch("discord_notifier.write_store")
+    @patch("discord_notifier.send_notice")
+    def test_event_outbox_retries_only_failed_destination(self, mock_send, _mock_write):
+        from discord_notifier import send_events
+
+        event = {
+            "type": "price_drop",
+            "product_key": "90NB-TEST-RF",
+            "checked_at": self.now,
+            "old_price_inr": 55000,
+            "new_price_inr": 50000,
+            "product": dict(self.product),
+        }
+        env = {
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
+            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/222/def",
+        }
+        store = {"products": {}}
+        mock_send.side_effect = [None, RuntimeError("temporary Discord failure"), None]
+        with self.assertRaises(RuntimeError):
+            send_events([event], env, store)
+        self.assertEqual(send_events([event], env, store), 1)
+        self.assertEqual(mock_send.call_count, 3)
+        record = next(iter(store["event_outbox"].values()))
+        self.assertEqual(len(record["delivered_targets"]), 2)
+        self.assertIn("completed_at", record)
+
     @patch("discord_notifier.time.sleep")
     @patch("discord_notifier.requests.patch")
     def test_existing_card_uses_discord_edit_endpoint(self, mock_patch, _mock_sleep):
