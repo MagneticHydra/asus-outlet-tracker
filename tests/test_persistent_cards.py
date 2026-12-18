@@ -7,6 +7,7 @@ from product_details import extract_specs_from_text
 from discord_notifier import (
     apply_events_to_state,
     card_targets,
+    build_price_leaderboard_embed,
     current_status,
     edit_card,
     make_product_embed,
@@ -276,6 +277,31 @@ class PersistentCardTests(unittest.TestCase):
         state = {"availability": "available", "first_seen_at": self.now}
         embed = make_product_embed(self.product, state, self.now)
         self.assertNotIn("📉 Price History", [field["name"] for field in embed["fields"]])
+
+    def test_price_leaderboard_ranks_only_confirmed_available_products(self):
+        cheap = dict(self.product, part_number='CHEAP-RF', name='ASUS Vivobook Cheap', price_inr=30000)
+        expensive = dict(self.product, part_number='EXPENSIVE-RF', name='ASUS Zenbook Expensive', price_inr=70000, category='zenbook')
+        missing = dict(self.product, part_number='MISSING-RF', name='Missing Laptop', price_inr=10000, missing_from_outlet=True)
+        notify = dict(self.product, part_number='NOTIFY-RF', name='Notify Laptop', price_inr=20000, availability='sold_out_or_notify')
+        archive = {'products': {
+            'CHEAP-RF': {'lowest_price_inr': 30000},
+            'EXPENSIVE-RF': {'lowest_price_inr': 65000},
+            'MISSING-RF': {'lowest_price_inr': 9000},
+        }}
+        embed = build_price_leaderboard_embed([expensive, missing, notify, cheap], archive, self.now)
+        cheapest = embed['fields'][0]['value']
+        records = embed['fields'][1]['value']
+        self.assertLess(cheapest.index('₹30,000'), cheapest.index('₹70,000'))
+        self.assertNotIn('Missing Laptop', cheapest)
+        self.assertNotIn('Notify Laptop', cheapest)
+        self.assertIn('ASUS Vivobook Cheap', records)
+        self.assertNotIn('ASUS Zenbook Expensive', records)
+
+    def test_price_leaderboard_handles_empty_confirmed_catalogue(self):
+        unavailable = dict(self.product, availability='unknown')
+        embed = build_price_leaderboard_embed([unavailable], {'products': {}}, self.now)
+        self.assertIn('No currently available products', embed['fields'][0]['value'])
+        self.assertIn('No products have reached a recorded low', embed['fields'][1]['value'])
 
     def test_card_targets_include_category_and_master_channel(self):
         hooks = {
