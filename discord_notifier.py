@@ -48,7 +48,7 @@ EVENT_EMOJI = {
     "became_unavailable_or_notify": "⚠️",
 }
 UNAVAILABLE_GRACE_SECONDS = 24 * 60 * 60
-REQUEST_PAUSE_SECONDS = 0.3
+REQUEST_PAUSE_SECONDS = 0.5
 
 
 def validate_webhook(value: str, label: str) -> str:
@@ -222,7 +222,8 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
 
 
 def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, int]:
-    if product.get("availability") == "available":
+    availability = product.get("availability", "unknown")
+    if availability == "available":
         transition = state.get("last_transition")
         transition_age = elapsed_seconds(state.get("last_transition_at"), checked_at)
         if transition == "restock" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
@@ -230,6 +231,8 @@ def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, in
         if transition == "new_listing" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
             return "🟢 Product Added", 0x2ECC71
         return "🟢 Product Available", 0x2ECC71
+    if availability != "sold_out_or_notify":
+        return "⚪ Availability Unconfirmed", 0x95A5A6
 
     unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
     if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
@@ -297,7 +300,9 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
             add_field(embed["fields"], "⏱️ Tracked for", duration(elapsed_seconds(state.get("first_seen_at"), checked_at)))
         else:
             add_field(embed["fields"], "⏱️ First seen by tracker", state.get("first_seen_at"))
-    else:
+    elif product.get("availability") == "sold_out_or_notify":
+        if state.get("listed_for_seconds") is not None:
+            add_field(embed["fields"], "⏱️ Listed for", duration(state["listed_for_seconds"]))
         unavailable_since = state.get("unavailable_since") or state.get("status_changed_at")
         age = elapsed_seconds(unavailable_since, checked_at)
         if product.get("missing_from_outlet"):
@@ -307,6 +312,8 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
         since = parse_time(unavailable_since)
         since_text = since.astimezone().strftime("%d %b %I:%M %p") if since else "Unknown"
         add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text} ({duration(age)} ago)")
+    else:
+        add_field(embed["fields"], "⏱️ Availability", "ASUS did not expose a clear Buy or Notify Me state during this check.")
 
     last_price = state.get("last_price_event")
     if isinstance(last_price, dict):
