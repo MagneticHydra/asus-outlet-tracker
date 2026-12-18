@@ -1,14 +1,6 @@
 name: ASUS outlet tracker
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "*.py"
-      - "tests/**"
-      - ".github/workflows/**"
-      - "requirements.txt"
-      - "README.md"
   workflow_dispatch:
     inputs:
       test_discord:
@@ -103,7 +95,18 @@ jobs:
             echo "History has not changed."
           else
             git commit -m "Update outlet tracking history"
-            git push
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not push tracker state after 3 attempts." >&2
+                exit 1
+              fi
+              sleep 2
+            done
           fi
 
       - name: Save scraper output
