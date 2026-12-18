@@ -51,6 +51,9 @@ jobs:
       - name: Extract specs from official ASUS outlet descriptions
         run: python product_details.py
 
+      - name: Monitor public ASUS and HDFC offers
+        run: python offer_monitor.py
+
       - name: Send Discord notifications
         if: success() && inputs.test_discord != true
         run: python discord_notifier.py
@@ -66,6 +69,7 @@ jobs:
           DISCORD_WEBHOOK_PRICE_DROPS: ${{ secrets.DISCORD_WEBHOOK_PRICE_DROPS }}
           DISCORD_WEBHOOK_PRICE_HIKES: ${{ secrets.DISCORD_WEBHOOK_PRICE_HIKES }}
           DISCORD_WEBHOOK_UNAVAILABLE: ${{ secrets.DISCORD_WEBHOOK_UNAVAILABLE }}
+          DISCORD_WEBHOOK_OFFERS: ${{ secrets.DISCORD_WEBHOOK_OFFERS }}
           DISCORD_ROLE_VIVOBOOK: ${{ secrets.DISCORD_ROLE_VIVOBOOK }}
           DISCORD_ROLE_ZENBOOK: ${{ secrets.DISCORD_ROLE_ZENBOOK }}
           DISCORD_ROLE_TUF: ${{ secrets.DISCORD_ROLE_TUF }}
@@ -92,7 +96,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           mkdir -p docs/data
           if [ -f data/price_leaderboard.json ]; then cp data/price_leaderboard.json docs/data/price_leaderboard.json; fi
-          git add data/history.json data/product_details.json data/price_history.json data/price_leaderboard.json docs/data/price_leaderboard.json
+          git add data/history.json data/product_details.json data/price_history.json data/price_leaderboard.json data/offers.json docs/data/price_leaderboard.json
           if [ -f data/discord_messages.json ]; then
             git add data/discord_messages.json
           fi
