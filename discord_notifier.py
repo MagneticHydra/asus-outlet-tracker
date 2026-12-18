@@ -98,6 +98,54 @@ def event_role_for(event_type: str, environ=None) -> str | None:
     role_id = env.get(f"DISCORD_ROLE_{key}", "").strip() if key else ""
     return role_id if role_id.isdigit() else None
 
+def discord_configuration_status(environ=None) -> list[dict]:
+    """Report routing readiness without ever printing secret values."""
+    env = environ if environ is not None else os.environ
+    results = []
+
+    for category in CATEGORIES:
+        try:
+            webhook = webhook_for(category, env)
+            webhook_state = "valid" if webhook else "missing"
+        except ValueError:
+            webhook_state = "invalid"
+        role_state = "numeric ID configured" if role_for(category, env) else "missing/invalid"
+        results.append({
+            "destination": f"#{category}",
+            "webhook": webhook_state,
+            "role": role_state,
+        })
+
+    event_destinations = (
+        ("#new-listings-restocks", "new_listing"),
+        ("#price-drops", "price_drop"),
+        ("#price-hikes", "price_hike"),
+        ("#unavailable", "became_unavailable_or_notify"),
+    )
+    for destination, event_type in event_destinations:
+        try:
+            webhook = event_webhook_for(event_type, env)
+            webhook_state = "valid" if webhook else "missing"
+        except ValueError:
+            webhook_state = "invalid"
+        role_id = event_role_for(event_type, env)
+        role_state = "numeric ID configured" if role_id else "not configured"
+        results.append({
+            "destination": destination,
+            "webhook": webhook_state,
+            "role": role_state,
+        })
+
+    return results
+
+
+def log_discord_configuration(environ=None) -> None:
+    for item in discord_configuration_status(environ):
+        print(
+            f"Discord {item['destination']}: webhook={item['webhook']}; "
+            f"role={item['role']}."
+        )
+
 
 def money(value) -> str:
     return f"₹{value:,.0f}" if isinstance(value, (int, float)) else "Not listed"
@@ -948,6 +996,7 @@ def main() -> None:
         print("Initial baseline; event pings suppressed.")
 
     checked_at = latest.get("checked_at") or datetime.now(timezone.utc).isoformat()
+    log_discord_configuration()
     cleanup_legacy_master_feed_posts()
     delivery_error = None
     try:
