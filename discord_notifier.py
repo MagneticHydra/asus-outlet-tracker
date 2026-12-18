@@ -437,19 +437,48 @@ def send_notice(webhook: str, content: str, role_id: str | None = None) -> None:
     time.sleep(REQUEST_PAUSE_SECONDS)
 
 
-def send_events(events: list[dict], environ=None) -> int:
-    """Send small event pings; the editable product cards are handled separately."""
-    env = environ if environ is not None else os.environ
-    delivered = set()
-    sent = 0
+def event_delivery_key(event: dict) -> str:
+    """Stable identity for one detected event, independent of webhook credentials."""
+    encoded = json.dumps(event, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
+
+def send_events(events: list[dict], environ=None, store: dict | None = None) -> int:
+    """Deliver events through a persistent outbox, tracking success per destination.
+
+    Discord webhooks do not provide an idempotency key, so a process crash after
+    Discord accepts a message but before the local save can still cause one retry.
+    """
+    env = environ if environ is not None else os.environ
+    if store is None:
+        store = read_json(MESSAGES_FILE, {"products": {}})
+    if not isinstance(store, dict):
+        store = {"products": {}}
+    outbox = store.setdefault("event_outbox", {})
+    if not isinstance(outbox, dict):
+        outbox = {}
+        store["event_outbox"] = outbox
+
+    now = datetime.now(timezone.utc).isoformat()
     for event in events:
+        key = event_delivery_key(event)
+        outbox.setdefault(key, {
+            "event": event,
+            "delivered_targets": [],
+            "created_at": event.get("checked_at") or now,
+        })
+    # Save queued events before attempting network delivery.
+    write_store(store)
+
+    sent = 0
+    for key, item in list(outbox.items()):
+        event = item.get("event") or {}
         product = event.get("product") or {}
         category = str(product.get("category") or "other").lower()
         category = category if category in CATEGORIES else "other"
+        kind = event.get("type", "unknown")
         name = str(product.get("name") or "ASUS refurbished product")
         url = safe_asus_url(product.get("url"))
-        kind = event.get("type", "unknown")
         label = EVENT_LABELS.get(kind, "ASUS outlet update")
         price = product.get("price_inr")
         detail = ""
@@ -461,19 +490,42 @@ def send_events(events: list[dict], environ=None) -> int:
         base_text = f"{EVENT_EMOJI.get(kind, '🔔')} **{label}** — {name}{detail}{link}"
 
         targets = [
-            (webhook_for(category, env), role_for(category, env)),
-            (event_webhook_for(kind, env), event_role_for(kind, env)),
+            (f"category:{category}", webhook_for(category, env), role_for(category, env)),
+            (f"event:{EVENT_CHANNELS.get(kind, '')}", event_webhook_for(kind, env), event_role_for(kind, env)),
         ]
-        for webhook, role_id in targets:
-            if not webhook:
+        seen_webhooks = set()
+        delivered = set(item.get("delivered_targets", []))
+        for target_key, webhook, role_id in targets:
+            if not webhook or webhook in seen_webhooks:
                 continue
-            identity = (webhook, role_id, kind, event_product_key(event))
-            if identity in delivered:
+            seen_webhooks.add(webhook)
+            if target_key in delivered:
                 continue
             mention = f"<@&{role_id}> " if role_id else ""
             send_notice(webhook, mention + base_text, role_id)
-            delivered.add(identity)
+            delivered.add(target_key)
+            item["delivered_targets"] = sorted(delivered)
+            write_store(store)
             sent += 1
+
+        # Keep unfinished events for the next scheduled run; completed events
+        # remain briefly for dedupe, then are pruned to bound the state file.
+        expected = [target for target, hook, _ in targets if hook]
+        expected_unique = []
+        seen = set()
+        for target, hook, _ in targets:
+            if hook and hook not in seen:
+                expected_unique.append(target)
+                seen.add(hook)
+        if expected_unique and all(target in delivered for target in expected_unique):
+            item["completed_at"] = now
+
+    cutoff = datetime.now(timezone.utc).timestamp() - 30 * 86400
+    for key, item in list(outbox.items()):
+        completed = parse_time(item.get("completed_at"))
+        if completed and completed.timestamp() < cutoff:
+            del outbox[key]
+    write_store(store)
     return sent
 
 
