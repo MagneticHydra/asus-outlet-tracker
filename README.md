@@ -26,9 +26,7 @@ Availability times are based on when the tracker observed a change, not an exact
 
 ## Persistent Discord product cards
 
-The tracker keeps one editable product card per item in its matching category channel and in
-`#new-listings-restocks`. The cards show price and discount, ASUS refurbished condition, product code, CPU, GPU,
-RAM, storage, display, image and direct ASUS links. Hardware fields are populated only when
+The tracker keeps one editable product card per item in its matching category channel only. The `#new-listings-restocks` channel is an event-only feed and receives only new-listing, restock and listing-return notices. It does not mirror every product card. Hardware fields are populated only when
 the official outlet description explicitly includes them; otherwise the card says the detail
 was not specified in the outlet description.
 
@@ -44,16 +42,12 @@ lifecycle timestamps are stored in `data/discord_messages.json`, allowing future
 the same messages. Existing alert messages created before the persistent message index was
 saved cannot be edited by the tracker.
 
-The category channels and `#new-listings-restocks` hold the persistent cards. The dedicated
-price-drop, price-hike, and unavailable channels receive short event notifications with the
-configured role mentions. The scheduled check is every 15 minutes, subject to GitHub Actions
+Category channels hold the persistent product cards. `#new-listings-restocks` receives only new-listing, restock and listing-return event notices. The dedicated price-drop, price-hike, and unavailable channels receive short event notifications with the configured role mentions. The scheduled check is every 15 minutes, subject to GitHub Actions
 schedule delays or missed runs during periods of high load.
 
 ## Discord notifications
 
-The GitHub Actions workflow maintains product cards in the category channels and
-`#new-listings-restocks`. Detected changes also create short event notifications in the
-relevant category and event channels. The initial baseline and no-change runs do not send
+The GitHub Actions workflow maintains product cards only in the category channels. The `#new-listings-restocks` channel is reserved for new-listing, restock and listing-return notifications; price changes and unavailable events go to their own event channels. The initial baseline and no-change runs do not send
 event notifications. If no webhook is configured, that destination is safely skipped.
 
 ### Configure GitHub Actions secrets
