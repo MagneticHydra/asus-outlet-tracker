@@ -1,3 +1,5 @@
+import hashlib
+import json
 import unittest
 from unittest.mock import Mock, patch
 
@@ -8,6 +10,7 @@ from discord_notifier import (
     current_status,
     edit_card,
     make_product_embed,
+    sync_product_cards,
 )
 
 
@@ -141,6 +144,53 @@ class PersistentCardTests(unittest.TestCase):
                 ("master_listings", hooks["DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS"]),
             ],
         )
+
+    @patch("discord_notifier.write_store")
+    @patch("discord_notifier.create_card")
+    @patch("discord_notifier.edit_card", return_value=True)
+    @patch("discord_notifier.card_targets", return_value=[
+        ("category_vivobook", "https://discord.com/api/webhooks/123/token")
+    ])
+    @patch("discord_notifier.read_json")
+    def test_sync_edits_existing_product_message_instead_of_reposting(
+        self, mock_read, _mock_targets, mock_edit, mock_create, _mock_write
+    ):
+        state = {
+            "availability": "available",
+            "first_seen_at": self.now,
+            "last_transition": "baseline",
+            "last_transition_at": self.now,
+        }
+        embed = make_product_embed(self.product, state, self.now)
+        embed_hash = hashlib.sha256(
+            json.dumps(embed, sort_keys=True).encode("utf-8")
+        ).hexdigest()
+        mock_read.return_value = {
+            "products": {
+                "90NB-TEST-RF": {
+                    "state": state,
+                    "messages": {
+                        "category_vivobook": {
+                            "message_id": "987654321",
+                            "embed_hash": "old-hash",
+                        }
+                    },
+                }
+            }
+        }
+
+        created, edited = sync_product_cards(
+            [self.product], [], self.now, environ={}
+        )
+
+        self.assertEqual((created, edited), (0, 1))
+        mock_edit.assert_called_once_with(
+            "https://discord.com/api/webhooks/123/token",
+            "987654321",
+            embed,
+        )
+        mock_create.assert_not_called()
+        self.assertNotEqual(embed_hash, "old-hash")
 
     @patch("discord_notifier.time.sleep")
     @patch("discord_notifier.requests.patch")
