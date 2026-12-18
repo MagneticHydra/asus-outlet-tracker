@@ -147,50 +147,77 @@ def classify_offer(source_id: str, text: str) -> str:
 
 
 def parse_offer_candidates(html: str, source: dict) -> list[dict]:
-    """Extract concise public offers from visible text; ignore ordinary product prices."""
+    """Extract only concrete promotion cards, not navigation or finance calculators."""
     soup = BeautifulSoup(html or "", "html.parser")
-    found: dict[str, dict] = {}
+    source_id = source.get("id")
+    if source_id == "asus_store":
+        nodes = soup.find_all("a", href=True)
+    elif source_id == "asus_refurbished":
+        nodes = soup.find_all("li")
+    elif source_id == "hdfc_asus":
+        nodes = soup.find_all(["h2", "h3"])
+    else:
+        nodes = []
 
-    for node in soup.find_all(list(OFFER_TAGS)):
-        text = clean_text(" ".join(node.stripped_strings))
+    found: dict[str, dict] = {}
+    for node in nodes:
+        title = clean_text(" ".join(node.stripped_strings))
+        if source_id == "hdfc_asus" and node.parent:
+            parent_text = clean_text(" ".join(node.parent.stripped_strings))
+            if 20 <= len(parent_text) <= 600:
+                title = parent_text
         image_alt = clean_text(" ".join(
             image.get("alt", "") for image in node.find_all("img")
         ))
-        if image_alt and image_alt.lower() not in text.lower():
-            text = clean_text(f"{text} {image_alt}")
-        if len(text) < 20 or len(text) > 600:
+        if image_alt and image_alt.lower() not in title.lower():
+            title = clean_text(f"{title} {image_alt}")
+        if len(title) < 20 or len(title) > 600:
             continue
 
-        lowered = text.lower()
-        if not any(term in lowered for term in OFFER_TERMS):
-            continue
-        has_value = (
-            bool(MONEY_RE.search(text))
-            or bool(PERCENT_RE.search(text))
-            or any(term in lowered for term in VALUE_TERMS)
+        lowered = title.lower()
+        # A specific amount/percentage or an explicitly published code is
+        # required. Words like "EMI" alone are not enough to identify an offer.
+        has_concrete_value = bool(
+            MONEY_RE.search(title)
+            or PERCENT_RE.search(title)
+            or extract_coupon_code(title)
         )
-        if not has_value:
+        if not has_concrete_value:
             continue
 
-        identifier = offer_id(source["id"], text)
-        scope, matches, eligibility = infer_scope(source["id"], text)
+        if source_id == "hdfc_asus":
+            if "asus" not in lowered:
+                continue
+            if not re.search(r"\b(cashback|instant discount|discount|no cost emi)\b", lowered):
+                continue
+        elif source_id == "asus_store":
+            if not re.search(
+                r"\b(offer|deal|redeem|cashback|discount|refurbished|no cost emi|free)\b",
+                lowered,
+            ):
+                continue
+        elif source_id == "asus_refurbished":
+            if not re.search(r"\b(goodies|warranty|offer|refurbish)\b", lowered):
+                continue
+
+        identifier = offer_id(source_id, title)
+        scope, matches, eligibility = infer_scope(source_id, title)
         found[identifier] = {
             "id": identifier,
-            "source_id": source["id"],
+            "source_id": source_id,
             "source_name": source["name"],
-            "title": text[:256],
-            "details": text[:600],
+            "title": title[:256],
+            "details": title[:600],
             "source_url": source["url"],
-            "kind": classify_offer(source["id"], text),
+            "kind": classify_offer(source_id, title),
             "scope": scope,
             "match_terms": matches,
             "eligibility_note": eligibility,
-            "coupon_code": extract_coupon_code(text),
-            "valid_until": extract_valid_until(text),
+            "coupon_code": extract_coupon_code(title),
+            "valid_until": extract_valid_until(title),
         }
 
     return sorted(found.values(), key=lambda item: item["title"].lower())
-
 
 def load_store(path: Path = OFFERS_FILE) -> dict:
     if not path.exists():
