@@ -119,3 +119,32 @@ markers, and individual product detail views. Detail views include available ext
 the ASUS product overview, dated price-history charts, and recent observations. Price history
 is limited to what the tracker has actually observed since its archive began. The static site
 uses no paid hosting, API key, or third-party analytics.
+
+## Hosted Discord scheduler (Railway free plan)
+
+The repository includes a small Discord control bot that keeps a Gateway connection open and dispatches the existing GitHub Actions workflow every 15 minutes. This replaces reliance on GitHub's best-effort `schedule` trigger while preserving the existing Python scraper, product enrichment, webhook routing, message IDs, history and GitHub Pages dashboard.
+
+The bot exposes two administrator-only slash commands:
+- `/check` dispatches a check immediately, unless a tracker run is already queued or running.
+- `/trackerstatus` reports the latest workflow run.
+
+### Railway environment variables
+
+Deploy this repository as a Python service on Railway and set these variables in the service's Variables tab:
+
+- `DISCORD_BOT_TOKEN`: the bot token from the Discord Developer Portal.
+- `GITHUB_TOKEN`: a fine-grained personal access token for this repository with **Actions: write** permission.
+- `GITHUB_REPOSITORY`: `MagneticHydra/asus-outlet-tracker` (optional; this is the default).
+- `GITHUB_WORKFLOW_FILE`: `test-scraper.yml` (optional; this is the default).
+- `GITHUB_REF`: `main` (optional; this is the default).
+- `DISCORD_GUILD_ID`: the Discord server ID (recommended for immediate slash-command sync).
+- `CHECK_INTERVAL_MINUTES`: `15` (optional; minimum accepted interval is 5).
+
+Railway's Railpack detects the Python project from `requirements.txt` and starts `main.py`. Do not configure a Railway Cron Job; this must be a continuously running service so the Discord Gateway connection stays open.
+
+Invite the bot to the server with the `bot` and `applications.commands` scopes. It only needs the permissions required to connect and expose administrator-only commands; the existing notification webhooks continue to send and edit the current product cards during this first migration stage.
+
+**Migration safety:** the GitHub Actions `schedule` trigger is intentionally retained as a fallback until the Railway bot is deployed and verified. Once the hosted bot has successfully dispatched recurring checks, remove the `schedule` block from `.github/workflows/test-scraper.yml` to avoid duplicate polling. Never put the Discord bot token or GitHub token in source control or chat.
+
+Railway's Free plan currently provides $5 of monthly resource usage and no credit-card requirement. Actual consumption depends on the bot's measured memory, CPU and network use; check the Railway Usage page after deployment. If the allowance is exhausted, services stop until the next billing cycle. This is a free-tier deployment target, not an uptime SLA.
+
