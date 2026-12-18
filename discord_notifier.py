@@ -790,22 +790,24 @@ def cleanup_legacy_master_feed_posts(environ=None) -> tuple[int, int]:
                 pending += 1
                 print(f"Could not remove one legacy master product card: {exc}", file=sys.stderr)
 
-    # Before the dedicated offers webhook exists, all saved offer cards were
-    # created through the old master-channel fallback. Remove those old posts.
-    if not env.get("DISCORD_WEBHOOK_OFFERS"):
-        old_offers = store.get("offers", {})
-        if isinstance(old_offers, dict):
-            for offer_id, record in list(old_offers.items()):
-                message_id = record.get("message_id") if isinstance(record, dict) else None
-                if not message_id:
-                    continue
-                try:
-                    delete_card(master_webhook, str(message_id))
-                    old_offers.pop(offer_id, None)
-                    deleted += 1
-                except Exception as exc:
-                    pending += 1
-                    print(f"Could not remove one legacy offer card: {exc}", file=sys.stderr)
+    # Old offer records had no destination marker and were created through the
+    # master-channel fallback. New dedicated-channel records are marked explicitly.
+    old_offers = store.get("offers", {})
+    if isinstance(old_offers, dict):
+        for offer_id, record in list(old_offers.items()):
+            if not isinstance(record, dict) or record.get("destination") == "offers":
+                continue
+            message_id = record.get("message_id")
+            if not message_id:
+                old_offers.pop(offer_id, None)
+                continue
+            try:
+                delete_card(master_webhook, str(message_id))
+                old_offers.pop(offer_id, None)
+                deleted += 1
+            except Exception as exc:
+                pending += 1
+                print(f"Could not remove one legacy offer card: {exc}", file=sys.stderr)
 
     leaderboard = store.get("price_leaderboard")
     if isinstance(leaderboard, dict) and leaderboard.get("message_id"):
@@ -1090,6 +1092,7 @@ def sync_offer_cards(
                 "message_id": str(old_id),
                 "embed_hash": embed_hash,
                 "active": bool(offer.get("active", True)),
+                "destination": "offers",
             }
             edited += 1
         else:
@@ -1106,6 +1109,7 @@ def sync_offer_cards(
                 "message_id": new_id,
                 "embed_hash": embed_hash,
                 "active": bool(offer.get("active", True)),
+                "destination": "offers",
             }
             created += 1
         write_store(store)
