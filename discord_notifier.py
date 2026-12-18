@@ -254,13 +254,19 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
     title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
     url = safe_asus_url(product.get("url"))
+    card_timestamp = state.get("last_transition_at") or state.get("first_seen_at") or checked_at
+    price_event_time = (state.get("last_price_event") or {}).get("checked_at")
+    if parse_time(price_event_time) and (
+        not parse_time(card_timestamp) or parse_time(price_event_time) > parse_time(card_timestamp)
+    ):
+        card_timestamp = price_event_time
     embed = {
         "title": title,
         "description": f"**{name}**",
         "color": color,
         "fields": [],
         "footer": {"text": "ASUS India • Refurbished Outlet Tracker"},
-        "timestamp": checked_at,
+        "timestamp": card_timestamp,
     }
     if url:
         embed["url"] = url
@@ -296,8 +302,6 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
     if product.get("availability") == "available":
         if state.get("last_transition") == "restock" and state.get("restocked_after_seconds") is not None:
             add_field(embed["fields"], "⏱️ Restocked after (observed)", duration(state["restocked_after_seconds"]))
-        elif state.get("last_transition") == "new_listing":
-            add_field(embed["fields"], "⏱️ Tracked for", duration(elapsed_seconds(state.get("first_seen_at"), checked_at)))
         else:
             add_field(embed["fields"], "⏱️ First seen by tracker", state.get("first_seen_at"))
     elif product.get("availability") == "sold_out_or_notify":
@@ -311,7 +315,7 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
             status_text = "Notify Me / unavailable" if age is None or age < UNAVAILABLE_GRACE_SECONDS else "Temporarily unavailable"
         since = parse_time(unavailable_since)
         since_text = since.astimezone().strftime("%d %b %I:%M %p") if since else "Unknown"
-        add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text} ({duration(age)} ago)")
+        add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text}")
     else:
         add_field(embed["fields"], "⏱️ Availability", "ASUS did not expose a clear Buy or Notify Me state during this check.")
 
