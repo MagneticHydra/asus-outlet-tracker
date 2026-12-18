@@ -130,6 +130,8 @@ jobs:
       - name: Configure GitHub Pages
         if: success()
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload dashboard
         if: success()
