@@ -232,6 +232,11 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
 
 def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, int]:
     availability = product.get("availability", "unknown")
+    if product.get("missing_from_outlet"):
+        unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
+        if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
+            return "⚠️ Product Recently Removed", 0xF1C40F
+        return "❌ Product Temporarily Unavailable", 0xE74C3C
     if availability == "available":
         transition = state.get("last_transition")
         transition_age = elapsed_seconds(state.get("last_transition_at"), checked_at)
@@ -243,12 +248,6 @@ def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, in
     if availability != "sold_out_or_notify":
         return "⚪ Availability Unconfirmed", 0x95A5A6
 
-    if not product.get("missing_from_outlet"):
-        return "❌ Product Temporarily Unavailable", 0xE74C3C
-
-    unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
-    if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
-        return "⚠️ Product Recently Removed", 0xF1C40F
     return "❌ Product Temporarily Unavailable", 0xE74C3C
 
 
