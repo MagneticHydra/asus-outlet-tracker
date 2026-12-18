@@ -30,6 +30,30 @@ It makes one request each time you run it.
 4. Deploy scheduled checks on a free hosting option, subject to that provider's current limits.
 
 
+## Persistent Discord product cards
+
+The tracker keeps one editable product card per item in its matching category channel and in
+`#new-listings-restocks`. The cards show the current price and discount, ASUS refurbished
+condition, product code, CPU, GPU, RAM, storage, display, product image, and direct ASUS links
+when those details are available from the official product page.
+
+The card is edited in place when its price or availability changes. A product that disappears
+from the outlet listing is retained as unavailable; if it returns with the same product code,
+the existing card turns green again. The first two hours after an unavailable transition are
+shown in yellow as recently removed; later checks show the unavailable state in red. These
+elapsed times are observed by the tracker, not exact ASUS stock timestamps.
+
+Technical details are cached in `data/product_details.json` for up to 90 days. Discord message
+IDs and lifecycle timestamps are stored in `data/discord_messages.json` so future runs can edit
+the same messages. The first run after this feature is deployed creates cards for all products
+currently tracked; older alert messages cannot be edited because their message IDs were not
+saved by the previous notifier.
+
+The category channels and `#new-listings-restocks` hold the persistent cards. The dedicated
+price-drop, price-hike, and unavailable channels receive short event notifications with the
+configured role mentions. The scheduled check is every 15 minutes, subject to GitHub Actions
+schedule delays or missed runs during periods of high load.
+
 ## Discord notifications
 
 The GitHub Actions workflow can send event embeds to category-specific Discord channels.
