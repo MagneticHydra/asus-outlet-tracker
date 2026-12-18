@@ -305,6 +305,8 @@ class PersistentCardTests(unittest.TestCase):
         archive = {'products': {'CHEAP-RF': {'lowest_price_inr': 30000, 'observations': [{'price_inr': 35000}, {'price_inr': 30000}]}}}
         data = build_price_leaderboard_data([pricey, hidden, cheap], archive, self.now)
         self.assertEqual(data['available_priced_count'], 2)
+        self.assertEqual(len(data['products']), 2)
+        self.assertEqual(data['products'][0]['part_number'], 'CHEAP-RF')
         self.assertEqual(data['cheapest_available'][0]['part_number'], 'CHEAP-RF')
         self.assertEqual(data['cheapest_available'][0]['savings_inr'], 10000)
         self.assertTrue(data['cheapest_available'][0]['at_recorded_low'])
