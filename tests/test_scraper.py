@@ -37,6 +37,37 @@ class DetectEventsTests(unittest.TestCase):
         self.assertEqual([event["type"] for event in events], ["price_hike"])
         self.assertEqual(events[0]["difference_inr"], 5000)
 
+    def test_unchanged_price_across_repeated_snapshots_creates_no_event(self):
+        snapshot = dict(self.product, price_inr=52792)
+        for _ in range(5):
+            self.assertEqual(
+                detect_events({"p1": snapshot}, {"p1": dict(snapshot)}, self.now),
+                [],
+            )
+
+    def test_price_drop_then_reversal_is_reported_as_a_hike(self):
+        original = dict(self.product, price_inr=52792)
+        reduced = dict(self.product, price_inr=49992)
+        returned = dict(self.product, price_inr=52792)
+
+        drop = detect_events({"p1": original}, {"p1": reduced}, self.now)
+        hike = detect_events({"p1": reduced}, {"p1": returned}, self.now)
+
+        self.assertEqual([event["type"] for event in drop], ["price_drop"])
+        self.assertEqual((drop[0]["old_price_inr"], drop[0]["new_price_inr"]), (52792, 49992))
+        self.assertEqual([event["type"] for event in hike], ["price_hike"])
+        self.assertEqual((hike[0]["old_price_inr"], hike[0]["new_price_inr"]), (49992, 52792))
+
+    def test_missing_price_does_not_create_false_price_event(self):
+        previous = dict(self.product, price_inr=52792)
+        current = dict(self.product, price_inr=None)
+        self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
+
+    def test_price_change_from_unknown_baseline_is_not_reported(self):
+        previous = dict(self.product, price_inr=None)
+        current = dict(self.product, price_inr=49992)
+        self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
+
     def test_restock(self):
         old = dict(self.product, availability="sold_out_or_notify")
         events = detect_events({"p1": old}, {"p1": self.product}, self.now)
