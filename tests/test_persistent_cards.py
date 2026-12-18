@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import Mock, patch
 
-from product_details import extract_specs_from_text
+from product_details import extract_specs_from_text, parse_official_product_page, extract_included_benefit
 from discord_notifier import (
     apply_events_to_state,
     card_targets,
@@ -12,10 +12,7 @@ from discord_notifier import (
     build_price_leaderboard_data,
     current_status,
     edit_card,
-    make_offer_embed,
     make_product_embed,
-    matching_product_offers,
-    offer_webhook_for,
     sync_product_cards,
 )
 
@@ -60,6 +57,52 @@ class ProductDetailsTests(unittest.TestCase):
             "A slim refurbished notebook for everyday work and study."
         )
         self.assertEqual(specs, {})
+
+    def test_reads_specs_only_after_exact_asus_refurb_sku_matches(self):
+        html = """
+        <html><body>
+          Model Number - X1607QA-MB050WS-RF
+          Part Number - 90NB15Z2-M005U0-RF
+          Tech Specs
+          Processor | Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)
+          Graphics Card | Qualcomm® Adreno™ GPU
+          Display | 40.64 cms (16) WUXGA (1920 x 1200) Display || 60Hz || 300nits
+          Memory | 16GB LPDDR5X on board RAM
+          Storage | 512GB M.2 NVMe™ PCIe® 4.0 SSD
+          WiFi | Wi-Fi 6E (802.11ax)
+          Weight (kg) | 1.88
+        </body></html>
+        """
+        specs, benefit = parse_official_product_page(
+            html,
+            expected_part_number="90NB15Z2-M005U0-RF",
+            expected_model_number="X1607QA-MB050WS",
+        )
+        self.assertIn("Snapdragon® X X1 26 100", specs["cpu"])
+        self.assertEqual(specs["gpu"], "Qualcomm® Adreno™ GPU")
+        self.assertIn("16GB LPDDR5X", specs["ram"])
+        self.assertIn("512GB", specs["storage"])
+        self.assertIn("WUXGA", specs["display"])
+        self.assertEqual(specs["wifi"], "Wi-Fi 6E (802.11ax)")
+        self.assertEqual(specs["weight"], "1.88 kg")
+        self.assertIsNone(benefit)
+
+    def test_rejects_official_page_with_a_different_part_number(self):
+        html = "<html><body>Model Number - X1607QA-MB050WS Part Number - WRONG-PART-RF</body></html>"
+        with self.assertRaisesRegex(ValueError, "exact refurbished part number"):
+            parse_official_product_page(
+                html,
+                expected_part_number="90NB15Z2-M005U0-RF",
+                expected_model_number="X1607QA-MB050WS",
+            )
+
+    def test_extracts_an_explicit_included_coupon_only(self):
+        self.assertEqual(
+            extract_included_benefit("Includes\nBEATTHEHIKE10 (-₹31,529)"),
+            "BEATTHEHIKE10 (-₹31,529)",
+        )
+        self.assertIsNone(extract_included_benefit("Includes\n1 Unit Laptop"))
+
 
 
 class PersistentCardTests(unittest.TestCase):
@@ -283,6 +326,40 @@ class PersistentCardTests(unittest.TestCase):
         embed = make_product_embed(self.product, state, self.now)
         self.assertNotIn("📉 Price History", [field["name"] for field in embed["fields"]])
 
+    def test_product_embed_has_only_precise_specs_and_included_code_with_real_newlines(self):
+        product = dict(
+            self.product,
+            included_benefit="BEATTHEHIKE10 (-₹31,529)",
+            specs={
+                "cpu": "Intel Core Ultra 7 155H",
+                "gpu": "Intel Arc Graphics",
+                "ram": "16GB LPDDR5X",
+                "storage": "512GB PCIe SSD",
+                "display": "14-inch WUXGA OLED, 120Hz",
+            },
+        )
+        archive = {
+            "products": {
+                "90NB-TEST-RF": {
+                    "lowest_price_inr": 48000,
+                    "observations": [
+                        {"checked_at": "2026-12-17T10:00:00+00:00", "price_inr": 48000},
+                        {"checked_at": self.now, "price_inr": 50000},
+                    ],
+                }
+            }
+        }
+        embed = make_product_embed(product, {"availability": "available"}, self.now, archive)
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(fields["🎟️ Includes"], "BEATTHEHIKE10 (-₹31,529)")
+        self.assertEqual(fields["⚙️ CPU"], "Intel Core Ultra 7 155H")
+        self.assertEqual(fields["🎮 GPU"], "Intel Arc Graphics")
+        self.assertNotIn("🏷️ Offers / Coupons", fields)
+        history = fields["📉 Price History"]
+        self.assertIn("\n", history)
+        self.assertNotIn("\\n", history)
+
+
     def test_price_leaderboard_ranks_only_confirmed_available_products(self):
         cheap = dict(self.product, part_number='CHEAP-RF', name='ASUS Vivobook Cheap', price_inr=30000)
         expensive = dict(self.product, part_number='EXPENSIVE-RF', name='ASUS Zenbook Expensive', price_inr=70000, category='zenbook')
@@ -406,6 +483,19 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(first, 2)
         self.assertEqual(second, 0)
         self.assertEqual(mock_send.call_count, 2)
+        calls = [call.args for call in mock_send.call_args_list]
+        self.assertTrue(any(
+            args[0] == env["DISCORD_WEBHOOK_VIVOBOOK"]
+            and args[2] == env["DISCORD_ROLE_VIVOBOOK"]
+            and args[1].startswith("<@&1111>")
+            for args in calls
+        ))
+        self.assertTrue(any(
+            args[0] == env["DISCORD_WEBHOOK_PRICE_DROPS"]
+            and args[2] == env["DISCORD_ROLE_PRICE_DROPS"]
+            and args[1].startswith("<@&2222>")
+            for args in calls
+        ))
 
     @patch("discord_notifier.write_store")
     @patch("discord_notifier.send_notice")
@@ -510,87 +600,6 @@ class PersistentCardTests(unittest.TestCase):
         self.assertNotIn("master_listings", store["products"]["PART-RF"]["messages"])
         self.assertEqual(store["offers"], {"offer-b": {"message_id": "offer-2", "destination": "offers"}})
         self.assertNotIn("price_leaderboard", store)
-
-
-class OfferCardTests(unittest.TestCase):
-    def setUp(self):
-        self.product = {
-            "part_number": "90NB-TEST-RF",
-            "name": "ASUS Vivobook Test",
-            "url": "https://www.asus.com/in/test",
-            "price_inr": 50000,
-            "availability": "available",
-            "category": "vivobook",
-        }
-        self.now = "2026-12-18T17:00:00+00:00"
-        self.refurb_offer = {
-            "id": "refurb-offer",
-            "title": "Get an ASUS mouse at ₹499 with any Refurbished Laptop",
-            "details": "Get an ASUS mouse at ₹499 with any Refurbished Laptop",
-            "source_name": "ASUS Official Store",
-            "source_url": "https://www.asus.com/in/store/",
-            "kind": "refurbished_offer",
-            "scope": "all_refurbished",
-            "match_terms": [],
-            "eligibility_note": "The text explicitly says any refurbished laptop.",
-            "coupon_code": None,
-            "valid_until": None,
-            "active": True,
-        }
-
-    def test_refurbished_offer_matches_laptop_but_not_aio(self):
-        self.assertEqual(
-            matching_product_offers(self.product, [self.refurb_offer]),
-            [self.refurb_offer],
-        )
-        aio = dict(self.product, category="aio")
-        self.assertEqual(matching_product_offers(aio, [self.refurb_offer]), [])
-
-    def test_bank_offer_is_shown_as_possible_not_confirmed(self):
-        bank = dict(
-            self.refurb_offer,
-            id="bank",
-            title="HDFC cashback on ASUS laptops",
-            scope="asus_notebooks",
-            eligibility_note="Confirm refurbished-outlet eligibility in the terms.",
-        )
-        embed = make_product_embed(
-            self.product,
-            {"availability": "available"},
-            self.now,
-            offers=[bank],
-        )
-        offer_field = next(
-            field for field in embed["fields"] if field["name"] == "🏷️ Offers / Coupons"
-        )
-        self.assertIn("Check refurbished eligibility", offer_field["value"])
-        self.assertIn("Confirm refurbished-outlet eligibility", offer_field["value"])
-
-    def test_offer_embed_only_displays_a_real_extracted_code(self):
-        offer = dict(self.refurb_offer, coupon_code="SAVE10")
-        embed = make_offer_embed(offer)
-        fields = {field["name"]: field["value"] for field in embed["fields"]}
-        self.assertEqual(fields["Coupon Code"], "||SAVE10||")
-        self.assertIn("Verify terms", embed["footer"]["text"])
-        self.assertEqual(embed["url"], "https://www.asus.com/in/store/")
-
-        no_code = make_offer_embed(dict(self.refurb_offer, coupon_code=None))
-        no_code_fields = {field["name"]: field["value"] for field in no_code["fields"]}
-        self.assertIn("No public code", no_code_fields["Coupon Code"])
-
-    def test_offer_webhook_requires_a_dedicated_channel(self):
-        offers = "https://discord.com/api/webhooks/123/offer"
-        master = "https://discord.com/api/webhooks/456/master"
-        self.assertEqual(
-            offer_webhook_for({
-                "DISCORD_WEBHOOK_OFFERS": offers,
-                "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master,
-            }),
-            offers,
-        )
-        self.assertIsNone(
-            offer_webhook_for({"DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master})
-        )
 
 
 if __name__ == "__main__":
