@@ -233,10 +233,10 @@ def apply_events_to_state(state: dict, product: dict, events: list[dict], checke
 def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, int]:
     availability = product.get("availability", "unknown")
     if product.get("missing_from_outlet"):
-        unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
-        if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
+        missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
+        if missing_age is None or missing_age < UNAVAILABLE_GRACE_SECONDS:
             return "⚠️ Product Recently Removed", 0xF1C40F
-        return "❌ Product Temporarily Unavailable", 0xE74C3C
+        return "⚪ Not Listed • Availability Unconfirmed", 0x95A5A6
     if availability == "available":
         transition = state.get("last_transition")
         transition_age = elapsed_seconds(state.get("last_transition_at"), checked_at)
@@ -311,7 +311,11 @@ def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
     if other_specs:
         add_field(embed["fields"], "Additional Specs", "\n".join(other_specs))
 
-    if product.get("availability") == "available":
+    if product.get("missing_from_outlet"):
+        missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
+        status_text = "Recently removed • may return shortly" if missing_age is None or missing_age < UNAVAILABLE_GRACE_SECONDS else "Not currently listed • stock unconfirmed"
+        add_field(embed["fields"], "⏱️ Availability", status_text)
+    elif product.get("availability") == "available":
         if state.get("last_transition") == "restock" and state.get("restocked_after_seconds") is not None:
             add_field(embed["fields"], "⏱️ Restocked after", duration(state["restocked_after_seconds"]))
         else:
