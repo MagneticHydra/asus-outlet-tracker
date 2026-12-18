@@ -69,6 +69,11 @@ class ProductCountSafetyTests(unittest.TestCase):
     def test_allows_first_baseline(self):
         validate_product_count(None, 1)
 
+    def test_return_after_single_missed_check_is_not_a_restock(self):
+        previous = dict(self.product, missing_from_outlet=True, missing_checks=1)
+        current = dict(self.product, missing_from_outlet=False, missing_checks=0)
+        self.assertEqual(detect_events({"p1": previous}, {"p1": current}, self.now), [])
+
 
 if __name__ == "__main__":
     unittest.main()
