@@ -146,7 +146,7 @@ def classify_offer(source_id: str, text: str) -> str:
     return "promotion"
 
 
-def parse_offer_candidates(html: str, source: dict) -> list[dict]:
+def parse_offer_candidates(html: str | bytes, source: dict) -> list[dict]:
     """Extract only concrete promotion cards, not navigation or finance calculators."""
     soup = BeautifulSoup(html or "", "html.parser")
     source_id = source.get("id")
@@ -300,7 +300,9 @@ def main() -> None:
         try:
             response = requests.get(source["url"], headers=headers, timeout=25)
             response.raise_for_status()
-            candidates = parse_offer_candidates(response.text, source)
+            # Let BeautifulSoup inspect the original bytes and HTML charset. This
+            # avoids rupee-symbol mojibake caused by requests' fallback decoding.
+            candidates = parse_offer_candidates(response.content, source)
             candidates_by_source[source["id"]] = candidates
             if candidates:
                 print(f"{source['name']}: parsed {len(candidates)} public offer(s).")
