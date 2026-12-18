@@ -201,10 +201,13 @@ def main() -> None:
 
         cached = cache.get(key, {})
         checked = parse_time(cached.get("details_checked_at"))
+        age_seconds = (now - checked).total_seconds() if checked else None
         cache_is_fresh = (
-            checked is not None
-            and (now - checked).total_seconds() < CACHE_DAYS * 86400
-            and cached.get("status") == "ok"
+            age_seconds is not None
+            and (
+                (cached.get("status") == "ok" and age_seconds < CACHE_DAYS * 86400)
+                or (cached.get("status") == "error" and age_seconds < 6 * 60 * 60)
+            )
         )
 
         if not cache_is_fresh and product.get("url"):
