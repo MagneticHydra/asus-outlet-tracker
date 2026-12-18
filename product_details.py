@@ -24,7 +24,7 @@ CPU_PATTERNS = (
         re.I,
     ),
     re.compile(
-        r"AMD\s+Ryzen™?\s+(?:AI\s+)?[3579](?:\s+\d+[A-Z0-9]+)?(?:\s+Processor)?",
+        r"AMD\s+Ryzen™?\s+(?:AI\s+)?[3579](?:\s+(?:HX|HS|U|C|Z)?\s*\d+[A-Z0-9]+)?(?:\s+Processor)?",
         re.I,
     ),
     re.compile(r"AMD\s+Ryzen™?\s+processors", re.I),
@@ -35,8 +35,8 @@ GPU_PATTERNS = (
         r"NVIDIA®?\s+(?:GeForce\s+)?RTX™?\s+\d{3,4}(?:\s+Laptop)?(?:\s+GPU)?(?:\s*\([^)]{1,30}\))?",
         re.I,
     ),
-    re.compile(r"Intel\s+Arc™?\s+graphics", re.I),
-    re.compile(r"AMD\s+Radeon™?\s+graphics", re.I),
+    re.compile(r"Intel\s+Arc™?(?:\s+[A-Z]?\d{3,4}[A-Z]?)?(?:\s+graphics)?", re.I),
+    re.compile(r"AMD\s+Radeon™?(?:\s+[A-Z]?\d{3,4}[A-Z]?)?(?:\s+graphics)?", re.I),
     re.compile(r"Qualcomm\s+Adreno(?:\s+graphics)?", re.I),
 )
 
@@ -62,7 +62,7 @@ DISPLAY_PATTERNS = (
         re.I,
     ),
     re.compile(
-        r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^!?]{0,85}?\bdisplay\b",
+        r"\b\d{1,2}(?:\.\d)?\s*(?:- |-)??inch(?:es)?\b[^!?]{0,85}?\bdisplay\b",
         re.I,
     ),
     re.compile(
@@ -155,7 +155,6 @@ def main() -> None:
         if description:
             product["detail_description"] = description[:700]
 
-        # Cache the derived data for auditability, but re-evaluate when ASUS changes its copy.
         cache[key] = {
             "status": "ok" if specs else "partial",
             "specs": specs,
