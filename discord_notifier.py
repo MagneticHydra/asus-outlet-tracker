@@ -614,6 +614,77 @@ def edit_card(webhook: str, message_id: str, embed: dict) -> bool:
     return True
 
 
+def build_price_leaderboard_embed(products: list[dict], price_history: dict, checked_at: str, limit: int = 10) -> dict:
+    """Build a catalogue snapshot from currently available listings and tracked lows."""
+    archive = price_history.get('products', {}) if isinstance(price_history, dict) else {}
+    available = []
+    record_lows = []
+    for product in products:
+        price = product.get('price_inr')
+        if product.get('missing_from_outlet') or product.get('availability') != 'available':
+            continue
+        if not isinstance(price, (int, float)) or price <= 0:
+            continue
+        key = str(product.get('part_number') or product.get('url') or product.get('name') or '')
+        record = archive.get(key, {}) if isinstance(archive, dict) else {}
+        lowest = record.get('lowest_price_inr') if isinstance(record, dict) else None
+        item = {'product': product, 'price': price, 'lowest': lowest}
+        available.append(item)
+        if isinstance(lowest, (int, float)) and price <= lowest:
+            record_lows.append(item)
+    available.sort(key=lambda item: (item['price'], str(item['product'].get('name') or '').lower()))
+    record_lows.sort(key=lambda item: (item['price'], str(item['product'].get('name') or '').lower()))
+    def line(item):
+        product = item['product']
+        name = str(product.get('name') or 'ASUS refurbished laptop')[:100]
+        url = safe_asus_url(product.get('url'))
+        label = f"[{name}]({url})" if url else name
+        category = str(product.get('category') or 'other').upper()
+        return f"**{money(item['price'])}** · {category} · {label}"
+    cheapest_lines = [f"**{index}.** {line(item)}" for index, item in enumerate(available[:limit], 1)]
+    low_lines = [f"• {line(item)}" for item in record_lows[:5]]
+    if not cheapest_lines:
+        cheapest_lines = ['No currently available products with a confirmed price.']
+    if not low_lines:
+        low_lines = ['No products have reached a recorded low yet.']
+    return {
+        'title': '🏷️ ASUS Refurbished Price Leaderboard',
+        'description': 'Cheapest currently available listings on the ASUS India refurbished outlet. Prices and records are based on tracker observations only.',
+        'color': 0x3498DB,
+        'fields': [
+            {'name': f'💸 Cheapest available ({min(limit, len(available))}/{len(available)})', 'value': '\\n'.join(cheapest_lines)[:1024], 'inline': False},
+            {'name': f'🏆 At or below recorded low ({len(record_lows)})', 'value': '\\n'.join(low_lines)[:1024], 'inline': False},
+        ],
+        'footer': {'text': f'ASUS India • Refurbished Outlet Tracker • {len(available)} priced available products'},
+        'timestamp': checked_at,
+    }
+
+
+def sync_price_leaderboard(products: list[dict], price_history: dict, checked_at: str, environ=None, store: dict | None = None) -> tuple[int, int]:
+    env = environ if environ is not None else os.environ
+    webhook = event_webhook_for('new_listing', env)
+    if not webhook:
+        print('Price leaderboard skipped: no master listings webhook configured.')
+        return 0, 0
+    if store is None:
+        store = read_json(MESSAGES_FILE, {'products': {}})
+    if not isinstance(store, dict):
+        store = {'products': {}}
+    embed = build_price_leaderboard_embed(products, price_history, checked_at)
+    digest = hashlib.sha256(json.dumps(embed, sort_keys=True).encode('utf-8')).hexdigest()
+    existing = store.get('price_leaderboard', {})
+    message_id = existing.get('message_id') if isinstance(existing, dict) else None
+    if message_id and existing.get('embed_hash') == digest:
+        return 0, 0
+    if message_id and edit_card(webhook, str(message_id), embed):
+        store['price_leaderboard'] = {'message_id': str(message_id), 'embed_hash': digest}
+        write_store(store)
+        return 0, 1
+    new_id = create_card(webhook, embed)
+    store['price_leaderboard'] = {'message_id': new_id, 'embed_hash': digest}
+    write_store(store)
+    return 1, 0
+
 def sync_product_cards(products: list[dict], events: list[dict], checked_at: str, environ=None, price_history: dict | None = None) -> tuple[int, int]:
     env = environ if environ is not None else os.environ
     store = read_json(MESSAGES_FILE, {"products": {}})
@@ -694,8 +765,10 @@ def main() -> None:
     if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
         price_history = {"products": {}}
     created, edited = sync_product_cards(latest["products"], events, checked_at, price_history=price_history)
+    leaderboard_created, leaderboard_edited = sync_price_leaderboard(latest['products'], price_history, checked_at)
     print(f"Event notification deliveries: {sent}")
     print(f"Product cards synced: {created} created, {edited} edited.")
+    print(f"Price leaderboard synced: {leaderboard_created} created, {leaderboard_edited} edited.")
     if delivery_error:
         raise delivery_error
 
