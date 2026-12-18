@@ -330,11 +330,36 @@ def detect_events(previous: dict, current: dict, checked_at: str) -> list[dict]:
                     "checked_at": checked_at,
                 })
 
+        was_missing = bool(before.get("missing_from_outlet"))
+        is_missing = bool(now.get("missing_from_outlet"))
+        old_missing_checks = int(before.get("missing_checks", 0) or 0)
+        new_missing_checks = int(now.get("missing_checks", 0) or 0)
+
+        # A single missed catalogue check is not enough to call a product removed.
+        # The scraper only increments missing_checks after a successful full parse.
+        if is_missing and was_missing and old_missing_checks < 2 <= new_missing_checks:
+            events.append({
+                "type": "listing_removed",
+                "product_key": key,
+                "product": now,
+                "checked_at": checked_at,
+            })
+
         old_status = before.get("availability", "unknown")
         new_status = now.get("availability", "unknown")
+        reappeared = was_missing and not is_missing and old_missing_checks >= 2
         if old_status == "sold_out_or_notify" and new_status == "available":
+            # Explicit Notify Me → Buy is a genuine stock transition, even if the
+            # listing was temporarily absent from the catalogue in between.
             events.append({
                 "type": "restock",
+                "product_key": key,
+                "product": now,
+                "checked_at": checked_at,
+            })
+        elif reappeared:
+            events.append({
+                "type": "listing_reappeared",
                 "product_key": key,
                 "product": now,
                 "checked_at": checked_at,
