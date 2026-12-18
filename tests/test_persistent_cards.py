@@ -37,6 +37,18 @@ class ProductDetailsTests(unittest.TestCase):
         self.assertEqual(specs["cpu"], "AMD Ryzen™ 9 8940HX processor")
         self.assertEqual(specs["gpu"], "NVIDIA® GeForce RTX™ 5050 Laptop GPU")
 
+    def test_extracts_ryzen_ai_hx_and_integrated_gpu_model(self):
+        description = (
+            "Powered by AMD Ryzen AI 9 HX 370 with AMD Radeon 890M graphics."
+        )
+        specs = extract_specs_from_text(description)
+        self.assertEqual(specs["cpu"], "AMD Ryzen AI 9 HX 370")
+        self.assertEqual(specs["gpu"], "AMD Radeon 890M graphics")
+
+    def test_extracts_intel_arc_model(self):
+        specs = extract_specs_from_text("Featuring Intel Arc  graphics for visuals.")
+        self.assertEqual(specs["gpu"], "Intel Arc graphics")
+
     def test_does_not_invent_missing_specs(self):
         specs = extract_specs_from_text(
             "A slim refurbished notebook for everyday work and study."
