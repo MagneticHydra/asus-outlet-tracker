@@ -38,6 +38,7 @@ class DashboardExportTests(unittest.TestCase):
         ])
         self.assertEqual(item["highest_recorded_price_inr"], 45000)
         self.assertEqual(item["recorded_low_inr"], 40000)
+        self.assertEqual(result["at_or_below_recorded_low_count"], 1)
 
     def test_export_omits_malformed_history_points(self):
         products = [{
