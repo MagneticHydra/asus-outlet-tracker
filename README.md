@@ -113,3 +113,15 @@ their webhooks can be configured.
 ## Long-term price history
 
 The tracker maintains `data/price_history.json` separately from the latest comparison snapshot. It records an initial price, every observed price change, and a daily checkpoint when the price has stayed unchanged. Each product archive keeps its lowest and highest recorded prices. Persistent Discord cards use this archive to show the recorded low, the gap from today's price, the number of observations, and a compact recent-price sparkline. These are tracker-recorded values from the date the archive began; they are not a claim of ASUS's full historical pricing.
+
+
+## Public price dashboard
+
+A responsive static dashboard lives in `docs/index.html`. It reads the generated
+`docs/data/price_leaderboard.json` snapshot and provides product search, category filters,
+price sorting, listed savings, and tracker-recorded-low markers. The scheduled scraper
+copies the latest catalogue snapshot into the dashboard data folder after a successful scrape.
+
+To publish it, open **Repository Settings → Pages** and set **Build and deployment → Source**
+to **GitHub Actions**. The `Publish ASUS Outlet Radar` workflow then deploys the dashboard
+whenever files under `docs/` change. The site is static and uses no paid hosting or API key.
