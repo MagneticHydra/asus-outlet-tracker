@@ -43,6 +43,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Scrape outlet and detect changes
+        id: scrape
         run: python scraper.py
 
       - name: Extract specs from official ASUS outlet descriptions
@@ -83,7 +84,8 @@ jobs:
           DISCORD_ROLE_VIVOBOOK: ${{ secrets.DISCORD_ROLE_VIVOBOOK }}
           DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
 
-      - name: Save historical baseline
+      - name: Save historical baseline and notification state
+        if: always() && steps.scrape.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
