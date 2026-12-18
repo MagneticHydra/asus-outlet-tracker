@@ -9,10 +9,15 @@ on:
         type: boolean
         default: false
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "7,22,37,52 * * * *"
 
 permissions:
   contents: write
+
+# Prevent overlapping scheduled runs from racing over the persistent message index.
+concurrency:
+  group: asus-outlet-tracker
+  cancel-in-progress: false
 
 jobs:
   scrape:
@@ -34,10 +39,13 @@ jobs:
         run: python -m unittest discover -s tests -v
 
       - name: Scrape outlet and detect changes
-        run: python scraper.py --debug
+        run: python scraper.py
+
+      - name: Enrich products from official ASUS product pages
+        run: python product_details.py
 
       - name: Send Discord notifications
-        if: success()
+        if: success() && inputs.test_discord != true
         run: python discord_notifier.py
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
@@ -75,7 +83,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/history.json
+          git add data/history.json data/product_details.json
+          if [ -f data/discord_messages.json ]; then
+            git add data/discord_messages.json
+          fi
           if git diff --cached --quiet; then
             echo "History has not changed."
           else
@@ -84,9 +95,12 @@ jobs:
           fi
 
       - name: Save scraper output
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: scraper-test-results
-          path: data/
+          path: |
+            data/latest.json
+            data/events.json
+          retention-days: 3
           if-no-files-found: warn
