@@ -1,16 +1,24 @@
 #!/usr/bin/env python3
-"""Route ASUS outlet events to Discord category and event channels."""
+"""Maintain one editable ASUS product card per product and send compact event pings."""
 from __future__ import annotations
-import json, os, sys
+
+import hashlib
+import json
+import os
+import sys
+import time
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
+
 import requests
 
+LATEST_FILE = Path("data/latest.json")
 EVENTS_FILE = Path("data/events.json")
+MESSAGES_FILE = Path("data/discord_messages.json")
+OUTLET_URL = "https://www.asus.com/in/deals/outlet/"
 CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
-TITLES = {"new_listing":"New refurbished listing","price_drop":"Price drop","price_hike":"Price increase","restock":"Back in stock","became_unavailable_or_notify":"Now unavailable / Notify Me"}
-COLORS = {"new_listing":0x3498DB,"price_drop":0x2ECC71,"price_hike":0xE67E22,"restock":0x1ABC9C,"became_unavailable_or_notify":0x95A5A6}
 
 EVENT_CHANNELS = {
     "new_listing": "NEW_LISTINGS_RESTOCKS",
@@ -19,140 +27,550 @@ EVENT_CHANNELS = {
     "price_hike": "PRICE_HIKES",
     "became_unavailable_or_notify": "UNAVAILABLE",
 }
-
 EVENT_ROLES = {
     "new_listing": "NEW_LISTINGS_RESTOCKS",
     "restock": "NEW_LISTINGS_RESTOCKS",
     "price_drop": "PRICE_DROPS",
     "price_hike": "PRICE_HIKES",
 }
+EVENT_LABELS = {
+    "new_listing": "NEW LISTING",
+    "restock": "BACK IN STOCK",
+    "price_drop": "PRICE DROP",
+    "price_hike": "PRICE INCREASE",
+    "became_unavailable_or_notify": "NOW UNAVAILABLE",
+}
+EVENT_EMOJI = {
+    "new_listing": "🆕",
+    "restock": "🟢",
+    "price_drop": "📉",
+    "price_hike": "📈",
+    "became_unavailable_or_notify": "⚠️",
+}
+UNAVAILABLE_GRACE_SECONDS = 24 * 60 * 60
+REQUEST_PAUSE_SECONDS = 0.3
 
-def validate_webhook(value, label):
+
+def validate_webhook(value: str, label: str) -> str:
     parsed = urlparse(value)
-    if parsed.scheme != "https" or parsed.hostname not in {"discord.com", "discordapp.com"} or not parsed.path.startswith("/api/webhooks/"):
+    if (
+        parsed.scheme != "https"
+        or parsed.hostname not in {"discord.com", "discordapp.com"}
+        or not parsed.path.startswith("/api/webhooks/")
+    ):
         raise ValueError(f"Invalid Discord webhook URL configured for {label}")
-    return value
+    return value.rstrip("/")
 
-def webhook_for(category, environ=None):
+
+def webhook_for(category: str, environ=None) -> str | None:
     env = environ if environ is not None else os.environ
     category = category if category in CATEGORIES else "other"
     value = env.get(f"DISCORD_WEBHOOK_{category.upper()}") or env.get("DISCORD_WEBHOOK_URL")
     return validate_webhook(value, category) if value else None
 
-def event_webhook_for(event_type, environ=None):
+
+def event_webhook_for(event_type: str, environ=None) -> str | None:
     env = environ if environ is not None else os.environ
     key = EVENT_CHANNELS.get(event_type)
     value = env.get(f"DISCORD_WEBHOOK_{key}") if key else None
     return validate_webhook(value, key) if value else None
 
-def role_for(category, environ=None):
+
+def role_for(category: str, environ=None) -> str | None:
     env = environ if environ is not None else os.environ
     category = category if category in CATEGORIES else "other"
-    role_id = env.get(f"DISCORD_ROLE_{category.upper()}","").strip()
+    role_id = env.get(f"DISCORD_ROLE_{category.upper()}", "").strip()
     return role_id if role_id.isdigit() else None
 
-def event_role_for(event_type, environ=None):
+
+def event_role_for(event_type: str, environ=None) -> str | None:
     env = environ if environ is not None else os.environ
     key = EVENT_ROLES.get(event_type)
     role_id = env.get(f"DISCORD_ROLE_{key}", "").strip() if key else ""
     return role_id if role_id.isdigit() else None
 
-def money(value):
-    return f"₹{value:,.0f}" if isinstance(value,(int,float)) else "Unknown"
 
-def make_embed(event):
-    kind = event.get("type","unknown")
-    product = event.get("product") or {}
+def money(value) -> str:
+    return f"₹{value:,.0f}" if isinstance(value, (int, float)) else "Not listed"
+
+
+def parse_time(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return None
+
+
+def elapsed_seconds(start: str | None, end: str | None = None) -> int | None:
+    first = parse_time(start)
+    last = parse_time(end) if end else datetime.now(timezone.utc)
+    if not first or not last:
+        return None
+    return max(0, int((last - first).total_seconds()))
+
+
+def duration(seconds: int | None) -> str:
+    if seconds is None:
+        return "Unknown"
+    minutes = max(1, seconds // 60)
+    if minutes < 60:
+        return f"{minutes}m"
+    hours, rem_minutes = divmod(minutes, 60)
+    if hours < 24:
+        return f"{hours}h {rem_minutes}m" if rem_minutes else f"{hours}h"
+    days, rem_hours = divmod(hours, 24)
+    return f"{days}d {rem_hours}h" if rem_hours else f"{days}d"
+
+
+def safe_asus_url(value: str | None) -> str | None:
+    if not value:
+        return None
+    parsed = urlparse(value)
+    host = (parsed.hostname or "").lower()
+    return value if (
+        parsed.scheme == "https"
+        and (host == "asus.com" or host.endswith(".asus.com"))
+    ) else None
+
+
+def event_product_key(event: dict) -> str:
+    return str(event.get("product_key") or (event.get("product") or {}).get("part_number") or "")
+
+
+def apply_events_to_state(state: dict, product: dict, events: list[dict], checked_at: str) -> dict:
+    state = dict(state or {})
+    key = str(product.get("part_number") or product.get("url") or product.get("name") or "")
+    current_availability = product.get("availability", "unknown")
+    if not state:
+        state = {
+            "first_seen_at": checked_at,
+            "availability": current_availability,
+            "status_changed_at": checked_at,
+            "available_since": checked_at if current_availability == "available" else None,
+            "unavailable_since": checked_at if current_availability != "available" else None,
+            "last_transition": "baseline",
+            "last_transition_at": checked_at,
+        }
+
+    for event in sorted(events, key=lambda item: item.get("checked_at", "")):
+        if event_product_key(event) not in {"", key}:
+            continue
+        when = event.get("checked_at") or checked_at
+        kind = event.get("type")
+        if kind == "new_listing":
+            state["first_seen_at"] = when
+            state["last_transition"] = "new_listing"
+            state["last_transition_at"] = when
+            state["availability"] = "available"
+            state["available_since"] = when
+            state["unavailable_since"] = None
+        elif kind == "restock":
+            previous_unavailable = state.get("unavailable_since") or state.get("status_changed_at")
+            state["restocked_after_seconds"] = elapsed_seconds(previous_unavailable, when)
+            state["last_transition"] = "restock"
+            state["last_transition_at"] = when
+            state["status_changed_at"] = when
+            state["availability"] = "available"
+            state["available_since"] = when
+            state["unavailable_since"] = None
+        elif kind == "became_unavailable_or_notify":
+            previous_available = state.get("available_since") or state.get("first_seen_at")
+            state["listed_for_seconds"] = elapsed_seconds(previous_available, when)
+            state["last_transition"] = "unavailable"
+            state["last_transition_at"] = when
+            state["status_changed_at"] = when
+            state["availability"] = "sold_out_or_notify"
+            state["unavailable_since"] = when
+        elif kind in {"price_drop", "price_hike"}:
+            state["last_price_event"] = {
+                "type": kind,
+                "old_price_inr": event.get("old_price_inr"),
+                "new_price_inr": event.get("new_price_inr"),
+                "difference_inr": event.get("difference_inr"),
+                "checked_at": when,
+            }
+
+    if current_availability != state.get("availability"):
+        # Fallback for older histories that did not produce a typed event.
+        if current_availability == "available":
+            previous_unavailable = state.get("unavailable_since") or state.get("status_changed_at")
+            state["restocked_after_seconds"] = elapsed_seconds(previous_unavailable, checked_at)
+            state["last_transition"] = "restock"
+            state["available_since"] = checked_at
+            state["unavailable_since"] = None
+        else:
+            previous_available = state.get("available_since") or state.get("first_seen_at")
+            state["listed_for_seconds"] = elapsed_seconds(previous_available, checked_at)
+            state["last_transition"] = "unavailable"
+            state["available_since"] = None
+            state["unavailable_since"] = checked_at
+        state["availability"] = current_availability
+        state["status_changed_at"] = checked_at
+        state["last_transition_at"] = checked_at
+
+    state.setdefault("first_seen_at", checked_at)
+    if current_availability == "available":
+        state.setdefault("available_since", checked_at)
+        state["unavailable_since"] = None
+    else:
+        state.setdefault("unavailable_since", checked_at)
+        state["available_since"] = None
+    return state
+
+
+def current_status(product: dict, state: dict, checked_at: str) -> tuple[str, int]:
+    if product.get("availability") == "available":
+        transition = state.get("last_transition")
+        transition_age = elapsed_seconds(state.get("last_transition_at"), checked_at)
+        if transition == "restock" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
+            return "🟢 Product Back in Stock", 0x2ECC71
+        if transition == "new_listing" and transition_age is not None and transition_age < UNAVAILABLE_GRACE_SECONDS:
+            return "🟢 Product Added", 0x2ECC71
+        return "🟢 Product Available", 0x2ECC71
+
+    unavailable_age = elapsed_seconds(state.get("unavailable_since"), checked_at)
+    if unavailable_age is None or unavailable_age < UNAVAILABLE_GRACE_SECONDS:
+        return "⚠️ Product Recently Removed", 0xF1C40F
+    return "❌ Product Temporarily Unavailable", 0xE74C3C
+
+
+def add_field(fields: list, name: str, value, inline: bool = False) -> None:
+    if value is None or str(value).strip() == "":
+        return
+    fields.append({
+        "name": str(name)[:256],
+        "value": str(value)[:1024],
+        "inline": inline,
+    })
+
+
+def make_product_embed(product: dict, state: dict, checked_at: str) -> dict:
+    title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
-    category = str(product.get("category") or "other").lower()
-    url = product.get("url") or ""
-    parsed = urlparse(url) if isinstance(url,str) else urlparse("")
-    safe_url = url if parsed.scheme == "https" and ((parsed.hostname or "").lower() == "asus.com" or (parsed.hostname or "").lower().endswith(".asus.com")) else None
-    details = []
-    if kind in {"price_drop","price_hike"}:
-        details.extend([f"Previous: {money(event.get('old_price_inr'))}",f"Current: {money(event.get('new_price_inr'))}",f"Difference: {money(event.get('difference_inr'))}"])
-    elif kind == "new_listing":
-        details.append(f"Price: {money(product.get('price_inr'))}")
-    elif kind == "restock":
-        details.extend(["The listing changed from Notify Me/unavailable to Buy.",f"Price: {money(product.get('price_inr'))}"])
-    elif kind == "became_unavailable_or_notify":
-        details.append("The listing changed from Buy to Notify Me/unavailable.")
-    details.append(f"Category: {category.upper()}")
-    if product.get("part_number"): details.append(f"Part number: {str(product['part_number'])[:80]}")
-    embed = {"title":TITLES.get(kind,"ASUS outlet update"),"description":f"**{name}**\n"+"\n".join(details),"color":COLORS.get(kind,0x5865F2)}
-    if safe_url: embed["url"] = safe_url
-    if event.get("checked_at"): embed["timestamp"] = event["checked_at"]
+    url = safe_asus_url(product.get("url"))
+    embed = {
+        "title": title,
+        "description": f"**{name}**",
+        "color": color,
+        "fields": [],
+        "footer": {"text": "ASUS India • Refurbished Outlet Tracker"},
+        "timestamp": checked_at,
+    }
+    if url:
+        embed["url"] = url
+
+    price = product.get("price_inr")
+    original = product.get("original_price_inr")
+    price_text = money(price)
+    if isinstance(original, (int, float)) and isinstance(price, (int, float)) and original > price:
+        discount = round((original - price) / original * 100)
+        price_text += f" (was {money(original)} • {discount}% off)"
+    elif isinstance(original, (int, float)):
+        price_text += f" (list {money(original)})"
+    add_field(embed["fields"], "💰 Price", price_text)
+    add_field(embed["fields"], "📦 Condition", product.get("condition") or "ASUS refurbished")
+    add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
+
+    specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
+    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu"), True)
+    add_field(embed["fields"], "🎮 GPU", specs.get("gpu"), True)
+    add_field(embed["fields"], "💾 RAM", specs.get("ram"), True)
+    add_field(embed["fields"], "💽 Storage", specs.get("storage"), True)
+    add_field(embed["fields"], "🖥️ Display", specs.get("display"))
+    other_specs = []
+    if specs.get("os"):
+        other_specs.append(f"OS: {specs['os']}")
+    if specs.get("wifi"):
+        other_specs.append(f"Wi-Fi: {specs['wifi']}")
+    if specs.get("weight"):
+        other_specs.append(f"Weight: {specs['weight']}")
+    if other_specs:
+        add_field(embed["fields"], "Additional Specs", "\n".join(other_specs))
+
+    if product.get("availability") == "available":
+        if state.get("last_transition") == "restock" and state.get("restocked_after_seconds") is not None:
+            add_field(embed["fields"], "⏱️ Restocked after", duration(state["restocked_after_seconds"]))
+        elif state.get("last_transition") == "new_listing":
+            add_field(embed["fields"], "⏱️ Tracked for", duration(elapsed_seconds(state.get("first_seen_at"), checked_at)))
+        else:
+            add_field(embed["fields"], "⏱️ First seen by tracker", state.get("first_seen_at"))
+    else:
+        unavailable_since = state.get("unavailable_since") or state.get("status_changed_at")
+        age = elapsed_seconds(unavailable_since, checked_at)
+        if product.get("missing_from_outlet"):
+            status_text = "Recently removed • may return shortly" if age is None or age < UNAVAILABLE_GRACE_SECONDS else "No longer listed on the ASUS outlet page"
+        else:
+            status_text = "Notify Me / unavailable" if age is None or age < UNAVAILABLE_GRACE_SECONDS else "Temporarily unavailable"
+        since = parse_time(unavailable_since)
+        since_text = since.astimezone().strftime("%d %b %I:%M %p") if since else "Unknown"
+        add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text} ({duration(age)} ago)")
+
+    last_price = state.get("last_price_event")
+    if isinstance(last_price, dict):
+        when = parse_time(last_price.get("checked_at"))
+        age = elapsed_seconds(last_price.get("checked_at"), checked_at)
+        if age is not None and age < 7 * 86400:
+            label = "Price dropped" if last_price.get("type") == "price_drop" else "Price increased"
+            add_field(
+                embed["fields"],
+                "Latest Price Update",
+                f"{label}: {money(last_price.get('old_price_inr'))} → {money(last_price.get('new_price_inr'))}",
+            )
+
+    links = []
+    if url:
+        links.append(f"[Direct ASUS Store Link]({url})")
+    links.append(f"[ASUS Outlet Page]({OUTLET_URL})")
+    add_field(embed["fields"], "🔗 Links", " • ".join(links))
+
+    image_url = safe_asus_url(product.get("image_url"))
+    if image_url:
+        embed["thumbnail"] = {"url": image_url}
     return embed
 
-def build_payload(events, category, role_id=None):
-    payload = {"embeds":[make_embed(event) for event in events[:10]],"allowed_mentions":{"parse":[],"roles":[]}}
+
+def make_embed(event: dict) -> dict:
+    """Legacy event embed retained for test/compatibility helpers."""
+    kind = event.get("type", "unknown")
+    product = event.get("product") or {}
+    name = str(product.get("name") or "ASUS refurbished product")[:256]
+    url = safe_asus_url(product.get("url"))
+    details = []
+    if kind in {"price_drop", "price_hike"}:
+        details.extend([
+            f"Previous: {money(event.get('old_price_inr'))}",
+            f"Current: {money(event.get('new_price_inr'))}",
+            f"Difference: {money(event.get('difference_inr'))}",
+        ])
+    else:
+        details.append(f"Price: {money(product.get('price_inr'))}")
+    if product.get("part_number"):
+        details.append(f"Product code: {str(product['part_number'])[:80]}")
+    embed = {
+        "title": EVENT_LABELS.get(kind, "ASUS outlet update"),
+        "description": f"**{name}**\n" + "\n".join(details),
+        "color": 0x5865F2,
+    }
+    if url:
+        embed["url"] = url
+    return embed
+
+
+def build_payload(events: list[dict], category: str, role_id: str | None = None) -> dict:
+    payload = {"embeds": [make_embed(event) for event in events[:10]], "allowed_mentions": {"parse": [], "roles": []}}
     if role_id:
         payload["content"] = f"<@&{role_id}>"
         payload["allowed_mentions"]["roles"] = [role_id]
     return payload
 
-def post_batches(webhook, events, category, role_id=None):
-    sent = 0
-    for start in range(0, len(events), 10):
-        batch = events[start:start + 10]
-        response = requests.post(
-            webhook,
-            params={"wait": "true"},
-            json=build_payload(batch, category, role_id),
-            timeout=20,
-        )
-        if response.status_code == 429:
-            raise RuntimeError("Discord rate limit reached; retry on the next scheduled run.")
-        response.raise_for_status()
-        sent += len(batch)
-    return sent
 
-def send_events(events, environ=None):
+def read_json(path: Path, default):
+    if not path.exists():
+        return default
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+        return value
+    except (OSError, json.JSONDecodeError):
+        return default
+
+
+def write_store(data: dict) -> None:
+    MESSAGES_FILE.parent.mkdir(exist_ok=True)
+    MESSAGES_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def request_with_retry(method, url: str, **kwargs):
+    for attempt in range(2):
+        response = method(url, timeout=20, **kwargs)
+        if response.status_code != 429:
+            return response
+        try:
+            retry_after = float(response.json().get("retry_after", 2))
+        except (ValueError, TypeError):
+            retry_after = 2
+        if attempt == 0:
+            time.sleep(min(max(retry_after, 1), 10))
+    response.raise_for_status()
+    return response
+
+
+def send_notice(webhook: str, content: str, role_id: str | None = None) -> None:
+    allowed = {"parse": [], "roles": [role_id] if role_id else []}
+    payload = {"content": content[:2000], "allowed_mentions": allowed}
+    response = request_with_retry(
+        requests.post,
+        webhook,
+        params={"wait": "true"},
+        json=payload,
+    )
+    response.raise_for_status()
+    time.sleep(REQUEST_PAUSE_SECONDS)
+
+
+def send_events(events: list[dict], environ=None) -> int:
+    """Send small event pings; the editable product cards are handled separately."""
     env = environ if environ is not None else os.environ
-    by_category = defaultdict(list)
-    by_event_type = defaultdict(list)
+    delivered = set()
+    sent = 0
+
     for event in events:
         product = event.get("product") or {}
         category = str(product.get("category") or "other").lower()
         category = category if category in CATEGORIES else "other"
-        by_category[category].append(event)
-        by_event_type[event.get("type", "unknown")].append(event)
+        name = str(product.get("name") or "ASUS refurbished product")
+        url = safe_asus_url(product.get("url"))
+        kind = event.get("type", "unknown")
+        label = EVENT_LABELS.get(kind, "ASUS outlet update")
+        price = product.get("price_inr")
+        detail = ""
+        if kind in {"price_drop", "price_hike"}:
+            detail = f" • {money(event.get('old_price_inr'))} → {money(event.get('new_price_inr'))}"
+        elif isinstance(price, (int, float)):
+            detail = f" • {money(price)}"
+        link = f" • [Open ASUS product]({url})" if url else ""
+        base_text = f"{EVENT_EMOJI.get(kind, '🔔')} **{label}** — {name}{detail}{link}"
 
-    sent = 0
-    delivered_urls = set()
-    for category, category_events in by_category.items():
-        webhook = webhook_for(category, env)
-        if not webhook:
-            print(f"No category webhook configured for {category}; category alert skipped.")
-            continue
-        sent += post_batches(webhook, category_events, category, role_for(category, env))
-        delivered_urls.add(webhook)
-
-    for event_type, typed_events in by_event_type.items():
-        webhook = event_webhook_for(event_type, env)
-        if not webhook:
-            print(f"No general event webhook configured for {event_type}; general alert skipped.")
-            continue
-        if webhook in delivered_urls:
-            print(f"General {event_type} alert skipped because it shares an already-used webhook.")
-            continue
-        sent += post_batches(webhook, typed_events, "other", event_role_for(event_type, env))
-        delivered_urls.add(webhook)
+        targets = [
+            (webhook_for(category, env), role_for(category, env)),
+            (event_webhook_for(kind, env), event_role_for(kind, env)),
+        ]
+        for webhook, role_id in targets:
+            if not webhook:
+                continue
+            identity = (webhook, role_id, kind, event_product_key(event))
+            if identity in delivered:
+                continue
+            mention = f"<@&{role_id}> " if role_id else ""
+            send_notice(webhook, mention + base_text, role_id)
+            delivered.add(identity)
+            sent += 1
     return sent
 
-def main():
-    if not EVENTS_FILE.exists():
-        print("No data/events.json found; nothing to notify."); return
-    try:
-        data = json.loads(EVENTS_FILE.read_text(encoding="utf-8"))
-    except (OSError,json.JSONDecodeError) as exc:
-        print(f"Could not read events file: {exc}",file=sys.stderr); sys.exit(1)
-    if data.get("baseline_created"):
-        print("Initial baseline only; Discord notifications suppressed."); return
-    events = data.get("events",[])
-    if not events:
-        print("No product changes; no Discord notifications needed."); return
-    print(f"Discord notifications sent for {send_events(events)} event(s).")
+
+def card_targets(product: dict, environ=None) -> list[tuple[str, str]]:
+    env = environ if environ is not None else os.environ
+    category = str(product.get("category") or "other").lower()
+    category = category if category in CATEGORIES else "other"
+    targets = []
+    category_hook = webhook_for(category, env)
+    master_hook = event_webhook_for("new_listing", env)
+    if category_hook:
+        targets.append((f"category_{category}", category_hook))
+    if master_hook:
+        targets.append(("master_listings", master_hook))
+
+    unique = []
+    seen_urls = set()
+    for key, hook in targets:
+        if hook not in seen_urls:
+            unique.append((key, hook))
+            seen_urls.add(hook)
+    return unique
+
+
+def create_card(webhook: str, embed: dict) -> str:
+    response = request_with_retry(
+        requests.post,
+        webhook,
+        params={"wait": "true"},
+        json={"embeds": [embed], "allowed_mentions": {"parse": []}},
+    )
+    response.raise_for_status()
+    message_id = response.json().get("id")
+    if not message_id:
+        raise RuntimeError("Discord did not return a message ID for the product card.")
+    time.sleep(REQUEST_PAUSE_SECONDS)
+    return str(message_id)
+
+
+def edit_card(webhook: str, message_id: str, embed: dict) -> bool:
+    edit_url = f"{webhook}/messages/{message_id}"
+    response = request_with_retry(
+        requests.patch,
+        edit_url,
+        json={"embeds": [embed], "allowed_mentions": {"parse": []}},
+    )
+    if response.status_code == 404:
+        return False
+    response.raise_for_status()
+    time.sleep(REQUEST_PAUSE_SECONDS)
+    return True
+
+
+def sync_product_cards(products: list[dict], events: list[dict], checked_at: str, environ=None) -> tuple[int, int]:
+    env = environ if environ is not None else os.environ
+    store = read_json(MESSAGES_FILE, {"products": {}})
+    if not isinstance(store, dict):
+        store = {"products": {}}
+    if not isinstance(store.get("products"), dict):
+        store["products"] = {}
+
+    events_by_key: dict[str, list[dict]] = defaultdict(list)
+    for event in events:
+        key = event_product_key(event)
+        if key:
+            events_by_key[key].append(event)
+
+    created = 0
+    edited = 0
+    for product in products:
+        key = str(product.get("part_number") or product.get("url") or product.get("name") or "")
+        if not key:
+            continue
+        record = store["products"].setdefault(key, {"messages": {}, "state": {}})
+        record["state"] = apply_events_to_state(
+            record.get("state", {}),
+            product,
+            events_by_key.get(key, []),
+            checked_at,
+        )
+        embed = make_product_embed(product, record["state"], checked_at)
+        embed_hash = hashlib.sha256(json.dumps(embed, sort_keys=True).encode("utf-8")).hexdigest()
+
+        messages = record.setdefault("messages", {})
+        for target_key, webhook in card_targets(product, env):
+            existing = messages.get(target_key) or {}
+            old_id = existing.get("message_id")
+            if old_id and existing.get("embed_hash") == embed_hash:
+                continue
+            if old_id and edit_card(webhook, str(old_id), embed):
+                messages[target_key] = {"message_id": str(old_id), "embed_hash": embed_hash}
+                edited += 1
+            else:
+                new_id = create_card(webhook, embed)
+                messages[target_key] = {"message_id": new_id, "embed_hash": embed_hash}
+                created += 1
+            write_store(store)
+
+        # Persist state even when no webhook is configured yet.
+        write_store(store)
+
+    print(f"Persistent product cards created: {created}")
+    print(f"Persistent product cards edited: {edited}")
+    return created, edited
+
+
+def main() -> None:
+    latest = read_json(LATEST_FILE, None)
+    if not isinstance(latest, dict) or not isinstance(latest.get("products"), list):
+        print("No valid data/latest.json found; product cards were not synced.", file=sys.stderr)
+        sys.exit(1)
+
+    event_data = read_json(EVENTS_FILE, {})
+    events = event_data.get("events", []) if isinstance(event_data, dict) else []
+    if event_data.get("baseline_created"):
+        events = []
+        print("Initial baseline; event pings suppressed.")
+
+    checked_at = latest.get("checked_at") or datetime.now(timezone.utc).isoformat()
+    sent = send_events(events)
+    created, edited = sync_product_cards(latest["products"], events, checked_at)
+    print(f"Event notification deliveries: {sent}")
+    print(f"Product cards synced: {created} created, {edited} edited.")
+
 
 if __name__ == "__main__":
     main()
