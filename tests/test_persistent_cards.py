@@ -579,7 +579,7 @@ class OfferCardTests(unittest.TestCase):
         no_code_fields = {field["name"]: field["value"] for field in no_code["fields"]}
         self.assertIn("No public code", no_code_fields["Coupon Code"])
 
-    def test_offer_webhook_uses_dedicated_channel_then_master_fallback(self):
+    def test_offer_webhook_requires_a_dedicated_channel(self):
         offers = "https://discord.com/api/webhooks/123/offer"
         master = "https://discord.com/api/webhooks/456/master"
         self.assertEqual(
@@ -589,9 +589,8 @@ class OfferCardTests(unittest.TestCase):
             }),
             offers,
         )
-        self.assertEqual(
-            offer_webhook_for({"DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master}),
-            master,
+        self.assertIsNone(
+            offer_webhook_for({"DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS": master})
         )
 
 
