@@ -58,6 +58,10 @@ STORAGE_PATTERNS = (
 
 DISPLAY_PATTERNS = (
     re.compile(
+        r"\b\d{2,3}(?:\.\d+)?\s?cms?\s*\(\d{1,2}(?:\.\d+)?\)\s*(?:FHD\+?|WUXGA|WQXGA|2\.5K|3K|4K)[^.!?]{0,50}?(?:display|OLED|IPS|NanoEdge|touchscreen)",
+        re.I,
+    ),
+    re.compile(
         r"\b\d{1,2}(?:\.\d)?\s*(?:-|\s)?inch(?:es)?\b[^.!?]{0,70}?(?:display|OLED|IPS|NanoEdge|touchscreen)",
         re.I,
     ),
