@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T13:39:54.076837+00:00",
+  "generated_at": "2026-12-19T17:53:56.570511+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 19,
@@ -14,13 +14,18 @@
       "recorded_low_inr": 44242.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        44242.0,
         44242.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 44242.0
         }
       ],
@@ -41,13 +46,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -68,13 +78,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -95,13 +110,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -129,13 +149,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -162,13 +187,18 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        50392.0,
         50392.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 50392.0
         }
       ],
@@ -189,13 +219,18 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        52792.0,
         52792.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -222,13 +257,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -249,13 +289,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -276,13 +321,18 @@
       "recorded_low_inr": 59493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        59493.0,
         59493.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 59493.0
         }
       ],
@@ -303,13 +353,18 @@
       "recorded_low_inr": 59493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        59493.0,
         59493.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 59493.0
         }
       ],
@@ -330,13 +385,18 @@
       "recorded_low_inr": 65093.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        65093.0,
         65093.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 65093.0
         }
       ],
@@ -359,13 +419,18 @@
       "recorded_low_inr": 66392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        66392.0,
         66392.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 66392.0
         }
       ],
@@ -386,13 +451,18 @@
       "recorded_low_inr": 72792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        72792.0,
         72792.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 72792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 72792.0
         }
       ],
@@ -413,13 +483,18 @@
       "recorded_low_inr": 83993.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        83993.0,
         83993.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 83993.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 83993.0
         }
       ],
@@ -443,13 +518,18 @@
       "recorded_low_inr": 86992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        86992.0,
         86992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 86992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 86992.0
         }
       ],
@@ -473,13 +553,18 @@
       "recorded_low_inr": 105592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        105592.0,
         105592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 105592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 105592.0
         }
       ],
@@ -504,13 +589,18 @@
       "recorded_low_inr": 137592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        137592.0,
         137592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 137592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 137592.0
         }
       ],
@@ -536,13 +626,18 @@
       "recorded_low_inr": 209993.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        209993.0,
         209993.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 209993.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 209993.0
         }
       ],
@@ -565,13 +660,18 @@
       "recorded_low_inr": 44242.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        44242.0,
         44242.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 44242.0
         }
       ],
@@ -592,13 +692,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -619,13 +724,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -646,13 +756,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -680,13 +795,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -713,13 +833,18 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        50392.0,
         50392.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 50392.0
         }
       ],
@@ -740,13 +865,18 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        52792.0,
         52792.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -773,13 +903,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -800,13 +935,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -827,13 +967,18 @@
       "recorded_low_inr": 59493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        59493.0,
         59493.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 59493.0
         }
       ],
@@ -856,13 +1001,18 @@
       "recorded_low_inr": 44242.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        44242.0,
         44242.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 44242.0
         }
       ],
@@ -883,13 +1033,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -910,13 +1065,18 @@
       "recorded_low_inr": 45592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        45592.0,
         45592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 45592.0
         }
       ],
@@ -937,13 +1097,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -971,13 +1136,18 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        49592.0,
         49592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 49592.0
         }
       ],
@@ -1004,13 +1174,18 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        50392.0,
         50392.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 50392.0
         }
       ],
@@ -1031,13 +1206,18 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        52792.0,
         52792.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -1064,13 +1244,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -1091,13 +1276,18 @@
       "recorded_low_inr": 55992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        55992.0,
         55992.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 55992.0
         }
       ],
@@ -1118,13 +1308,18 @@
       "recorded_low_inr": 59493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        59493.0,
         59493.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
           "price_inr": 59493.0
         }
       ],
