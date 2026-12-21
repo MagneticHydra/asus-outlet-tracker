@@ -4,7 +4,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387705574821982",
-          "embed_hash": "75f37863159ff58333bece37abbc6e03139eeb9874a586bce6feff13aaf69bd4"
+          "embed_hash": "e5efd69e75f56726a4fceece05def9ac4bda5ce3252600c6c7105d47bb8c1d5b"
         }
       },
       "state": {
@@ -13,15 +13,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB14Y1-M004N0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387712646422619",
-          "embed_hash": "f5819e64802e49ce816042f18b4d89f815df8bb3b82dc2737ea2b31e6ec222c8"
+          "embed_hash": "4c7d134ffa0a8d5c4c3964ae1934fb610421cdebe837ea65d9d80bef0a9c3512"
         }
       },
       "state": {
@@ -30,15 +30,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB16J1-M003B0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387718879289415",
-          "embed_hash": "a43123db304c9b1054dbc56006bd495954c0b79b68274d0f0ac9087c269cb500"
+          "embed_hash": "ed5486c010167480e5c5b1849a7efa7daa35c635d43012dd16b174694c9a17f8"
         }
       },
       "state": {
@@ -47,15 +47,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NR0M53-M00680-RF": {
       "messages": {
         "category_rog": {
           "message_id": "1583387724977545247",
-          "embed_hash": "7f424c4a30ec93a225ae5efef83af140d1e26f22a3b3191c1f38d28ccee374d8"
+          "embed_hash": "afd81a51ff54c1d118781a47dcf7d43f964c790c9dcc7567b8cb26636c21799b"
         }
       },
       "state": {
@@ -64,15 +64,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB1602-M006R0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387731143168083",
-          "embed_hash": "7249ca59e9f6513ecc39dfb980bc01d2d11bf28ebf1058160e93149a656a3654"
+          "embed_hash": "9a7944187597ade231b5419ecec6a602d1ff8ceeee29fcb3c408f31f0d7dc42b"
         }
       },
       "state": {
@@ -89,7 +89,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387739712258079",
-          "embed_hash": "b9c4bc88681aa0f2e2c1679088f051fa70427ab1e0640c67944fabac91eaac6d"
+          "embed_hash": "60e36ff1ddc8d41f1cbe593f1d981ee8c7c77439a2c96e85cfd69e19d1233f56"
         }
       },
       "state": {
@@ -106,7 +106,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387745789673533",
-          "embed_hash": "638283846397675fd2f5a8d6ecded8d1cbe638c6cc32dd1a40d63e91c6469981"
+          "embed_hash": "74ec6c872ca4346d48d795c5e6d07c495e70a0255b184bb0cccf20aa31ef938b"
         }
       },
       "state": {
@@ -123,7 +123,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387752391770174",
-          "embed_hash": "ab9b623b04231a8fbe11115668e0f295e2d95c0b6c428863483a94002ac892cc"
+          "embed_hash": "53a7902e0124a4e6f34b60a15e548773ed1cb00a0b537db3de8f0c0b0c2ac58d"
         }
       },
       "state": {
@@ -140,7 +140,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387758162870366",
-          "embed_hash": "f060f8a10ecfd2ad9f1d4f2f8256d5ac36cdfe0a60c6854d014b321ed669791c"
+          "embed_hash": "4c5409acb790e07e7e1960afea5c0872973aef907062e3f22bc58c16396b6c37"
         }
       },
       "state": {
@@ -157,7 +157,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387765041664161",
-          "embed_hash": "7a2bcc2c223c8e5111fa3935af93619e424c839d594605c79d4ab1b8496a3652"
+          "embed_hash": "93abc57edd18af29819cb3d6eb287557d44dad8477534feb7848b14bf503c1e7"
         }
       },
       "state": {
@@ -166,15 +166,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB16G1-M004W0-RF": {
       "messages": {
         "category_zenbook": {
           "message_id": "1583387771744161975",
-          "embed_hash": "d34e72b07ca65bc2619dfa801452c5cdf8c9cf875b94ef3bb26e3fc50b3864ce"
+          "embed_hash": "3d792f96229396091054fd6397072c369bffb821a02491b4ee4f802b3f8cc552"
         }
       },
       "state": {
@@ -191,7 +191,7 @@
       "messages": {
         "category_rog": {
           "message_id": "1583387777897201686",
-          "embed_hash": "9cfa6d7d06cb3b2036fc70c0632aa5f1aa4a49b95d38cbdf74e482c7d2129141"
+          "embed_hash": "d9fcfbe8c4e4a46bf1954250e1f2cf07dfb8311b5b0bc0171e4ec4040068d36d"
         }
       },
       "state": {
@@ -200,15 +200,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NR0MZ6-M009N0-RF": {
       "messages": {
         "category_tuf": {
           "message_id": "1583387784901820469",
-          "embed_hash": "393e022613aedf5bcb81b44243d5163c1edb6f646b1b1a2c57f21bb6fa3a2060"
+          "embed_hash": "7da5a0c34aae2d08c7e6c8b0194edb66bec240f0dca7ac3700fdfe0d62770ddb"
         }
       },
       "state": {
@@ -217,15 +217,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB17T1-M000E0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387791415443549",
-          "embed_hash": "733944fc407a3da1bf5b4fecddc293f35c445d135289ccf33b7cae248aa03dc3"
+          "embed_hash": "d4526b408b3964761d8f4945c96e8384534e733558d4ef26c2a1524658c2d004"
         }
       },
       "state": {
@@ -242,7 +242,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387798205894777",
-          "embed_hash": "be53220d7a7591af80bba4bdec27cea84a1dc93725f2dd8a420419c2313cb3b3"
+          "embed_hash": "b050d6cb4933ac27e95c11006d05c2b3bcd37f8e7f7515b8f5e392d486aa5ea1"
         }
       },
       "state": {
@@ -259,7 +259,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "84ddac3ff48e7d016582dfe155d8cddfeb5aa12f6748c7df3425ddcb55951d23"
+          "embed_hash": "037a3e1b13eade4742d73ff85b51481a90d5e5d4f4bc85a58a38a100a3b3e7dd"
         }
       },
       "state": {
@@ -276,7 +276,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387811376005284",
-          "embed_hash": "6c97e9c9c5ad62bb4ccd72b62fd5ea7130ff5cce7fcd0516e1720a26620f5733"
+          "embed_hash": "1445222cbe80401f46db8c59c8900787a4d15665192b20b490ddf43f3906ac1f"
         }
       },
       "state": {
@@ -293,7 +293,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387818405658735",
-          "embed_hash": "76257abc6e6fe4e64c74c0650aa849e5bc0b8bff2206fde1e83f4e21863873ae"
+          "embed_hash": "3ad30d98e914aae50094aa382d71970535b9acd7af62f6ab6281fff5754b674b"
         }
       },
       "state": {
@@ -302,15 +302,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB15H3-M006K0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387824613363733",
-          "embed_hash": "b3d03c96dd28b61fde643bb32b992ff1feeee402d621fd316106a3bf90e8bc0d"
+          "embed_hash": "16789820dca810887033f623fe3c53c46279fac1683442ab79643b4d142f3b3b"
         }
       },
       "state": {
@@ -319,15 +319,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NR0KX7-M00330-RF": {
       "messages": {
         "category_rog": {
           "message_id": "1583387832549122099",
-          "embed_hash": "4fe7fdab7b56efb217a970bc5d8b4ae54e0733eba253b76916c1dcb18254c079"
+          "embed_hash": "bf8387b82bb01c448dec6af25a6a303b5911394103cbe74594cb8d760e95a9d5"
         }
       },
       "state": {
@@ -336,15 +336,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB17R2-M005U0-RF": {
       "messages": {
         "category_zenbook": {
           "message_id": "1583387838983053353",
-          "embed_hash": "bc77fb922d4e933cc811effda35c51932685f3028d8542cc99753faec85ab1c3"
+          "embed_hash": "303b688e0ec0306900bfdd148a10c32216739f7027c043c4a347d41da7e9c8e9"
         }
       },
       "state": {
@@ -361,7 +361,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387844762673277",
-          "embed_hash": "9800e52d29615aa4f6cbab3329071fb06c3395469b5793713898bb858e4e1a0e"
+          "embed_hash": "85f2ed9a91225b4c9e38fbbfa34327531e0bfa11840fe10dd32a7ae1f425678d"
         }
       },
       "state": {
@@ -378,7 +378,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387853000282113",
-          "embed_hash": "81f15b8340f66f13724a344c1d57d6590a25bf52d98fb248b5dc3a49882675ab"
+          "embed_hash": "59e33724dbb9b33e33a1355ce4721ea848a75616ae49b62974c54b08bd151770"
         }
       },
       "state": {
@@ -395,7 +395,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387861707784476",
-          "embed_hash": "ed5e0eda0f6048a0929459ceb8ac22525eaaba8e855e575ed1b0c8cd6979305d"
+          "embed_hash": "e2f5a318d60c7f7d66a7500853fd8a6040416746f701164337f8e6e94053de04"
         }
       },
       "state": {
@@ -412,7 +412,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387868447899660",
-          "embed_hash": "a13f51de0e5dfce61d71bce16516db757f1746e4a590754ec17e19c89547c005"
+          "embed_hash": "39a02ce6268ba8b3fa6e8478f420859273c177835c013db3a65eca62e368ed91"
         }
       },
       "state": {
@@ -429,7 +429,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387875083292694",
-          "embed_hash": "847f64da9ed4de4084a93b89d10f8ac82bcb232aa09634b6fcfcd68970c6432c"
+          "embed_hash": "99a4f2c8504a2b7a317e9c756133682ae100ffc1c52ff8a32342943ddf3650b7"
         }
       },
       "state": {
@@ -438,15 +438,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB1582-M006U0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387881261629510",
-          "embed_hash": "73cdfff113e698e2a6cc40b95b46d9987fd4112805fe4665705d0d22dfa4cb92"
+          "embed_hash": "348752bd694f4a15741905d7b71c8cc9bb36e6b7ac11e7a1080f3d96362fc231"
         }
       },
       "state": {
@@ -455,15 +455,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB16J2-M00330-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387887544828067",
-          "embed_hash": "8357fc1f16d9242063ec76da8dcc33bf586593a84d08fbc0f52925d3a3db7a7d"
+          "embed_hash": "725aff84381d44b0ffdf738169c63869433d0832b3a311807ef4a8c16a904297"
         }
       },
       "state": {
@@ -472,15 +472,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NR0MD1-M000M0-RF": {
       "messages": {
         "category_tuf": {
           "message_id": "1583387893961859090",
-          "embed_hash": "ef15f93453cd99ddf25f4054bcfee03e6d6286a9aa909b63552d92c7e2dcbcca"
+          "embed_hash": "5e450676a253e2f5e264e1454269100e644667be7fc0baef04339b9b48b2e64b"
         }
       },
       "state": {
@@ -489,15 +489,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB17T1-M00080-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387903277539402",
-          "embed_hash": "490e25c9cd4f6534f45c335771cb3e5e8f75c91857860e2611daac07e039a349"
+          "embed_hash": "d53082aa458eabaed87e092403a7240a554f5c8a975e6912e35c6bbdf7b8e80f"
         }
       },
       "state": {
@@ -514,7 +514,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387909594021917",
-          "embed_hash": "378e63cf09c3b32cf0c54135c115d454e7f8196b310e0a89e1701fb6d1d51640"
+          "embed_hash": "7b38a42fa0fad5882d4dd9c9d678fbb7fe7cf8d2687b217771c3da36df6ccafb"
         }
       },
       "state": {
@@ -531,7 +531,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387921220636854",
-          "embed_hash": "7d5edb5db7646ca5030f2e0a0e57bab8090b2b7a6c5f7f7301baa0dc1a0ce0ca"
+          "embed_hash": "18cdd4ac26019f87b3f921afeead9b8983ffb47a4f6b73ff00e689ac7f3a93a8"
         }
       },
       "state": {
@@ -548,7 +548,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387927894040657",
-          "embed_hash": "19a8105d3b432eadf98a1b10a7c290082ac459b2d546b87fabbc2763bcb96b93"
+          "embed_hash": "173026e95bcd078714da06673446374b87ec1c97bb398bd662c954e3ee515e7a"
         }
       },
       "state": {
@@ -565,7 +565,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387934407659551",
-          "embed_hash": "fb8220ba26b178b1b2438cec97f2dd957ccf2758fc006bae48d36a57d52c589c"
+          "embed_hash": "633436f061a175edb7f2cd59b0fe53bb38488cb6655e4331ac53b564fc4431f9"
         }
       },
       "state": {
@@ -574,15 +574,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB16T2-M007Z0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387940556644455",
-          "embed_hash": "ff3abd7a15fa6ca0bf29a21940e4375478fffb64b09a015a004f356a42aa0b03"
+          "embed_hash": "b11cf577e70ba1c0f45a8456a85bcb9a73ca9976197119ab7d736f228fb42046"
         }
       },
       "state": {
@@ -591,15 +591,15 @@
         "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
         "available_since": null,
         "unavailable_since": "2026-12-18T07:37:24.261641+00:00",
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "last_transition": "listing_removed",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00"
       }
     },
     "90NB17T1-M000B0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616282852958321",
-          "embed_hash": "c004a562843284bead91209caa878b9f696b6e3b42b22c6a0169eac5f5042bea"
+          "embed_hash": "a90d86bc6cc7a6c138f7595992119c2a3c59a4d7c83beff28da13a7f48205aba"
         }
       },
       "state": {
@@ -617,7 +617,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616286195949722",
-          "embed_hash": "74222420e15eca19b2b41abf7084f96581b9703fa9ad68f276a49a17bc1768d0"
+          "embed_hash": "2f02c22f808a98a378b0617adda0a19e1eba16534c1c7860428baa44fd886c28"
         }
       },
       "state": {
@@ -635,7 +635,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616289635143833",
-          "embed_hash": "8174ca23fb26e7f96577e87fc7a655afaa4bfc59020ef6345ea2f8d296f397fa"
+          "embed_hash": "9c6b42bfdeb90dae9929a57a80b593b5c0649d25b4ad1f59093a54f76e6e2eff"
         }
       },
       "state": {
@@ -653,7 +653,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616292768292906",
-          "embed_hash": "03ee36e04e5cc9e574cf8b3a920bfade550c289aa53db4e6f2b8fa4993a22712"
+          "embed_hash": "4fc735ba0f627fa08329524810844211e5e562b9926c4fc303d83aa8b86c58be"
         }
       },
       "state": {
@@ -671,7 +671,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616296241307860",
-          "embed_hash": "5361a1be859214bba5821f3cff8bb3fe64e54b159bd27463fd5c8fd502371512"
+          "embed_hash": "87bcb996eb5d4aaff04a133ca3d9630440f799b5ef724570a444eb67aff2598e"
         }
       },
       "state": {
@@ -689,7 +689,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616299382841566",
-          "embed_hash": "00489c1b13f500e882eb92a04e15dfff06c19f39bb88560d33168e5eb32fd9a4"
+          "embed_hash": "0b3f6fb9866c825e91e12aeb6e2d79ab6397fcd0cafff3281a581c8853386615"
         }
       },
       "state": {
@@ -700,6 +700,24 @@
         "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
         "last_transition": "unavailable",
         "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB13Y2-M00TS0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1584715389412053003",
+          "embed_hash": "8889abdc0a0d37fd6e847112d599bee76474a7837e3aa3845169df65ad05ed57"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-21T23:32:30.487391+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-21T23:32:30.487391+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-21T23:32:30.487391+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-21T23:32:30.487391+00:00",
         "listed_for_seconds": 0
       }
     }
@@ -730,7 +748,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     },
     "09efb49e9f75f2400f93e5a87965ebdd4ce10ad692cb502629eaa0f09940d1bd": {
       "event": {
@@ -757,7 +775,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     },
     "bd7724eb4b3ecc2b65296323df706b5177fb4271bd8af886585e2c4982a43ed2": {
       "event": {
@@ -784,7 +802,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     },
     "8566d1395e8d3d2862c9175fbec344feb25404c80fe1b75583651e27c9d5f0d5": {
       "event": {
@@ -811,7 +829,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     },
     "04aa7f541ba1f42bebd3b87183bde0ede554d634918d71a55a18c7cd36319b41": {
       "event": {
@@ -838,7 +856,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     },
     "83faff0c7f45ad996f8d5129f559da33c3a1d80f85efa952c0144a5b4e82c8c9": {
       "event": {
@@ -865,7 +883,466 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-21T16:59:11.239212+00:00"
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "486bfdfffd63a5926207d4797802461ef134f5d0ec4f1114cac9b94d8543b8cf": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB13Y2-M00TS0-RF",
+        "product": {
+          "part_number": "90NB13Y2-M00TS0-RF",
+          "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 40792.0,
+          "original_price_inr": 64990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "a54a490670e0f6dd0aba97cd4277e1239ab369e936276b720a8164e39cebb797": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB0VR1-M00170-RF",
+        "product": {
+          "part_number": "90NB0VR1-M00170-RF",
+          "name": "Asus ZenBook Pro Duo 15 OLED UX582ZM-H901WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux582zm_clstl_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 153993.0,
+          "original_price_inr": 326990.0,
+          "availability": "sold_out_or_notify",
+          "category": "zenbook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Boost your creativity with this refurbished ASUS laptop, featuring dual screens for seamless multitasking and enhanced workflow. Perfect for creators and professionals who need efficiency and innovative design.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:zenbook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "0d0e29083e77fe1485c0a6271678be82c6ca55c36d839a801fd71f1a3a995a21": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB14Y1-M004N0-RF",
+        "product": {
+          "part_number": "90NB14Y1-M004N0-RF",
+          "name": "ASUS Vivobook 14 Flip OLED TP3407SA-QL025WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tp3407sa_mtt_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 76293.0,
+          "original_price_inr": 134990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Ready to flip into boosted productivity? Meet the refurbished, ultra-versatile, AI-powered ASUS Vivobook 14 Flip. Designed to streamline your workflow, it features a 360° hinge for flexibility and supports ASUS Pen 2.01 to adapt to your needs. Powered by up to the latest Intel® Core™ Ultra processor with a NPU of up to 47 TOPS, it boasts a stunning 35.56 cms (14) FHD display. Perfect for students and professionals, this all-in-one refurbished device takes productivity to the next level.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "f227e1f8393ba87be9bc860d9e62cb0ffad384491e430085b337b82514df5fa8": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB16J1-M003B0-RF",
+        "product": {
+          "part_number": "90NB16J1-M003B0-RF",
+          "name": "ASUS Vivobook S14 S3407CA-LY060WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 64792.0,
+          "original_price_inr": 149990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "2f2f99ecf39c5b28f978e8d77017e4d606f58b9be4c531b983803b2c261345c8": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NR0M53-M00680-RF",
+        "product": {
+          "part_number": "90NR0M53-M00680-RF",
+          "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ga403um_eclps_gry_sngl_lght_kbd_bd2_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 195993.0,
+          "original_price_inr": 335990.0,
+          "availability": "sold_out_or_notify",
+          "category": "rog",
+          "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience premium power anywhere with this refurbished ROG Zephyrus G14. Sleek and lightweight, it’s built for smooth gaming, fast multitasking, and creator workflows like editing and design. A portable ROG performance laptop that’s ready for work, play, and travel.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:rog",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "a42abb06448febb22482876448091646610e8a3f2d600ed6982d5ebe479bcd74": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB14W3-M01H50-RF",
+        "product": {
+          "part_number": "90NB14W3-M01H50-RF",
+          "name": "ASUS Zenbook 14 UX3405CA-QL1014WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 88193.0,
+          "original_price_inr": 191990.0,
+          "availability": "sold_out_or_notify",
+          "category": "zenbook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:zenbook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "d781ae86d4a3722f275d4f8aaf8702ae7dab019955496941e8ef6fe122653e57": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NR0L81-M00710-RF",
+        "product": {
+          "part_number": "90NR0L81-M00710-RF",
+          "name": "ROG Strix SCAR 16 G635LX-RW158WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/gaming-laptop-rog-strix-scar-16-g635lx-rw158ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g635lx_lw_of_blck_pr_ky_rgb_kbd_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 314993.0,
+          "original_price_inr": 509990.0,
+          "availability": "sold_out_or_notify",
+          "category": "rog",
+          "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Redefine elite Windows 11 Home gaming with this refurbished ROG Strix SCAR 16 G635 flagship performance laptop. The Intel Core Ultra 9 275HX paired with the NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP) delivers extreme FPS, next-level ray tracing realism, and AI-accelerated graphics. Built for competitive esports, AAA ultra settings, and heavy creator workloads.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:rog",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "6ffe634121b82c70627091286fef518200b4a9227bec5a44ead0995f65df1672": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NR0MZ6-M009N0-RF",
+        "product": {
+          "part_number": "90NR0MZ6-M009N0-RF",
+          "name": "ASUS TUF Gaming F16 FX607VJB-RL179WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__3.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 62293.0,
+          "original_price_inr": 91990.0,
+          "availability": "sold_out_or_notify",
+          "category": "tuf",
+          "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:tuf",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "855f8336f55788b5f2c67720bb97b8b0f931c27f993b1b1656a89e1b32bfff87": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB14I2-M00070-RF",
+        "product": {
+          "part_number": "90NB14I2-M00070-RF",
+          "name": "ASUS Vivobook Go 15 E1504FA-BQ2490WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/e/1/e1504fa-bq2490ws_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 34392.0,
+          "original_price_inr": 54990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "2badd1b14a88f68e7ed975e654765ca7a7a94cb79d2e5abda1252899ba542570": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB15H3-M006K0-RF",
+        "product": {
+          "part_number": "90NB15H3-M006K0-RF",
+          "name": "ASUS Vivobook 14 M1407KA-LY131WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1407ka_cl_slvr_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 52792.0,
+          "original_price_inr": 81990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "5de63edb3fb3236bb1b1042fd87b9e7aa0a4d2d2af12bf71cddd7aab6ebcdfdb": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NR0KX7-M00330-RF",
+        "product": {
+          "part_number": "90NR0KX7-M00330-RF",
+          "name": "ROG Strix G16 G614PH-RV073WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g614ju_sclps_gry_4_zone_rgb_kbd_1a__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 152593.0,
+          "original_price_inr": 260990.0,
+          "availability": "sold_out_or_notify",
+          "category": "rog",
+          "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:rog",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "71b9b086ab974a17ec400f6ac0396af807139d83ea81072781dc5f3254b2ba7c": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB10W1-M00SK0-RF",
+        "product": {
+          "part_number": "90NB10W1-M00SK0-RF",
+          "name": "ASUS Vivobook S14 Flip TP3402VAO-LZ619WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tn3402vab_qt_blu_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 53592.0,
+          "original_price_inr": 86990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "a117adf0a2a6d7e089068a5fb6cc6bf92aa829d5afa726b42cb55909486c38be": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB1582-M006U0-RF",
+        "product": {
+          "part_number": "90NB1582-M006U0-RF",
+          "name": "ASUS Vivobook 14 X1407CA-LY1581WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 59992.0,
+          "original_price_inr": 114990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "6fa67e5819bcbaddfd08e29b656649124275db3cc875ce3582950f1079fbc363": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB16J2-M00330-RF",
+        "product": {
+          "part_number": "90NB16J2-M00330-RF",
+          "name": "ASUS Vivobook S14 S3407CA-LY057WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/v/i/vivobook_15_x1504maf_product_photo_1c_terra_cotta_05_3__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 64792.0,
+          "original_price_inr": 147990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "3556eba6e5df812c1edde59663c221aae53a228bee811fe19683fb3069f03b69": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NR0MD1-M000M0-RF",
+        "product": {
+          "part_number": "90NR0MD1-M000M0-RF",
+          "name": "ASUS TUF Gaming A16 FA608PP-QT014WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-a16-fa608pp-qt014ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fa608pp_jgr_gry_1zn_rgb_kbd_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 164493.0,
+          "original_price_inr": 305990.0,
+          "availability": "sold_out_or_notify",
+          "category": "tuf",
+          "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished ASUS TUF Gaming A16 features an AMD Ryzen™ 9 8940HX processor, NVIDIA® GeForce RTX™ 5070 GPU, and a 16-inch 2.5K 165Hz display with Adaptive-Sync for ultra-smooth gaming. With its MIL-STD-810H durable build, advanced Arc Flow Fans™ cooling, and immersive Dolby Atmos® audio, this refurbished laptop delivers exceptional performance and reliability.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:tuf",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "90a735d7ccd1604426e2cc0372ea57f2e4822caca932164c1fd99472e5afa09b": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB16T2-M00660-RF",
+        "product": {
+          "part_number": "90NB16T2-M00660-RF",
+          "name": "ASUS Vivobook S16 M3607KA-SH099WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 63742.0,
+          "original_price_inr": 98990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
+    },
+    "f4526e65100db47154072274d184c4bd19e839b1b99460c808d70185d65dd964": {
+      "event": {
+        "type": "listing_removed",
+        "product_key": "90NB16T2-M007Z0-RF",
+        "product": {
+          "part_number": "90NB16T2-M007Z0-RF",
+          "name": "ASUS Vivobook S16 M3607KA-SH115WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 57393.0,
+          "original_price_inr": 144990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
+          "missing_from_outlet": true,
+          "missing_checks": 2,
+          "missing_since": "2026-12-21T16:59:00.054704+00:00"
+        },
+        "checked_at": "2026-12-21T23:32:30.487391+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-21T23:32:30.487391+00:00",
+      "completed_at": "2026-12-21T23:32:42.351143+00:00"
     }
   },
   "offers": {},
