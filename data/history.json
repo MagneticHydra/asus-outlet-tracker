@@ -3,14 +3,14 @@
   "products": {
     "90NB13Y2-M00TS0-RF": {
       "part_number": "90NB13Y2-M00TS0-RF",
-      "name": "Hot Pick",
-      "url": "https://www.asus.com/in/deals/clearance/",
-      "image_url": "https://www.asus.com/media/Odin/images/header/ROG_normal.svg",
+      "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "price_inr": 40792.0,
       "original_price_inr": 64990.0,
-      "availability": "available",
-      "category": "other",
-      "description": "Refurbished Devices ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop) Part Number: 90NB13Y2-M00TS0-RF ₹ 40,792.00 ₹ 64,990.00 SAVE ₹ 24,198.00 Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you produc",
+      "availability": "sold_out_or_notify",
+      "category": "vivobook",
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null
@@ -50,7 +50,7 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "price_inr": 42392.0,
       "original_price_inr": 68990.0,
-      "availability": "available",
+      "availability": "sold_out_or_notify",
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "missing_from_outlet": false,
@@ -64,7 +64,7 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "price_inr": 31192.0,
       "original_price_inr": 57990.0,
-      "availability": "available",
+      "availability": "sold_out_or_notify",
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "missing_from_outlet": false,
@@ -78,7 +78,7 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "price_inr": 31992.0,
       "original_price_inr": 50990.0,
-      "availability": "available",
+      "availability": "sold_out_or_notify",
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "missing_from_outlet": false,
@@ -376,7 +376,7 @@
       "category": "zenbook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Boost your creativity with this refurbished ASUS laptop, featuring dual screens for seamless multitasking and enhanced workflow. Perfect for creators and professionals who need efficiency and innovative design.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14Y1-M004N0-RF": {
@@ -390,7 +390,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Ready to flip into boosted productivity? Meet the refurbished, ultra-versatile, AI-powered ASUS Vivobook 14 Flip. Designed to streamline your workflow, it features a 360° hinge for flexibility and supports ASUS Pen 2.01 to adapt to your needs. Powered by up to the latest Intel® Core™ Ultra processor with a NPU of up to 47 TOPS, it boasts a stunning 35.56 cms (14) FHD display. Perfect for students and professionals, this all-in-one refurbished device takes productivity to the next level.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16J1-M003B0-RF": {
@@ -404,7 +404,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0M53-M00680-RF": {
@@ -418,7 +418,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience premium power anywhere with this refurbished ROG Zephyrus G14. Sleek and lightweight, it’s built for smooth gaming, fast multitasking, and creator workflows like editing and design. A portable ROG performance laptop that’s ready for work, play, and travel.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14W3-M01H50-RF": {
@@ -432,7 +432,7 @@
       "category": "zenbook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0L81-M00710-RF": {
@@ -446,7 +446,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Redefine elite Windows 11 Home gaming with this refurbished ROG Strix SCAR 16 G635 flagship performance laptop. The Intel Core Ultra 9 275HX paired with the NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP) delivers extreme FPS, next-level ray tracing realism, and AI-accelerated graphics. Built for competitive esports, AAA ultra settings, and heavy creator workloads.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0MZ6-M009N0-RF": {
@@ -460,7 +460,7 @@
       "category": "tuf",
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14I2-M00070-RF": {
@@ -474,7 +474,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB15H3-M006K0-RF": {
@@ -488,7 +488,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0KX7-M00330-RF": {
@@ -502,7 +502,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB10W1-M00SK0-RF": {
@@ -516,7 +516,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB1582-M006U0-RF": {
@@ -530,7 +530,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16J2-M00330-RF": {
@@ -544,7 +544,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0MD1-M000M0-RF": {
@@ -558,7 +558,7 @@
       "category": "tuf",
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished ASUS TUF Gaming A16 features an AMD Ryzen™ 9 8940HX processor, NVIDIA® GeForce RTX™ 5070 GPU, and a 16-inch 2.5K 165Hz display with Adaptive-Sync for ultra-smooth gaming. With its MIL-STD-810H durable build, advanced Arc Flow Fans™ cooling, and immersive Dolby Atmos® audio, this refurbished laptop delivers exceptional performance and reliability.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16T2-M00660-RF": {
@@ -572,7 +572,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16T2-M007Z0-RF": {
@@ -586,7 +586,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 4,
+      "missing_checks": 5,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     }
   }
