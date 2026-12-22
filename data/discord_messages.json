@@ -599,108 +599,114 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584616282852958321",
-          "embed_hash": "a90d86bc6cc7a6c138f7595992119c2a3c59a4d7c83beff28da13a7f48205aba"
+          "embed_hash": "0be92b09163f89d85832bfd838d97faf9df43d41b270173a01cf6d9e3d38e253"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB13Y1-M01R00-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616286195949722",
-          "embed_hash": "2f02c22f808a98a378b0617adda0a19e1eba16534c1c7860428baa44fd886c28"
+          "embed_hash": "d93590ece94b48b8d4de6ca796abc07a18eb43a74f1798890a5bfcc5a55d61b0"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB10J2-M021Z0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616289635143833",
-          "embed_hash": "9c6b42bfdeb90dae9929a57a80b593b5c0649d25b4ad1f59093a54f76e6e2eff"
+          "embed_hash": "db8c44d9e7c84fb56d8aeb0665ab8368380e96e22a144d818bfc9fb3d5368695"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB14G2-M00010-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616292768292906",
-          "embed_hash": "4fc735ba0f627fa08329524810844211e5e562b9926c4fc303d83aa8b86c58be"
+          "embed_hash": "049ea2e4636943fff31cf12e247f2aae0c99a89f0f0876fe143a87872db52df7"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB10J2-M03CX0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616296241307860",
-          "embed_hash": "87bcb996eb5d4aaff04a133ca3d9630440f799b5ef724570a444eb67aff2598e"
+          "embed_hash": "7ee22caa20a039e421860747275607bba9d89801b2bc9faf85d20f2e26f4e5d2"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB0ZR1-M07NA0-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1584616299382841566",
-          "embed_hash": "0b3f6fb9866c825e91e12aeb6e2d79ab6397fcd0cafff3281a581c8853386615"
+          "embed_hash": "436accbe7963d9ce093e1f2969e4403c3003b017e559d69f7c2cc96d12fc3802"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T16:59:00.054704+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T16:59:00.054704+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T16:59:00.054704+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T16:59:00.054704+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 66607
       }
     },
     "90NB13Y2-M00TS0-RF": {
@@ -708,17 +714,22 @@
         "category_vivobook": {
           "message_id": "1584715389412053003",
           "embed_hash": "61f8984ef5e5b044d3da17ab16305c72c30406db9b83f2f656ff4304d7e2fcae"
+        },
+        "category_other": {
+          "message_id": "1584895656617574521",
+          "embed_hash": "84fea32fc0a1ec4da79093c84f3e4a56a513762fa311915f5f67c7e777e35af3"
         }
       },
       "state": {
         "first_seen_at": "2026-12-21T23:32:30.487391+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2026-12-21T23:32:30.487391+00:00",
-        "available_since": null,
-        "unavailable_since": "2026-12-21T23:32:30.487391+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2026-12-21T23:32:30.487391+00:00",
-        "listed_for_seconds": 0
+        "availability": "available",
+        "status_changed_at": "2026-12-22T11:29:07.818238+00:00",
+        "available_since": "2026-12-22T11:29:07.818238+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2026-12-22T11:29:07.818238+00:00",
+        "listed_for_seconds": 0,
+        "restocked_after_seconds": 42997
       }
     }
   },
@@ -748,7 +759,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "09efb49e9f75f2400f93e5a87965ebdd4ce10ad692cb502629eaa0f09940d1bd": {
       "event": {
@@ -775,7 +786,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "bd7724eb4b3ecc2b65296323df706b5177fb4271bd8af886585e2c4982a43ed2": {
       "event": {
@@ -802,7 +813,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "8566d1395e8d3d2862c9175fbec344feb25404c80fe1b75583651e27c9d5f0d5": {
       "event": {
@@ -829,7 +840,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "04aa7f541ba1f42bebd3b87183bde0ede554d634918d71a55a18c7cd36319b41": {
       "event": {
@@ -856,7 +867,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "83faff0c7f45ad996f8d5129f559da33c3a1d80f85efa952c0144a5b4e82c8c9": {
       "event": {
@@ -883,7 +894,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "486bfdfffd63a5926207d4797802461ef134f5d0ec4f1114cac9b94d8543b8cf": {
       "event": {
@@ -910,7 +921,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "a54a490670e0f6dd0aba97cd4277e1239ab369e936276b720a8164e39cebb797": {
       "event": {
@@ -937,7 +948,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "0d0e29083e77fe1485c0a6271678be82c6ca55c36d839a801fd71f1a3a995a21": {
       "event": {
@@ -964,7 +975,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "f227e1f8393ba87be9bc860d9e62cb0ffad384491e430085b337b82514df5fa8": {
       "event": {
@@ -991,7 +1002,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "2f2f99ecf39c5b28f978e8d77017e4d606f58b9be4c531b983803b2c261345c8": {
       "event": {
@@ -1018,7 +1029,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "a42abb06448febb22482876448091646610e8a3f2d600ed6982d5ebe479bcd74": {
       "event": {
@@ -1045,7 +1056,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "d781ae86d4a3722f275d4f8aaf8702ae7dab019955496941e8ef6fe122653e57": {
       "event": {
@@ -1072,7 +1083,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "6ffe634121b82c70627091286fef518200b4a9227bec5a44ead0995f65df1672": {
       "event": {
@@ -1099,7 +1110,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "855f8336f55788b5f2c67720bb97b8b0f931c27f993b1b1656a89e1b32bfff87": {
       "event": {
@@ -1126,7 +1137,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "2badd1b14a88f68e7ed975e654765ca7a7a94cb79d2e5abda1252899ba542570": {
       "event": {
@@ -1153,7 +1164,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "5de63edb3fb3236bb1b1042fd87b9e7aa0a4d2d2af12bf71cddd7aab6ebcdfdb": {
       "event": {
@@ -1180,7 +1191,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "71b9b086ab974a17ec400f6ac0396af807139d83ea81072781dc5f3254b2ba7c": {
       "event": {
@@ -1207,7 +1218,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "a117adf0a2a6d7e089068a5fb6cc6bf92aa829d5afa726b42cb55909486c38be": {
       "event": {
@@ -1234,7 +1245,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "6fa67e5819bcbaddfd08e29b656649124275db3cc875ce3582950f1079fbc363": {
       "event": {
@@ -1261,7 +1272,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "3556eba6e5df812c1edde59663c221aae53a228bee811fe19683fb3069f03b69": {
       "event": {
@@ -1288,7 +1299,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "90a735d7ccd1604426e2cc0372ea57f2e4822caca932164c1fd99472e5afa09b": {
       "event": {
@@ -1315,7 +1326,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     },
     "f4526e65100db47154072274d184c4bd19e839b1b99460c808d70185d65dd964": {
       "event": {
@@ -1342,7 +1353,196 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-22T04:11:02.238192+00:00"
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "7643a323b0003666ab35ee63af416c8cd106124c1f025853ecbf5b3d99f377b3": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB13Y2-M00TS0-RF",
+        "product": {
+          "part_number": "90NB13Y2-M00TS0-RF",
+          "name": "Hot Pick",
+          "url": "https://www.asus.com/in/deals/clearance/",
+          "image_url": "https://www.asus.com/media/Odin/images/header/ROG_normal.svg",
+          "price_inr": 40792.0,
+          "original_price_inr": 64990.0,
+          "availability": "available",
+          "category": "other",
+          "description": "Refurbished Devices ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop) Part Number: 90NB13Y2-M00TS0-RF ₹ 40,792.00 ₹ 64,990.00 SAVE ₹ 24,198.00 Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you produc",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:other",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "f8fbb381e1d684cb3bf20bca91eb2d67cb1305df11795f21c17e82e06a003e82": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB17T1-M000B0-RF",
+        "product": {
+          "part_number": "90NB17T1-M000B0-RF",
+          "name": "ASUS Vivobook 15 X1504VAP-IN009WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in009ws-intel-core-student-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 73493.0,
+          "original_price_inr": 159990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "adac0ccdb0cfa08b30054ef1e7911f976da36fdfce1c583ec8487320fefb26f1": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB13Y1-M01R00-RF",
+        "product": {
+          "part_number": "90NB13Y1-M01R00-RF",
+          "name": "ASUS Vivobook 15 X1504VAP-BQ1322WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-bq1322ws-intel-core-student-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 46193.0,
+          "original_price_inr": 84990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "4d7232e0793c1a3ce057630e61d9979d3df1311f9757ebf648e13cae6c882c04": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB10J2-M021Z0-RF",
+        "product": {
+          "part_number": "90NB10J2-M021Z0-RF",
+          "name": "ASUS Vivobook 15 X1504VA-NJ546WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 42392.0,
+          "original_price_inr": 68990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "e07fa6e5e5685afd30f425ce5012779fd07cc17f33df9f6836862d6fd58a9f80": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB14G2-M00010-RF",
+        "product": {
+          "part_number": "90NB14G2-M00010-RF",
+          "name": "ASUS Vivobook 15 X1504VA-NJ320WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 31192.0,
+          "original_price_inr": 57990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "8d0f37c8d06f56076b1f6e3d16886fd8ba3ee6221836acca14286a9221bd2b2f": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB10J2-M03CX0-RF",
+        "product": {
+          "part_number": "90NB10J2-M03CX0-RF",
+          "name": "ASUS Vivobook 15 X1504VA-BQ321WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-asus-vivobook-15-x1504va-bq321ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 31992.0,
+          "original_price_inr": 50990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
+    },
+    "a60f49f33bb77ed19bfabacf6df946ed2ac4d0eab5610d84b1b89dd25c273625": {
+      "event": {
+        "type": "restock",
+        "product_key": "90NB0ZR1-M07NA0-RF",
+        "product": {
+          "part_number": "90NB0ZR1-M07NA0-RF",
+          "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 50392.0,
+          "original_price_inr": 81990.0,
+          "availability": "available",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null
+        },
+        "checked_at": "2026-12-22T11:29:07.818238+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-22T11:29:07.818238+00:00",
+      "completed_at": "2026-12-22T11:29:19.278807+00:00"
     }
   },
   "offers": {},
