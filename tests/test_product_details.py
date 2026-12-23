@@ -6,6 +6,8 @@ from product_details import (
     public_spec_url,
     extract_model_number,
     extract_specs_from_text,
+    public_page_lines,
+    values_for_public_field,
 )
 
 
@@ -31,6 +33,14 @@ class AsusPublicSpecPageTests(unittest.TestCase):
         <div>512GB M.2 NVMe PCIe 4.0 SSD</div>
         </body></html>
         """
+        lines = public_page_lines(html)
+        self.assertEqual(
+            values_for_public_field(lines, "Processor", 0),
+            [
+                "Snapdragon X X1 26 100 Processor (8 cores)",
+                "Snapdragon X Elite X1E 78 100 Processor (12 cores)",
+            ],
+        )
         specs = parse_asus_public_spec_page(html, "UX3407RA-QD054WS")
         self.assertIn("Snapdragon", specs["cpu"])
         self.assertEqual(specs["ram"], "16GB LPDDR5X on board")
