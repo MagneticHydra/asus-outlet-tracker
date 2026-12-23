@@ -7,6 +7,7 @@ on:
       - "*.py"
       - "tests/**"
       - "requirements.txt"
+      - "docs/index.html"
       - ".github/workflows/code-checks.yml"
   pull_request:
     branches: [main]
@@ -38,6 +39,19 @@ jobs:
 
       - name: Check Python syntax
         run: python -m compileall -q .
+
+      - name: Validate dashboard JavaScript syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("docs/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>(.*?)</script>", html, flags=re.DOTALL | re.IGNORECASE)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one dashboard script, found {len(scripts)}")
+          Path("/tmp/asus-dashboard.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/asus-dashboard.js
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
