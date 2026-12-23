@@ -4,6 +4,8 @@ from product_details import (
     parse_asus_public_spec_page,
     parse_rog_public_spec_page,
     public_spec_url,
+    extract_model_number,
+    extract_specs_from_text,
 )
 
 
@@ -96,6 +98,34 @@ class PublicSpecUrlTests(unittest.TestCase):
             url,
             "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
         )
+
+
+
+class ModelNumberAndCopyParsingTests(unittest.TestCase):
+    def test_model_code_can_be_recovered_from_product_url(self):
+        self.assertEqual(
+            extract_model_number(
+                "ASUS Vivobook 15 refurbished",
+                "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-refurbished-laptop.html",
+            ),
+            "X1504VAP-IN011WS",
+        )
+
+    def test_refurbishment_part_number_is_not_mistaken_for_model_number(self):
+        self.assertIsNone(extract_model_number(
+            "ASUS Vivobook 15",
+            "https://in.store.asus.com/product-90NB17T2-M000D0-RF.html",
+        ))
+
+    def test_explicit_cpu_gpu_and_ram_copy_is_extracted(self):
+        specs = extract_specs_from_text(
+            "Intel® Core™ 5 Processor 120U, Intel® Graphics, "
+            "8GB DDR5 on board RAM, 512GB M.2 NVMe PCIe 4.0 SSD"
+        )
+        self.assertIn("120U", specs.get("cpu", ""))
+        self.assertIn("Intel", specs.get("gpu", ""))
+        self.assertIn("8GB DDR5", specs.get("ram", ""))
+        self.assertIn("512GB", specs.get("storage", ""))
 
 
 if __name__ == "__main__":
