@@ -113,6 +113,14 @@ class PublicSpecUrlTests(unittest.TestCase):
             "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
         )
 
+    def test_zephyrus_g14_uses_its_exact_refurb_part_base_as_config(self):
+        product = {"part_number": "90NR0M53-M00680-RF"}
+        url = public_spec_url(product, "GA403WR-QS123WS")
+        self.assertEqual(
+            url,
+            "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2025/spec/?config=90NR0M53-M00680",
+        )
+
 
 
 
