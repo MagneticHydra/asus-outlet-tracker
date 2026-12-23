@@ -606,7 +606,7 @@ def main() -> None:
             if existing.get("fetched_at") == now.isoformat():
                 official_pages += 1
 
-        model_number = extract_model_number(str(product.get("name") or ""))
+        model_number = extract_model_number(str(product.get("name") or ""), product.get("url"))
         if model_number:
             current_specs = {**base_specs}
             if isinstance(existing.get("public_specs"), dict):
