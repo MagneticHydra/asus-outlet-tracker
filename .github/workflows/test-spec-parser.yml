@@ -34,3 +34,45 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+      - name: Probe live ASUS public specification pages
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import requests
+          from urllib.parse import urlparse
+          from product_details import parse_asus_public_spec_page, parse_rog_public_spec_page
+
+          headers = {
+              "User-Agent": "Mozilla/5.0 (compatible; ASUS-Outlet-Tracker/1.0)",
+              "Accept": "text/html,application/xhtml+xml",
+              "Accept-Language": "en-IN,en;q=0.9",
+          }
+          checks = [
+              (
+                  "ASUS Vivobook/Zenbook Tech Specs",
+                  "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
+                  "www.asus.com",
+                  lambda html: parse_asus_public_spec_page(html, "UX3407RA"),
+              ),
+              (
+                  "ROG exact-config Tech Specs",
+                  "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
+                  "rog.asus.com",
+                  lambda html: parse_rog_public_spec_page(html, "G614PH-RV073WS"),
+              ),
+          ]
+          session = requests.Session()
+          for label, url, expected_host, parser in checks:
+              response = session.get(url, headers=headers, timeout=25)
+              print(f"{label}: HTTP {response.status_code}; host={urlparse(response.url).hostname}")
+              response.raise_for_status()
+              if urlparse(response.url).hostname != expected_host:
+                  raise RuntimeError(f"Unexpected redirect for {label}")
+              specs = parser(response.text)
+              required = {"cpu", "gpu", "ram"}
+              missing = required - set(specs)
+              if missing:
+                  raise RuntimeError(f"{label} missing required fields: {sorted(missing)}")
+              print(f"{label}: model match passed; CPU={specs['cpu'][:100]}; GPU={specs['gpu'][:100]}; RAM={specs['ram'][:100]}")
+          PY
