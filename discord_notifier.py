@@ -532,9 +532,57 @@ def request_with_retry(method, url: str, **kwargs):
     return response
 
 
-def send_notice(webhook: str, content: str, role_id: str | None = None) -> None:
+def make_rich_event_embed(
+    event: dict,
+    product: dict,
+    store: dict,
+    price_history: dict,
+) -> dict:
+    """Build a TrackFurb-style product-detail card for each event alert."""
+    key = event_product_key(event)
+    record = (store.get("products") or {}).get(key, {})
+    previous_state = record.get("state", {}) if isinstance(record, dict) else {}
+    checked_at = event.get("checked_at") or datetime.now(timezone.utc).isoformat()
+    state = apply_events_to_state(previous_state, product, [event], checked_at)
+    embed = make_product_embed(product, state, checked_at, price_history)
+
+    kind = event.get("type", "unknown")
+    titles = {
+        "new_listing": "🆕 Product Added",
+        "restock": "🟢 Product Back in Stock",
+        "listing_reappeared": "🔄 Listing Back on Outlet",
+        "price_drop": "📉 Price Drop",
+        "price_hike": "📈 Price Increase",
+        "listing_removed": "⚪ Listing Removed",
+        "became_unavailable_or_notify": "⚠️ Now Unavailable",
+    }
+    colors = {
+        "new_listing": 0x2ECC71,
+        "restock": 0x2ECC71,
+        "listing_reappeared": 0x2ECC71,
+        "price_drop": 0x2ECC71,
+        "price_hike": 0xE74C3C,
+        "listing_removed": 0x95A5A6,
+        "became_unavailable_or_notify": 0xE74C3C,
+    }
+    if kind in titles:
+        embed["title"] = titles[kind]
+        embed["color"] = colors[kind]
+    return embed
+
+
+def send_notice(
+    webhook: str,
+    content: str,
+    role_id: str | None = None,
+    embed: dict | None = None,
+) -> None:
     allowed = {"parse": [], "roles": [role_id] if role_id else []}
-    payload = {"content": content[:2000], "allowed_mentions": allowed}
+    payload = {"allowed_mentions": allowed}
+    if content:
+        payload["content"] = content[:2000]
+    if embed:
+        payload["embeds"] = [embed]
     response = request_with_retry(
         requests.post,
         webhook,
@@ -578,28 +626,39 @@ def send_events(events: list[dict], environ=None, store: dict | None = None) -> 
     # Save queued events before attempting network delivery.
     write_store(store)
 
+    # Event snapshots are written by scraper.py before product_details.py enriches
+    # latest.json. Merge the enriched current product into both fresh and retried
+    # outbox events so every destination receives the verified specs and image.
+    latest_snapshot = read_json(LATEST_FILE, {})
+    latest_products = latest_snapshot.get("products", []) if isinstance(latest_snapshot, dict) else []
+    latest_by_key = {
+        str(product.get("part_number") or product.get("url") or product.get("name") or ""): product
+        for product in latest_products
+        if isinstance(product, dict)
+    }
+    price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
+    if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
+        price_history = {"products": {}}
+
     sent = 0
     for key, item in list(outbox.items()):
         event = item.get("event") or {}
-        product = event.get("product") or {}
+        event_product = event.get("product") or {}
+        current_product = latest_by_key.get(event_product_key(event))
+        if current_product:
+            product = {**event_product, **current_product}
+            event["product"] = product
+            item["event"] = event
+        else:
+            product = event_product
+
         category = str(product.get("category") or "other").lower()
         category = category if category in CATEGORIES else "other"
-        kind = event.get("type", "unknown")
-        name = str(product.get("name") or "ASUS refurbished product")
-        url = safe_asus_url(product.get("url"))
-        label = EVENT_LABELS.get(kind, "ASUS outlet update")
-        price = product.get("price_inr")
-        detail = ""
-        if kind in {"price_drop", "price_hike"}:
-            detail = f" • {money(event.get('old_price_inr'))} → {money(event.get('new_price_inr'))}"
-        elif isinstance(price, (int, float)):
-            detail = f" • {money(price)}"
-        link = f" • [Open ASUS product]({url})" if url else ""
-        base_text = f"{EVENT_EMOJI.get(kind, '🔔')} **{label}** — {name}{detail}{link}"
+        embed = make_rich_event_embed(event, product, store, price_history)
 
         targets = [
             (f"category:{category}", webhook_for(category, env), role_for(category, env)),
-            (f"event:{EVENT_CHANNELS.get(kind, '')}", event_webhook_for(kind, env), event_role_for(kind, env)),
+            (f"event:{EVENT_CHANNELS.get(event.get('type', 'unknown'), '')}", event_webhook_for(event.get("type", "unknown"), env), event_role_for(event.get("type", "unknown"), env)),
         ]
         seen_webhooks = set()
         delivered = set(item.get("delivered_targets", []))
@@ -609,8 +668,8 @@ def send_events(events: list[dict], environ=None, store: dict | None = None) -> 
             seen_webhooks.add(webhook)
             if target_key in delivered:
                 continue
-            mention = f"<@&{role_id}> " if role_id else ""
-            send_notice(webhook, mention + base_text, role_id)
+            mention = f"<@&{role_id}>" if role_id else ""
+            send_notice(webhook, mention, role_id, embed=embed)
             delivered.add(target_key)
             item["delivered_targets"] = sorted(delivered)
             write_store(store)
