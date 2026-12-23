@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime
 
 from product_details import (
     parse_asus_public_spec_page,
@@ -8,6 +9,9 @@ from product_details import (
     extract_specs_from_text,
     public_page_lines,
     values_for_public_field,
+    verified_public_specs,
+    verified_official_specs,
+    should_fetch_page,
 )
 
 
@@ -109,6 +113,62 @@ class PublicSpecUrlTests(unittest.TestCase):
             "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
         )
 
+
+
+
+class CachedSpecGuardTests(unittest.TestCase):
+    def test_public_specs_are_reused_only_for_the_same_full_model(self):
+        cached = {
+            "public_verified_model": "X1607QA-MB050WS",
+            "public_specs": {"cpu": "Snapdragon X"},
+        }
+        self.assertEqual(
+            verified_public_specs(cached, "X1607QA-MB050WS"),
+            {"cpu": "Snapdragon X"},
+        )
+        self.assertEqual(verified_public_specs(cached, "X1607QA-OTHER"), {})
+
+    def test_refurbished_specs_require_matching_part_and_model(self):
+        cached = {
+            "verified_part_number": "90NB17T2-M000D0-RF",
+            "verified_model_number": "X1504VAP-IN011WS",
+            "official_specs": {"cpu": "Intel Core 5 120U"},
+        }
+        self.assertEqual(
+            verified_official_specs(cached, "90NB17T2-M000D0-RF", "X1504VAP-IN011WS"),
+            {"cpu": "Intel Core 5 120U"},
+        )
+        self.assertEqual(
+            verified_official_specs(cached, "90NB17T2-M000D0-RF", "X1504VAP-IN012WS"),
+            {},
+        )
+        self.assertEqual(
+            verified_official_specs(cached, "90NB17T2-M000E0-RF", "X1504VAP-IN011WS"),
+            {},
+        )
+
+    def test_refurbished_page_cache_is_refreshed_when_model_changes(self):
+        now = datetime.fromisoformat("2026-12-23T18:00:00+00:00")
+        cached = {
+            "source_url": "https://in.store.asus.com/example.html",
+            "verified_part_number": "90NB17T2-M000D0-RF",
+            "verified_model_number": "X1504VAP-IN011WS",
+            "fetched_at": "2026-12-23T17:59:00+00:00",
+        }
+        self.assertFalse(should_fetch_page(
+            cached,
+            "https://in.store.asus.com/example.html",
+            "90NB17T2-M000D0-RF",
+            "X1504VAP-IN011WS",
+            now,
+        ))
+        self.assertTrue(should_fetch_page(
+            cached,
+            "https://in.store.asus.com/example.html",
+            "90NB17T2-M000D0-RF",
+            "X1504VAP-IN012WS",
+            now,
+        ))
 
 
 class ModelNumberAndCopyParsingTests(unittest.TestCase):
