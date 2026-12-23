@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import Mock, patch
 
 from scraper import (
     check_product_url, compact_product, detect_events, update_price_history,
