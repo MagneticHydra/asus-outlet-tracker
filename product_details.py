@@ -72,7 +72,7 @@ CPU_PATTERNS = (
 
 GPU_PATTERNS = (
     re.compile(
-        r"NVIDIA®?\s+(?:GeForce\s+)?RTX™?\s+\d{3,4}(?:\s+Laptop)?(?:\s+GPU)?(?:\s*\([^)]{1,30}\))?",
+        r"NVIDIA\s*®?\s+(?:GeForce\s*®?\s+)?RTX\s*™?\s+\d{3,4}(?:\s+Laptop)?(?:\s+GPU)?(?:\s*\([^)]{1,30}\))?",
         re.I,
     ),
     re.compile(r"Intel\s+Arc™?(?:\s+[A-Z]?\d{3,4}[A-Z]?)?(?:\s+graphics)?", re.I),
