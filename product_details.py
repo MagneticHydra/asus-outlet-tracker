@@ -37,6 +37,9 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "M3607KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/",
     "TP3402VAO": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-s-14-flip-tp3402/techspec/",
     "M1407KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-m1407/techspec/",
+    "S3407CA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+    "TP3407SA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-flip-tp3407/techspec/",
+    "FX607VJB": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/techspec/",
     "UX8407AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-duo-ux8407/techspec/",
 }
 
@@ -161,10 +164,16 @@ def extract_specs_from_text(description: str, name: str = "") -> dict[str, str]:
     return specs
 
 
-def extract_model_number(name: str) -> str | None:
-    """Find the laptop/AIO model code in the listing name (not the refurb part code)."""
-    matches = re.findall(r"\b[A-Z0-9]{3,10}-[A-Z0-9]{3,15}\b", str(name or ""), re.I)
-    return matches[0].upper() if matches else None
+def extract_model_number(name: str, product_url: str | None = None) -> str | None:
+    """Find the hardware model code in the listing title or ASUS product URL."""
+    source = " ".join((str(name or ""), str(product_url or "")))
+    matches = re.findall(r"\b[A-Z0-9]{3,10}-[A-Z0-9]{3,15}\b", source, re.I)
+    for match in matches:
+        candidate = match.upper()
+        # Refurbishment SKU codes begin with ASUS internal prefixes such as 90NB/90NR.
+        if not candidate.startswith(("90NB", "90NR", "90PT")):
+            return candidate
+    return None
 
 
 def normalize_label(value: str) -> str:
@@ -517,7 +526,7 @@ def fetch_official_specs(
     session: requests.Session,
 ) -> dict:
     part_number = str(product.get("part_number") or "").strip()
-    model_number = extract_model_number(str(product.get("name") or ""))
+    model_number = extract_model_number(str(product.get("name") or ""), product.get("url"))
     product_url = product.get("url")
     if not part_number or not trusted_product_url(product_url):
         return cached
