@@ -24,6 +24,25 @@ USER_AGENT = (
     "+https://github.com/MagneticHydra/asus-outlet-tracker)"
 )
 ALLOWED_PRODUCT_HOSTS = {"in.store.asus.com"}
+ALLOWED_PUBLIC_HOSTS = {"www.asus.com", "rog.asus.com"}
+
+ASUS_PUBLIC_SPEC_PAGES = {
+    "X1607QA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+    "X1407QA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
+    "UX3407RA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
+    "UX5406AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/techspec/",
+    "UX3405CA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/techspec/",
+    "UM3406GA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-14-oled-um3406/techspec/",
+    "E1504FA": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "M3607KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/",
+    "TP3402VAO": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-s-14-flip-tp3402/techspec/",
+    "M1407KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-m1407/techspec/",
+    "UX8407AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-duo-ux8407/techspec/",
+}
+
+ASUS_PUBLIC_ROG_PAGES = {
+    "G614PH": "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
+}
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
 REQUEST_PAUSE_SECONDS = 0.25
@@ -50,6 +69,7 @@ GPU_PATTERNS = (
         re.I,
     ),
     re.compile(r"Intel\s+Arc™?(?:\s+[A-Z]?\d{3,4}[A-Z]?)?(?:\s+graphics)?", re.I),
+    re.compile(r"Intel®?\s+Graphics", re.I),
     re.compile(r"AMD\s+Radeon™?(?:\s+[A-Z]?\d{3,4}[A-Z]?)?(?:\s+graphics)?", re.I),
     re.compile(r"Qualcomm\s+Adreno(?:\s+graphics)?", re.I),
 )
