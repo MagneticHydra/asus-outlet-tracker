@@ -1,0 +1,36 @@
+name: ASUS spec parser tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "product_details.py"
+      - "tests/test_product_details.py"
+      - "requirements.txt"
+      - ".github/workflows/test-spec-parser.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Check Python syntax
+        run: python -m compileall -q product_details.py tests
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
