@@ -135,9 +135,7 @@ def first_match(text: str, patterns: tuple[re.Pattern, ...]) -> str | None:
     for pattern in patterns:
         match = pattern.search(text)
         if match:
-            # Trademark markers are decorative; remove spacing artifacts from ASUS markup.
-            value = re.sub(r"[®™]", "", match.group(0))
-            return " ".join(value.split()).strip(" ,;")
+            return " ".join(match.group(0).split()).strip(" ,;")
     return None
 
 
@@ -416,6 +414,11 @@ def parse_rog_public_spec_page(html: str, expected_model_number: str) -> dict[st
     )
     specs = extract_specs_from_text(" ".join(lines[start + 1:end]))
     specs = {key: specs[key] for key in ("cpu", "gpu", "ram", "storage", "display") if key in specs}
+    # ROG product-card markup can leave isolated trademark glyphs and double spaces.
+    specs = {
+        key: " ".join(re.sub(r"[®™]", "", value).split())
+        for key, value in specs.items()
+    }
     if not specs:
         raise ValueError("ROG Tech Specs page contained no readable specs for the exact model.")
     return specs
