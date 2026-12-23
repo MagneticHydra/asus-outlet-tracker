@@ -274,6 +274,48 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("512GB PCIe SSD", str(embed["fields"]))
         self.assertEqual(embed["color"], 0x2ECC71)
 
+    def test_page_health_warning_does_not_change_stock_availability(self):
+        product = dict(
+            self.product,
+            url_check={
+                "status": "ghost_suspected",
+                "result": "http_404",
+                "http_status": 404,
+                "hard_not_found_checks": 2,
+                "checked_at": self.now,
+            },
+        )
+        state = {
+            "availability": "available",
+            "first_seen_at": self.now,
+            "last_transition": "baseline",
+        }
+        embed = make_product_embed(product, state, self.now)
+        field = next(
+            item for item in embed["fields"]
+            if item["name"] == "🔎 Outlet Page Check"
+        )
+        self.assertIn("HTTP 404", field["value"])
+        self.assertIn("stock status is unchanged", field["value"])
+        self.assertEqual(product["availability"], "available")
+
+    def test_public_price_feed_includes_page_health_metadata(self):
+        product = dict(
+            self.product,
+            url_check={
+                "status": "ghost_suspected",
+                "http_status": 404,
+                "hard_not_found_checks": 2,
+            },
+        )
+        data = build_price_leaderboard_data(
+            [product], {"products": {}}, self.now
+        )
+        self.assertEqual(
+            data["products"][0]["url_check"]["status"],
+            "ghost_suspected",
+        )
+
     def test_embed_shows_lowest_recorded_price_and_observation_count(self):
         state = {
             "availability": "available",
