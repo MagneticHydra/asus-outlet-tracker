@@ -6,6 +6,7 @@
 - Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight from explicit outlet copy first, then fills gaps from official ASUS model-spec pages when the listing model can be matched safely.
 - Detects new listings, price drops, price increases, restocks and unavailable/removal changes.
 - Retains products that disappear from the page so a returning product can be recognised by its product code.
+- Publishes a separate dashboard archive for explicit Notify Me/unavailable listings, recently removed listings and products confirmed absent across multiple successful checks. Archive prices are labelled as last-observed prices, never current offers.
 - Maintains editable Discord product cards and separate event notifications.
 - Saves the current snapshot in `data/latest.json`, comparison state in `data/history.json`, and Discord message IDs in `data/discord_messages.json`.
 
@@ -112,9 +113,7 @@ Pages using the **GitHub Actions** source. The scheduled ASUS outlet workflow up
 deploys the `docs/` site after a successful scrape; it also copies the newest generated
 `data/price_leaderboard.json` into `docs/data/price_leaderboard.json`.
 
-The dashboard provides product search, category filters, price and savings sorting, recorded-low
-markers, and individual product detail views. Detail views include available extracted specs,
-the ASUS product overview, dated price-history charts, and recent observations. Price history
+The dashboard provides separate Available and Sold out & past listings views, product search, category and condition filters, archive-status filters, price-range filtering, sorting, recorded-low markers, and individual product detail views. The historical archive distinguishes an explicit ASUS Notify Me/unavailable state from a listing that disappeared from the outlet; absence alone is not labelled sold out. Removed listings include their last-seen date and last-observed price, clearly marked as historical. Detail views include available extracted specs, the ASUS product overview, dated price-history charts, and recent observations. Price history
 is limited to what the tracker has actually observed since its archive began. The static site
 uses no paid hosting, API key, or third-party analytics.
 
