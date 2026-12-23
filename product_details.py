@@ -283,6 +283,202 @@ def parse_official_product_page(
     return specs, included_benefit
 
 
+
+PUBLIC_SPEC_LABELS = {
+    "operating system", "processor", "graphics", "neural processor", "display",
+    "memory", "storage", "expansion slots (includes used)", "i/o ports",
+    "keyboard & touchpad", "keyboard and touchpad", "camera", "audio",
+    "network and communication", "battery", "power supply", "weight",
+    "dimensions (w x d x h)", "built-in apps", "myasus features",
+    "exclusive subscription offers", "microsoft office", "military grade",
+    "ecolabels & compliances", "security", "disclaimer", "included in the box",
+}
+
+
+def model_family(model_number: str | None) -> str | None:
+    if not model_number:
+        return None
+    return model_number.split("-", 1)[0].strip().upper() or None
+
+
+def public_page_lines(html: str) -> list[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    return [" ".join(line.split()).strip() for line in soup.get_text("\n").splitlines() if line.strip()]
+
+
+def values_for_public_field(lines: list[str], label: str, start_after: int) -> list[str]:
+    target = normalize_label(label)
+    start = next(
+        (i for i in range(start_after + 1, len(lines)) if normalize_label(lines[i]) == target),
+        None,
+    )
+    if start is None:
+        return []
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if normalize_label(lines[i]) in PUBLIC_SPEC_LABELS),
+        len(lines),
+    )
+    values = lines[start + 1:end]
+    if target == "memory":
+        values = [
+            value for value in values
+            if not value.lower().startswith("max total system memory up to")
+        ]
+    return [value for value in values if value]
+
+
+def select_variant_value(values: list[str], variants: list[str], variant_index: int) -> str | None:
+    cleaned = [" ".join(value.split()).strip() for value in values if value.strip()]
+    if not cleaned:
+        return None
+    if len(cleaned) == len(variants):
+        return cleaned[variant_index]
+    unique = list(dict.fromkeys(cleaned))
+    if len(unique) == 1:
+        return unique[0]
+    return None
+
+
+def parse_asus_public_spec_page(html: str, expected_model_number: str) -> dict[str, str]:
+    """Read the exact model column; ambiguous multi-configuration fields stay blank."""
+    expected_family = model_family(expected_model_number)
+    if not expected_family:
+        raise ValueError("No ASUS model family could be extracted.")
+    lines = public_page_lines(html)
+    model_header = next(
+        (i for i, line in enumerate(lines) if normalize_label(line) == "model"),
+        None,
+    )
+    if model_header is None:
+        raise ValueError("ASUS Tech Specs page has no Model table.")
+
+    variants = []
+    for line in lines[model_header + 1:]:
+        candidate = line.strip().upper()
+        if re.fullmatch(r"[A-Z0-9]{5,12}", candidate):
+            variants.append(candidate)
+        elif variants:
+            break
+    if expected_family not in variants:
+        raise ValueError("ASUS Tech Specs page does not list the expected model variant.")
+
+    variant_index = variants.index(expected_family)
+    specs: dict[str, str] = {}
+    for field, label in (
+        ("cpu", "Processor"),
+        ("gpu", "Graphics"),
+        ("ram", "Memory"),
+        ("storage", "Storage"),
+        ("display", "Display"),
+    ):
+        values = values_for_public_field(lines, label, model_header)
+        value = select_variant_value(values, variants, variant_index)
+        if value:
+            specs[field] = value[:300]
+    if not specs:
+        raise ValueError("ASUS Tech Specs page contained no unambiguous fields for this model.")
+    return specs
+
+
+def parse_rog_public_spec_page(html: str, expected_model_number: str) -> dict[str, str]:
+    """Extract hardware only from the exact model card on a ROG config page."""
+    lines = public_page_lines(html)
+    target = expected_model_number.strip().upper()
+    matches = [i for i, line in enumerate(lines) if line.strip().upper() == target]
+    if not matches:
+        raise ValueError("ROG Tech Specs page did not contain the exact model number.")
+
+    start = matches[0]
+    end = next(
+        (i for i in range(start + 1, len(lines))
+         if re.fullmatch(r"[A-Z0-9]{3,12}-[A-Z0-9]{3,15}", lines[i].strip().upper())),
+        len(lines),
+    )
+    specs = extract_specs_from_text(" ".join(lines[start + 1:end]))
+    specs = {key: specs[key] for key in ("cpu", "gpu", "ram", "storage", "display") if key in specs}
+    if not specs:
+        raise ValueError("ROG Tech Specs page contained no readable specs for the exact model.")
+    return specs
+
+
+def should_fetch_public_page(cached: dict, expected_model_number: str, now: datetime) -> bool:
+    same_model = cached.get("public_verified_model") == expected_model_number
+    fetched_at = parse_time(cached.get("public_fetched_at"))
+    if same_model and fetched_at:
+        return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
+    attempted_at = parse_time(cached.get("public_last_attempt_at"))
+    if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
+        return False
+    return True
+
+
+def public_spec_url(product: dict, expected_model_number: str) -> str | None:
+    family = model_family(expected_model_number)
+    if not family:
+        return None
+    if family in ASUS_PUBLIC_ROG_PAGES:
+        base_part = re.sub(r"-RF$", "", str(product.get("part_number") or "").strip(), flags=re.I)
+        if not base_part:
+            return None
+        return ASUS_PUBLIC_ROG_PAGES[family] + "?config=" + base_part
+    return ASUS_PUBLIC_SPEC_PAGES.get(family)
+
+
+def fetch_public_specs(
+    product: dict,
+    cached: dict,
+    model_number: str,
+    now: datetime,
+    session: requests.Session,
+    page_cache: dict[str, tuple[str | None, str | None]],
+) -> dict:
+    """Use an official ASUS public family page when exact-model mapping is possible."""
+    page_url = public_spec_url(product, model_number)
+    if not page_url:
+        return cached
+    cached["public_last_attempt_at"] = now.isoformat()
+    try:
+        if page_url not in page_cache:
+            response = session.get(
+                page_url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "text/html,application/xhtml+xml",
+                    "Accept-Language": "en-IN,en;q=0.9",
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+            final_host = urlparse(response.url).hostname
+            if final_host not in ALLOWED_PUBLIC_HOSTS:
+                raise ValueError("ASUS public spec page redirected outside approved ASUS domains.")
+            page_cache[page_url] = (response.text, None)
+
+        page_html, page_error = page_cache[page_url]
+        if page_error or not page_html:
+            raise ValueError(page_error or "ASUS public spec page returned no HTML.")
+
+        if model_family(model_number) in ASUS_PUBLIC_ROG_PAGES:
+            page_specs = parse_rog_public_spec_page(page_html, model_number)
+        else:
+            page_specs = parse_asus_public_spec_page(page_html, model_number)
+
+        cached.update({
+            "public_source_url": page_url,
+            "public_verified_model": model_number,
+            "public_fetched_at": now.isoformat(),
+            "public_last_error": None,
+            "public_specs": page_specs,
+        })
+    except (requests.RequestException, ValueError) as exc:
+        cached["public_last_error"] = str(exc)[:300]
+        page_cache.setdefault(page_url, (None, str(exc)[:300]))
+    finally:
+        time.sleep(REQUEST_PAUSE_SECONDS)
+    return cached
+
+
 def parse_time(value: str | None) -> datetime | None:
     if not value:
         return None
@@ -378,6 +574,8 @@ def main() -> None:
     partial = 0
     official_pages = 0
     verified_pages = 0
+    public_pages = 0
+    public_page_cache: dict[str, tuple[str | None, str | None]] = {}
 
     for product in snapshot["products"]:
         key = product_key(product)
@@ -395,12 +593,31 @@ def main() -> None:
             if existing.get("fetched_at") == now.isoformat():
                 official_pages += 1
 
+        model_number = extract_model_number(str(product.get("name") or ""))
+        if model_number:
+            current_specs = {**base_specs}
+            if isinstance(existing.get("public_specs"), dict):
+                current_specs.update(existing["public_specs"])
+            if isinstance(existing.get("official_specs"), dict):
+                current_specs.update(existing["official_specs"])
+            if any(field not in current_specs for field in ("cpu", "gpu", "ram")):
+                if should_fetch_public_page(existing, model_number, now):
+                    previous_attempt = existing.get("public_last_attempt_at")
+                    existing = fetch_public_specs(
+                        product, existing, model_number, now, session, public_page_cache
+                    )
+                    if existing.get("public_last_attempt_at") != previous_attempt:
+                        public_pages += 1
+
         official_specs = existing.get("official_specs")
         if not isinstance(official_specs, dict):
             official_specs = {}
-        # Verified exact-model product page values take precedence over the shorter
-        # outlet summary. Missing fields remain missing; no model-family guessing.
-        specs = {**base_specs, **official_specs}
+        public_specs = existing.get("public_specs")
+        if not isinstance(public_specs, dict):
+            public_specs = {}
+        # Exact outlet copy and exact refurbished SKU pages outrank the ASUS
+        # public model page. The latter contributes only unambiguous model fields.
+        specs = {**public_specs, **base_specs, **official_specs}
 
         product["specs"] = specs
         product["condition"] = "ASUS refurbished"
@@ -439,8 +656,9 @@ def main() -> None:
     print(f"Products with at least one explicit spec: {enriched}")
     print(f"Products with no verified specs: {partial}")
     print(f"Official exact-SKU pages refreshed: {official_pages}")
+    print(f"ASUS public model pages checked: {public_pages}")
     print(f"Products with a previously verified ASUS page: {verified_pages}")
-    print("Specs are copied only after the ASUS refurbished part number and model match.")
+    print("Exact SKU pages take priority; public ASUS pages fill only model-matched, unambiguous fields.")
 
 
 if __name__ == "__main__":
