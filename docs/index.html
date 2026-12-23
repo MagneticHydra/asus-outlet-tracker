@@ -17,7 +17,7 @@
 <nav class="categories" id="categories"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="vivobook">Vivobook</button><button class="chip" data-cat="zenbook">Zenbook</button><button class="chip" data-cat="tuf">TUF</button><button class="chip" data-cat="rog">ROG</button><button class="chip" data-cat="aio">AIO</button><button class="chip" data-cat="other">Others</button></nav>
 <div class="grid" id="products"><div class="empty">Fetching the latest ASUS outlet snapshot…</div></div>\n<dialog class="modal" id="detailModal"><div class="modal-head"><div><div class="eyebrow">PRODUCT PRICE INTELLIGENCE</div><h2 id="detailTitle" style="margin:6px 0 0;font-size:20px">Product details</h2></div><button class="close" id="closeModal" aria-label="Close details">✕</button></div><div class="modal-body" id="detailBody"></div></dialog>
 <div class="compare-dock" id="compareDock" hidden><strong id="compareCount"></strong><button id="compareOpen">Compare</button><button id="compareClear">Clear</button></div><dialog class="modal" id="compareModal"><div class="modal-head"><h2>Compare laptops</h2><button class="close" id="compareClose">✕</button></div><div class="modal-body compare-table" id="compareBody"></div></dialog>
-<footer class="footer">Data source: ASUS India refurbished outlet. Prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. This is an independent community project and is not affiliated with ASUS.</footer>
+<footer class="footer">Data source: ASUS India refurbished outlet. Available prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. Archived prices are last-observed listing prices, not current offers. “Not listed” means absent from multiple successful catalogue checks; it does not prove an item is sold out. “Notify Me / unavailable” is shown only when ASUS explicitly reports that state. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. This is an independent community project and is not affiliated with ASUS.</footer>
 </main><script>
 const DATA_URL="./data/price_leaderboard.json";let all=[],archived=[],category="all",viewMode="available";const selected=new Set();
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
@@ -44,7 +44,7 @@ let list=source.filter(p=>
 list.sort((a,b)=>{
 const ap=Number.isFinite(a.price_inr)?a.price_inr:Infinity;
 const bp=Number.isFinite(b.price_inr)?b.price_inr:Infinity;
-if(sort==="price-desc")return bp-ap;
+if(ap===Infinity&&bp!==Infinity)return 1;if(bp===Infinity&&ap!==Infinity)return -1;if(sort==="price-desc")return bp-ap;
 if(sort==="savings")return (b.savings_inr||0)-(a.savings_inr||0);
 if(sort==="discount")return ((b.original_price_inr&&b.price_inr)?(b.original_price_inr-b.price_inr)/b.original_price_inr:0)-((a.original_price_inr&&a.price_inr)?(a.original_price_inr-a.price_inr)/a.original_price_inr:0);
 if(sort==="near-low")return ((a.above_recorded_low_inr??Infinity)-(b.above_recorded_low_inr??Infinity));
