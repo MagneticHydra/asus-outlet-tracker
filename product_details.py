@@ -89,7 +89,7 @@ RAM_PATTERNS = (
 
 STORAGE_PATTERNS = (
     re.compile(
-        r"\b\d+(?:\.\d+)?\s?(?:TB|GB)\s+(?:(?:M\.2|PCIe(?:\s+Gen\d)?)\s+)*(?:NVMe\s+)?SSD\b",
+        r"\b\d+(?:\.\d+)?\s?(?:TB|GB)\s+(?:(?:M\.2|PCIe(?:\s+(?:Gen)?\d+(?:\.\d+)?)?|NVMe™?)\s+)*SSD\b",
         re.I,
     ),
 )
@@ -370,7 +370,7 @@ def parse_asus_public_spec_page(html: str, expected_model_number: str) -> dict[s
     variants = []
     for line in lines[model_header + 1:]:
         candidate = line.strip().upper()
-        if re.fullmatch(r"[A-Z0-9]{5,12}", candidate):
+        if re.fullmatch(r"[A-Z0-9]{5,12}", candidate) and re.search(r"\d", candidate):
             variants.append(candidate)
         elif variants:
             break
