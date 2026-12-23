@@ -1,0 +1,102 @@
+import unittest
+
+from product_details import (
+    parse_asus_public_spec_page,
+    parse_rog_public_spec_page,
+    public_spec_url,
+)
+
+
+class AsusPublicSpecPageTests(unittest.TestCase):
+    def test_model_column_is_selected_by_exact_family(self):
+        html = """
+        <html><body>
+        <div>Model</div>
+        <div>UX3407QA</div>
+        <div>UX3407RA</div>
+        <div>Color</div>
+        <div>Processor</div>
+        <div>Snapdragon X X1 26 100 Processor (8 cores)</div>
+        <div>Snapdragon X Elite X1E 78 100 Processor (12 cores)</div>
+        <div>Graphics</div>
+        <div>Qualcomm Adreno GPU</div>
+        <div>Qualcomm Adreno GPU</div>
+        <div>Memory</div>
+        <div>16GB LPDDR5X on board</div>
+        <div>16GB LPDDR5X on board</div>
+        <div>Storage</div>
+        <div>512GB M.2 NVMe PCIe 4.0 SSD</div>
+        <div>512GB M.2 NVMe PCIe 4.0 SSD</div>
+        </body></html>
+        """
+        specs = parse_asus_public_spec_page(html, "UX3407RA-QD054WS")
+        self.assertIn("Snapdragon", specs["cpu"])
+        self.assertEqual(specs["ram"], "16GB LPDDR5X on board")
+        self.assertEqual(specs["storage"], "512GB M.2 NVMe PCIe 4.0 SSD")
+
+    def test_ambiguous_memory_options_are_not_guessed(self):
+        html = """
+        <html><body>
+        <div>Model</div><div>X1607QA</div><div>Color</div>
+        <div>Processor</div><div>Snapdragon X X1 26 100 Processor</div>
+        <div>Graphics</div><div>Qualcomm Adreno GPU</div>
+        <div>Memory</div>
+        <div>8GB LPDDR5X on board</div>
+        <div>Max Total system memory up to:8GB</div>
+        <div>16GB LPDDR5X on board</div>
+        <div>Storage</div><div>512GB M.2 NVMe PCIe 4.0 SSD</div>
+        </body></html>
+        """
+        specs = parse_asus_public_spec_page(html, "X1607QA-MB050WS")
+        self.assertIn("cpu", specs)
+        self.assertIn("gpu", specs)
+        self.assertNotIn("ram", specs)
+
+    def test_wrong_model_family_is_rejected(self):
+        html = """
+        <html><body><div>Model</div><div>X1607QA</div>
+        <div>Processor</div><div>Snapdragon X Processor</div></body></html>
+        """
+        with self.assertRaisesRegex(ValueError, "expected model variant"):
+            parse_asus_public_spec_page(html, "X1407QA-LY088WS")
+
+
+class RogPublicSpecPageTests(unittest.TestCase):
+    def test_exact_model_card_is_parsed_without_bleeding_into_next_model(self):
+        html = """
+        <html><body>
+        <div>G614PH-RV073WS</div>
+        <div>Where to buy</div><div>Windows 11 Home</div>
+        <div>AMD Ryzen 9 8940HX Processor</div>
+        <div>NVIDIA GeForce RTX 5050 Laptop GPU</div>
+        <div>16GB DDR5-5200 SO-DIMM</div>
+        <div>1TB PCIe 4.0 NVMe M.2 SSD</div>
+        <div>G614PM-TS219WS</div>
+        <div>Intel Core Ultra 9 processor</div>
+        <div>NVIDIA GeForce RTX 5090 Laptop GPU</div>
+        <div>64GB DDR5 RAM</div>
+        </body></html>
+        """
+        specs = parse_rog_public_spec_page(html, "G614PH-RV073WS")
+        self.assertIn("8940HX", specs["cpu"])
+        self.assertIn("RTX 5050", specs["gpu"])
+        self.assertIn("16GB DDR5", specs["ram"])
+        self.assertNotIn("5090", specs["gpu"])
+
+    def test_rog_model_mismatch_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "exact model number"):
+            parse_rog_public_spec_page("<div>G614PM-TS219WS</div>", "G614PH-RV073WS")
+
+
+class PublicSpecUrlTests(unittest.TestCase):
+    def test_rog_config_uses_base_asus_part_number_without_refurb_suffix(self):
+        product = {"part_number": "90NR0KX7-M00330-RF"}
+        url = public_spec_url(product, "G614PH-RV073WS")
+        self.assertEqual(
+            url,
+            "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
