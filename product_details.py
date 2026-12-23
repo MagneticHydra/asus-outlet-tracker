@@ -51,6 +51,7 @@ FAILED_RETRY_HOURS = 6
 REQUEST_PAUSE_SECONDS = 0.25
 
 CPU_PATTERNS = (
+    re.compile(r"Intel®?\s+Core™?\s+[3579]\s+Processor\s+\d+[A-Z0-9]+", re.I),
     re.compile(
         r"Snapdragon®?\s+X(?:\s+(?:Plus|Elite))?(?:\s+Series)?(?:\s+(?:CPU|processor))?",
         re.I,
