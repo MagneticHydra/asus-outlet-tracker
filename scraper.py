@@ -204,8 +204,8 @@ def validate_product_count(previous_history: dict | None, observed_count: int) -
         )
 
 
-def compact_product(product: dict) -> dict:
-    """Keep fields needed for change detection and retained product cards."""
+def compact_product(product: dict, observed_at: str | None = None) -> dict:
+    """Keep fields needed for change detection, retained cards and last-seen tracking."""
     return {
         "part_number": product.get("part_number"),
         "name": product.get("name"),
@@ -219,6 +219,7 @@ def compact_product(product: dict) -> dict:
         "missing_from_outlet": bool(product.get("missing_from_outlet", False)),
         "missing_checks": int(product.get("missing_checks", 0) or 0),
         "missing_since": product.get("missing_since"),
+        "last_seen_at": observed_at or product.get("last_seen_at"),
     }
 
 
@@ -417,7 +418,7 @@ def scrape(url: str, debug: bool = False) -> dict:
     observed_product_count = len(products)
     validate_product_count(previous_history, observed_product_count)
     current_compact = {
-        product_key(p): compact_product(p)
+        product_key(p): compact_product(p, checked_at)
         for p in products if product_key(p)
     }
 
