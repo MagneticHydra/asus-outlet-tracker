@@ -418,6 +418,35 @@ def parse_rog_public_spec_page(html: str, expected_model_number: str) -> dict[st
     return specs
 
 
+
+def verified_public_specs(cached: dict, model_number: str | None) -> dict[str, str]:
+    """Return cached public specs only for the exact model previously verified."""
+    specs = cached.get("public_specs")
+    if (
+        not model_number
+        or cached.get("public_verified_model") != model_number
+        or not isinstance(specs, dict)
+    ):
+        return {}
+    return specs
+
+
+def verified_official_specs(
+    cached: dict,
+    part_number: str | None,
+    model_number: str | None,
+) -> dict[str, str]:
+    """Return cached refurbished-page specs only for the exact part and model."""
+    specs = cached.get("official_specs")
+    if (
+        cached.get("verified_part_number") != str(part_number or "").strip()
+        or cached.get("verified_model_number") != model_number
+        or not isinstance(specs, dict)
+    ):
+        return {}
+    return specs
+
+
 def should_fetch_public_page(cached: dict, expected_model_number: str, now: datetime) -> bool:
     same_model = cached.get("public_verified_model") == expected_model_number
     fetched_at = parse_time(cached.get("public_fetched_at"))
@@ -509,6 +538,7 @@ def should_fetch_page(
     cached: dict,
     product_url: str | None,
     part_number: str,
+    model_number: str | None,
     now: datetime,
 ) -> bool:
     if not trusted_product_url(product_url):
@@ -516,8 +546,9 @@ def should_fetch_page(
 
     same_source = cached.get("source_url") == product_url
     same_part = cached.get("verified_part_number") == part_number
+    same_model = cached.get("verified_model_number") == model_number
     fetched_at = parse_time(cached.get("fetched_at"))
-    if same_source and same_part and fetched_at:
+    if same_source and same_part and same_model and fetched_at:
         return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
 
     attempted_at = parse_time(cached.get("last_attempt_at"))
@@ -604,18 +635,19 @@ def main() -> None:
         if not isinstance(existing, dict):
             existing = {}
 
-        if should_fetch_page(existing, product.get("url"), str(product.get("part_number") or ""), now):
+        model_number = extract_model_number(str(product.get("name") or ""), product.get("url"))
+        part_number = str(product.get("part_number") or "").strip()
+        if should_fetch_page(existing, product.get("url"), part_number, model_number, now):
             existing = fetch_official_specs(product, existing, now, session)
             if existing.get("fetched_at") == now.isoformat():
                 official_pages += 1
 
-        model_number = extract_model_number(str(product.get("name") or ""), product.get("url"))
         if model_number:
-            current_specs = {**base_specs}
-            if isinstance(existing.get("public_specs"), dict):
-                current_specs.update(existing["public_specs"])
-            if isinstance(existing.get("official_specs"), dict):
-                current_specs.update(existing["official_specs"])
+            current_specs = {
+                **base_specs,
+                **verified_public_specs(existing, model_number),
+                **verified_official_specs(existing, part_number, model_number),
+            }
             if any(field not in current_specs for field in ("cpu", "gpu", "ram")):
                 if should_fetch_public_page(existing, model_number, now):
                     previous_attempt = existing.get("public_last_attempt_at")
@@ -625,21 +657,17 @@ def main() -> None:
                     if existing.get("public_last_attempt_at") != previous_attempt:
                         public_pages += 1
 
-        official_specs = existing.get("official_specs")
-        if not isinstance(official_specs, dict):
-            official_specs = {}
-        public_specs = existing.get("public_specs")
-        if not isinstance(public_specs, dict):
-            public_specs = {}
+        official_specs = verified_official_specs(existing, part_number, model_number)
+        public_specs = verified_public_specs(existing, model_number)
         # Exact outlet copy and exact refurbished SKU pages outrank the ASUS
-        # public model page. The latter contributes only unambiguous model fields.
+        # public model page. Cached fields from a different model/SKU are ignored.
         specs = {**public_specs, **base_specs, **official_specs}
 
         product["specs"] = specs
         product["condition"] = "ASUS refurbished"
         if description:
             product["detail_description"] = description[:700]
-        if existing.get("included_benefit"):
+        if verified_official_specs(existing, part_number, model_number) and existing.get("included_benefit"):
             product["included_benefit"] = existing["included_benefit"]
         else:
             product.pop("included_benefit", None)
@@ -657,7 +685,7 @@ def main() -> None:
             enriched += 1
         else:
             partial += 1
-        if existing.get("verified_part_number") == product.get("part_number"):
+        if existing.get("verified_part_number") == part_number and existing.get("verified_model_number") == model_number:
             verified_pages += 1
 
     CACHE_FILE.parent.mkdir(exist_ok=True)
