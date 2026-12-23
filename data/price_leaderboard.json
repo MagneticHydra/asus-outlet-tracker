@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T17:32:58.698017+00:00",
+  "generated_at": "2026-12-23T22:09:41.208311+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 22,
@@ -46,8 +46,17 @@
       ],
       "highest_recorded_price_inr": 44242.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -93,6 +102,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -140,6 +150,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -155,8 +166,9 @@
       "recorded_low_inr": 46193.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        46193.0,
         46193.0,
         46193.0
       ],
@@ -168,10 +180,21 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 46193.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-bq1322ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -219,12 +242,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "wifi": "Wi-Fi 6E",
         "weight": "1.88kg"
       },
@@ -273,12 +304,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "weight": "1.88kg"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
@@ -326,6 +365,7 @@
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
@@ -341,8 +381,9 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        50392.0,
         50392.0,
         50392.0
       ],
@@ -354,12 +395,25 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -405,9 +459,11 @@
       ],
       "highest_recorded_price_inr": 52792.0,
       "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
         "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
@@ -458,6 +514,7 @@
       ],
       "highest_recorded_price_inr": 55992.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -505,6 +562,7 @@
       ],
       "highest_recorded_price_inr": 55992.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -552,8 +610,17 @@
       ],
       "highest_recorded_price_inr": 59493.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -599,8 +666,17 @@
       ],
       "highest_recorded_price_inr": 59493.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504fa_mxd_blck_nfnrgrprnt_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
       "condition": "ASUS refurbished"
     },
@@ -646,9 +722,20 @@
       ],
       "highest_recorded_price_inr": 65093.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series processor"
+        "cpu": "Snapdragon® X Series processor",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
       "condition": "ASUS refurbished"
@@ -695,6 +782,7 @@
       ],
       "highest_recorded_price_inr": 66392.0,
       "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
@@ -742,6 +830,7 @@
       ],
       "highest_recorded_price_inr": 72792.0,
       "url": "https://in.store.asus.com/all-in-one-asus-aio-v440va-twpd017ws-refurbished-all-in-one.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V440 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V440 AiO delivers immersive sound and an exceptional entertainment experience.",
@@ -757,8 +846,9 @@
       "recorded_low_inr": 73493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        73493.0,
         73493.0,
         73493.0
       ],
@@ -770,10 +860,15 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 73493.0
         }
       ],
       "highest_recorded_price_inr": 73493.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in009ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -821,9 +916,14 @@
       ],
       "highest_recorded_price_inr": 83993.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_zbrsk_bgg_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon X Series processor",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, LED Backlit, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, Glossy display, 70% less harmful blue light, TÜV ",
         "weight": "At under 1 kg"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unleash ultra-light performance with the Refurbished Zenbook A14—designed for professionals who demand power and portability. At under 1 kg, this AI-powered laptop is equipped with a Snapdragon X Series processor that enhances Copilot+ AI features, maximizing productivity and efficiency. Enjoy extended multi-working-day battery life, a premium minimalist aesthetic, and a durable chassis made from Ceraluminum™—an advanced material that’s scratch-resistant, smudge-free, and built to last. Whether you''re working remotely or traveling, the Refurbished Zenbook A14 keeps you ahead with next-gen ",
@@ -871,10 +971,14 @@
       ],
       "highest_recorded_price_inr": 86992.0,
       "url": "https://in.store.asus.com/asus-zenbook-14-um3406ga-ql119ws-thin-light-weight-touchscreen-ai-laptop-html-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "AMD Ryzen™ AI 5 430 Processor",
-        "gpu": "AMD Radeon™ graphics"
+        "gpu": "AMD Radeon™ graphics",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS "
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your everyday with the sleek and sophisticated refurbished Zenbook 14 ultraportable. Its thin-and-light design packs the latest AI-enabled AMD Ryzen™ AI 5 430 Processor to accelerate AI tools, paired with AMD Radeon™ graphics for smooth visuals. Enjoy all-day battery life and a full range of I/O ports for flexible connectivity, plus a 180° hinge for effortless sharing. Immerse yourself in rich colour on the ASUS Lumina OLED display and powerful super-linear speakers, all wrapped in an environmentally conscious design that reflects modern eco-elegance.",
       "condition": "ASUS refurbished"
@@ -921,6 +1025,7 @@
       ],
       "highest_recorded_price_inr": 105592.0,
       "url": "https://in.store.asus.com/all-in-one-asus-aio-vm670ka-wpf004ws-refurbished-all-in-one.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-vm670_wht_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "AMD Ryzen™ AI 7 350 processor",
@@ -972,8 +1077,11 @@
       ],
       "highest_recorded_price_inr": 137592.0,
       "url": "https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-touchscreen-oled-copilot-pc-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux5406aa_antrm_gry_rf_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, 70% less harmful blue light, ",
         "cpu": "Intel® Core™ Ultra 7 processor",
         "ram": "16GB RAM",
         "storage": "512GB SSD",
@@ -1024,8 +1132,15 @@
       ],
       "highest_recorded_price_inr": 209993.0,
       "url": "https://in.store.asus.com/asus-zenbook-duo-ux8407aa-sn183ws-dual-screen-oled-copilot-pc-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux8407aa_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "cpu": "Intel® Core™ Ultra 7 Processor 355 2.3 GHz (12MB Cache, up to 4.7 GHz, 8 cores, 8 Threads); Intel® NPU up to 49TOPS",
+        "gpu": "Intel® Graphics",
+        "ram": "32GB LPDDR5X on board",
+        "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touc"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The Refurbished Zenbook DUO is the world''s most compact dual-screen laptop, offering a revolutionary multitasking experience for mobile professionals and creators. Featuring dual 3K 144Hz ASUS Lumina Pro OLED touchscreens, it provides a sprawling workspace and exceptional visual clarity, all in a highly portable form factor.",
       "condition": "ASUS refurbished"
     }
@@ -1073,8 +1188,17 @@
       ],
       "highest_recorded_price_inr": 44242.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -1120,6 +1244,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1167,6 +1292,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1182,8 +1308,9 @@
       "recorded_low_inr": 46193.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        46193.0,
         46193.0,
         46193.0
       ],
@@ -1195,10 +1322,21 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 46193.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-bq1322ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1246,12 +1384,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "wifi": "Wi-Fi 6E",
         "weight": "1.88kg"
       },
@@ -1300,12 +1446,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "weight": "1.88kg"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
@@ -1353,6 +1507,7 @@
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
@@ -1368,8 +1523,9 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        50392.0,
         50392.0,
         50392.0
       ],
@@ -1381,12 +1537,25 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -1432,9 +1601,11 @@
       ],
       "highest_recorded_price_inr": 52792.0,
       "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
         "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
@@ -1485,6 +1656,7 @@
       ],
       "highest_recorded_price_inr": 55992.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1534,8 +1706,17 @@
       ],
       "highest_recorded_price_inr": 44242.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -1581,6 +1762,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1628,6 +1810,7 @@
       ],
       "highest_recorded_price_inr": 45592.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1643,8 +1826,9 @@
       "recorded_low_inr": 46193.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        46193.0,
         46193.0,
         46193.0
       ],
@@ -1656,10 +1840,21 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 46193.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-bq1322ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1707,12 +1902,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
         "wifi": "Wi-Fi 6E",
         "weight": "1.88kg"
       },
@@ -1761,12 +1964,20 @@
       ],
       "highest_recorded_price_inr": 49592.0,
       "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
         "weight": "1.88kg"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
@@ -1814,6 +2025,7 @@
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
@@ -1829,8 +2041,9 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        50392.0,
         50392.0,
         50392.0
       ],
@@ -1842,12 +2055,25 @@
         {
           "checked_at": "2026-12-22T18:14:52.785893+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
       "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "hard_not_found_checks": 0
+      },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -1893,9 +2119,11 @@
       ],
       "highest_recorded_price_inr": 52792.0,
       "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon® X Series CPU",
+        "gpu": "Qualcomm® Adreno™ GPU",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
         "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
@@ -1946,6 +2174,7 @@
       ],
       "highest_recorded_price_inr": 55992.0,
       "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
@@ -1953,5 +2182,926 @@
     }
   ],
   "at_or_below_recorded_low_count": 22,
-  "note": "Recorded lows reflect this tracker archive only, not ASUS full historical pricing."
+  "archive_count": 20,
+  "archive_status_counts": {
+    "notify_me": 4,
+    "not_listed": 16
+  },
+  "archive_products": [
+    {
+      "part_number": "90NB10J2-M021Z0-RF",
+      "name": "ASUS Vivobook 15 X1504VA-NJ546WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-23T22:09:41.208311+00:00",
+      "price_inr": 42392.0,
+      "last_seen_price_inr": 42392.0,
+      "original_price_inr": 68990.0,
+      "recorded_low_inr": 42392.0,
+      "highest_recorded_price_inr": 42392.0,
+      "observations": 3,
+      "price_trend": [
+        42392.0,
+        42392.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14G2-M00010-RF",
+      "name": "ASUS Vivobook 15 X1504VA-NJ320WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-23T22:09:41.208311+00:00",
+      "price_inr": 31192.0,
+      "last_seen_price_inr": 31192.0,
+      "original_price_inr": 57990.0,
+      "recorded_low_inr": 31192.0,
+      "highest_recorded_price_inr": 31192.0,
+      "observations": 3,
+      "price_trend": [
+        31192.0,
+        31192.0,
+        31192.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 31192.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB10J2-M03CX0-RF",
+      "name": "ASUS Vivobook 15 X1504VA-BQ321WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-23T22:09:41.208311+00:00",
+      "price_inr": 31992.0,
+      "last_seen_price_inr": 31992.0,
+      "original_price_inr": 50990.0,
+      "recorded_low_inr": 31992.0,
+      "highest_recorded_price_inr": 31992.0,
+      "observations": 3,
+      "price_trend": [
+        31992.0,
+        31992.0,
+        31992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 31992.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-asus-vivobook-15-x1504va-bq321ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB13Y2-M00TS0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-23T03:26:48.041934+00:00",
+      "price_inr": 40792.0,
+      "last_seen_price_inr": 40792.0,
+      "original_price_inr": 64990.0,
+      "recorded_low_inr": 40792.0,
+      "highest_recorded_price_inr": 40792.0,
+      "observations": 2,
+      "price_trend": [
+        40792.0,
+        40792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 40792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0M53-M00680-RF",
+      "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
+      "category": "rog",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 195993.0,
+      "last_seen_price_inr": 195993.0,
+      "original_price_inr": 335990.0,
+      "recorded_low_inr": 195993.0,
+      "highest_recorded_price_inr": 195993.0,
+      "observations": 3,
+      "price_trend": [
+        195993.0,
+        195993.0,
+        195993.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 195993.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 195993.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 195993.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ga403um_eclps_gry_sngl_lght_kbd_bd2_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience premium power anywhere with this refurbished ROG Zephyrus G14. Sleek and lightweight, it’s built for smooth gaming, fast multitasking, and creator workflows like editing and design. A portable ROG performance laptop that’s ready for work, play, and travel.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0L81-M00710-RF",
+      "name": "ROG Strix SCAR 16 G635LX-RW158WS (Refurbished Laptop)",
+      "category": "rog",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 314993.0,
+      "last_seen_price_inr": 314993.0,
+      "original_price_inr": 509990.0,
+      "recorded_low_inr": 314993.0,
+      "highest_recorded_price_inr": 314993.0,
+      "observations": 3,
+      "price_trend": [
+        314993.0,
+        314993.0,
+        314993.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 314993.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 314993.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 314993.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-rog-strix-scar-16-g635lx-rw158ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g635lx_lw_of_blck_pr_ky_rgb_kbd_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Intel Core Ultra 9 275HX",
+        "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP)"
+      },
+      "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Redefine elite Windows 11 Home gaming with this refurbished ROG Strix SCAR 16 G635 flagship performance laptop. The Intel Core Ultra 9 275HX paired with the NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP) delivers extreme FPS, next-level ray tracing realism, and AI-accelerated graphics. Built for competitive esports, AAA ultra settings, and heavy creator workloads.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0KX7-M00330-RF",
+      "name": "ROG Strix G16 G614PH-RV073WS (Refurbished Laptop)",
+      "category": "rog",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 152593.0,
+      "last_seen_price_inr": 152593.0,
+      "original_price_inr": 260990.0,
+      "recorded_low_inr": 152593.0,
+      "highest_recorded_price_inr": 152593.0,
+      "observations": 3,
+      "price_trend": [
+        152593.0,
+        152593.0,
+        152593.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 152593.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 152593.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 152593.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g614ju_sclps_gry_4_zone_rgb_kbd_1a__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ 9 8940HX processor",
+        "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU",
+        "ram": "16GB DDR5-5200",
+        "display": "40.64cm (16) WUXGA (1920 x 1200) 16 : 10 aspect ratio IPS-level glossy display Anti-glare display sRGB: 100%"
+      },
+      "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB0VR1-M00170-RF",
+      "name": "Asus ZenBook Pro Duo 15 OLED UX582ZM-H901WS (Refurbished Laptop)",
+      "category": "zenbook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 153993.0,
+      "last_seen_price_inr": 153993.0,
+      "original_price_inr": 326990.0,
+      "recorded_low_inr": 153993.0,
+      "highest_recorded_price_inr": 153993.0,
+      "observations": 3,
+      "price_trend": [
+        153993.0,
+        153993.0,
+        153993.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 153993.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 153993.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 153993.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux582zm_clstl_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Boost your creativity with this refurbished ASUS laptop, featuring dual screens for seamless multitasking and enhanced workflow. Perfect for creators and professionals who need efficiency and innovative design.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14W3-M01H50-RF",
+      "name": "ASUS Zenbook 14 UX3405CA-QL1014WS (Refurbished Laptop)",
+      "category": "zenbook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 88193.0,
+      "last_seen_price_inr": 88193.0,
+      "original_price_inr": 191990.0,
+      "recorded_low_inr": 88193.0,
+      "highest_recorded_price_inr": 88193.0,
+      "observations": 3,
+      "price_trend": [
+        88193.0,
+        88193.0,
+        88193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 88193.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 88193.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 88193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Intel® Core™ Ultra processor",
+        "gpu": "Intel Arc™ graphics"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB16T2-M007Z0-RF",
+      "name": "ASUS Vivobook S16 M3607KA-SH115WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 57393.0,
+      "last_seen_price_inr": 57393.0,
+      "original_price_inr": 144990.0,
+      "recorded_low_inr": 57393.0,
+      "highest_recorded_price_inr": 57393.0,
+      "observations": 3,
+      "price_trend": [
+        57393.0,
+        57393.0,
+        57393.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 57393.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 57393.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 57393.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ AI 5 330 processor",
+        "ram": "16GB DDR5 on board",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB16T2-M00660-RF",
+      "name": "ASUS Vivobook S16 M3607KA-SH099WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 63742.0,
+      "last_seen_price_inr": 63742.0,
+      "original_price_inr": 98990.0,
+      "recorded_low_inr": 63742.0,
+      "highest_recorded_price_inr": 63742.0,
+      "observations": 3,
+      "price_trend": [
+        63742.0,
+        63742.0,
+        63742.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 63742.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 63742.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 63742.0
+        }
+      ],
+      "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ AI 5 330 processor",
+        "ram": "16GB DDR5 on board",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB16J1-M003B0-RF",
+      "name": "ASUS Vivobook S14 S3407CA-LY060WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 64792.0,
+      "last_seen_price_inr": 64792.0,
+      "original_price_inr": 149990.0,
+      "recorded_low_inr": 64792.0,
+      "highest_recorded_price_inr": 64792.0,
+      "observations": 3,
+      "price_trend": [
+        64792.0,
+        64792.0,
+        64792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 64792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 64792.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 64792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
+        "cpu": "Intel® Core™ Ultra"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB16J2-M00330-RF",
+      "name": "ASUS Vivobook S14 S3407CA-LY057WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 64792.0,
+      "last_seen_price_inr": 64792.0,
+      "original_price_inr": 147990.0,
+      "recorded_low_inr": 64792.0,
+      "highest_recorded_price_inr": 64792.0,
+      "observations": 3,
+      "price_trend": [
+        64792.0,
+        64792.0,
+        64792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 64792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 64792.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 64792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/v/i/vivobook_15_x1504maf_product_photo_1c_terra_cotta_05_3__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
+        "cpu": "Intel® Core™ Ultra 5 Processor 225H"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB10W1-M00SK0-RF",
+      "name": "ASUS Vivobook S14 Flip TP3402VAO-LZ619WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 53592.0,
+      "last_seen_price_inr": 53592.0,
+      "original_price_inr": 86990.0,
+      "recorded_low_inr": 53592.0,
+      "highest_recorded_price_inr": 53592.0,
+      "observations": 3,
+      "price_trend": [
+        53592.0,
+        53592.0,
+        53592.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 53592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 53592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 53592.0
+        }
+      ],
+      "url": "https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tn3402vab_qt_blu_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Intel® Core™ i5-13420H Processor 2.1 GHz (12MB Cache, up to 4.6 GHz, 8 cores, 12 Threads)",
+        "gpu": "Intel® UHD Graphics",
+        "ram": "8GB DDR4 on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14I2-M00070-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2490WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 34392.0,
+      "last_seen_price_inr": 34392.0,
+      "original_price_inr": 54990.0,
+      "recorded_low_inr": 34392.0,
+      "highest_recorded_price_inr": 34392.0,
+      "observations": 3,
+      "price_trend": [
+        34392.0,
+        34392.0,
+        34392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 34392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 34392.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 34392.0
+        }
+      ],
+      "url": "https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/e/1/e1504fa-bq2490ws_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1582-M006U0-RF",
+      "name": "ASUS Vivobook 14 X1407CA-LY1581WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 59992.0,
+      "last_seen_price_inr": 59992.0,
+      "original_price_inr": 114990.0,
+      "recorded_low_inr": 59992.0,
+      "highest_recorded_price_inr": 59992.0,
+      "observations": 3,
+      "price_trend": [
+        59992.0,
+        59992.0,
+        59992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 59992.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 59992.0
+        }
+      ],
+      "url": "https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Intel® Core™ Ultra 5 (Series 2) processor",
+        "ram": "16GB DDR5 on board",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
+        "storage": "1 TB SSD"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB15H3-M006K0-RF",
+      "name": "ASUS Vivobook 14 M1407KA-LY131WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 52792.0,
+      "last_seen_price_inr": 52792.0,
+      "original_price_inr": 81990.0,
+      "recorded_low_inr": 52792.0,
+      "highest_recorded_price_inr": 52792.0,
+      "observations": 3,
+      "price_trend": [
+        52792.0,
+        52792.0,
+        52792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 52792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1407ka_cl_slvr_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ processors",
+        "ram": "16GB DDR5 on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durabili"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14Y1-M004N0-RF",
+      "name": "ASUS Vivobook 14 Flip OLED TP3407SA-QL025WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 76293.0,
+      "last_seen_price_inr": 76293.0,
+      "original_price_inr": 134990.0,
+      "recorded_low_inr": 76293.0,
+      "highest_recorded_price_inr": 76293.0,
+      "observations": 3,
+      "price_trend": [
+        76293.0,
+        76293.0,
+        76293.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 76293.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 76293.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 76293.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tp3407sa_mtt_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "Intel® Graphics",
+        "ram": "16GB LPDDR5X Memory on Package",
+        "cpu": "Intel® Core™ Ultra processor",
+        "display": "35.56 cms (14) FHD display"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Ready to flip into boosted productivity? Meet the refurbished, ultra-versatile, AI-powered ASUS Vivobook 14 Flip. Designed to streamline your workflow, it features a 360° hinge for flexibility and supports ASUS Pen 2.01 to adapt to your needs. Powered by up to the latest Intel® Core™ Ultra processor with a NPU of up to 47 TOPS, it boasts a stunning 35.56 cms (14) FHD display. Perfect for students and professionals, this all-in-one refurbished device takes productivity to the next level.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0MZ6-M009N0-RF",
+      "name": "ASUS TUF Gaming F16 FX607VJB-RL179WS (Refurbished Laptop)",
+      "category": "tuf",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 62293.0,
+      "last_seen_price_inr": 62293.0,
+      "original_price_inr": 91990.0,
+      "recorded_low_inr": 62293.0,
+      "highest_recorded_price_inr": 62293.0,
+      "observations": 3,
+      "price_trend": [
+        62293.0,
+        62293.0,
+        62293.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 62293.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 62293.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 62293.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__3.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "NVIDIA RTX 3050 GPU",
+        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+        "display": "40.64cm (16), FHD+ 16:10 (1920 x 1200, WUXGA), IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
+        "cpu": "Intel Core 5 210H processor"
+      },
+      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0MD1-M000M0-RF",
+      "name": "ASUS TUF Gaming A16 FA608PP-QT014WS (Refurbished Laptop)",
+      "category": "tuf",
+      "archive_status": "not_listed",
+      "status_label": "Not listed · confirmed absent",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": true,
+      "missing_checks": 10,
+      "missing_since": "2026-12-21T16:59:00.054704+00:00",
+      "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
+      "price_inr": 164493.0,
+      "last_seen_price_inr": 164493.0,
+      "original_price_inr": 305990.0,
+      "recorded_low_inr": 164493.0,
+      "highest_recorded_price_inr": 164493.0,
+      "observations": 3,
+      "price_trend": [
+        164493.0,
+        164493.0,
+        164493.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 164493.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 164493.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 164493.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-a16-fa608pp-qt014ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fa608pp_jgr_gry_1zn_rgb_kbd_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ 9 8940HX processor",
+        "gpu": "NVIDIA® GeForce RTX™ 5070 GPU",
+        "display": "16-inch 2.5K 165Hz display"
+      },
+      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished ASUS TUF Gaming A16 features an AMD Ryzen™ 9 8940HX processor, NVIDIA® GeForce RTX™ 5070 GPU, and a 16-inch 2.5K 165Hz display with Adaptive-Sync for ultra-smooth gaming. With its MIL-STD-810H durable build, advanced Arc Flow Fans™ cooling, and immersive Dolby Atmos® audio, this refurbished laptop delivers exceptional performance and reliability.",
+      "condition": "ASUS refurbished"
+    }
+  ],
+  "note": "Recorded lows reflect this tracker archive only, not ASUS full historical pricing. Archive prices are last-observed prices, not current offers."
 }

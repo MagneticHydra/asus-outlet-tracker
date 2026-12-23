@@ -11,6 +11,8 @@
   "90NB14Y1-M004N0-RF": {
     "status": "ok",
     "specs": {
+      "gpu": "Intel® Graphics",
+      "ram": "16GB LPDDR5X Memory on Package",
       "cpu": "Intel® Core™ Ultra processor",
       "display": "35.56 cms (14) FHD display"
     },
@@ -18,18 +20,38 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tp3407sa_mtt_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-2-in-1-laptop-asus-vivobook-14-flip-oled-tp3407sa-ql025ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-flip-tp3407/techspec/",
+    "public_verified_model": "TP3407SA-QL025WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "gpu": "Intel® Graphics",
+      "ram": "16GB LPDDR5X Memory on Package"
+    }
   },
   "90NB16J1-M003B0-RF": {
     "status": "ok",
     "specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
       "cpu": "Intel® Core™ Ultra"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+    "public_verified_model": "S3407CA-LY060WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified"
+    }
   },
   "90NR0M53-M00680-RF": {
     "status": "partial",
@@ -38,12 +60,15 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ga403um_eclps_gry_sngl_lght_kbd_bd2_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": "ROG Tech Specs page did not contain the exact model number."
   },
   "90NB1602-M006R0-RF": {
     "status": "ok",
     "specs": {
       "cpu": "Snapdragon® X Series CPU",
+      "gpu": "Qualcomm® Adreno™ GPU",
       "ram": "16GB LPDDR5X RAM",
       "storage": "512GB PCIe SSD",
       "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
@@ -53,7 +78,19 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
+    "public_verified_model": "X1407QA-LY088WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%"
+    }
   },
   "90NB17T2-M000D0-RF": {
     "status": "partial",
@@ -65,17 +102,29 @@
     "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html"
   },
   "90NB0ZR1-M04J40-RF": {
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "public_verified_model": "E1504FA-BQ2113WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    }
   },
   "90NB16Q5-M00JL0-RF": {
     "status": "ok",
     "specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, 70% less harmful blue light, ",
       "cpu": "Intel® Core™ Ultra 7 processor",
       "ram": "16GB RAM",
       "storage": "512GB SSD",
@@ -85,7 +134,16 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux5406aa_antrm_gry_rf_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-touchscreen-oled-copilot-pc-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-s14-ux5406aa-su361ws-touchscreen-oled-copilot-pc-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/techspec/",
+    "public_verified_model": "UX5406AA-SU361WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, 70% less harmful blue light, "
+    }
   },
   "90PT03X1-M05KV0-RF": {
     "status": "partial",
@@ -106,19 +164,37 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": "ASUS Tech Specs page contained no unambiguous fields for this model."
   },
   "90NB16G1-M004W0-RF": {
     "status": "ok",
     "specs": {
       "cpu": "Snapdragon X Series processor",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, LED Backlit, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, Glossy display, 70% less harmful blue light, TÜV ",
       "weight": "At under 1 kg"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unleash ultra-light performance with the Refurbished Zenbook A14—designed for professionals who demand power and portability. At under 1 kg, this AI-powered laptop is equipped with a Snapdragon X Series processor that enhances Copilot+ AI features, maximizing productivity and efficiency. Enjoy extended multi-working-day battery life, a premium minimalist aesthetic, and a durable chassis made from Ceraluminum™—an advanced material that’s scratch-resistant, smudge-free, and built to last. Whether you''re working remotely or traveling, the Refurbished Zenbook A14 keeps you ahead with next-gen ",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_zbrsk_bgg_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
+    "public_verified_model": "UX3407RA-QD054WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Snapdragon® X Elite X1E 78 100 Processor (42MB Cache, up to 3.4GHz, 12 cores, 12 Threads)",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, LED Backlit, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, Glossy display, 70% less harmful blue light, TÜV "
+    }
   },
   "90NR0L81-M00710-RF": {
     "status": "ok",
@@ -135,14 +211,26 @@
   "90NR0MZ6-M009N0-RF": {
     "status": "ok",
     "specs": {
-      "cpu": "Intel Core 5 210H processor",
-      "gpu": "NVIDIA RTX 3050 GPU"
+      "gpu": "NVIDIA RTX 3050 GPU",
+      "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+      "display": "40.64cm (16), FHD+ 16:10 (1920 x 1200, WUXGA), IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
+      "cpu": "Intel Core 5 210H processor"
     },
     "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__3.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/techspec/",
+    "public_verified_model": "FX607VJB-RL179WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "gpu": "NVIDIA® GeForce RTX™ 3050 Laptop GPU, 2195Mhz at 65W (2145MHz Boost Clock+50MHz OC, 50W+15W Dynamic Boost)",
+      "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+      "display": "40.64cm (16), FHD+ 16:10 (1920 x 1200, WUXGA), IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms"
+    }
   },
   "90NB17T1-M000E0-RF": {
     "status": "partial",
@@ -154,13 +242,23 @@
     "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html"
   },
   "90NB0ZR2-M04J50-RF": {
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504fa_mxd_blck_nfnrgrprnt_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "public_verified_model": "E1504FA-BQ2116WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    }
   },
   "90PT03W1-M00FP0-RF": {
     "status": "partial",
@@ -175,61 +273,123 @@
     "status": "ok",
     "specs": {
       "cpu": "Snapdragon® X Series CPU",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
       "ram": "16GB LPDDR5X RAM",
       "storage": "512GB PCIe SSD",
-      "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
       "weight": "1.88kg"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+    "public_verified_model": "X1607QA-MB050WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display"
+    }
   },
   "90NB14I2-M00070-RF": {
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
     "image_url": "https://in.store.asus.com/media/catalog/product/e/1/e1504fa-bq2490ws_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "public_verified_model": "E1504FA-BQ2490WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    }
   },
   "90NB15H3-M006K0-RF": {
     "status": "ok",
     "specs": {
       "cpu": "AMD Ryzen™ processors",
+      "ram": "16GB DDR5 on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
       "display": "35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durabili"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1407ka_cl_slvr_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-m1407/techspec/",
+    "public_verified_model": "M1407KA-LY131WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "AMD Ryzen™ AI 5 330 Processor 2.0GHz (12MB Cache, up to 4.5GHz, 4 cores, 8 Threads); AMD XDNA™ NPU up to 50TOPS",
+      "ram": "16GB DDR5 on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%"
+    }
   },
   "90NR0KX7-M00330-RF": {
     "status": "ok",
     "specs": {
       "cpu": "AMD Ryzen™ 9 8940HX processor",
-      "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU"
+      "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU",
+      "ram": "16GB DDR5-5200",
+      "display": "40.64cm (16) WUXGA (1920 x 1200) 16 : 10 aspect ratio IPS-level glossy display Anti-glare display sRGB: 100%"
     },
     "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g614ju_sclps_gry_4_zone_rgb_kbd_1a__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/gaming-laptop-rog-strix-g16-g614ph-rv073ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/?config=90NR0KX7-M00330",
+    "public_verified_model": "G614PH-RV073WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "AMD Ryzen 9 8940HX Processor",
+      "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "ram": "16GB DDR5-5200",
+      "display": "40.64cm (16) WUXGA (1920 x 1200) 16 : 10 aspect ratio IPS-level glossy display Anti-glare display sRGB: 100%"
+    }
   },
   "90NB17R2-M005U0-RF": {
     "status": "ok",
     "specs": {
       "cpu": "AMD Ryzen™ AI 5 430 Processor",
-      "gpu": "AMD Radeon™ graphics"
+      "gpu": "AMD Radeon™ graphics",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS "
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your everyday with the sleek and sophisticated refurbished Zenbook 14 ultraportable. Its thin-and-light design packs the latest AI-enabled AMD Ryzen™ AI 5 430 Processor to accelerate AI tools, paired with AMD Radeon™ graphics for smooth visuals. Enjoy all-day battery life and a full range of I/O ports for flexible connectivity, plus a 180° hinge for effortless sharing. Immerse yourself in rich colour on the ASUS Lumina OLED display and powerful super-linear speakers, all wrapped in an environmentally conscious design that reflects modern eco-elegance.",
     "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-um3406ga-ql119ws-thin-light-weight-touchscreen-ai-laptop-html-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-14-um3406ga-ql119ws-thin-light-weight-touchscreen-ai-laptop-html-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-14-oled-um3406/techspec/",
+    "public_verified_model": "UM3406GA-QL119WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "AMD Ryzen™ AI 5 430 Processor 2.0GHz (12MB Cache, up to 4.5GHz, 4 cores, 8 Threads); AMD XDNA™ NPU up to 50TOPS",
+      "gpu": "AMD Radeon™ 840M Graphics",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS "
+    }
   },
   "90NB17T2-M00070-RF": {
     "status": "partial",
@@ -257,9 +417,10 @@
     "status": "ok",
     "specs": {
       "cpu": "Snapdragon® X Series CPU",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
       "ram": "16GB LPDDR5X RAM",
       "storage": "512GB PCIe SSD",
-      "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
       "wifi": "Wi-Fi 6E",
       "weight": "1.88kg"
     },
@@ -267,50 +428,109 @@
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+    "public_verified_model": "X1607QA-MB049WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display"
+    }
   },
   "90NB0ZR3-M05810-RF": {
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
     "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "public_verified_model": "E1504FA-BQ2117WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    }
   },
   "90NB10W1-M00SK0-RF": {
     "status": "ok",
     "specs": {
+      "cpu": "Intel® Core™ i5-13420H Processor 2.1 GHz (12MB Cache, up to 4.6 GHz, 8 cores, 12 Threads)",
+      "gpu": "Intel® UHD Graphics",
+      "ram": "8GB DDR4 on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
       "display": "35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tn3402vab_qt_blu_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-s-14-flip-tp3402/techspec/",
+    "public_verified_model": "TP3402VAO-LZ619WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Intel® Core™ i5-13420H Processor 2.1 GHz (12MB Cache, up to 4.6 GHz, 8 cores, 12 Threads)",
+      "gpu": "Intel® UHD Graphics",
+      "ram": "8GB DDR4 on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Glossy display, TÜV Rheinland-certified, Touch screen, - (Screen-to-body ratio)85%, With stylus support"
+    }
   },
   "90NB1582-M006U0-RF": {
     "status": "ok",
     "specs": {
       "cpu": "Intel® Core™ Ultra 5 (Series 2) processor",
+      "ram": "16GB DDR5 on board",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
       "storage": "1 TB SSD"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
     "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407/techspec/",
+    "public_verified_model": "X1407CA-LY1581WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Intel® Core™ Ultra 5 Processor 225H 1.7 GHz (18MB Cache, up to 4.9 GHz, 14 cores, 14 Threads); Intel® AI Boost NPU up to 13TOPS",
+      "ram": "16GB DDR5 on board",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%"
+    }
   },
   "90NB16J2-M00330-RF": {
     "status": "ok",
     "specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
       "cpu": "Intel® Core™ Ultra 5 Processor 225H"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
     "image_url": "https://in.store.asus.com/media/catalog/product/v/i/vivobook_15_x1504maf_product_photo_1c_terra_cotta_05_3__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly057ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+    "public_verified_model": "S3407CA-LY057WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "gpu": "Intel® Graphics",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified"
+    }
   },
   "90NR0MD1-M000M0-RF": {
     "status": "ok",
@@ -335,24 +555,58 @@
     "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html"
   },
   "90NB16V1-M00810-RF": {
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "cpu": "Intel® Core™ Ultra 7 Processor 355 2.3 GHz (12MB Cache, up to 4.7 GHz, 8 cores, 8 Threads); Intel® NPU up to 49TOPS",
+      "gpu": "Intel® Graphics",
+      "ram": "32GB LPDDR5X on board",
+      "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touc"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The Refurbished Zenbook DUO is the world''s most compact dual-screen laptop, offering a revolutionary multitasking experience for mobile professionals and creators. Featuring dual 3K 144Hz ASUS Lumina Pro OLED touchscreens, it provides a sprawling workspace and exceptional visual clarity, all in a highly portable form factor.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux8407aa_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-duo-ux8407aa-sn183ws-dual-screen-oled-copilot-pc-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-zenbook-duo-ux8407aa-sn183ws-dual-screen-oled-copilot-pc-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-duo-ux8407/techspec/",
+    "public_verified_model": "UX8407AA-SN183WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Intel® Core™ Ultra 7 Processor 355 2.3 GHz (12MB Cache, up to 4.7 GHz, 8 cores, 8 Threads); Intel® NPU up to 49TOPS",
+      "gpu": "Intel® Graphics",
+      "ram": "32GB LPDDR5X on board",
+      "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+      "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touc"
+    }
   },
   "90NB1502-M00FL0-RF": {
     "status": "ok",
     "specs": {
-      "cpu": "Snapdragon® X Series processor"
+      "cpu": "Snapdragon® X Series processor",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
+    "public_verified_model": "UX3407QA-QD259WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+      "gpu": "Qualcomm® Adreno™ GPU",
+      "ram": "16GB LPDDR5X on board",
+      "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+      "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
+    }
   },
   "90NB17I3-M00RU0-RF": {
     "status": "partial",
@@ -366,24 +620,48 @@
   "90NB16T2-M00660-RF": {
     "status": "ok",
     "specs": {
-      "cpu": "AMD Ryzen™ AI 5 330 processor"
+      "cpu": "AMD Ryzen™ AI 5 330 processor",
+      "ram": "16GB DDR5 on board",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/",
+    "public_verified_model": "M3607KA-SH099WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "AMD Ryzen™ AI 5 330 Processor 2.0GHz (12MB Cache, up to 4.5GHz, 4 cores, 8 Threads); AMD XDNA™ NPU up to 50TOPS",
+      "ram": "16GB DDR5 on board",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+    }
   },
   "90NB16T2-M007Z0-RF": {
     "status": "ok",
     "specs": {
-      "cpu": "AMD Ryzen™ AI 5 330 processor"
+      "cpu": "AMD Ryzen™ AI 5 330 processor",
+      "ram": "16GB DDR5 on board",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
     },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
     "condition": "ASUS refurbished",
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html"
+    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s16-m3607/techspec/",
+    "public_verified_model": "M3607KA-SH115WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "cpu": "AMD Ryzen™ AI 5 330 Processor 2.0GHz (12MB Cache, up to 4.5GHz, 4 cores, 8 Threads); AMD XDNA™ NPU up to 50TOPS",
+      "ram": "16GB DDR5 on board",
+      "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+    }
   },
   "90NB17T1-M000B0-RF": {
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
@@ -433,11 +711,21 @@
   "90NB0ZR1-M07NA0-RF": {
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
     "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-    "status": "partial",
-    "specs": {},
+    "status": "ok",
+    "specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    },
     "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
     "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-    "condition": "ASUS refurbished"
+    "condition": "ASUS refurbished",
+    "public_last_attempt_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_source_url": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/techspec/",
+    "public_verified_model": "E1504FA-BQ5489WS",
+    "public_fetched_at": "2026-12-23T22:09:46.042642+00:00",
+    "public_last_error": null,
+    "public_specs": {
+      "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+    }
   },
   "90NB13Y2-M00TS0-RF": {
     "last_attempt_at": "2026-12-23T17:32:58.853897+00:00",
