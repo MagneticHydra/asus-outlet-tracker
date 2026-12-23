@@ -395,7 +395,77 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(data['cheapest_available'][0]['observations'], 2)
         self.assertEqual(data['cheapest_available'][0]['price_trend'], [35000, 30000])
         self.assertEqual(len(data['at_or_below_recorded_low']), 1)
-        self.assertNotIn('Unavailable ASUS', str(data))
+        self.assertNotIn('Unavailable ASUS', [item['name'] for item in data['products']])
+        self.assertIn('Unavailable ASUS', [item['name'] for item in data['archive_products']])
+
+    def test_historical_catalogue_separates_removed_from_notify_me(self):
+        notify = dict(
+            self.product,
+            part_number="NOTIFY-RF",
+            name="Notify Me ASUS",
+            availability="sold_out_or_notify",
+        )
+        removed = dict(
+            self.product,
+            part_number="REMOVED-RF",
+            name="Removed ASUS",
+            availability="sold_out_or_notify",
+            missing_from_outlet=True,
+            missing_checks=3,
+            missing_since="2026-12-20T10:00:00+00:00",
+            last_seen_at="2026-12-19T10:00:00+00:00",
+        )
+        unknown = dict(
+            self.product,
+            part_number="UNKNOWN-RF",
+            name="Unknown ASUS",
+            availability="unknown",
+            price_inr=None,
+        )
+        history = {
+            "products": {
+                "REMOVED-RF": {
+                    "lowest_price_inr": 45000,
+                    "highest_price_inr": 52000,
+                    "observations": [
+                        {"checked_at": "2026-12-19T10:00:00+00:00", "price_inr": 50000}
+                    ],
+                }
+            }
+        }
+        details = {
+            "REMOVED-RF": {
+                "specs": {"cpu": "Intel Core 5"},
+                "description": "Previously listed model",
+                "condition": "ASUS refurbished",
+            }
+        }
+        data = build_price_leaderboard_data(
+            [self.product, notify, removed, unknown],
+            history,
+            self.now,
+            product_details=details,
+        )
+        self.assertEqual(data["available_priced_count"], 1)
+        self.assertEqual(data["archive_count"], 3)
+        by_key = {item["part_number"]: item for item in data["archive_products"]}
+        self.assertEqual(by_key["NOTIFY-RF"]["archive_status"], "notify_me")
+        self.assertEqual(by_key["REMOVED-RF"]["archive_status"], "not_listed")
+        self.assertEqual(
+            by_key["REMOVED-RF"]["status_label"],
+            "Not listed · confirmed absent",
+        )
+        self.assertEqual(by_key["REMOVED-RF"]["last_seen_price_inr"], 50000)
+        self.assertEqual(
+            by_key["REMOVED-RF"]["last_seen_at"],
+            "2026-12-19T10:00:00+00:00",
+        )
+        self.assertEqual(by_key["REMOVED-RF"]["specs"]["cpu"], "Intel Core 5")
+        self.assertEqual(
+            by_key["UNKNOWN-RF"]["archive_status"],
+            "availability_unconfirmed",
+        )
+
     def test_price_leaderboard_handles_empty_confirmed_catalogue(self):
         unavailable = dict(self.product, availability='unknown')
         embed = build_price_leaderboard_embed([unavailable], {'products': {}}, self.now)
