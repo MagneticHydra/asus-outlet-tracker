@@ -29,6 +29,8 @@ ALLOWED_PUBLIC_HOSTS = {"www.asus.com", "rog.asus.com"}
 ASUS_PUBLIC_SPEC_PAGES = {
     "X1607QA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
     "X1407QA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
+    "X1407CA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407/techspec/",
+    "UX3407QA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
     "UX3407RA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-a14-ux3407/techspec/",
     "UX5406AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/techspec/",
     "UX3405CA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-14-oled-ux3405/techspec/",
