@@ -7,6 +7,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
@@ -21,6 +22,9 @@ LATEST_FILE = OUT_DIR / "latest.json"
 EVENTS_FILE = OUT_DIR / "events.json"
 PRICE_HISTORY_FILE = OUT_DIR / "price_history.json"
 PRODUCT_LINK_HOSTS = ("asus.com",)
+MAX_PRODUCT_URL_CHECKS_PER_RUN = 8
+PRODUCT_URL_CHECK_PAUSE_SECONDS = 0.5
+PRODUCT_URL_CHECK_TIMEOUT = (5, 12)
 PART_RE = re.compile(r"\b\d{2}[A-Z0-9]{2,}(?:-[A-Z0-9]+){1,3}-RF\b", re.I)
 PRICE_RE = re.compile(r"₹\s*([\d,]+(?:\.\d{1,2})?)")
 USER_AGENT = (
@@ -48,6 +52,151 @@ def is_product_url(href: str, page_url: str) -> bool:
     absolute = urljoin(page_url, href)
     host = urlparse(absolute).netloc.lower()
     return any(host == h or host.endswith("." + h) for h in PRODUCT_LINK_HOSTS)
+
+
+def is_safe_asus_product_url(value: str | None) -> bool:
+    """Only check HTTPS product pages hosted on an ASUS-owned subdomain."""
+    if not value:
+        return False
+    parsed = urlparse(value)
+    host = (parsed.hostname or "").lower()
+    return (
+        parsed.scheme == "https"
+        and any(host == h or host.endswith("." + h) for h in PRODUCT_LINK_HOSTS)
+    )
+
+
+def check_product_url(
+    url: str,
+    previous_check: dict | None,
+    checked_at: str,
+    request_get=None,
+) -> dict:
+    """Check one ASUS page conservatively; access-denied responses are never a 404."""
+    if not is_safe_asus_product_url(url):
+        return {
+            "status": "unknown",
+            "result": "unsafe_or_non_asus_url",
+            "http_status": None,
+            "checked_at": checked_at,
+            "hard_not_found_checks": 0,
+        }
+
+    getter = request_get or requests.get
+    response = None
+    try:
+        response = getter(
+            url,
+            headers={
+                "User-Agent": USER_AGENT,
+                "Accept": "text/html,application/xhtml+xml",
+                "Range": "bytes=0-0",
+            },
+            timeout=PRODUCT_URL_CHECK_TIMEOUT,
+            allow_redirects=True,
+            stream=True,
+        )
+        status_code = int(response.status_code)
+        final_url = getattr(response, "url", None) or url
+    except requests.RequestException:
+        return {
+            "status": "unknown",
+            "result": "network_error",
+            "http_status": None,
+            "checked_at": checked_at,
+            "hard_not_found_checks": 0,
+        }
+    finally:
+        if response is not None:
+            response.close()
+
+    if not is_safe_asus_product_url(final_url):
+        return {
+            "status": "unknown",
+            "result": "off_domain_redirect",
+            "http_status": status_code,
+            "checked_at": checked_at,
+            "hard_not_found_checks": 0,
+        }
+
+    previous = previous_check if isinstance(previous_check, dict) else {}
+    previous_result = previous.get("result")
+    previous_streak = int(previous.get("hard_not_found_checks", 0) or 0)
+
+    if status_code in (404, 410):
+        streak = previous_streak + 1 if previous_result in ("http_404", "http_410") else 1
+        return {
+            "status": "ghost_suspected" if streak >= 2 else "not_found_once",
+            "result": f"http_{status_code}",
+            "http_status": status_code,
+            "checked_at": checked_at,
+            "hard_not_found_checks": streak,
+        }
+
+    if 200 <= status_code < 400:
+        return {
+            "status": "reachable",
+            "result": f"http_{status_code}",
+            "http_status": status_code,
+            "checked_at": checked_at,
+            "hard_not_found_checks": 0,
+        }
+
+    # 403, 429, 5xx and other inconclusive responses are not evidence of a dead page.
+    return {
+        "status": "unknown",
+        "result": f"http_{status_code}",
+        "http_status": status_code,
+        "checked_at": checked_at,
+        "hard_not_found_checks": 0,
+    }
+
+
+def verify_product_urls(
+    products: dict,
+    previous_products: dict | None,
+    checked_at: str,
+    limit: int = MAX_PRODUCT_URL_CHECKS_PER_RUN,
+    request_get=None,
+) -> dict:
+    """Rotate a small URL-check budget across available ASUS listings."""
+    previous_products = previous_products if isinstance(previous_products, dict) else {}
+    for key, product in products.items():
+        previous = previous_products.get(key, {})
+        if "url_check" not in product and isinstance(previous, dict):
+            old_check = previous.get("url_check")
+            if isinstance(old_check, dict):
+                product["url_check"] = dict(old_check)
+
+    candidates = [
+        (key, product)
+        for key, product in products.items()
+        if product.get("availability") == "available"
+        and not product.get("missing_from_outlet")
+        and is_safe_asus_product_url(product.get("url"))
+    ]
+    candidates.sort(key=lambda item: (
+        (item[1].get("url_check") or {}).get("checked_at", ""),
+        item[0],
+    ))
+
+    stats = {
+        "checked": 0,
+        "not_found_once": 0,
+        "ghost_suspected": 0,
+        "reachable": 0,
+        "unknown": 0,
+    }
+    for key, product in candidates[:max(0, int(limit))]:
+        product["url_check"] = check_product_url(
+            product["url"], product.get("url_check"), checked_at, request_get=request_get
+        )
+        stats["checked"] += 1
+        status = product["url_check"]["status"]
+        stats[status] = stats.get(status, 0) + 1
+        if request_get is None:
+            time.sleep(PRODUCT_URL_CHECK_PAUSE_SECONDS)
+    return stats
 
 
 def get_card_for_anchor(anchor):
@@ -422,6 +571,17 @@ def scrape(url: str, debug: bool = False) -> dict:
         for p in products if product_key(p)
     }
 
+    # Carry forward old checks, then verify only a small rotating batch of ASUS pages.
+    url_check_stats = verify_product_urls(
+        current_compact,
+        previous_history.get("products", {}) if previous_history else {},
+        checked_at,
+    )
+    for product in products:
+        key = product_key(product)
+        if key in current_compact and isinstance(current_compact[key].get("url_check"), dict):
+            product["url_check"] = current_compact[key]["url_check"]
+
     # Keep products that disappear from the outlet page in the tracked snapshot.
     # If they return later, their existing product key can be recognised as a restock.
     retained_products = []
@@ -447,6 +607,7 @@ def scrape(url: str, debug: bool = False) -> dict:
         "tracked_product_count": len(all_products),
         "products": all_products,
         "parser_note": parser_note,
+        "url_check_stats": url_check_stats,
     }
 
     OUT_DIR.mkdir(exist_ok=True)
