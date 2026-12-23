@@ -135,7 +135,9 @@ def first_match(text: str, patterns: tuple[re.Pattern, ...]) -> str | None:
     for pattern in patterns:
         match = pattern.search(text)
         if match:
-            return " ".join(match.group(0).split()).strip(" ,;")
+            # Trademark markers are decorative; remove spacing artifacts from ASUS markup.
+            value = re.sub(r"\s*[®™]\s*", "", match.group(0))
+            return " ".join(value.split()).strip(" ,;")
     return None
 
 
