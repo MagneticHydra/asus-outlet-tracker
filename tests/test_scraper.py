@@ -1,6 +1,33 @@
 import unittest
 
-from scraper import detect_events, update_price_history, validate_product_count
+from scraper import compact_product, detect_events, update_price_history, validate_product_count
+
+
+
+class CompactProductTests(unittest.TestCase):
+    def test_compact_product_records_last_seen_timestamp(self):
+        product = {
+            "part_number": "TEST-LAST-SEEN-RF",
+            "name": "ASUS Test",
+            "availability": "available",
+        }
+        compact = compact_product(product, "2026-12-23T10:00:00+00:00")
+        self.assertEqual(
+            compact["last_seen_at"],
+            "2026-12-23T10:00:00+00:00",
+        )
+
+    def test_compacting_retained_product_preserves_previous_last_seen(self):
+        retained = {
+            "part_number": "TEST-LAST-SEEN-RF",
+            "last_seen_at": "2026-12-22T10:00:00+00:00",
+            "missing_from_outlet": True,
+        }
+        compact = compact_product(retained)
+        self.assertEqual(
+            compact["last_seen_at"],
+            "2026-12-22T10:00:00+00:00",
+        )
 
 
 class DetectEventsTests(unittest.TestCase):
