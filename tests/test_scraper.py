@@ -1,6 +1,9 @@
 import unittest
 
-from scraper import compact_product, detect_events, update_price_history, validate_product_count
+from scraper import (
+    check_product_url, compact_product, detect_events, update_price_history,
+    validate_product_count, verify_product_urls,
+)
 
 
 
@@ -28,6 +31,82 @@ class CompactProductTests(unittest.TestCase):
             compact["last_seen_at"],
             "2026-12-22T10:00:00+00:00",
         )
+
+
+class ProductUrlVerificationTests(unittest.TestCase):
+    def setUp(self):
+        self.url = "https://www.asus.com/in/laptops/for-home/vivobook/"
+        self.now = "2026-12-24T12:00:00+00:00"
+
+    def fake_response(self, status, url=None):
+        response = Mock()
+        response.status_code = status
+        response.url = url or self.url
+        response.close.return_value = None
+        return response
+
+    def test_single_404_is_only_a_first_warning(self):
+        response = self.fake_response(404)
+        result = check_product_url(self.url, None, self.now, request_get=Mock(return_value=response))
+        self.assertEqual(result["status"], "not_found_once")
+        self.assertEqual(result["hard_not_found_checks"], 1)
+        response.close.assert_called_once()
+
+    def test_two_consecutive_404_or_410_checks_flag_a_suspected_ghost(self):
+        first = {"result": "http_404", "hard_not_found_checks": 1}
+        second = check_product_url(
+            self.url, first, self.now, request_get=Mock(return_value=self.fake_response(410))
+        )
+        self.assertEqual(second["status"], "ghost_suspected")
+        self.assertEqual(second["hard_not_found_checks"], 2)
+
+    def test_403_is_inconclusive_and_resets_not_found_streak(self):
+        previous = {"result": "http_404", "hard_not_found_checks": 1}
+        result = check_product_url(
+            self.url, previous, self.now, request_get=Mock(return_value=self.fake_response(403))
+        )
+        self.assertEqual(result["status"], "unknown")
+        self.assertEqual(result["hard_not_found_checks"], 0)
+
+    def test_reachable_page_clears_previous_suspicion(self):
+        previous = {"result": "http_410", "hard_not_found_checks": 2}
+        result = check_product_url(
+            self.url, previous, self.now, request_get=Mock(return_value=self.fake_response(200))
+        )
+        self.assertEqual(result["status"], "reachable")
+        self.assertEqual(result["hard_not_found_checks"], 0)
+
+    def test_off_domain_redirect_is_not_trusted(self):
+        result = check_product_url(
+            self.url,
+            None,
+            self.now,
+            request_get=Mock(return_value=self.fake_response(404, "https://example.com/removed")),
+        )
+        self.assertEqual(result["status"], "unknown")
+        self.assertEqual(result["result"], "off_domain_redirect")
+
+    def test_non_asus_url_is_not_requested(self):
+        getter = Mock()
+        result = check_product_url("https://example.com/item", None, self.now, request_get=getter)
+        self.assertEqual(result["status"], "unknown")
+        getter.assert_not_called()
+
+    def test_checks_are_rotated_and_limited_per_run(self):
+        products = {
+            f"PART-{index}-RF": {
+                "part_number": f"PART-{index}-RF",
+                "url": f"https://www.asus.com/in/product/{index}",
+                "availability": "available",
+            }
+            for index in range(10)
+        }
+        getter = Mock(return_value=self.fake_response(200))
+        with patch("scraper.time.sleep"):
+            stats = verify_product_urls(products, {}, self.now, limit=3, request_get=getter)
+        self.assertEqual(stats["checked"], 3)
+        self.assertEqual(getter.call_count, 3)
+        self.assertEqual(sum("url_check" in item for item in products.values()), 3)
 
 
 class DetectEventsTests(unittest.TestCase):
