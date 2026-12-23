@@ -3,7 +3,7 @@
 ## Current tracker features
 - Checks the official ASUS India refurbished outlet on a 15-minute GitHub Actions schedule (best effort).
 - Tracks product name, product code, category, current/original price, listing description, product image and availability.
-- Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight only when the official outlet description explicitly states them.
+- Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight from explicit outlet copy first, then fills gaps from official ASUS model-spec pages when the listing model can be matched safely.
 - Detects new listings, price drops, price increases, restocks and unavailable/removal changes.
 - Retains products that disappear from the page so a returning product can be recognised by its product code.
 - Maintains editable Discord product cards and separate event notifications.
@@ -19,16 +19,14 @@
    ```
 
 ## Important limitations
-ASUS can change its page markup or the information included in each product description. Missing hardware specifications are left blank or labelled as not specified; the tracker does not guess them. Product images and product copy are taken from the official outlet listing. The tracker does not request individual product pages, log in, bypass CAPTCHAs, or evade bot protections.
+ASUS can change its page markup or the information included in each product description. The tracker first uses the official outlet description, then may consult an official ASUS.com/ROG Tech Specs page for a supported model family. A public-page field is accepted only when the expected model variant is present and the field maps unambiguously to that variant; ambiguous CPU, GPU or memory options remain blank. Exact verified refurbished-SKU page data has the highest priority, followed by explicit outlet copy and then the public ASUS model table. Missing hardware specifications stay blank; the tracker does not guess. Some refurbished-store pages return HTTP 403 to GitHub-hosted runners, so public model pages are a fallback rather than a guarantee. The tracker does not log in, bypass CAPTCHAs, or evade bot protections.
 
 Availability times are based on when the tracker observed a change, not an exact ASUS inventory timestamp. GitHub Actions schedules are best effort and can run late during platform load.
 
 
 ## Persistent Discord product cards
 
-The tracker keeps one editable product card per item in its matching category channel only. The `#new-listings-restocks` channel is an event-only feed and receives only new-listing, restock and listing-return notices. It does not mirror every product card. Hardware fields are populated only when
-the official outlet description explicitly includes them; otherwise the card says the detail
-was not specified in the outlet description.
+The tracker keeps one editable product card per item in its matching category channel only. The `#new-listings-restocks` channel is an event-only feed and receives only new-listing, restock and listing-return notices. It does not mirror every product card. Hardware fields use explicit outlet copy and, where safely matched, official ASUS model-spec tables; any field without reliable evidence remains not specified.
 
 The card is edited in place when its price, extracted specifications, image or availability changes. A product
 that disappears from the outlet listing is retained as unavailable; if it returns with the
