@@ -47,6 +47,7 @@ ASUS_PUBLIC_SPEC_PAGES = {
 
 ASUS_PUBLIC_ROG_PAGES = {
     "G614PH": "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
+    "GA403WR": "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2025/spec/",
 }
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
