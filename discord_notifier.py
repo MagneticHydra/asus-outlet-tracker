@@ -443,6 +443,23 @@ def make_product_embed(
     else:
         add_field(embed["fields"], "⏱️ Availability", "ASUS did not expose a clear Buy or Notify Me state during this check.")
 
+    url_check = product.get("url_check") if isinstance(product.get("url_check"), dict) else {}
+    url_status = url_check.get("status")
+    if url_status == "ghost_suspected":
+        code = url_check.get("http_status") or 404
+        add_field(
+            embed["fields"],
+            "🔎 Outlet Page Check",
+            f"HTTP {code} on two consecutive checks. The product page may be stale; stock status is unchanged.",
+        )
+    elif url_status == "not_found_once":
+        code = url_check.get("http_status") or 404
+        add_field(
+            embed["fields"],
+            "🔎 Outlet Page Check",
+            f"HTTP {code} once. Waiting for another check; no availability change has been made.",
+        )
+
     last_price = state.get("last_price_event")
     if isinstance(last_price, dict):
         when = parse_time(last_price.get("checked_at"))
@@ -976,6 +993,7 @@ def build_price_leaderboard_data(
                 "price_history_points": history_points,
                 "highest_recorded_price_inr": highest if isinstance(highest, (int, float)) else None,
                 "url": safe_asus_url(product.get("url")),
+                "url_check": product.get("url_check") if isinstance(product.get("url_check"), dict) else None,
                 "image_url": product.get("image_url"),
                 "specs": specs,
                 "description": description,
@@ -1048,6 +1066,7 @@ def build_price_leaderboard_data(
             "price_trend": history_trend,
             "price_history_points": history_points,
             "url": safe_asus_url(product.get("url")),
+            "url_check": product.get("url_check") if isinstance(product.get("url_check"), dict) else None,
             "image_url": product.get("image_url"),
             "specs": specs,
             "description": description,
