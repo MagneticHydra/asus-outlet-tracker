@@ -48,7 +48,7 @@ jobs:
         id: scrape
         run: python scraper.py
 
-      - name: Extract specs from official ASUS outlet descriptions
+      - name: Extract specs from outlet copy and official ASUS model pages
         run: python product_details.py
 
       - name: Send Discord notifications
