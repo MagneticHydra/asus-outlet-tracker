@@ -906,51 +906,182 @@ def build_price_leaderboard_embed(products: list[dict], price_history: dict, che
     }
 
 
-def build_price_leaderboard_data(products: list[dict], price_history: dict, checked_at: str, limit: int = 10) -> dict:
-    """Create a machine-readable snapshot of confirmed available listings."""
-    archive = price_history.get('products', {}) if isinstance(price_history, dict) else {}
+def build_price_leaderboard_data(
+    products: list[dict],
+    price_history: dict,
+    checked_at: str,
+    limit: int = 10,
+    product_details: dict | None = None,
+) -> dict:
+    """Create separate live-available and historical/unavailable catalogue feeds."""
+    archive = price_history.get("products", {}) if isinstance(price_history, dict) else {}
+    details_cache = product_details if isinstance(product_details, dict) else {}
     entries = []
+    archive_entries = []
+
+    def history_values(record: dict) -> tuple[list[float], list[dict]]:
+        observations = record.get("observations", [])
+        if not isinstance(observations, list):
+            return [], []
+        valid = [
+            item for item in observations
+            if isinstance(item, dict) and isinstance(item.get("price_inr"), (int, float))
+        ]
+        trend = [item["price_inr"] for item in valid[-12:]]
+        points = [
+            {"checked_at": item.get("checked_at"), "price_inr": item["price_inr"]}
+            for item in valid[-90:] if isinstance(item.get("checked_at"), str)
+        ]
+        return trend, points
+
     for product in products:
-        price = product.get('price_inr')
-        if product.get('missing_from_outlet') or product.get('availability') != 'available':
-            continue
-        if not isinstance(price, (int, float)) or price <= 0:
-            continue
-        key = str(product.get('part_number') or product.get('url') or product.get('name') or '')
+        key = str(product.get("part_number") or product.get("url") or product.get("name") or "")
         record = archive.get(key, {}) if isinstance(archive, dict) else {}
-        lowest = record.get('lowest_price_inr') if isinstance(record, dict) else None
-        observations = record.get('observations', []) if isinstance(record, dict) else []
-        original = product.get('original_price_inr')
-        entries.append({
-            'part_number': product.get('part_number'),
-            'name': product.get('name'),
-            'category': product.get('category') or 'other',
-            'price_inr': price,
-            'original_price_inr': original if isinstance(original, (int, float)) else None,
-            'savings_inr': round(original - price, 2) if isinstance(original, (int, float)) and original > price else None,
-            'recorded_low_inr': lowest if isinstance(lowest, (int, float)) else None,
-            'above_recorded_low_inr': round(price - lowest, 2) if isinstance(lowest, (int, float)) else None,
-            'at_recorded_low': isinstance(lowest, (int, float)) and price <= lowest,
-            'observations': len(observations) if isinstance(observations, list) else 0,
-            'price_trend': (([item.get('price_inr') for item in observations[-11:] if isinstance(item, dict) and isinstance(item.get('price_inr'), (int, float))] + ([price] if not observations or not isinstance(observations[-1], dict) or observations[-1].get('price_inr') != price else []))[-12:] if isinstance(observations, list) else [price]),
-            'price_history_points': ([{'checked_at': item.get('checked_at'), 'price_inr': item.get('price_inr')} for item in observations[-90:] if isinstance(item, dict) and isinstance(item.get('price_inr'), (int, float)) and isinstance(item.get('checked_at'), str)] if isinstance(observations, list) else []),
-            'highest_recorded_price_inr': record.get('highest_price_inr') if isinstance(record, dict) and isinstance(record.get('highest_price_inr'), (int, float)) else None,
-            'url': safe_asus_url(product.get('url')),
-            'image_url': product.get('image_url'),
+        if not isinstance(record, dict):
+            record = {}
+        observations = record.get("observations", [])
+        if not isinstance(observations, list):
+            observations = []
+        history_trend, history_points = history_values(record)
+        lowest = record.get("lowest_price_inr")
+        highest = record.get("highest_price_inr")
+        original = product.get("original_price_inr")
+        price = product.get("price_inr")
+        valid_price = isinstance(price, (int, float)) and price > 0
+        detail = details_cache.get(str(product.get("part_number") or ""), {})
+        if not isinstance(detail, dict):
+            detail = {}
+        specs = detail.get("specs", {})
+        if not isinstance(specs, dict):
+            specs = {}
+        description = detail.get("description") if isinstance(detail.get("description"), str) else product.get("description")
+        condition = detail.get("condition") if isinstance(detail.get("condition"), str) else "ASUS refurbished"
+
+        if not product.get("missing_from_outlet") and product.get("availability") == "available" and valid_price:
+            trend = history_trend[-11:]
+            if not trend or trend[-1] != price:
+                trend.append(price)
+            entries.append({
+                "part_number": product.get("part_number"),
+                "name": product.get("name"),
+                "category": product.get("category") or "other",
+                "price_inr": price,
+                "original_price_inr": original if isinstance(original, (int, float)) else None,
+                "savings_inr": round(original - price, 2) if isinstance(original, (int, float)) and original > price else None,
+                "recorded_low_inr": lowest if isinstance(lowest, (int, float)) else None,
+                "above_recorded_low_inr": round(price - lowest, 2) if isinstance(lowest, (int, float)) else None,
+                "at_recorded_low": isinstance(lowest, (int, float)) and price <= lowest,
+                "observations": len(observations),
+                "price_trend": trend[-12:],
+                "price_history_points": history_points,
+                "highest_recorded_price_inr": highest if isinstance(highest, (int, float)) else None,
+                "url": safe_asus_url(product.get("url")),
+                "image_url": product.get("image_url"),
+                "specs": specs,
+                "description": description,
+                "condition": condition,
+            })
+            continue
+
+        # Do not infer that a missing listing is sold out. Absence from the
+        # catalogue is its own state, separate from an explicit Notify Me state.
+        missing = bool(product.get("missing_from_outlet"))
+        availability = product.get("availability", "unknown")
+        if missing:
+            if int(product.get("missing_checks", 0) or 0) >= 2:
+                archive_status = "not_listed"
+                status_label = "Not listed · confirmed absent"
+            else:
+                archive_status = "recently_removed"
+                status_label = "Recently removed · awaiting confirmation"
+        elif availability == "sold_out_or_notify":
+            archive_status = "notify_me"
+            status_label = "Notify Me / unavailable"
+        elif availability == "available":
+            archive_status = "available_unpriced"
+            status_label = "Available · price not captured"
+        else:
+            archive_status = "availability_unconfirmed"
+            status_label = "Availability unconfirmed"
+
+        last_price = price if valid_price else None
+        if last_price is None and observations:
+            last_observation = next(
+                (item for item in reversed(observations)
+                 if isinstance(item, dict) and isinstance(item.get("price_inr"), (int, float))),
+                None,
+            )
+            if last_observation:
+                last_price = last_observation["price_inr"]
+        if last_price is None and isinstance(lowest, (int, float)):
+            last_price = lowest
+
+        last_observation_at = next(
+            (item.get("checked_at") for item in reversed(observations)
+             if isinstance(item, dict) and isinstance(item.get("checked_at"), str)),
+            None,
+        )
+        last_seen_at = (
+            product.get("last_seen_at")
+            or last_observation_at
+            or product.get("missing_since")
+            or checked_at
+        )
+        missing_checks = int(product.get("missing_checks", 0) or 0)
+        archive_entries.append({
+            "part_number": product.get("part_number"),
+            "name": product.get("name"),
+            "category": product.get("category") or "other",
+            "archive_status": archive_status,
+            "status_label": status_label,
+            "availability": availability,
+            "missing_from_outlet": missing,
+            "missing_checks": missing_checks,
+            "missing_since": product.get("missing_since"),
+            "last_seen_at": last_seen_at,
+            "price_inr": last_price,
+            "last_seen_price_inr": last_price,
+            "original_price_inr": original if isinstance(original, (int, float)) else None,
+            "recorded_low_inr": lowest if isinstance(lowest, (int, float)) else None,
+            "highest_recorded_price_inr": highest if isinstance(highest, (int, float)) else None,
+            "observations": len(observations),
+            "price_trend": history_trend,
+            "price_history_points": history_points,
+            "url": safe_asus_url(product.get("url")),
+            "image_url": product.get("image_url"),
+            "specs": specs,
+            "description": description,
+            "condition": condition,
         })
-    entries.sort(key=lambda item: (item['price_inr'], str(item.get('name') or '').lower()))
-    lows = [item for item in entries if item['at_recorded_low']]
+
+    entries.sort(key=lambda item: (item["price_inr"], str(item.get("name") or "").lower()))
+    lows = [item for item in entries if item["at_recorded_low"]]
+    archive_entries.sort(
+        key=lambda item: (
+            item.get("last_seen_at") or "",
+            str(item.get("name") or "").lower(),
+        ),
+        reverse=True,
+    )
+    status_counts: dict[str, int] = {}
+    for item in archive_entries:
+        status_counts[item["archive_status"]] = status_counts.get(item["archive_status"], 0) + 1
+
     return {
-        'generated_at': checked_at,
-        'source': OUTLET_URL,
-        'currency': 'INR',
-        'available_priced_count': len(entries),
-        'products': entries,
-        'cheapest_available': entries[:limit],
-        'at_or_below_recorded_low': lows[:limit],
-        'at_or_below_recorded_low_count': len(lows),
-        'note': 'Recorded lows reflect this tracker archive only, not ASUS full historical pricing.',
+        "generated_at": checked_at,
+        "source": OUTLET_URL,
+        "currency": "INR",
+        "available_priced_count": len(entries),
+        "products": entries,
+        "cheapest_available": entries[:limit],
+        "at_or_below_recorded_low": lows[:limit],
+        "at_or_below_recorded_low_count": len(lows),
+        "archive_count": len(archive_entries),
+        "archive_status_counts": status_counts,
+        "archive_products": archive_entries,
+        "note": "Recorded lows reflect this tracker archive only, not ASUS full historical pricing. Archive prices are last-observed prices, not current offers.",
     }
+
 
 def sync_price_leaderboard(products: list[dict], price_history: dict, checked_at: str, environ=None, store: dict | None = None) -> tuple[int, int]:
     env = environ if environ is not None else os.environ
@@ -1068,8 +1199,10 @@ def main() -> None:
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
-    leaderboard_data = build_price_leaderboard_data(latest['products'], price_history, checked_at)
     product_details = read_json(PRODUCT_DETAILS_FILE, {})
+    leaderboard_data = build_price_leaderboard_data(
+        latest['products'], price_history, checked_at, product_details=product_details
+    )
     if isinstance(product_details, dict):
         for item in leaderboard_data['products']:
             detail = product_details.get(str(item.get('part_number') or ''), {})
