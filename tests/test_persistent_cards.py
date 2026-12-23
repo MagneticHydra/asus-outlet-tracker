@@ -499,6 +499,57 @@ class PersistentCardTests(unittest.TestCase):
         ))
 
     @patch("discord_notifier.write_store")
+    @patch("discord_notifier.read_json")
+    @patch("discord_notifier.send_notice")
+    def test_event_alert_sends_full_embed_from_enriched_latest_product(
+        self, mock_send, mock_read_json, _mock_write
+    ):
+        from discord_notifier import LATEST_FILE, PRICE_HISTORY_FILE, send_events
+
+        event_product = {key: value for key, value in self.product.items() if key != "specs"}
+        enriched_product = dict(
+            self.product,
+            included_benefit="BEATTHEHIKE10 (-₹12,000)",
+            specs={
+                "cpu": "AMD Ryzen 5 5625U",
+                "gpu": "AMD Radeon Graphics",
+                "ram": "16GB DDR4-3200MHz",
+                "storage": "512GB SSD",
+                "display": "15.6-inch FHD IPS",
+            },
+        )
+        mock_read_json.side_effect = lambda path, default: (
+            {"products": [enriched_product]}
+            if path == LATEST_FILE
+            else {"products": {}}
+            if path == PRICE_HISTORY_FILE
+            else default
+        )
+        event = {
+            "type": "new_listing",
+            "product_key": self.product["part_number"],
+            "checked_at": self.now,
+            "product": event_product,
+        }
+        env = {
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
+            "DISCORD_ROLE_VIVOBOOK": "1111",
+        }
+
+        self.assertEqual(send_events([event], env, {"products": {}}), 1)
+        self.assertEqual(mock_send.call_count, 1)
+        embed = mock_send.call_args.kwargs["embed"]
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(embed["title"], "🆕 Product Added")
+        self.assertEqual(fields["⚙️ CPU"], "AMD Ryzen 5 5625U")
+        self.assertEqual(fields["🎮 GPU"], "AMD Radeon Graphics")
+        self.assertEqual(fields["💾 RAM"], "16GB DDR4-3200MHz")
+        self.assertEqual(fields["💽 Storage"], "512GB SSD")
+        self.assertEqual(fields["🖥️ Display"], "15.6-inch FHD IPS")
+        self.assertEqual(fields["🎟️ Includes"], "BEATTHEHIKE10 (-₹12,000)")
+        self.assertIn("₹50,000", fields["💰 Price"])
+
+    @patch("discord_notifier.write_store")
     @patch("discord_notifier.send_notice")
     def test_event_outbox_retries_only_failed_destination(self, mock_send, _mock_write):
         from discord_notifier import send_events
