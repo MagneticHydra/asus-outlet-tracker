@@ -84,7 +84,7 @@ class RogPublicSpecPageTests(unittest.TestCase):
         <div>G614PH-RV073WS</div>
         <div>Where to buy</div><div>Windows 11 Home</div>
         <div>AMD Ryzen 9 8940HX Processor</div>
-        <div>NVIDIA GeForce RTX 5050 Laptop GPU</div>
+        <div>NVIDIA ® GeForce RTX ™ 5050 Laptop GPU</div>
         <div>16GB DDR5-5200 SO-DIMM</div>
         <div>1TB PCIe 4.0 NVMe M.2 SSD</div>
         <div>G614PM-TS219WS</div>
@@ -180,6 +180,12 @@ class CachedSpecGuardTests(unittest.TestCase):
 
 
 class ModelNumberAndCopyParsingTests(unittest.TestCase):
+
+    def test_gpu_parser_accepts_official_trademark_spacing(self):
+        specs = extract_specs_from_text("NVIDIA ® GeForce RTX ™ 5050 Laptop GPU")
+        self.assertIn("RTX", specs.get("gpu", ""))
+        self.assertIn("5050", specs.get("gpu", ""))
+
     def test_model_code_can_be_recovered_from_product_url(self):
         self.assertEqual(
             extract_model_number(
