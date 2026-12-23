@@ -167,12 +167,16 @@ def extract_specs_from_text(description: str, name: str = "") -> dict[str, str]:
 def extract_model_number(name: str, product_url: str | None = None) -> str | None:
     """Find the hardware model code in the listing title or ASUS product URL."""
     source = " ".join((str(name or ""), str(product_url or "")))
-    matches = re.findall(r"\b[A-Z0-9]{3,10}-[A-Z0-9]{3,15}\b", source, re.I)
+    matches = re.findall(r"\b[A-Z0-9]{5,10}-[A-Z0-9]{3,15}\b", source, re.I)
     for match in matches:
         candidate = match.upper()
-        # Refurbishment SKU codes begin with ASUS internal prefixes such as 90NB/90NR.
-        if not candidate.startswith(("90NB", "90NR", "90PT")):
-            return candidate
+        prefix, suffix = candidate.split("-", 1)
+        # Refurbishment SKUs and generic URL fragments are not hardware model codes.
+        if prefix.startswith(("90NB", "90NR", "90PT")):
+            continue
+        if not re.search(r"\d", prefix) or not re.search(r"\d", suffix):
+            continue
+        return candidate
     return None
 
 
