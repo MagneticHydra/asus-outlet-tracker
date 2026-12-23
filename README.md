@@ -6,6 +6,7 @@
 - Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight from explicit outlet copy first, then fills gaps from official ASUS model-spec pages when the listing model can be matched safely.
 - Detects new listings, price drops, price increases, restocks and unavailable/removal changes.
 - Retains products that disappear from the page so a returning product can be recognised by its product code.
+- Rotates through up to eight official ASUS product-page checks per scrape. A separate warning appears only after two consecutive HTTP 404/410 responses; HTTP 403, 429, network errors and off-domain redirects remain unknown and never change stock availability.
 - Publishes a separate dashboard archive for explicit Notify Me/unavailable listings, recently removed listings and products confirmed absent across multiple successful checks. Archive prices are labelled as last-observed prices, never current offers.
 - Maintains editable Discord product cards and separate event notifications.
 - Saves the current snapshot in `data/latest.json`, comparison state in `data/history.json`, and Discord message IDs in `data/discord_messages.json`.
@@ -21,6 +22,8 @@
 
 ## Important limitations
 ASUS can change its page markup or the information included in each product description. The tracker first uses the official outlet description, then may consult an official ASUS.com/ROG Tech Specs page for a supported model family. A public-page field is accepted only when the expected model variant is present and the field maps unambiguously to that variant; ambiguous CPU, GPU or memory options remain blank. Exact verified refurbished-SKU page data has the highest priority, followed by explicit outlet copy and then the public ASUS model table. Missing hardware specifications stay blank; the tracker does not guess. Some refurbished-store pages return HTTP 403 to GitHub-hosted runners, so public model pages are a fallback rather than a guarantee. The tracker does not log in, bypass CAPTCHAs, or evade bot protections.
+
+Product-page verification is deliberately conservative and rate-limited. It checks only HTTPS ASUS-hosted links, follows normal redirects, and checks a small rotating batch on each scrape. A 404/410 response is considered suspicious only after two consecutive checks; a successful response clears the warning. HTTP 403/429, server errors, timeouts and external redirects are inconclusive. This is a link-health signal, not proof of stock status or counterfeit/fake inventory.
 
 Availability times are based on when the tracker observed a change, not an exact ASUS inventory timestamp. GitHub Actions schedules are best effort and can run late during platform load.
 
