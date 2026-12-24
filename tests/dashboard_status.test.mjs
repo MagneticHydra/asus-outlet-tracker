@@ -38,6 +38,7 @@ function makeDashboard(status) {
   const sandbox = {
     document,
     Date,
+    STATUS_URL: "./data/system_status.json",
     fetch: async () => ({
       ok: true,
       json: async () => status,
