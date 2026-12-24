@@ -1240,14 +1240,20 @@ def send_watch_events(events: list[dict], latest_products: list[dict], environ=N
     for start in range(0, len(prepared), 50):
         batch = prepared[start:start + 50]
         for attempt in range(5):
-            response = requests.post(
-                endpoint,
-                headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
-                json={"events": batch},
-                timeout=30,
-            )
-            response.raise_for_status()
-            result = response.json()
+            try:
+                response = requests.post(
+                    endpoint,
+                    headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                    json={"events": batch},
+                    timeout=30,
+                )
+                response.raise_for_status()
+                result = response.json()
+            except requests.RequestException:
+                if attempt == 4:
+                    raise
+                time.sleep(min(2 ** attempt, 8))
+                continue
             total_sent += int(result.get("sent", 0) or 0)
             if result.get("complete", True):
                 break
