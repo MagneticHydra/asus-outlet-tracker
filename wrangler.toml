@@ -4,3 +4,10 @@ compatibility_date = "2026-12-19"
 
 [triggers]
 crons = ["*/15 * * * *"]
+
+# Create a KV namespace with:
+# npx wrangler kv namespace create WATCHLISTS
+# Then replace the placeholder below with the returned namespace ID.
+[[kv_namespaces]]
+binding = "WATCHLISTS"
+id = "REPLACE_WITH_WATCHLISTS_KV_NAMESPACE_ID"
