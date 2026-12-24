@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T16:39:12.574410+00:00",
+  "workflow": {
+    "run_id": "51626617645",
+    "run_number": "47",
+    "run_url": "https://github.com/MagneticHydra/asus-outlet-tracker/actions/runs/51626617645",
+    "outcome": "success",
+    "scrape_outcome": "success",
+    "discord_outcome": "unknown"
+  },
+  "scraper": {
+    "last_successful_at": "2026-12-24T16:39:12.574410+00:00",
+    "last_run_outcome": "success",
+    "parsed_product_count": null,
+    "tracked_product_count": 50,
+    "events_detected": null,
+    "product_page_checks": {},
+    "parser_note": null
+  },
+  "catalogue": {
+    "generated_at": "2026-12-24T16:39:12.574410+00:00",
+    "available_priced_count": 26,
+    "archive_count": 24,
+    "archive_status_counts": {
+      "notify_me": 8,
+      "not_listed": 16
+    }
+  },
+  "discord": {
+    "last_run_outcome": "unknown"
+  },
+  "note": "Status includes the last successful scrape. A failed run does not erase the previous valid catalogue snapshot."
+}
