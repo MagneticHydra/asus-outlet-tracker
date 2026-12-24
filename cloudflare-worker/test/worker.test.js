@@ -37,3 +37,178 @@ test("Discord endpoint rejects missing signatures", async () => {
   );
   assert.equal(response.status, 401);
 });
+
+
+import { generateKeyPairSync, sign } from "node:crypto";
+
+class MemoryKV {
+  constructor() { this.values = new Map(); }
+  async get(key, type) {
+    const value = this.values.get(key);
+    if (value === undefined) return null;
+    return type === "json" ? JSON.parse(value) : value;
+  }
+  async put(key, value) { this.values.set(key, value); }
+  async list({ prefix = "", limit = 1000 } = {}) {
+    const keys = [...this.values.keys()]
+      .filter((key) => key.startsWith(prefix))
+      .sort()
+      .slice(0, limit)
+      .map((name) => ({ name }));
+    return { keys, list_complete: true };
+  }
+}
+
+const keyPair = generateKeyPairSync("ed25519");
+const publicKeyHex = keyPair.publicKey.export({ type: "spki", format: "der" }).subarray(-32).toString("hex");
+
+async function discordInteractionRequest(interaction) {
+  const body = JSON.stringify(interaction);
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const signature = sign(null, Buffer.from(timestamp + body), keyPair.privateKey).toString("hex");
+  return new Request("https://example.workers.dev/discord", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "X-Signature-Timestamp": timestamp,
+      "X-Signature-Ed25519": signature,
+    },
+    body,
+  });
+}
+
+test("watch, watchlist and unwatch are private and scoped by Discord user", async () => {
+  const kv = new MemoryKV();
+  const env = {
+    WATCHLISTS: kv,
+    DISCORD_PUBLIC_KEY: publicKeyHex,
+    DISCORD_APPLICATION_ID: "app-id",
+  };
+  const originalFetch = globalThis.fetch;
+  const followups = [];
+  globalThis.fetch = async (url, options) => {
+    if (String(url).includes("/webhooks/")) {
+      followups.push(JSON.parse(options.body));
+      return new Response("{}", { status: 200 });
+    }
+    throw new Error("Unexpected fetch: " + url);
+  };
+  const ctx = { waitUntil(promise) { this.pending = promise; } };
+  try {
+    const base = {
+      type: 2,
+      guild_id: "guild-1",
+      member: { permissions: "0", user: { id: "user-1" } },
+      token: "interaction-token",
+      application_id: "app-id",
+    };
+    let response = await source.default.fetch(
+      await discordInteractionRequest({
+        ...base,
+        data: { name: "watch", options: [{ name: "model", type: 3, value: "Vivobook S 16" }] },
+      }),
+      env,
+      ctx,
+    );
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).data.flags, 64);
+    await ctx.pending;
+    assert.match(followups.at(-1).content, /Added/);
+
+    response = await source.default.fetch(
+      await discordInteractionRequest({ ...base, data: { name: "watchlist" } }),
+      env,
+      ctx,
+    );
+    assert.equal(response.status, 200);
+    await ctx.pending;
+    assert.match(followups.at(-1).content, /Vivobook S 16/);
+    assert.deepEqual((await kv.get("watchlist:user-1", "json")).items.map((item) => item.query), ["Vivobook S 16"]);
+
+    const otherUser = { ...base, member: { permissions: "0", user: { id: "user-2" } } };
+    response = await source.default.fetch(
+      await discordInteractionRequest({ ...otherUser, data: { name: "watchlist" } }),
+      env,
+      ctx,
+    );
+    await ctx.pending;
+    assert.match(followups.at(-1).content, /empty/);
+
+    response = await source.default.fetch(
+      await discordInteractionRequest({
+        ...base,
+        data: { name: "unwatch", options: [{ name: "model", type: 3, value: "vivobook s 16" }] },
+      }),
+      env,
+      ctx,
+    );
+    await ctx.pending;
+    assert.match(followups.at(-1).content, /Removed/);
+    assert.deepEqual((await kv.get("watchlist:user-1", "json")).items, []);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("watch event endpoint sends a matching DM once and rejects bad tokens", async () => {
+  const kv = new MemoryKV();
+  await kv.put("watchlist:user-7", JSON.stringify({
+    items: [{ query: "Vivobook S 16" }],
+  }));
+  const env = {
+    WATCHLISTS: kv,
+    WATCH_EVENTS_TOKEN: "shared-secret",
+    DISCORD_BOT_TOKEN: "bot-secret",
+  };
+  const event = {
+    type: "price_drop",
+    product_key: "90NB-TEST-RF",
+    checked_at: "2026-12-24T12:00:00+00:00",
+    old_price_inr: 60000,
+    new_price_inr: 55000,
+    product: {
+      name: "ASUS Vivobook S 16",
+      part_number: "90NB-TEST-RF",
+      price_inr: 55000,
+      url: "https://www.asus.com/in/example",
+    },
+  };
+  const body = JSON.stringify({ events: [event] });
+  const bad = await source.default.fetch(new Request("https://example.workers.dev/watch-events", {
+    method: "POST", headers: { Authorization: "Bearer wrong" }, body,
+  }), env, {});
+  assert.equal(bad.status, 401);
+
+  const originalFetch = globalThis.fetch;
+  const sentMessages = [];
+  globalThis.fetch = async (url, options) => {
+    if (String(url).endsWith("/users/@me/channels")) {
+      return new Response(JSON.stringify({ id: "dm-1" }), { status: 200 });
+    }
+    if (String(url).endsWith("/channels/dm-1/messages")) {
+      sentMessages.push(JSON.parse(options.body));
+      return new Response("{}", { status: 200 });
+    }
+    throw new Error("Unexpected fetch: " + url);
+  };
+  try {
+    const request = () => new Request("https://example.workers.dev/watch-events", {
+      method: "POST",
+      headers: { Authorization: "Bearer shared-secret", "content-type": "application/json" },
+      body,
+    });
+    let response = await source.default.fetch(request(), env, {});
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { sent: 1, skipped: 0, failed: 0, complete: true });
+    assert.equal(sentMessages.length, 1);
+    assert.equal(sentMessages[0].embeds[0].title, "📉 Price dropped");
+    assert.equal(sentMessages[0].allowed_mentions.parse.length, 0);
+
+    response = await source.default.fetch(request(), env, {});
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { sent: 0, skipped: 1, failed: 0, complete: true });
+    assert.equal(sentMessages.length, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
