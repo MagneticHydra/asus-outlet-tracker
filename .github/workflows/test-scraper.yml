@@ -75,6 +75,8 @@ jobs:
           DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
           DISCORD_ROLE_PRICE_DROPS: ${{ secrets.DISCORD_ROLE_PRICE_DROPS }}
           DISCORD_ROLE_PRICE_HIKES: ${{ secrets.DISCORD_ROLE_PRICE_HIKES }}
+          WATCH_EVENTS_URL: ${{ secrets.WATCH_EVENTS_URL }}
+          WATCH_EVENTS_TOKEN: ${{ secrets.WATCH_EVENTS_TOKEN }}
 
       - name: Send isolated Discord delivery test
         if: inputs.test_discord == true
