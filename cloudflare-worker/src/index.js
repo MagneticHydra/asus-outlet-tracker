@@ -157,6 +157,10 @@ async function readWatchlist(env, userId) {
 
 async function writeWatchlist(env, userId, watchlist) {
   if (!env.WATCHLISTS) throw new Error("Watchlist storage is not configured yet.");
+  if (!watchlist.items.length) {
+    await env.WATCHLISTS.delete(watchlistKey(userId));
+    return;
+  }
   await env.WATCHLISTS.put(watchlistKey(userId), JSON.stringify(watchlist));
 }
 
