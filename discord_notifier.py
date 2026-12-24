@@ -19,6 +19,7 @@ EVENTS_FILE = Path("data/events.json")
 MESSAGES_FILE = Path("data/discord_messages.json")
 PRICE_HISTORY_FILE = Path("data/price_history.json")
 PRODUCT_DETAILS_FILE = Path("data/product_details.json")
+NOTIFICATION_STATUS_FILE = Path("data/notification_status.json")
 OUTLET_URL = "https://www.asus.com/in/deals/outlet/"
 CATEGORIES = ("vivobook", "zenbook", "tuf", "rog", "aio", "other")
 
@@ -1263,6 +1264,52 @@ def send_watch_events(events: list[dict], latest_products: list[dict], environ=N
     return total_sent
 
 
+
+
+def build_notification_status(
+    checked_at: str,
+    event_deliveries: int,
+    event_error: bool,
+    event_destinations_configured: int,
+    watchlists_configured: bool,
+    watch_dm_deliveries: int,
+    watch_error: bool,
+    cards_created: int,
+    cards_edited: int,
+) -> dict:
+    """Build a public-safe summary; never include webhook URLs, tokens or user IDs."""
+    return {
+        "generated_at": checked_at,
+        "public_events": {
+            "status": "failed" if event_error else "success",
+            "deliveries": int(event_deliveries),
+            "destinations_configured": int(event_destinations_configured),
+        },
+        "personal_watchlists": {
+            "status": (
+                "failed" if watch_error else
+                "success" if watchlists_configured else
+                "not_configured"
+            ),
+            "configured": bool(watchlists_configured),
+            "dm_deliveries": int(watch_dm_deliveries),
+        },
+        "product_cards": {
+            "status": "success",
+            "created": int(cards_created),
+            "edited": int(cards_edited),
+        },
+    }
+
+
+def save_notification_status(status: dict) -> None:
+    NOTIFICATION_STATUS_FILE.parent.mkdir(exist_ok=True)
+    NOTIFICATION_STATUS_FILE.write_text(
+        json.dumps(status, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     latest = read_json(LATEST_FILE, None)
     if not isinstance(latest, dict) or not isinstance(latest.get("products"), list):
@@ -1288,11 +1335,18 @@ def main() -> None:
         delivery_error = exc
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
 
+    watch_configured = bool(
+        os.environ.get("WATCH_EVENTS_URL", "").strip()
+        and os.environ.get("WATCH_EVENTS_TOKEN", "").strip()
+    )
+    watch_sent = 0
+    watch_error = False
     try:
         watch_sent = send_watch_events(events, latest["products"])
         if watch_sent:
             print(f"Personal watchlist DM deliveries: {watch_sent}")
     except Exception as exc:
+        watch_error = True
         print(f"Personal watchlist delivery incomplete: {exc}", file=sys.stderr)
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
@@ -1318,6 +1372,22 @@ def main() -> None:
         checked_at,
         price_history=price_history,
     )
+    configured_destinations = sum(
+        item.get("webhook") == "valid"
+        for item in discord_configuration_status()
+    )
+    notification_status = build_notification_status(
+        checked_at=datetime.now(timezone.utc).isoformat(),
+        event_deliveries=sent,
+        event_error=delivery_error is not None,
+        event_destinations_configured=configured_destinations,
+        watchlists_configured=watch_configured,
+        watch_dm_deliveries=watch_sent,
+        watch_error=watch_error,
+        cards_created=created,
+        cards_edited=edited,
+    )
+    save_notification_status(notification_status)
     print(f"Event notification deliveries: {sent}")
     print(f"Category product cards synced: {created} created, {edited} edited.")
     print("New-listing/restock feed contains event notices only.")
