@@ -27,7 +27,7 @@ This Worker provides the optional free hosting and Discord HTTP interactions lay
    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
    ~~~
 6. Deploy from the repository root with `npx wrangler deploy`.
-7. Open https://YOUR-WORKER.workers.dev/health; it should return the service health JSON.
+7. Open https://YOUR-WORKER.workers.dev/health. It returns service health plus boolean readiness checks for the scheduler, Discord interactions, KV watchlist storage and DM delivery. It never returns secret values.
 8. In Discord Developer Portal → General Information, set Interactions Endpoint URL to https://YOUR-WORKER.workers.dev/discord.
 9. Add the application to your server with both applications.commands and bot scopes. The bot needs no server channel permissions; the bot account is used only to open/send private DMs.
 10. Register commands once from a local Windows PowerShell terminal. Set the two local environment variables, then run:
