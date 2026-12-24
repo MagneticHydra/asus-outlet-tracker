@@ -49,6 +49,7 @@ class MemoryKV {
     return type === "json" ? JSON.parse(value) : value;
   }
   async put(key, value) { this.values.set(key, value); }
+  async delete(key) { this.values.delete(key); }
   async list({ prefix = "", limit = 1000 } = {}) {
     const keys = [...this.values.keys()]
       .filter((key) => key.startsWith(prefix))
@@ -144,7 +145,7 @@ test("watch, watchlist and unwatch are private and scoped by Discord user", asyn
     );
     await ctx.pending;
     assert.match(followups.at(-1).content, /Removed/);
-    assert.deepEqual((await kv.get("watchlist:user-1", "json")).items, []);
+    assert.equal(await kv.get("watchlist:user-1", "json"), null);
   } finally {
     globalThis.fetch = originalFetch;
   }
