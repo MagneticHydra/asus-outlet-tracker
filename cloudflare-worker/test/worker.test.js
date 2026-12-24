@@ -10,10 +10,36 @@ test("health endpoint returns service status", async () => {
     {},
   );
   assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), {
-    ok: true,
-    service: "asus-outlet-tracker-scheduler",
+  const health = await response.json();
+  assert.equal(health.ok, true);
+  assert.equal(health.ready, false);
+  assert.deepEqual(health.checks, {
+    github_scheduler: false,
+    discord_interactions: false,
+    watchlist_storage: false,
+    watch_dm: false,
+    watch_event_auth: false,
   });
+});
+
+test("health endpoint reports configured components without exposing secret values", async () => {
+  const response = await source.default.fetch(
+    new Request("https://example.workers.dev/health"),
+    {
+      GITHUB_TOKEN: "private-github-token",
+      DISCORD_PUBLIC_KEY: "private-discord-key",
+      DISCORD_APPLICATION_ID: "private-application-id",
+      WATCHLISTS: {},
+      DISCORD_BOT_TOKEN: "private-bot-token",
+      WATCH_EVENTS_TOKEN: "private-watch-token",
+    },
+    {},
+  );
+  const body = await response.text();
+  const health = JSON.parse(body);
+  assert.equal(health.ready, true);
+  assert.ok(Object.values(health.checks).every(Boolean));
+  assert.equal(body.includes("private-"), false);
 });
 
 test("unknown routes return 404", async () => {
