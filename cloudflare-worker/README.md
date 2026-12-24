@@ -57,7 +57,7 @@ Watchlist commands work in the server and reply privately. Each list is keyed by
 
 Discord must allow the bot to DM the member. A member may need to share the server with the bot and allow server-member DMs. If DMs are blocked, the watchlist remains saved but that alert cannot be delivered. The Worker reports such delivery failures in its logs; it does not post personal watch terms in public channels.
 
-The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user.
+The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user. The event matcher scans up to 500 saved user lists per run; empty lists are deleted when a user removes their final entry.
 
 ## Existing scheduler behavior
 
