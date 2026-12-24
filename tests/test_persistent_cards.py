@@ -15,6 +15,7 @@ from discord_notifier import (
     edit_card,
     make_product_embed,
     sync_product_cards,
+    send_watch_events,
 )
 
 
@@ -273,6 +274,45 @@ class PersistentCardTests(unittest.TestCase):
         self.assertIn("Snapdragon X Plus", str(embed["fields"]))
         self.assertIn("512GB PCIe SSD", str(embed["fields"]))
         self.assertEqual(embed["color"], 0x2ECC71)
+    
+    @patch("discord_notifier.requests.post")
+    def test_personal_watch_events_forward_latest_enriched_product(self, mock_post):
+        response = Mock()
+        response.raise_for_status.return_value = None
+        response.json.return_value = {"sent": 2, "complete": True}
+        mock_post.return_value = response
+        event = {
+            "type": "price_drop",
+            "product_key": "90NB-TEST-RF",
+            "checked_at": self.now,
+            "old_price_inr": 60000,
+            "new_price_inr": 55000,
+            "product": {"name": "old name", "part_number": "90NB-TEST-RF"},
+        }
+        latest = [dict(self.product, specs={"cpu": "Verified CPU"})]
+        sent = send_watch_events(
+            [event],
+            latest,
+            environ={
+                "WATCH_EVENTS_URL": "https://watch.example.workers.dev/watch-events",
+                "WATCH_EVENTS_TOKEN": "secret-token",
+            },
+        )
+        self.assertEqual(sent, 2)
+        payload = mock_post.call_args.kwargs["json"]["events"][0]
+        self.assertEqual(payload["product"]["name"], self.product["name"])
+        self.assertEqual(payload["product"]["specs"]["cpu"], "Verified CPU")
+        self.assertEqual(
+            mock_post.call_args.kwargs["headers"]["Authorization"],
+            "Bearer secret-token",
+        )
+
+    @patch("discord_notifier.requests.post")
+    def test_personal_watch_delivery_is_skipped_when_not_configured(self, mock_post):
+        sent = send_watch_events([{"type": "price_drop"}], [self.product], environ={})
+        self.assertEqual(sent, 0)
+        mock_post.assert_not_called()
+
 
     def test_page_health_warning_does_not_change_stock_availability(self):
         product = dict(
