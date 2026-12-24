@@ -21,6 +21,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Check Worker and command-registration syntax
+        working-directory: cloudflare-worker
+        run: |
+          node --check src/index.js
+          node --check register-commands.mjs
       - name: Run Worker tests
         working-directory: cloudflare-worker
         run: npm run test:worker
