@@ -1192,6 +1192,71 @@ def sync_product_cards(
 
 
 
+
+
+def send_watch_events(events: list[dict], latest_products: list[dict], environ=None) -> int:
+    """Send tracked events to the authenticated Worker for per-user DM matching."""
+    env = environ if environ is not None else os.environ
+    endpoint = env.get("WATCH_EVENTS_URL", "").strip()
+    token = env.get("WATCH_EVENTS_TOKEN", "").strip()
+    if not endpoint and not token:
+        return 0
+    if not endpoint or not token:
+        print("Personal watch alerts are not configured completely; skipping.")
+        return 0
+    if not events:
+        return 0
+
+    latest_by_key = {
+        str(product.get("part_number") or product.get("url") or product.get("name") or ""): product
+        for product in latest_products if isinstance(product, dict)
+    }
+    prepared = []
+    for event in events:
+        if not isinstance(event, dict):
+            continue
+        event_product = event.get("product") if isinstance(event.get("product"), dict) else {}
+        key = str(event.get("product_key") or event_product.get("part_number") or "")
+        product = {**event_product, **latest_by_key.get(key, {})}
+        prepared.append({
+            "type": event.get("type"),
+            "product_key": key,
+            "checked_at": event.get("checked_at"),
+            "old_price_inr": event.get("old_price_inr"),
+            "new_price_inr": event.get("new_price_inr"),
+            "product": {
+                "name": product.get("name"),
+                "part_number": product.get("part_number"),
+                "category": product.get("category"),
+                "price_inr": product.get("price_inr"),
+                "url": safe_asus_url(product.get("url")),
+                "specs": product.get("specs") if isinstance(product.get("specs"), dict) else {},
+            },
+        })
+    if not prepared:
+        return 0
+
+    total_sent = 0
+    for start in range(0, len(prepared), 50):
+        batch = prepared[start:start + 50]
+        for attempt in range(5):
+            response = requests.post(
+                endpoint,
+                headers={"Authorization": "Bearer " + token, "Content-Type": "application/json"},
+                json={"events": batch},
+                timeout=30,
+            )
+            response.raise_for_status()
+            result = response.json()
+            total_sent += int(result.get("sent", 0) or 0)
+            if result.get("complete", True):
+                break
+            if attempt == 4:
+                raise RuntimeError("Personal watch DM batch did not finish after five requests.")
+            time.sleep(1)
+    return total_sent
+
+
 def main() -> None:
     latest = read_json(LATEST_FILE, None)
     if not isinstance(latest, dict) or not isinstance(latest.get("products"), list):
@@ -1216,6 +1281,13 @@ def main() -> None:
         sent = 0
         delivery_error = exc
         print(f"Discord event delivery incomplete; pending events saved for retry: {exc}", file=sys.stderr)
+
+    try:
+        watch_sent = send_watch_events(events, latest["products"])
+        if watch_sent:
+            print(f"Personal watchlist DM deliveries: {watch_sent}")
+    except Exception as exc:
+        print(f"Personal watchlist delivery incomplete: {exc}", file=sys.stderr)
 
     price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
     product_details = read_json(PRODUCT_DETAILS_FILE, {})
