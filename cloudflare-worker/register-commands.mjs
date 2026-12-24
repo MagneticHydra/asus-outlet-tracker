@@ -22,6 +22,29 @@ const commands = [
     integration_types: [0],
     contexts: [0],
   },
+  {
+    name: "watch",
+    description: "Get personal DMs when a model gets a tracker update",
+    type: 1,
+    options: [{ type: 3, name: "model", description: "Model name or ASUS product code", required: true, min_length: 2, max_length: 80 }],
+    integration_types: [0],
+    contexts: [0],
+  },
+  {
+    name: "unwatch",
+    description: "Remove a model from your personal watchlist",
+    type: 1,
+    options: [{ type: 3, name: "model", description: "The exact model name or product code you saved", required: true, min_length: 2, max_length: 80 }],
+    integration_types: [0],
+    contexts: [0],
+  },
+  {
+    name: "watchlist",
+    description: "Show your personal ASUS model watchlist",
+    type: 1,
+    integration_types: [0],
+    contexts: [0],
+  },
 ];
 
 const response = await fetch(
