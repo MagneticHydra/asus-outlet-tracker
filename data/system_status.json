@@ -1,25 +1,31 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T16:39:12.574410+00:00",
+  "generated_at": "2026-12-24T21:30:12.531359+00:00",
   "workflow": {
-    "run_id": "51626617645",
-    "run_number": "47",
-    "run_url": "https://github.com/MagneticHydra/asus-outlet-tracker/actions/runs/51626617645",
+    "run_id": "51670299661",
+    "run_number": "48",
+    "run_url": "https://github.com/MagneticHydra/asus-outlet-tracker/actions/runs/51670299661",
     "outcome": "success",
     "scrape_outcome": "success",
-    "discord_outcome": "unknown"
+    "discord_outcome": "success"
   },
   "scraper": {
-    "last_successful_at": "2026-12-24T16:39:12.574410+00:00",
+    "last_successful_at": "2026-12-24T21:30:02.965086+00:00",
     "last_run_outcome": "success",
-    "parsed_product_count": null,
+    "parsed_product_count": 34,
     "tracked_product_count": 50,
     "events_detected": null,
-    "product_page_checks": {},
-    "parser_note": null
+    "product_page_checks": {
+      "checked": 8,
+      "not_found_once": 0,
+      "ghost_suspected": 0,
+      "reachable": 0,
+      "unknown": 8
+    },
+    "parser_note": "HTML card extraction"
   },
   "catalogue": {
-    "generated_at": "2026-12-24T16:39:12.574410+00:00",
+    "generated_at": "2026-12-24T21:30:02.965086+00:00",
     "available_priced_count": 26,
     "archive_count": 24,
     "archive_status_counts": {
@@ -28,7 +34,26 @@
     }
   },
   "discord": {
-    "last_run_outcome": "unknown"
+    "last_run_outcome": "success",
+    "last_attempt_at": "2026-12-24T21:30:12.465057+00:00",
+    "summary": {
+      "generated_at": "2026-12-24T21:30:12.465057+00:00",
+      "public_events": {
+        "status": "success",
+        "deliveries": 0,
+        "destinations_configured": 10
+      },
+      "personal_watchlists": {
+        "status": "not_configured",
+        "configured": false,
+        "dm_deliveries": 0
+      },
+      "product_cards": {
+        "status": "success",
+        "created": 0,
+        "edited": 5
+      }
+    }
   },
   "note": "Status includes the last successful scrape. A failed run does not erase the previous valid catalogue snapshot."
 }

@@ -14,7 +14,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -36,7 +36,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB14Y1-M00D90-RF": {
       "part_number": "90NB14Y1-M00D90-RF",
@@ -51,7 +51,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB13U2-M00MD0-RF": {
       "part_number": "90NB13U2-M00MD0-RF",
@@ -66,7 +66,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB13U2-M00MF0-RF": {
       "part_number": "90NB13U2-M00MF0-RF",
@@ -81,7 +81,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -103,7 +103,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -125,7 +125,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -147,7 +147,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB13Y2-M00TS0-RF": {
       "part_number": "90NB13Y2-M00TS0-RF",
@@ -162,7 +162,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB17T1-M000B0-RF": {
       "part_number": "90NB17T1-M000B0-RF",
@@ -177,7 +177,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -199,7 +199,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -221,7 +221,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB14G2-M00010-RF": {
       "part_number": "90NB14G2-M00010-RF",
@@ -236,7 +236,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB10J2-M03CX0-RF": {
       "part_number": "90NB10J2-M03CX0-RF",
@@ -251,7 +251,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00"
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00"
     },
     "90NB0ZR1-M07NA0-RF": {
       "part_number": "90NB0ZR1-M07NA0-RF",
@@ -266,7 +266,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -288,12 +288,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -310,7 +310,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -332,7 +332,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -354,12 +354,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -376,7 +376,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -398,12 +398,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -420,7 +420,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -442,7 +442,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -464,7 +464,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -486,12 +486,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -508,12 +508,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -530,7 +530,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -552,7 +552,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -574,12 +574,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-23T22:09:41.208311+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -596,7 +596,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -618,7 +618,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -640,12 +640,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -662,7 +662,7 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
@@ -684,12 +684,12 @@
       "missing_from_outlet": false,
       "missing_checks": 0,
       "missing_since": null,
-      "last_seen_at": "2026-12-24T16:39:12.574410+00:00",
+      "last_seen_at": "2026-12-24T21:30:02.965086+00:00",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T02:32:25.908258+00:00",
+        "checked_at": "2026-12-24T21:30:02.965086+00:00",
         "hard_not_found_checks": 0
       }
     },
@@ -704,7 +704,7 @@
       "category": "zenbook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Boost your creativity with this refurbished ASUS laptop, featuring dual screens for seamless multitasking and enhanced workflow. Perfect for creators and professionals who need efficiency and innovative design.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14Y1-M004N0-RF": {
@@ -718,7 +718,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Ready to flip into boosted productivity? Meet the refurbished, ultra-versatile, AI-powered ASUS Vivobook 14 Flip. Designed to streamline your workflow, it features a 360° hinge for flexibility and supports ASUS Pen 2.01 to adapt to your needs. Powered by up to the latest Intel® Core™ Ultra processor with a NPU of up to 47 TOPS, it boasts a stunning 35.56 cms (14) FHD display. Perfect for students and professionals, this all-in-one refurbished device takes productivity to the next level.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16J1-M003B0-RF": {
@@ -732,7 +732,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0M53-M00680-RF": {
@@ -746,7 +746,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience premium power anywhere with this refurbished ROG Zephyrus G14. Sleek and lightweight, it’s built for smooth gaming, fast multitasking, and creator workflows like editing and design. A portable ROG performance laptop that’s ready for work, play, and travel.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14W3-M01H50-RF": {
@@ -760,7 +760,7 @@
       "category": "zenbook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0L81-M00710-RF": {
@@ -774,7 +774,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Redefine elite Windows 11 Home gaming with this refurbished ROG Strix SCAR 16 G635 flagship performance laptop. The Intel Core Ultra 9 275HX paired with the NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP) delivers extreme FPS, next-level ray tracing realism, and AI-accelerated graphics. Built for competitive esports, AAA ultra settings, and heavy creator workloads.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0MZ6-M009N0-RF": {
@@ -788,7 +788,7 @@
       "category": "tuf",
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB14I2-M00070-RF": {
@@ -802,7 +802,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB15H3-M006K0-RF": {
@@ -816,7 +816,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0KX7-M00330-RF": {
@@ -830,7 +830,7 @@
       "category": "rog",
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB10W1-M00SK0-RF": {
@@ -844,7 +844,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB1582-M006U0-RF": {
@@ -858,7 +858,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16J2-M00330-RF": {
@@ -872,7 +872,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NR0MD1-M000M0-RF": {
@@ -886,7 +886,7 @@
       "category": "tuf",
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished ASUS TUF Gaming A16 features an AMD Ryzen™ 9 8940HX processor, NVIDIA® GeForce RTX™ 5070 GPU, and a 16-inch 2.5K 165Hz display with Adaptive-Sync for ultra-smooth gaming. With its MIL-STD-810H durable build, advanced Arc Flow Fans™ cooling, and immersive Dolby Atmos® audio, this refurbished laptop delivers exceptional performance and reliability.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16T2-M00660-RF": {
@@ -900,7 +900,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     },
     "90NB16T2-M007Z0-RF": {
@@ -914,7 +914,7 @@
       "category": "vivobook",
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
       "missing_from_outlet": true,
-      "missing_checks": 13,
+      "missing_checks": 14,
       "missing_since": "2026-12-21T16:59:00.054704+00:00"
     }
   }
