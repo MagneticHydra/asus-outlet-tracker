@@ -1,48 +1,69 @@
-# Cloudflare Worker: genuinely free scheduler + Discord HTTP interactions
+# Cloudflare Worker: free scheduler + personal Discord watchlists
 
-This is the **$0 hosting route**. It uses Cloudflare Workers Free Cron Triggers to dispatch the existing GitHub Actions scraper every 15 minutes. It does not run a permanent process, require a credit card, or use a paid trial.
+This Worker provides the optional free hosting and Discord HTTP interactions layer. GitHub Actions still runs the Python scraper. The Worker schedules checks, handles slash commands, stores each person's watchlist in Cloudflare KV and sends private watch alerts by Discord DM.
 
-## Free-tier fit
+## Cloudflare setup
 
-Current Cloudflare Workers Free limits include 100,000 requests/day, five Cron Triggers per account, and 10 ms CPU per invocation. The scheduled Worker only checks GitHub's recent workflow runs and dispatches a workflow when no run is active, so it is a tiny request handler rather than a scraper. The actual Python scraper continues to run in GitHub Actions.
+1. Create a Cloudflare account on the Free plan. Do not select a paid plan.
+2. From the repository root, install/use Node.js and run `npx wrangler login`.
+3. Create the watchlist KV namespace:
+   ~~~bash
+   npx wrangler kv namespace create WATCHLISTS
+   ~~~
+4. Copy the namespace ID from the command output into wrangler.toml, replacing REPLACE_WITH_WATCHLISTS_KV_NAMESPACE_ID.
+5. Set Worker secrets:
+   ~~~bash
+   npx wrangler secret put GITHUB_TOKEN
+   npx wrangler secret put DISCORD_PUBLIC_KEY
+   npx wrangler secret put DISCORD_APPLICATION_ID
+   npx wrangler secret put DISCORD_BOT_TOKEN
+   npx wrangler secret put WATCH_EVENTS_TOKEN
+   ~~~
+   - GITHUB_TOKEN: fine-grained token for this repository with Actions: write.
+   - DISCORD_PUBLIC_KEY and DISCORD_APPLICATION_ID: from Discord Developer Portal → General Information.
+   - DISCORD_BOT_TOKEN: bot token for the same Discord application. Never commit or share it.
+   - WATCH_EVENTS_TOKEN: a new random secret shared with the GitHub Actions workflow. Generate one locally:
+   ~~~bash
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ~~~
+6. Deploy from the repository root with `npx wrangler deploy`.
+7. Open https://YOUR-WORKER.workers.dev/health; it should return the service health JSON.
+8. In Discord Developer Portal → General Information, set Interactions Endpoint URL to https://YOUR-WORKER.workers.dev/discord.
+9. Add the application to your server with both applications.commands and bot scopes. The bot needs no server channel permissions; the bot account is used only to open/send private DMs.
+10. Register commands once from a local terminal. Set DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID in your local environment, then run:
+    ~~~bash
+    node cloudflare-worker/register-commands.mjs
+    ~~~
 
-Cloudflare advertises free signup without a credit card. Do not upgrade to Workers Paid or add a paid subscription.
+## GitHub Actions secrets
 
-## Worker secrets
+In GitHub → repository Settings → Secrets and variables → Actions, add:
 
-Set these in Cloudflare Dashboard → Workers & Pages → your Worker → Settings → Variables and Secrets:
+- WATCH_EVENTS_URL: https://YOUR-WORKER.workers.dev/watch-events
+- WATCH_EVENTS_TOKEN: the same random value configured on the Worker.
 
-- `GITHUB_TOKEN`: fine-grained token for this repository with **Actions: write**.
-- `DISCORD_PUBLIC_KEY`: public key from Discord Developer Portal → General Information.
-- `DISCORD_APPLICATION_ID`: application ID from Discord Developer Portal → General Information.
-
-Keep all three secret values out of GitHub source and chat.
-
-## Deploy
-
-1. Create a Cloudflare account using the Free plan. Do not select a paid plan.
-2. Install Node.js on a computer and run `npx wrangler login` from the repository directory.
-3. Add the secrets:
-   - `npx wrangler secret put GITHUB_TOKEN`
-   - `npx wrangler secret put DISCORD_PUBLIC_KEY`
-   - `npx wrangler secret put DISCORD_APPLICATION_ID`
-4. Deploy from the repository root: `npx wrangler deploy`.
-5. Open the deployed `/health` URL. It should return `{"ok":true,"service":"asus-outlet-tracker-scheduler"}`.
-6. Set Discord Developer Portal → General Information → Interactions Endpoint URL to `https://YOUR-WORKER.workers.dev/discord`. The Worker validates Ed25519 signatures and answers Discord's PING handshake.
-7. Register the slash commands once. With Node.js installed, set `DISCORD_BOT_TOKEN` and `DISCORD_APPLICATION_ID` in your local terminal, then run:
-   `node cloudflare-worker/register-commands.mjs`
-8. Install the Discord application into the server with the `applications.commands` scope.
+These are separate from the existing Discord webhook secrets. Until these two secrets and the Worker are configured, personal watch alerts remain disabled; existing category and event-channel notifications continue as before.
 
 ## Commands
 
-- `/check`: dispatches a scrape unless another workflow run is already queued or running.
-- `/trackerstatus`: reports the latest workflow run.
-- Both commands are restricted to server administrators.
+- /watch model: add a personal watch. Up to 20 entries per Discord user.
+- /unwatch model: remove that exact saved entry.
+- /watchlist: view your own saved entries.
+- /check and /trackerstatus: admin-only scheduler controls.
 
-## Honest trade-offs
+Watchlist commands work in the server and reply privately. Each list is keyed by the Discord user ID, not by a shared channel or role. Matching checks the product name, ASUS product code, category and verified specification fields. All query words must match; model names and product codes work best. Matching events are sent as private DMs.
 
-- This is a Discord **HTTP interactions app**, not a Gateway-connected bot. It can provide slash commands and send follow-up responses, but it will not show an online presence or listen to arbitrary server messages.
-- Existing product cards and price/restock notifications continue using the configured Discord webhooks inside GitHub Actions. This preserves all current channels and message IDs.
-- The GitHub Actions scraper remains the Python runtime. Cloudflare only schedules and dispatches it.
-- Keep the GitHub Actions schedule disabled only after Cloudflare Cron has been deployed and a scheduled dispatch has been verified. Until then, the existing schedule is a fallback.
-- Free hosting has no uptime SLA. It is $0 within published free limits, not a promise that the service can never be interrupted.
+## Personal DM limitations
+
+Discord must allow the bot to DM the member. A member may need to share the server with the bot and allow server-member DMs. If DMs are blocked, the watchlist remains saved but that alert cannot be delivered. The Worker reports such delivery failures in its logs; it does not post personal watch terms in public channels.
+
+The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user.
+
+## Existing scheduler behavior
+
+- /check: dispatches a scrape unless another workflow run is already queued or running.
+- /trackerstatus: reports the latest workflow run.
+- Both scheduler controls are restricted to server administrators.
+- This is a Discord HTTP interactions app, not a Gateway-connected bot. It has slash commands and private follow-up messages, but no online presence and no arbitrary message listener.
+- Existing product cards and public event notifications continue using the configured Discord webhooks inside GitHub Actions.
+- Keep the GitHub Actions schedule enabled until Cloudflare Cron has been deployed and a scheduled dispatch has been verified. Free hosting has no uptime SLA.
