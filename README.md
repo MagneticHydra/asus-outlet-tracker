@@ -116,6 +116,8 @@ Pages using the **GitHub Actions** source. The scheduled ASUS outlet workflow up
 deploys the `docs/` site after a successful scrape; it also copies the newest generated
 `data/price_leaderboard.json` into `docs/data/price_leaderboard.json`.
 
+The dashboard provides a System Status panel for scrape freshness, the latest workflow result, catalogue totals, product-page verification and privacy-safe Discord delivery summaries. The separate public status JSON does not include tokens, webhook URLs, Discord user IDs or personal watchlist terms.
+
 The dashboard provides separate Available and Sold out & past listings views, product search, category and condition filters, archive-status filters, price-range filtering, sorting, recorded-low markers, and individual product detail views. The historical archive distinguishes an explicit ASUS Notify Me/unavailable state from a listing that disappeared from the outlet; absence alone is not labelled sold out. Removed listings include their last-seen date and last-observed price, clearly marked as historical. Detail views include available extracted specs, the ASUS product overview, dated price-history charts, and recent observations. Price history
 is limited to what the tracker has actually observed since its archive began. The static site
 uses no paid hosting, API key, or third-party analytics.
