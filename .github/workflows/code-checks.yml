@@ -53,5 +53,8 @@ jobs:
           PY
           node --check /tmp/asus-dashboard.js
 
+      - name: Test dashboard status rendering
+        run: node --test tests/dashboard_status.test.mjs
+
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
