@@ -30,10 +30,13 @@ This Worker provides the optional free hosting and Discord HTTP interactions lay
 7. Open https://YOUR-WORKER.workers.dev/health; it should return the service health JSON.
 8. In Discord Developer Portal → General Information, set Interactions Endpoint URL to https://YOUR-WORKER.workers.dev/discord.
 9. Add the application to your server with both applications.commands and bot scopes. The bot needs no server channel permissions; the bot account is used only to open/send private DMs.
-10. Register commands once from a local terminal. Set DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID in your local environment, then run:
-    ~~~bash
+10. Register commands once from a local Windows PowerShell terminal. Set the two local environment variables, then run:
+    ~~~powershell
+    $env:DISCORD_BOT_TOKEN="YOUR_BOT_TOKEN"
+    $env:DISCORD_APPLICATION_ID="YOUR_APPLICATION_ID"
     node cloudflare-worker/register-commands.mjs
     ~~~
+    Close the terminal afterward so the token is not left in that session.
 
 ## GitHub Actions secrets
 
