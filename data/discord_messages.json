@@ -72,7 +72,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387731143168083",
-          "embed_hash": "3b0425af0038d37c38df887d98ef925776387f4093ce447852ab5e771717925d"
+          "embed_hash": "4566145d3d80c2eec0aa112a6a4d6a68611672ec29b95b03697f316208b8800e"
         }
       },
       "state": {
@@ -89,7 +89,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387739712258079",
-          "embed_hash": "330ba47de5bc5c957238c7400c37101899fff5176e8ec9c000ae3dd5db7fe4e4"
+          "embed_hash": "d234f1a78d2779edd39b5472d4fe2fe4f402ba886eaef01183df06b8c886a769"
         }
       },
       "state": {
@@ -106,7 +106,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387745789673533",
-          "embed_hash": "2e69fa490ca0605a66ce55c46bb96aa32d09824b7ebd165e17277c7290119109"
+          "embed_hash": "5dd77160e6969707462ab48e2815021fdbfd3268f8efb7bd82438e7854f7987b"
         }
       },
       "state": {
@@ -123,7 +123,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387752391770174",
-          "embed_hash": "3ce1185c8a1bd9f433754e32b2422285e6a932ab9c237f24cd3226ecf92acd8e"
+          "embed_hash": "856e3cb66bf0666f853924290d26b8e9fe1d7c39574fd121597433f03c350f86"
         }
       },
       "state": {
@@ -140,7 +140,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387758162870366",
-          "embed_hash": "18f12ee304a3a4e8a7b7c85eeb4a9700841b54a65045795274534c950f883dae"
+          "embed_hash": "0b5c8a8a5e32570b07b2b95d2789c4629d2fb2ec0417df857512c337259c64f3"
         }
       },
       "state": {
@@ -174,7 +174,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387771744161975",
-          "embed_hash": "217f7ae75f0a2e2c06647108e8b02033c6a3ede61f8dbcc88eccf656a792b356"
+          "embed_hash": "d69f83c9921ab8222832a2f407087342fb5539d592cc00860de357a00ec9eb38"
         }
       },
       "state": {
@@ -225,7 +225,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387791415443549",
-          "embed_hash": "f8d012b64e69f8fee1e742ab95c3473db1f5105079beb780f0fd968b51fe910a"
+          "embed_hash": "b0bde947d46299ea5dc10e99ad45bbff0768f1f1c174e218e3753dd5605c2237"
         }
       },
       "state": {
@@ -242,7 +242,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387798205894777",
-          "embed_hash": "9cc5e5464a9fa111b8ab5dda0a5083ad4ba2c72056bbcdb00c016a950b19b94b"
+          "embed_hash": "a01ecec644d30ccb62e2ac1eed421da717551241e7dfbd146b1b8f0fc4fb6980"
         }
       },
       "state": {
@@ -259,7 +259,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "f90b559c8e2e3fd8a56e8d0afd5e2a9c51eded8ba4ecb5588d75bafced6d4b80"
+          "embed_hash": "2c1909515adab8eed8485aeedfb55e8170119a603a17468f77b9ad160fd39ff9"
         }
       },
       "state": {
@@ -276,7 +276,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387811376005284",
-          "embed_hash": "2e14b14c76d2221cc791c0a25c2711bdeaf764a51a0ee2fd08886df6e11421c6"
+          "embed_hash": "45c9c1a0e88d9ceb8a5831ea00760a8f3bab694e7d0bad73d0db12e8a4c34517"
         }
       },
       "state": {
@@ -344,7 +344,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387838983053353",
-          "embed_hash": "fa60af68244796110a8d3b6c600a644975e6b427b2ac89a16f9dde1a55ca8825"
+          "embed_hash": "12a733e3bb7df67db0e407f3aa7984d77557f57a298999619200109edb15c713"
         }
       },
       "state": {
@@ -361,7 +361,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387844762673277",
-          "embed_hash": "2267d8717761d444b318fc6424f2fff38d1e873b10628d535ca6c4de1015a7e9"
+          "embed_hash": "3956b218f6916eff041f58720eadf16d7f6a2a1e176dd2b279713bc62b56aabb"
         }
       },
       "state": {
@@ -378,7 +378,7 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387853000282113",
-          "embed_hash": "4ecf9ec3dc8e1c10b0469c2626fe1e51d078dc339b6aaf5a6aa0027c82b7b9d0"
+          "embed_hash": "6227312a62f022d8599c8261fa8a2a74ae595e6ec69efa542a7c925b1ca0f349"
         }
       },
       "state": {
@@ -395,24 +395,25 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387861707784476",
-          "embed_hash": "bfb54cff21dd4c5627715e95d21520b599f57ac5d4ebb0e24805041942e9ac26"
+          "embed_hash": "0da17109f65059eb9805dee84ddcc53208b7fd9d350ece2f72d1ff7136e40513"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "available",
-        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
-        "available_since": "2026-12-18T07:37:24.261641+00:00",
-        "unavailable_since": null,
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 524477
       }
     },
     "90NB0ZR3-M05810-RF": {
       "messages": {
         "category_vivobook": {
           "message_id": "1583387868447899660",
-          "embed_hash": "cc7151485d787c2cce337a65ddb19224a7b385ca58817a3be017a7dd79ce8878"
+          "embed_hash": "12e8967b3711003eef6fc0b5dca93ff4ae6f0f7ab379ec01b9ed277b22f51fc4"
         }
       },
       "state": {
@@ -497,7 +498,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387903277539402",
-          "embed_hash": "e8f8e8fed83f763877a518aaf64aef1c3fc2543a989603ce57e0e6575ac9c19b"
+          "embed_hash": "294ef36e6aacc863490fdca7e88f5f7a214092fa5beed2eeaa352d56a35bbdf2"
         }
       },
       "state": {
@@ -514,7 +515,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387909594021917",
-          "embed_hash": "cd2274aa18fd211a57e29a569f6727253f3b2ee8a4899f40736c34684dd805f8"
+          "embed_hash": "eade76189da9398b0ffbaa50453a4a56d48b1eb42ac9a0c7f658a3bd3cca6d3f"
         }
       },
       "state": {
@@ -531,7 +532,7 @@
       "messages": {
         "category_zenbook": {
           "message_id": "1583387921220636854",
-          "embed_hash": "6d78087f51895eef31931b01a60c71464ad9bb5874a33f587402eefce939a250"
+          "embed_hash": "67bccadc668790bd16b9767c47d143ecd739e68a5579548196d572bb8e111cf8"
         }
       },
       "state": {
@@ -548,7 +549,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387927894040657",
-          "embed_hash": "ecd5ff43254cb8f2c8ed47b7a3f4d5957eeecac12af70841efb14056a1665485"
+          "embed_hash": "ad68a30b6798f04c3c646a82edd373ed065b3732dc82a8611fb569d26b487297"
         }
       },
       "state": {
@@ -713,7 +714,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1584715389412053003",
-          "embed_hash": "339bcdb192c4893c3cbefdd768fa901f8004e8146ae144141672fd7bcaac9fdd"
+          "embed_hash": "acbcc5fc253c37f4386fcbe8cdf26bc4c15a56e94380305bbadcad2667d7f090"
         },
         "category_other": {
           "message_id": "1584895656617574521",
@@ -730,6 +731,132 @@
         "last_transition_at": "2026-12-22T18:14:52.785893+00:00",
         "listed_for_seconds": 24344,
         "restocked_after_seconds": 42997
+      }
+    },
+    "90NB1842-M006E0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1585587663065321543",
+          "embed_hash": "9dfa066afd80f812dbfabadd1495b2cc62fd5dafac775e2468e7c4adc195a89c"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB14Y1-M00D90-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1585587666156785685",
+          "embed_hash": "4087c964f7dd667be191652e746004f6b2b0464dc76d6c61c632d6ba04f782dc"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB13U2-M00MD0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1585587669373558802",
+          "embed_hash": "a8bbc17edac3f7f92d6025c21c104a0438cf067afb084d2ff4dd27dfc7391b40"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB13U2-M00MF0-RF": {
+      "messages": {
+        "category_vivobook": {
+          "message_id": "1585587672439726161",
+          "embed_hash": "8d096471cd0931414018e6978906cc95eb508c2922382f9e081fae863075f40a"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB14F3-M013L0-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1585587676063596696",
+          "embed_hash": "9fbe0dd497f69e8eb746c561e7994bc57689ab8982929cb41d86d8c222077a25"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB14W3-M02E60-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1585587679498731631",
+          "embed_hash": "9fe138ae9df02e2d36fe15978d461ee659f9904c19f0152aa1d2f2e919e0c2f1"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
+      }
+    },
+    "90NB17H6-M00C20-RF": {
+      "messages": {
+        "category_zenbook": {
+          "message_id": "1585587682648526959",
+          "embed_hash": "c91599ca3c7d03f4996dd5c26734a1d773814ca5f2b10d0a7f44be7c27281bdd"
+        }
+      },
+      "state": {
+        "first_seen_at": "2026-12-24T09:18:41.348956+00:00",
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2026-12-24T09:18:41.348956+00:00",
+        "available_since": null,
+        "unavailable_since": "2026-12-24T09:18:41.348956+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2026-12-24T09:18:41.348956+00:00",
+        "listed_for_seconds": 0
       }
     }
   },
@@ -769,7 +896,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "09efb49e9f75f2400f93e5a87965ebdd4ce10ad692cb502629eaa0f09940d1bd": {
       "event": {
@@ -806,7 +933,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "bd7724eb4b3ecc2b65296323df706b5177fb4271bd8af886585e2c4982a43ed2": {
       "event": {
@@ -836,7 +963,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "8566d1395e8d3d2862c9175fbec344feb25404c80fe1b75583651e27c9d5f0d5": {
       "event": {
@@ -866,7 +993,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "04aa7f541ba1f42bebd3b87183bde0ede554d634918d71a55a18c7cd36319b41": {
       "event": {
@@ -896,7 +1023,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "83faff0c7f45ad996f8d5129f559da33c3a1d80f85efa952c0144a5b4e82c8c9": {
       "event": {
@@ -924,7 +1051,7 @@
             "status": "unknown",
             "result": "http_403",
             "http_status": 403,
-            "checked_at": "2026-12-23T22:09:41.208311+00:00",
+            "checked_at": "2026-12-24T09:18:41.348956+00:00",
             "hard_not_found_checks": 0
           }
         },
@@ -935,7 +1062,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T16:59:00.054704+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "486bfdfffd63a5926207d4797802461ef134f5d0ec4f1114cac9b94d8543b8cf": {
       "event": {
@@ -965,7 +1092,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "a54a490670e0f6dd0aba97cd4277e1239ab369e936276b720a8164e39cebb797": {
       "event": {
@@ -982,7 +1109,7 @@
           "category": "zenbook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Boost your creativity with this refurbished ASUS laptop, featuring dual screens for seamless multitasking and enhanced workflow. Perfect for creators and professionals who need efficiency and innovative design.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {},
           "condition": "ASUS refurbished",
@@ -995,7 +1122,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "0d0e29083e77fe1485c0a6271678be82c6ca55c36d839a801fd71f1a3a995a21": {
       "event": {
@@ -1012,7 +1139,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Ready to flip into boosted productivity? Meet the refurbished, ultra-versatile, AI-powered ASUS Vivobook 14 Flip. Designed to streamline your workflow, it features a 360° hinge for flexibility and supports ASUS Pen 2.01 to adapt to your needs. Powered by up to the latest Intel® Core™ Ultra processor with a NPU of up to 47 TOPS, it boasts a stunning 35.56 cms (14) FHD display. Perfect for students and professionals, this all-in-one refurbished device takes productivity to the next level.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "gpu": "Intel® Graphics",
@@ -1030,7 +1157,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "f227e1f8393ba87be9bc860d9e62cb0ffad384491e430085b337b82514df5fa8": {
       "event": {
@@ -1047,7 +1174,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "gpu": "Intel® Graphics",
@@ -1064,7 +1191,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "2f2f99ecf39c5b28f978e8d77017e4d606f58b9be4c531b983803b2c261345c8": {
       "event": {
@@ -1081,7 +1208,7 @@
           "category": "rog",
           "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience premium power anywhere with this refurbished ROG Zephyrus G14. Sleek and lightweight, it’s built for smooth gaming, fast multitasking, and creator workflows like editing and design. A portable ROG performance laptop that’s ready for work, play, and travel.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {},
           "condition": "ASUS refurbished",
@@ -1094,7 +1221,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "a42abb06448febb22482876448091646610e8a3f2d600ed6982d5ebe479bcd74": {
       "event": {
@@ -1111,7 +1238,7 @@
           "category": "zenbook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "Intel® Core™ Ultra processor",
@@ -1127,7 +1254,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "d781ae86d4a3722f275d4f8aaf8702ae7dab019955496941e8ef6fe122653e57": {
       "event": {
@@ -1144,7 +1271,7 @@
           "category": "rog",
           "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Redefine elite Windows 11 Home gaming with this refurbished ROG Strix SCAR 16 G635 flagship performance laptop. The Intel Core Ultra 9 275HX paired with the NVIDIA GeForce RTX 5090 Laptop GPU (175W max TGP) delivers extreme FPS, next-level ray tracing realism, and AI-accelerated graphics. Built for competitive esports, AAA ultra settings, and heavy creator workloads.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "Intel Core Ultra 9 275HX",
@@ -1160,7 +1287,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "6ffe634121b82c70627091286fef518200b4a9227bec5a44ead0995f65df1672": {
       "event": {
@@ -1177,7 +1304,7 @@
           "category": "tuf",
           "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "gpu": "NVIDIA RTX 3050 GPU",
@@ -1195,7 +1322,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "855f8336f55788b5f2c67720bb97b8b0f931c27f993b1b1656a89e1b32bfff87": {
       "event": {
@@ -1212,7 +1339,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
@@ -1227,7 +1354,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "2badd1b14a88f68e7ed975e654765ca7a7a94cb79d2e5abda1252899ba542570": {
       "event": {
@@ -1244,7 +1371,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "AMD Ryzen™ processors",
@@ -1262,7 +1389,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "5de63edb3fb3236bb1b1042fd87b9e7aa0a4d2d2af12bf71cddd7aab6ebcdfdb": {
       "event": {
@@ -1279,7 +1406,7 @@
           "category": "rog",
           "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "AMD Ryzen™ 9 8940HX processor",
@@ -1297,7 +1424,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "71b9b086ab974a17ec400f6ac0396af807139d83ea81072781dc5f3254b2ba7c": {
       "event": {
@@ -1314,7 +1441,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "Intel® Core™ i5-13420H Processor 2.1 GHz (12MB Cache, up to 4.6 GHz, 8 cores, 12 Threads)",
@@ -1333,7 +1460,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "a117adf0a2a6d7e089068a5fb6cc6bf92aa829d5afa726b42cb55909486c38be": {
       "event": {
@@ -1350,7 +1477,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "Intel® Core™ Ultra 5 (Series 2) processor",
@@ -1368,7 +1495,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "6fa67e5819bcbaddfd08e29b656649124275db3cc875ce3582950f1079fbc363": {
       "event": {
@@ -1385,7 +1512,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "gpu": "Intel® Graphics",
@@ -1402,7 +1529,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "3556eba6e5df812c1edde59663c221aae53a228bee811fe19683fb3069f03b69": {
       "event": {
@@ -1419,7 +1546,7 @@
           "category": "tuf",
           "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished ASUS TUF Gaming A16 features an AMD Ryzen™ 9 8940HX processor, NVIDIA® GeForce RTX™ 5070 GPU, and a 16-inch 2.5K 165Hz display with Adaptive-Sync for ultra-smooth gaming. With its MIL-STD-810H durable build, advanced Arc Flow Fans™ cooling, and immersive Dolby Atmos® audio, this refurbished laptop delivers exceptional performance and reliability.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "AMD Ryzen™ 9 8940HX processor",
@@ -1436,7 +1563,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "90a735d7ccd1604426e2cc0372ea57f2e4822caca932164c1fd99472e5afa09b": {
       "event": {
@@ -1453,7 +1580,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "AMD Ryzen™ AI 5 330 processor",
@@ -1470,7 +1597,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "f4526e65100db47154072274d184c4bd19e839b1b99460c808d70185d65dd964": {
       "event": {
@@ -1487,7 +1614,7 @@
           "category": "vivobook",
           "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
           "missing_from_outlet": true,
-          "missing_checks": 11,
+          "missing_checks": 12,
           "missing_since": "2026-12-21T16:59:00.054704+00:00",
           "specs": {
             "cpu": "AMD Ryzen™ AI 5 330 processor",
@@ -1504,7 +1631,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-21T23:32:30.487391+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "7643a323b0003666ab35ee63af416c8cd106124c1f025853ecbf5b3d99f377b3": {
       "event": {
@@ -1535,7 +1662,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "f8fbb381e1d684cb3bf20bca91eb2d67cb1305df11795f21c17e82e06a003e82": {
       "event": {
@@ -1572,7 +1699,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "adac0ccdb0cfa08b30054ef1e7911f976da36fdfce1c583ec8487320fefb26f1": {
       "event": {
@@ -1609,7 +1736,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "4d7232e0793c1a3ce057630e61d9979d3df1311f9757ebf648e13cae6c882c04": {
       "event": {
@@ -1639,7 +1766,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "e07fa6e5e5685afd30f425ce5012779fd07cc17f33df9f6836862d6fd58a9f80": {
       "event": {
@@ -1669,7 +1796,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "8d0f37c8d06f56076b1f6e3d16886fd8ba3ee6221836acca14286a9221bd2b2f": {
       "event": {
@@ -1699,7 +1826,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "a60f49f33bb77ed19bfabacf6df946ed2ac4d0eab5610d84b1b89dd25c273625": {
       "event": {
@@ -1727,7 +1854,7 @@
             "status": "unknown",
             "result": "http_403",
             "http_status": 403,
-            "checked_at": "2026-12-23T22:09:41.208311+00:00",
+            "checked_at": "2026-12-24T09:18:41.348956+00:00",
             "hard_not_found_checks": 0
           }
         },
@@ -1738,7 +1865,7 @@
         "event:NEW_LISTINGS_RESTOCKS"
       ],
       "created_at": "2026-12-22T11:29:07.818238+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "32ff192e508ee17e7288a2cb402d58f81e1341490232be389a43e675009eb5c5": {
       "event": {
@@ -1768,7 +1895,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-22T18:14:52.785893+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "3e6c087854a10e486cec57026df127937a599b7e0981eeca44eea0300191da1a": {
       "event": {
@@ -1798,7 +1925,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-22T18:14:52.785893+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "045da65184318e82f93ff9d6ad3a7157494db66ce35f5692a67dd360d10e4b31": {
       "event": {
@@ -1828,7 +1955,7 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-22T18:14:52.785893+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     },
     "b00b20e65044c710da43c77adaea1b0efd0b9cee2118a819cfef8221be1f31bc": {
       "event": {
@@ -1858,7 +1985,281 @@
         "event:UNAVAILABLE"
       ],
       "created_at": "2026-12-22T18:14:52.785893+00:00",
-      "completed_at": "2026-12-24T02:32:42.292331+00:00"
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "c75bbad3938820de3342cd4873d1508b0153e9d95b017973d5aa2f0ddd531ffd": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB1842-M006E0-RF",
+        "product": {
+          "part_number": "90NB1842-M006E0-RF",
+          "name": "ASUS Vivobook 15 M1502NAQ-BQ119WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-15-m1502naq-bq119ws-amd-ryzen-laptop-html-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1502naq_clr_slvr_fngrprnt_rf_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 47243.0,
+          "original_price_inr": 111990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Stamp your style on the world with the refurbished Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful AMD Ryzen™ 5 Processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {
+            "cpu": "AMD Ryzen™ 5 Processor"
+          },
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Stamp your style on the world with the refurbished Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful AMD Ryzen™ 5 Processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!"
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "2093568b5ba292d4b67abaf64ef6c5cea964caf690badb94d5780e3dab1cc218": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB14Y1-M00D90-RF",
+        "product": {
+          "part_number": "90NB14Y1-M00D90-RF",
+          "name": "ASUS Vivobook 14 Flip TP3407SA-SG183WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-vivobook-14-flip-tp3407sa-sg183ws-oled-touchscreen-copilot-pc-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/t/p/tp3407sa_rf_main.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 67193.0,
+          "original_price_inr": 176990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {
+            "gpu": "Intel® Graphics",
+            "ram": "16GB LPDDR5X Memory on Package",
+            "cpu": "Intel® Core™ Ultra processor",
+            "display": "35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen"
+          },
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen."
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "47895ac3b3f4c54e94a88b2f205440a90ee8333b5d0ee2d346fcb78fd0c7091a": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB13U2-M00MD0-RF",
+        "product": {
+          "part_number": "90NB13U2-M00MD0-RF",
+          "name": "ASUS Vivobook 14 X1404VAP-EB1541WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1541ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1__1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 44243.0,
+          "original_price_inr": 95990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {},
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!"
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "2f4c0da680b4d2ae95131576c74f9c65420a021ece7f6421926077038d9978f6": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB13U2-M00MF0-RF",
+        "product": {
+          "part_number": "90NB13U2-M00MF0-RF",
+          "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 42743.0,
+          "original_price_inr": 95990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {},
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!"
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "7adf7837361718ab805cf1e281aa9eb5da5251a2ca78ba7d3a696f24d1999a02": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB14F3-M013L0-RF",
+        "product": {
+          "part_number": "90NB14F3-M013L0-RF",
+          "name": "ASUS Zenbook S14 UX5406SA-PZ658WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-zenbook-s-14-ux5406sa-pz658ws-oled-touchscreen-copilot-pc-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux5406sa_zma_gry_1a__1_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 94493.0,
+          "original_price_inr": 212990.0,
+          "availability": "sold_out_or_notify",
+          "category": "zenbook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience the world-changing power of AI with the refurbished ASUS Zenbook S14, a new-era ASUS Copilot+ PC that combines an exceptional 1.1 cm-slim design with cutting-edge technology. Its all-metal body and nature-inspired colors — houses next-level AI capabilities, driven by the latest Intel® Core™ Ultra processor (Series 2) with ambient cooling to minimize noise.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {
+            "cpu": "Intel® Core™ Ultra processor"
+          },
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience the world-changing power of AI with the refurbished ASUS Zenbook S14, a new-era ASUS Copilot+ PC that combines an exceptional 1.1 cm-slim design with cutting-edge technology. Its all-metal body and nature-inspired colors — houses next-level AI capabilities, driven by the latest Intel® Core™ Ultra processor (Series 2) with ambient cooling to minimize noise."
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:zenbook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "b5e1b39190c9cb303d0326c436331a293cb9868227dc816d526abe810dc7d7c7": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB14W3-M02E60-RF",
+        "product": {
+          "part_number": "90NB14W3-M02E60-RF",
+          "name": "ASUS Zenbook 14 UX3405CA-QL1691WS (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1691ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 228990.0,
+          "original_price_inr": null,
+          "availability": "sold_out_or_notify",
+          "category": "zenbook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Amplify your efficiency and stay seamlessly connected with the refurbished ASUS Zenbook 14. This cutting-edge ultraportable boasts all the essential ports for versatile connectivity, ensuring you''re always ready for any task. Powered by the Intel® Core™ Ultra processor (Series 2) and an enhanced extended-life battery, the Zenbook 14 is your go-to productivity laptop for an uninterrupted workflow, wherever you are.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {
+            "cpu": "Intel® Core™ Ultra processor"
+          },
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Amplify your efficiency and stay seamlessly connected with the refurbished ASUS Zenbook 14. This cutting-edge ultraportable boasts all the essential ports for versatile connectivity, ensuring you''re always ready for any task. Powered by the Intel® Core™ Ultra processor (Series 2) and an enhanced extended-life battery, the Zenbook 14 is your go-to productivity laptop for an uninterrupted workflow, wherever you are."
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:zenbook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "c240931ce40f16ddda7252e1ac4b1e0123c6fb5423e5ba669941c8ab90fec829": {
+      "event": {
+        "type": "new_listing",
+        "product_key": "90NB17H6-M00C20-RF",
+        "product": {
+          "part_number": "90NB17H6-M00C20-RF",
+          "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/asus-zenbook-s16-um5606ga-sr248ws-thin-light-weight-touchscreen-ai-laptop-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-um5606ga_atrm_gry_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 118993.0,
+          "original_price_inr": 273990.0,
+          "availability": "sold_out_or_notify",
+          "category": "zenbook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "specs": {},
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi"
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:zenbook",
+        "event:NEW_LISTINGS_RESTOCKS"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
+    },
+    "c636759eb142df9fb4e78459c841f1aaff7a02feb6208c7d482356eb965b1765": {
+      "event": {
+        "type": "became_unavailable_or_notify",
+        "product_key": "90NB15Z1-M003H0-RF",
+        "product": {
+          "part_number": "90NB15Z1-M003H0-RF",
+          "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
+          "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+          "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+          "price_inr": 49592.0,
+          "original_price_inr": 126990.0,
+          "availability": "sold_out_or_notify",
+          "category": "vivobook",
+          "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
+          "missing_from_outlet": false,
+          "missing_checks": 0,
+          "missing_since": null,
+          "last_seen_at": "2026-12-24T09:18:41.348956+00:00",
+          "url_check": {
+            "status": "unknown",
+            "result": "http_403",
+            "http_status": 403,
+            "checked_at": "2026-12-23T22:09:41.208311+00:00",
+            "hard_not_found_checks": 0
+          },
+          "specs": {
+            "cpu": "Snapdragon® X Series CPU",
+            "gpu": "Qualcomm® Adreno™ GPU",
+            "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
+            "ram": "16GB LPDDR5X RAM",
+            "storage": "512GB PCIe SSD",
+            "wifi": "Wi-Fi 6E",
+            "weight": "1.88kg"
+          },
+          "condition": "ASUS refurbished",
+          "detail_description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified."
+        },
+        "checked_at": "2026-12-24T09:18:41.348956+00:00"
+      },
+      "delivered_targets": [
+        "category:vivobook",
+        "event:UNAVAILABLE"
+      ],
+      "created_at": "2026-12-24T09:18:41.348956+00:00",
+      "completed_at": "2026-12-24T09:19:02.577376+00:00"
     }
   },
   "offers": {},
