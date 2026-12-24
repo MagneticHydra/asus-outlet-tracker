@@ -477,9 +477,18 @@ export default {
     const url = new URL(request.url);
 
     if (request.method === "GET" && url.pathname === "/health") {
+      const checks = {
+        github_scheduler: Boolean(env.GITHUB_TOKEN),
+        discord_interactions: Boolean(env.DISCORD_PUBLIC_KEY && env.DISCORD_APPLICATION_ID),
+        watchlist_storage: Boolean(env.WATCHLISTS),
+        watch_dm: Boolean(env.DISCORD_BOT_TOKEN),
+        watch_event_auth: Boolean(env.WATCH_EVENTS_TOKEN),
+      };
       return json({
         ok: true,
+        ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
+        checks,
       });
     }
 
