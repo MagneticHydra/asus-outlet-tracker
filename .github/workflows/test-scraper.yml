@@ -52,6 +52,7 @@ jobs:
         run: python product_details.py
 
       - name: Send Discord notifications
+        id: discord
         if: success() && inputs.test_discord != true
         run: python discord_notifier.py
         env:
@@ -87,6 +88,14 @@ jobs:
           DISCORD_ROLE_VIVOBOOK: ${{ secrets.DISCORD_ROLE_VIVOBOOK }}
           DISCORD_ROLE_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_ROLE_NEW_LISTINGS_RESTOCKS }}
 
+      - name: Write sanitized public system status
+        if: always()
+        env:
+          SCRAPE_OUTCOME: ${{ steps.scrape.outcome }}
+          DISCORD_OUTCOME: ${{ steps.discord.outcome }}
+          WORKFLOW_OUTCOME: ${{ job.status }}
+        run: python system_status.py
+
       - name: Save historical baseline and notification state
         if: always() && steps.scrape.outcome == 'success'
         run: |
@@ -95,6 +104,12 @@ jobs:
           mkdir -p docs/data
           if [ -f data/price_leaderboard.json ]; then cp data/price_leaderboard.json docs/data/price_leaderboard.json; fi
           git add data/history.json data/product_details.json data/price_history.json data/price_leaderboard.json docs/data/price_leaderboard.json
+          if [ -f data/system_status.json ]; then
+            git add data/system_status.json docs/data/system_status.json
+          fi
+          if [ -f data/notification_status.json ]; then
+            git add data/notification_status.json
+          fi
           if [ -f data/discord_messages.json ]; then
             git add data/discord_messages.json
           fi
@@ -116,6 +131,31 @@ jobs:
             done
           fi
 
+
+      - name: Save status when scraper did not succeed
+        if: always() && steps.scrape.outcome != 'success'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/system_status.json docs/data/system_status.json
+          if git diff --cached --quiet; then
+            echo "No failed-run status change to save."
+          else
+            git commit -m "Record outlet tracker run status"
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                break
+              fi
+              if [ "$attempt" -eq 3 ]; then
+                echo "Could not push tracker status after 3 attempts." >&2
+                exit 1
+              fi
+              sleep 2
+            done
+          fi
+
       - name: Save scraper output
         if: always() && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
@@ -129,18 +169,18 @@ jobs:
           if-no-files-found: warn
 
       - name: Configure GitHub Pages
-        if: success()
+        if: always()
         uses: actions/configure-pages@v5
         with:
           enablement: true
 
       - name: Upload dashboard
-        if: success()
+        if: always()
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
       - name: Deploy dashboard
-        if: success()
+        if: always()
         id: deployment
         uses: actions/deploy-pages@v4
