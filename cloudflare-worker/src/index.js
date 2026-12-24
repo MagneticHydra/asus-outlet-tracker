@@ -29,6 +29,10 @@ async function verifyDiscordRequest(request, rawBody, publicKey) {
   const signature = request.headers.get("X-Signature-Ed25519");
   const timestamp = request.headers.get("X-Signature-Timestamp");
   if (!signature || !timestamp || !publicKey) return false;
+  const timestampSeconds = Number(timestamp);
+  if (!Number.isFinite(timestampSeconds) || Math.abs(Date.now() / 1000 - timestampSeconds) > 300) {
+    return false;
+  }
 
   try {
     const key = await crypto.subtle.importKey(
@@ -115,11 +119,309 @@ async function sendInteractionFollowup(applicationId, token, content) {
   }
 }
 
+
+
+const WATCHLIST_PREFIX = "watchlist:";
+const MAX_WATCH_ITEMS = 20;
+const MAX_WATCH_QUERY_LENGTH = 80;
+const MAX_WATCH_EVENTS_PER_REQUEST = 50;
+const MAX_WATCH_DMS_PER_REQUEST = 25;
+
+function normalizeWatchQuery(value) {
+  return String(value || "")
+    .normalize("NFKD")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function watchMatches(query, product) {
+  const terms = normalizeWatchQuery(query).split(" ").filter(Boolean);
+  const specs = Object.values(product?.specs || {}).join(" ");
+  const haystack = normalizeWatchQuery([
+    product?.name, product?.part_number, product?.category, specs,
+  ].filter(Boolean).join(" "));
+  return terms.length > 0 && terms.every((term) => haystack.includes(term));
+}
+
+function watchlistKey(userId) {
+  return WATCHLIST_PREFIX + userId;
+}
+
+async function readWatchlist(env, userId) {
+  if (!env.WATCHLISTS) throw new Error("Watchlist storage is not configured yet.");
+  const value = await env.WATCHLISTS.get(watchlistKey(userId), "json");
+  return value && Array.isArray(value.items) ? value : { items: [] };
+}
+
+async function writeWatchlist(env, userId, watchlist) {
+  if (!env.WATCHLISTS) throw new Error("Watchlist storage is not configured yet.");
+  await env.WATCHLISTS.put(watchlistKey(userId), JSON.stringify(watchlist));
+}
+
+function interactionOption(interaction, name) {
+  return (interaction.data?.options || []).find((option) => option.name === name)?.value;
+}
+
+async function runWatchCommand(command, interaction, env) {
+  const userId = interaction.member?.user?.id || interaction.user?.id;
+  if (!interaction.guild_id || !userId) {
+    return "Use this command inside the ASUS tracker Discord server.";
+  }
+
+  const watchlist = await readWatchlist(env, userId);
+  if (command === "watchlist") {
+    if (!watchlist.items.length) {
+      return "Your watchlist is empty. Use /watch with a model name or ASUS product code.";
+    }
+    const lines = watchlist.items.map((item, index) => (index + 1) + ". " + item.query);
+    return "**Your ASUS watchlist (" + watchlist.items.length + "/" + MAX_WATCH_ITEMS + ")**\n" +
+      lines.join("\n") +
+      "\n\nI’ll DM you when a matching listing has a tracked update.";
+  }
+
+  const rawQuery = interactionOption(interaction, "model");
+  const normalized = normalizeWatchQuery(rawQuery);
+  if (!rawQuery || String(rawQuery).trim().length < 2 || String(rawQuery).length > MAX_WATCH_QUERY_LENGTH || normalized.length < 2) {
+    return "Enter a model name or ASUS product code between 2 and " + MAX_WATCH_QUERY_LENGTH + " characters.";
+  }
+
+  if (command === "watch") {
+    const existing = watchlist.items.find((item) => normalizeWatchQuery(item.query) === normalized);
+    if (existing) return "You’re already watching **" + existing.query + "**.";
+    if (watchlist.items.length >= MAX_WATCH_ITEMS) {
+      return "Your watchlist is full (" + MAX_WATCH_ITEMS + " models). Use /unwatch before adding another.";
+    }
+    watchlist.items.push({
+      query: String(rawQuery).trim().replace(/\s+/g, " "),
+      added_at: new Date().toISOString(),
+    });
+    watchlist.updated_at = new Date().toISOString();
+    await writeWatchlist(env, userId, watchlist);
+    return "Added **" + String(rawQuery).trim() + "** to your watchlist. I’ll DM you when a matching ASUS listing changes.";
+  }
+
+  if (command === "unwatch") {
+    const index = watchlist.items.findIndex((item) => normalizeWatchQuery(item.query) === normalized);
+    if (index < 0) return "I couldn’t find **" + String(rawQuery).trim() + "** in your watchlist. Run /watchlist to see saved entries.";
+    const removed = watchlist.items.splice(index, 1)[0];
+    watchlist.updated_at = new Date().toISOString();
+    await writeWatchlist(env, userId, watchlist);
+    return "Removed **" + removed.query + "** from your watchlist.";
+  }
+
+  return "Unknown watchlist command.";
+}
+
+function constantTimeEqual(left, right) {
+  if (typeof left !== "string" || typeof right !== "string" || left.length !== right.length) return false;
+  let difference = 0;
+  for (let index = 0; index < left.length; index++) {
+    difference |= left.charCodeAt(index) ^ right.charCodeAt(index);
+  }
+  return difference === 0;
+}
+
+async function sha256Hex(value) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function eventIdentity(event) {
+  return [
+    event.type,
+    event.product_key || event.product?.part_number || event.product?.name || "",
+    event.checked_at || "",
+    event.old_price_inr ?? "",
+    event.new_price_inr ?? "",
+  ].join("|");
+}
+
+function safeAsusProductUrl(value) {
+  try {
+    const parsed = new URL(value);
+    const host = parsed.hostname.toLowerCase();
+    if (parsed.protocol !== "https:" || !(host === "asus.com" || host.endsWith(".asus.com"))) return null;
+    return parsed.toString();
+  } catch {
+    return null;
+  }
+}
+
+function watchEventEmbed(event) {
+  const labels = {
+    new_listing: "🆕 New ASUS listing",
+    restock: "🟢 Back in stock",
+    listing_reappeared: "🔄 Listing returned",
+    price_drop: "📉 Price dropped",
+    price_hike: "📈 Price increased",
+    became_unavailable_or_notify: "⚠️ Now unavailable",
+    listing_removed: "⚪ Removed from outlet",
+  };
+  const product = event.product || {};
+  const embed = {
+    title: labels[event.type] || "ASUS outlet update",
+    description: String(product.name || "ASUS refurbished product").slice(0, 300),
+    color: event.type === "price_drop" || event.type === "restock" ? 0x2ecc71 : 0x5865f2,
+    fields: [],
+    footer: { text: "ASUS India • Personal watchlist alert" },
+  };
+  if (event.type === "price_drop" || event.type === "price_hike") {
+    embed.fields.push({
+      name: "Price change",
+      value: "₹" + Number(event.old_price_inr || 0).toLocaleString("en-IN") +
+        " → ₹" + Number(event.new_price_inr || 0).toLocaleString("en-IN"),
+    });
+  } else if (typeof product.price_inr === "number") {
+    embed.fields.push({ name: "Observed price", value: "₹" + product.price_inr.toLocaleString("en-IN") });
+  }
+  if (product.part_number) {
+    embed.fields.push({ name: "ASUS product code", value: String(product.part_number).slice(0, 100) });
+  }
+  const url = safeAsusProductUrl(product.url);
+  if (url) embed.url = url;
+  return embed;
+}
+
+async function createAndSendWatchDm(userId, event, env) {
+  const token = env.DISCORD_BOT_TOKEN;
+  if (!token) throw new Error("Discord bot token is not configured.");
+  const headers = { Authorization: "Bot " + token, "Content-Type": "application/json" };
+  const channelResponse = await fetch("https://discord.com/api/v10/users/@me/channels", {
+    method: "POST", headers, body: JSON.stringify({ recipient_id: userId }),
+  });
+  if (!channelResponse.ok) throw new Error("Could not open a DM channel (HTTP " + channelResponse.status + ").");
+  const channel = await channelResponse.json();
+  const messageResponse = await fetch(
+    "https://discord.com/api/v10/channels/" + encodeURIComponent(channel.id) + "/messages",
+    {
+      method: "POST",
+      headers,
+      body: JSON.stringify({ embeds: [watchEventEmbed(event)], allowed_mentions: { parse: [] } }),
+    },
+  );
+  if (!messageResponse.ok) throw new Error("Could not send a watchlist DM (HTTP " + messageResponse.status + ").");
+}
+
+async function listWatchers(env) {
+  const watchers = [];
+  let cursor;
+  let scanned = 0;
+  let pages = 0;
+  do {
+    const page = await env.WATCHLISTS.list({
+      prefix: WATCHLIST_PREFIX, limit: 1000, ...(cursor ? { cursor } : {}),
+    });
+    const keys = Array.isArray(page.keys) ? page.keys : [];
+    const selected = keys.slice(0, Math.max(0, 500 - scanned));
+    scanned += selected.length;
+    const records = await Promise.all(selected.map(async (key) => ({
+      userId: key.name.slice(WATCHLIST_PREFIX.length),
+      watchlist: await readWatchlist(env, key.name.slice(WATCHLIST_PREFIX.length)),
+    })));
+    watchers.push(...records.filter((record) => record.watchlist.items.length));
+    pages += 1;
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor && pages < 5 && scanned < 500);
+  return watchers;
+}
+
+async function processWatchEvents(payload, env) {
+  if (!env.WATCHLISTS) throw new Error("Watchlist storage is not configured.");
+  if (!env.DISCORD_BOT_TOKEN) throw new Error("Discord bot token is not configured.");
+  if (!Array.isArray(payload.events) || payload.events.length > MAX_WATCH_EVENTS_PER_REQUEST) {
+    throw new Error("Expected an events array containing no more than " + MAX_WATCH_EVENTS_PER_REQUEST + " items.");
+  }
+  const allowedTypes = new Set([
+    "new_listing", "restock", "listing_reappeared", "price_drop", "price_hike",
+    "became_unavailable_or_notify", "listing_removed",
+  ]);
+  const events = payload.events.filter((event) =>
+    event && allowedTypes.has(event.type) && event.product && typeof event.product === "object"
+  );
+  if (!events.length) return { sent: 0, skipped: 0, failed: 0, complete: true };
+
+  const watchers = await listWatchers(env);
+  let sent = 0;
+  let skipped = 0;
+  let failed = 0;
+  let complete = true;
+
+  eventLoop:
+  for (const event of events) {
+    const eventId = await sha256Hex(eventIdentity(event));
+    for (const watcher of watchers) {
+      const matched = watcher.watchlist.items.some((item) => watchMatches(item.query, event.product));
+      if (!matched) continue;
+      const deliveryKey = "delivered:" + eventId + ":" + watcher.userId;
+      if (await env.WATCHLISTS.get(deliveryKey)) {
+        skipped += 1;
+        continue;
+      }
+      if (sent >= MAX_WATCH_DMS_PER_REQUEST) {
+        complete = false;
+        break eventLoop;
+      }
+      try {
+        await createAndSendWatchDm(watcher.userId, event, env);
+        await env.WATCHLISTS.put(deliveryKey, "1", { expirationTtl: 60 * 60 * 24 * 45 });
+        sent += 1;
+      } catch (error) {
+        failed += 1;
+        console.warn("A personal watchlist DM could not be delivered:", String(error.message || error));
+      }
+    }
+  }
+  return { sent, skipped, failed, complete };
+}
+
+async function handleWatchEventsRequest(request, env) {
+  if (!env.WATCH_EVENTS_TOKEN) return json({ error: "Watch event authentication is not configured." }, 503);
+  const authorization = request.headers.get("Authorization") || "";
+  if (!constantTimeEqual(authorization, "Bearer " + env.WATCH_EVENTS_TOKEN)) {
+    return json({ error: "Unauthorized" }, 401);
+  }
+  const declaredLength = Number(request.headers.get("Content-Length") || 0);
+  if (declaredLength > 64 * 1024) return json({ error: "Request body is too large." }, 413);
+  const rawBody = await request.text();
+  if (new TextEncoder().encode(rawBody).length > 64 * 1024) {
+    return json({ error: "Request body is too large." }, 413);
+  }
+  let payload;
+  try {
+    payload = JSON.parse(rawBody);
+  } catch {
+    return json({ error: "Invalid JSON" }, 400);
+  }
+  try {
+    const result = await processWatchEvents(payload, env);
+    return json(result);
+  } catch (error) {
+    console.error("Watch event processing failed:", String(error.message || error));
+    return json({ error: String(error.message || error).slice(0, 250) }, 503);
+  }
+}
+
 async function handleInteraction(interaction, env, ctx) {
   if (interaction.type === 1) return json({ type: 1 });
-
   if (interaction.type !== 2) {
     return json({ type: 4, data: { content: "Unsupported interaction." } });
+  }
+
+  const command = interaction.data?.name;
+  if (command === "watch" || command === "unwatch" || command === "watchlist") {
+    ctx.waitUntil((async () => {
+      let message;
+      try {
+        message = await runWatchCommand(command, interaction, env);
+      } catch (error) {
+        console.error("Watchlist command failed:", String(error.message || error));
+        message = "Watchlist request failed: " + String(error.message || error).slice(0, 200);
+      }
+      await sendInteractionFollowup(env.DISCORD_APPLICATION_ID, interaction.token, message);
+    })());
+    return json({ type: 5, data: { flags: 64 } });
   }
 
   const permissions = BigInt(interaction.member?.permissions || "0");
@@ -127,18 +429,13 @@ async function handleInteraction(interaction, env, ctx) {
     return json({
       type: 4,
       data: {
-        content: "Only server administrators can use tracker controls.",
+        content: "Only server administrators can use /check and /trackerstatus.",
         flags: 64,
       },
     });
   }
-
-  const command = interaction.data?.name;
   if (command !== "check" && command !== "trackerstatus") {
-    return json({
-      type: 4,
-      data: { content: "Unknown command.", flags: 64 },
-    });
+    return json({ type: 4, data: { content: "Unknown command.", flags: 64 } });
   }
 
   ctx.waitUntil((async () => {
@@ -146,18 +443,15 @@ async function handleInteraction(interaction, env, ctx) {
     try {
       if (command === "check") {
         const result = await dispatchIfIdle(env);
-        if (result.dispatched) {
-          message = "ASUS outlet check dispatched successfully.";
-        } else {
-          const run = result.active;
-          message = "A tracker run is already " + run.status + ".";
-          if (run.html_url) message += "\n" + run.html_url;
+        if (result.dispatched) message = "ASUS outlet check dispatched successfully.";
+        else {
+          message = "A tracker run is already " + result.active.status + ".";
+          if (result.active.html_url) message += "\n" + result.active.html_url;
         }
       } else {
         const runs = await recentRuns(env);
-        if (!runs.length) {
-          message = "No tracker workflow runs were found.";
-        } else {
+        if (!runs.length) message = "No tracker workflow runs were found.";
+        else {
           const run = runs[0];
           message = "Latest tracker run: **" + run.status +
             (run.conclusion ? " • " + run.conclusion : "") + "**";
@@ -167,17 +461,10 @@ async function handleInteraction(interaction, env, ctx) {
       }
     } catch (error) {
       console.error("Interaction failed:", error);
-      message = "Tracker request failed: " +
-        String(error.message || error).slice(0, 250);
+      message = "Tracker request failed: " + String(error.message || error).slice(0, 250);
     }
-
-    await sendInteractionFollowup(
-      env.DISCORD_APPLICATION_ID,
-      interaction.token,
-      message,
-    );
+    await sendInteractionFollowup(env.DISCORD_APPLICATION_ID, interaction.token, message);
   })());
-
   return json({ type: 5, data: { flags: 64 } });
 }
 
@@ -192,6 +479,9 @@ export default {
       });
     }
 
+    if (request.method === "POST" && url.pathname === "/watch-events") {
+      return handleWatchEventsRequest(request, env);
+    }
     if (request.method !== "POST" || url.pathname !== "/discord") {
       return json({ error: "Not found" }, 404);
     }
