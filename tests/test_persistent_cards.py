@@ -16,6 +16,7 @@ from discord_notifier import (
     make_product_embed,
     sync_product_cards,
     send_watch_events,
+    build_notification_status,
 )
 
 
@@ -260,6 +261,26 @@ class PersistentCardTests(unittest.TestCase):
         label, color = current_status(product, state, self.now)
         self.assertIn("Temporarily Unavailable", label)
         self.assertEqual(color, 0xE74C3C)
+
+
+    def test_notification_status_exposes_counts_but_no_private_credentials(self):
+        status = build_notification_status(
+            checked_at=self.now,
+            event_deliveries=3,
+            event_error=False,
+            event_destinations_configured=7,
+            watchlists_configured=True,
+            watch_dm_deliveries=2,
+            watch_error=False,
+            cards_created=1,
+            cards_edited=20,
+        )
+        self.assertEqual(status["public_events"]["deliveries"], 3)
+        self.assertEqual(status["public_events"]["destinations_configured"], 7)
+        self.assertEqual(status["personal_watchlists"]["dm_deliveries"], 2)
+        self.assertEqual(status["product_cards"]["edited"], 20)
+        self.assertNotIn("token", str(status).lower())
+        self.assertNotIn("webhook", str(status).lower())
 
     def test_rich_embed_contains_price_specs_code_and_image(self):
         state = {
