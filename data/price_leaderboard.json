@@ -1,48 +1,9 @@
 {
-  "generated_at": "2026-12-25T15:43:24.459100+00:00",
+  "generated_at": "2026-12-25T20:57:10.586910+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
-  "available_priced_count": 26,
+  "available_priced_count": 25,
   "products": [
-    {
-      "part_number": "90NB13U2-M00MF0-RF",
-      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 42743.0,
-      "original_price_inr": 95990.0,
-      "savings_inr": 53247.0,
-      "recorded_low_inr": 42743.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 2,
-      "price_trend": [
-        42743.0,
-        42743.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 42743.0
-        }
-      ],
-      "highest_recorded_price_inr": 42743.0,
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-25T08:13:11.907124+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
-      "condition": "ASUS refurbished"
-    },
     {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
@@ -165,7 +126,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -229,7 +190,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -485,7 +446,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T21:30:02.965086+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -534,7 +495,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -625,13 +586,18 @@
       "recorded_low_inr": 53193.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 1,
+      "observations": 2,
       "price_trend": [
+        53193.0,
         53193.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
           "price_inr": 53193.0
         }
       ],
@@ -769,7 +735,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -833,7 +799,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1148,7 +1114,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1283,7 +1249,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T21:30:02.965086+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1591,45 +1557,6 @@
   ],
   "cheapest_available": [
     {
-      "part_number": "90NB13U2-M00MF0-RF",
-      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 42743.0,
-      "original_price_inr": 95990.0,
-      "savings_inr": 53247.0,
-      "recorded_low_inr": 42743.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 2,
-      "price_trend": [
-        42743.0,
-        42743.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 42743.0
-        }
-      ],
-      "highest_recorded_price_inr": 42743.0,
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-25T08:13:11.907124+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
       "category": "vivobook",
@@ -1751,7 +1678,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1815,7 +1742,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2071,7 +1998,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T21:30:02.965086+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2120,7 +2047,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2199,50 +2126,50 @@
         "wifi": "Wi-Fi 6E"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1832-M003R0-RF",
+      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 53193.0,
+      "original_price_inr": 116990.0,
+      "savings_inr": 63797.0,
+      "recorded_low_inr": 53193.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 2,
+      "price_trend": [
+        53193.0,
+        53193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
+          "price_inr": 53193.0
+        }
+      ],
+      "highest_recorded_price_inr": 53193.0,
+      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-25T15:43:24.459100+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
       "condition": "ASUS refurbished"
     }
   ],
   "at_or_below_recorded_low": [
     {
-      "part_number": "90NB13U2-M00MF0-RF",
-      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 42743.0,
-      "original_price_inr": 95990.0,
-      "savings_inr": 53247.0,
-      "recorded_low_inr": 42743.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 2,
-      "price_trend": [
-        42743.0,
-        42743.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 42743.0
-        }
-      ],
-      "highest_recorded_price_inr": 42743.0,
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-25T08:13:11.907124+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
       "category": "vivobook",
@@ -2364,7 +2291,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2428,7 +2355,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2684,7 +2611,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-24T21:30:02.965086+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2733,7 +2660,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-25T01:45:38.486100+00:00",
+        "checked_at": "2026-12-25T20:57:10.586910+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2813,12 +2740,51 @@
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1832-M003R0-RF",
+      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 53193.0,
+      "original_price_inr": 116990.0,
+      "savings_inr": 63797.0,
+      "recorded_low_inr": 53193.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 2,
+      "price_trend": [
+        53193.0,
+        53193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
+          "price_inr": 53193.0
+        }
+      ],
+      "highest_recorded_price_inr": 53193.0,
+      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-25T15:43:24.459100+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
+      "condition": "ASUS refurbished"
     }
   ],
-  "at_or_below_recorded_low_count": 26,
-  "archive_count": 24,
+  "at_or_below_recorded_low_count": 25,
+  "archive_count": 25,
   "archive_status_counts": {
-    "notify_me": 8,
+    "notify_me": 9,
     "not_listed": 16
   },
   "archive_products": [
@@ -2984,6 +2950,50 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1__1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB13U2-M00MF0-RF",
+      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-25T15:43:24.459100+00:00",
+      "price_inr": 42743.0,
+      "last_seen_price_inr": 42743.0,
+      "original_price_inr": 95990.0,
+      "recorded_low_inr": 42743.0,
+      "highest_recorded_price_inr": 42743.0,
+      "observations": 2,
+      "price_trend": [
+        42743.0,
+        42743.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 42743.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-25T08:13:11.907124+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
       "condition": "ASUS refurbished"
     },
     {
@@ -3181,7 +3191,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -3224,7 +3234,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -3270,7 +3280,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -3318,7 +3328,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -3361,7 +3371,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -3407,7 +3417,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -3454,7 +3464,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -3501,7 +3511,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -3548,7 +3558,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -3595,7 +3605,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -3644,7 +3654,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -3689,7 +3699,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -3737,7 +3747,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -3785,7 +3795,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -3833,7 +3843,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -3881,7 +3891,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 17,
+      "missing_checks": 18,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,
