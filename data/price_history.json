@@ -1781,6 +1781,84 @@
       "lowest_price_inr": 53193.0,
       "highest_price_inr": 53193.0,
       "last_recorded_at": "2026-12-29T03:39:20.409066+00:00"
+    },
+    "90NB16P1-M00250-RF": {
+      "part_number": "90NB16P1-M00250-RF",
+      "name": "ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 60792.0
+        }
+      ],
+      "lowest_price_inr": 60792.0,
+      "highest_price_inr": 60792.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+    },
+    "90NB16E2-M009P0-RF": {
+      "part_number": "90NB16E2-M009P0-RF",
+      "name": "ASUS Vivobook S14 M3407HA-LY751WS; Copilot+ PC (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 67893.0
+        }
+      ],
+      "lowest_price_inr": 67893.0,
+      "highest_price_inr": 67893.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+    },
+    "90NB16B1-M00150-RF": {
+      "part_number": "90NB16B1-M00150-RF",
+      "name": "ASUS Vivobook S14 S3407QA-KP020WS; Copilot+ PC (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 57592.0
+        }
+      ],
+      "lowest_price_inr": 57592.0,
+      "highest_price_inr": 57592.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+    },
+    "90NB1681-M00650-RF": {
+      "part_number": "90NB1681-M00650-RF",
+      "name": "ASUS Vivobook S14 S3407VA-LY075WS (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 51992.0
+        }
+      ],
+      "lowest_price_inr": 51992.0,
+      "highest_price_inr": 51992.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+    },
+    "90NR0NA1-M00790-RF": {
+      "part_number": "90NR0NA1-M00790-RF",
+      "name": "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 104993.0
+        }
+      ],
+      "lowest_price_inr": 104993.0,
+      "highest_price_inr": 104993.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+    },
+    "90NR0MZ6-M00BS0-RF": {
+      "part_number": "90NR0MZ6-M00BS0-RF",
+      "name": "ASUS TUF Gaming F16 FX607VJB-RL215WS (Refurbished Laptop)",
+      "observations": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 67193.0
+        }
+      ],
+      "lowest_price_inr": 67193.0,
+      "highest_price_inr": 67193.0,
+      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
     }
   }
 }
