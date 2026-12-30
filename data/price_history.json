@@ -1925,11 +1925,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 60792.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 60792.0
         }
       ],
       "lowest_price_inr": 60792.0,
       "highest_price_inr": 60792.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     },
     "90NB16E2-M009P0-RF": {
       "part_number": "90NB16E2-M009P0-RF",
@@ -1938,11 +1942,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 67893.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 67893.0
         }
       ],
       "lowest_price_inr": 67893.0,
       "highest_price_inr": 67893.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     },
     "90NB16B1-M00150-RF": {
       "part_number": "90NB16B1-M00150-RF",
@@ -1951,11 +1959,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 57592.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 57592.0
         }
       ],
       "lowest_price_inr": 57592.0,
       "highest_price_inr": 57592.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     },
     "90NB1681-M00650-RF": {
       "part_number": "90NB1681-M00650-RF",
@@ -1964,11 +1976,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 51992.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 51992.0
         }
       ],
       "lowest_price_inr": 51992.0,
       "highest_price_inr": 51992.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     },
     "90NR0NA1-M00790-RF": {
       "part_number": "90NR0NA1-M00790-RF",
@@ -1977,11 +1993,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 104993.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 104993.0
         }
       ],
       "lowest_price_inr": 104993.0,
       "highest_price_inr": 104993.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     },
     "90NR0MZ6-M00BS0-RF": {
       "part_number": "90NR0MZ6-M00BS0-RF",
@@ -1990,11 +2010,15 @@
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
           "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 67193.0
         }
       ],
       "lowest_price_inr": 67193.0,
       "highest_price_inr": 67193.0,
-      "last_recorded_at": "2026-12-29T19:05:31.682236+00:00"
+      "last_recorded_at": "2026-12-30T21:29:44.059379+00:00"
     }
   }
 }
