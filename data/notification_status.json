@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T07:14:04.811176+00:00",
+  "generated_at": "2026-12-30T15:22:38.090991+00:00",
   "public_events": {
     "status": "success",
-    "deliveries": 2,
+    "deliveries": 8,
     "destinations_configured": 10
   },
   "personal_watchlists": {
@@ -13,6 +13,6 @@
   "product_cards": {
     "status": "success",
     "created": 0,
-    "edited": 2
+    "edited": 11
   }
 }
