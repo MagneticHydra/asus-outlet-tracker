@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-30T00:29:28.780087+00:00",
+  "generated_at": "2026-12-30T07:13:36.801057+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
-  "available_priced_count": 24,
+  "available_priced_count": 23,
   "products": [
     {
       "part_number": "90NB0ZR3-M05810-RF",
@@ -250,7 +250,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -586,7 +586,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -655,7 +655,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1000,7 +1000,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1094,96 +1094,6 @@
         "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1502-M00FL0-RF",
-      "name": "ASUS Zenbook A14 OLED UX3407QA-QD259WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "zenbook",
-      "price_inr": 65093.0,
-      "original_price_inr": 122990.0,
-      "savings_inr": 57897.0,
-      "recorded_low_inr": 65093.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 11,
-      "price_trend": [
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 65093.0
-        }
-      ],
-      "highest_recorded_price_inr": 65093.0,
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-30T00:29:28.780087+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X Series processor",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1346,7 +1256,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1415,7 +1325,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1590,7 +1500,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1920,7 +1830,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux8407aa_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2244,7 +2154,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2580,7 +2490,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2649,7 +2559,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -3082,7 +2992,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -3418,7 +3328,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -3487,7 +3397,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-29T11:37:23.433300+00:00",
+        "checked_at": "2026-12-30T07:13:36.801057+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -3673,13 +3583,77 @@
       "condition": "ASUS refurbished"
     }
   ],
-  "at_or_below_recorded_low_count": 24,
-  "archive_count": 32,
+  "at_or_below_recorded_low_count": 23,
+  "archive_count": 33,
   "archive_status_counts": {
-    "notify_me": 16,
+    "notify_me": 17,
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB1832-M003R0-RF",
+      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-30T07:13:36.801057+00:00",
+      "price_inr": 53193.0,
+      "last_seen_price_inr": 53193.0,
+      "original_price_inr": 116990.0,
+      "recorded_low_inr": 53193.0,
+      "highest_recorded_price_inr": 53193.0,
+      "observations": 6,
+      "price_trend": [
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-26T22:23:48.641592+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-27T23:00:26.865829+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-29T03:39:20.409066+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-30T07:13:36.801057+00:00",
+          "price_inr": 53193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-27T23:00:26.865829+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB17H6-M00C20-RF",
       "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
@@ -3736,6 +3710,101 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-um5606ga_atrm_gry_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1502-M00FL0-RF",
+      "name": "ASUS Zenbook A14 OLED UX3407QA-QD259WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "zenbook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-30T00:29:28.780087+00:00",
+      "price_inr": 65093.0,
+      "last_seen_price_inr": 65093.0,
+      "original_price_inr": 122990.0,
+      "recorded_low_inr": 65093.0,
+      "highest_recorded_price_inr": 65093.0,
+      "observations": 11,
+      "price_trend": [
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 65093.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-30T00:29:28.780087+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X Series processor",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
       "condition": "ASUS refurbished"
     },
     {
@@ -4469,65 +4538,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB1832-M003R0-RF",
-      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-29T03:39:20.409066+00:00",
-      "price_inr": 53193.0,
-      "last_seen_price_inr": 53193.0,
-      "original_price_inr": 116990.0,
-      "recorded_low_inr": 53193.0,
-      "highest_recorded_price_inr": 53193.0,
-      "observations": 5,
-      "price_trend": [
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T16:39:12.574410+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-25T20:57:10.586910+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-26T22:23:48.641592+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-27T23:00:26.865829+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-29T03:39:20.409066+00:00",
-          "price_inr": 53193.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-27T23:00:26.865829+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NR0M53-M00680-RF",
       "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
       "category": "rog",
@@ -4535,7 +4545,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -4578,7 +4588,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -4624,7 +4634,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -4672,7 +4682,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -4715,7 +4725,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -4761,7 +4771,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -4808,7 +4818,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -4855,7 +4865,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -4902,7 +4912,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -4949,7 +4959,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -4998,7 +5008,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -5043,7 +5053,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -5091,7 +5101,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -5139,7 +5149,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -5187,7 +5197,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -5235,7 +5245,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 35,
+      "missing_checks": 36,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,

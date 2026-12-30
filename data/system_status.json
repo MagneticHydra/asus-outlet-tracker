@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T00:30:08.512483+00:00",
+  "generated_at": "2026-12-30T07:14:04.868537+00:00",
   "workflow": {
-    "run_id": "52646131184",
-    "run_number": "69",
-    "run_url": "https://github.com/MagneticHydra/asus-outlet-tracker/actions/runs/52646131184",
+    "run_id": "52701090122",
+    "run_number": "70",
+    "run_url": "https://github.com/MagneticHydra/asus-outlet-tracker/actions/runs/52701090122",
     "outcome": "success",
     "scrape_outcome": "success",
     "discord_outcome": "success"
   },
   "scraper": {
-    "last_successful_at": "2026-12-30T00:29:28.780087+00:00",
+    "last_successful_at": "2026-12-30T07:13:36.801057+00:00",
     "last_run_outcome": "success",
     "parsed_product_count": 40,
     "tracked_product_count": 56,
@@ -25,22 +25,22 @@
     "parser_note": "HTML card extraction"
   },
   "catalogue": {
-    "generated_at": "2026-12-30T00:29:28.780087+00:00",
-    "available_priced_count": 24,
-    "archive_count": 32,
+    "generated_at": "2026-12-30T07:13:36.801057+00:00",
+    "available_priced_count": 23,
+    "archive_count": 33,
     "archive_status_counts": {
-      "notify_me": 16,
+      "notify_me": 17,
       "not_listed": 16
     }
   },
   "discord": {
     "last_run_outcome": "success",
-    "last_attempt_at": "2026-12-30T00:30:08.459221+00:00",
+    "last_attempt_at": "2026-12-30T07:14:04.811176+00:00",
     "summary": {
-      "generated_at": "2026-12-30T00:30:08.459221+00:00",
+      "generated_at": "2026-12-30T07:14:04.811176+00:00",
       "public_events": {
         "status": "success",
-        "deliveries": 0,
+        "deliveries": 2,
         "destinations_configured": 10
       },
       "personal_watchlists": {
@@ -51,7 +51,7 @@
       "product_cards": {
         "status": "success",
         "created": 0,
-        "edited": 33
+        "edited": 2
       }
     }
   },
