@@ -1,20 +1,106 @@
 {
-  "generated_at": "2026-12-31T16:49:34.577030+00:00",
+  "generated_at": "2026-12-31T22:21:17.727740+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 24,
   "products": [
     {
+      "part_number": "90NB0ZR1-M07NA0-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 38392.0,
+      "original_price_inr": 81990.0,
+      "savings_inr": 43598.0,
+      "recorded_low_inr": 38392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 11,
+      "price_trend": [
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        38392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 38392.0
+        }
+      ],
+      "highest_recorded_price_inr": 50392.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "condition": "ASUS refurbished"
+    },
+    {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 44242.0,
+      "price_inr": 39992.0,
       "original_price_inr": 72990.0,
-      "savings_inr": 28748.0,
-      "recorded_low_inr": 44242.0,
+      "savings_inr": 32998.0,
+      "recorded_low_inr": 39992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 12,
+      "observations": 13,
       "price_trend": [
         44242.0,
         44242.0,
@@ -26,7 +112,7 @@
         44242.0,
         44242.0,
         44242.0,
-        44242.0
+        39992.0
       ],
       "price_history_points": [
         {
@@ -76,6 +162,10 @@
         {
           "checked_at": "2026-12-31T01:55:09.040112+00:00",
           "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 39992.0
         }
       ],
       "highest_recorded_price_inr": 44242.0,
@@ -95,104 +185,16 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T1-M00080-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 45592.0,
-      "original_price_inr": 86990.0,
-      "savings_inr": 41398.0,
-      "recorded_low_inr": 45592.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 45592.0
-        }
-      ],
-      "highest_recorded_price_inr": 45592.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB13Y1-M01R00-RF",
       "name": "ASUS Vivobook 15 X1504VAP-BQ1322WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 46193.0,
+      "price_inr": 42392.0,
       "original_price_inr": 84990.0,
-      "savings_inr": 38797.0,
-      "recorded_low_inr": 46193.0,
+      "savings_inr": 42598.0,
+      "recorded_low_inr": 42392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 11,
       "price_trend": [
         46193.0,
         46193.0,
@@ -203,7 +205,8 @@
         46193.0,
         46193.0,
         46193.0,
-        46193.0
+        46193.0,
+        42392.0
       ],
       "price_history_points": [
         {
@@ -245,6 +248,10 @@
         {
           "checked_at": "2026-12-31T16:49:34.577030+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
@@ -257,6 +264,98 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M00080-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 42392.0,
+      "original_price_inr": 86990.0,
+      "savings_inr": 44598.0,
+      "recorded_low_inr": 42392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "highest_recorded_price_inr": 45592.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
@@ -437,7 +536,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -446,84 +545,187 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB0ZR1-M07NA0-RF",
-      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "part_number": "90NB17T2-M000D0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 50392.0,
-      "original_price_inr": 81990.0,
-      "savings_inr": 31598.0,
-      "recorded_low_inr": 50392.0,
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 13,
       "price_trend": [
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
       ],
       "price_history_points": [
         {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
         }
       ],
-      "highest_recorded_price_inr": 50392.0,
-      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M000E0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
+        }
+      ],
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "hard_not_found_checks": 0
       },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -622,179 +824,191 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T2-M000D0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
+      "part_number": "90NB0ZR1-M04J40-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
+      "price_inr": 57592.0,
+      "original_price_inr": 87990.0,
+      "savings_inr": 30398.0,
+      "recorded_low_inr": 57592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 12,
+      "observations": 13,
       "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        57592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 57592.0
         }
       ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
+      "highest_recorded_price_inr": 59493.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T1-M000E0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
+      "part_number": "90NB0ZR2-M04J50-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2116WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
+      "price_inr": 57592.0,
+      "original_price_inr": 99990.0,
+      "savings_inr": 42398.0,
+      "recorded_low_inr": 57592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 12,
+      "observations": 13,
       "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        57592.0
       ],
       "price_history_points": [
         {
           "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
         },
         {
           "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 57592.0
         }
       ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "highest_recorded_price_inr": 59493.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "checked_at": "2026-12-31T08:46:36.951201+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504fa_mxd_blck_nfnrgrprnt_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
       "condition": "ASUS refurbished"
     },
     {
@@ -807,8 +1021,9 @@
       "recorded_low_inr": 57592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        57592.0,
         57592.0,
         57592.0
       ],
@@ -819,6 +1034,10 @@
         },
         {
           "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 57592.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
           "price_inr": 57592.0
         }
       ],
@@ -840,186 +1059,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB0ZR1-M04J40-RF",
-      "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 59493.0,
-      "original_price_inr": 87990.0,
-      "savings_inr": 28497.0,
-      "recorded_low_inr": 59493.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 59493.0
-        }
-      ],
-      "highest_recorded_price_inr": 59493.0,
-      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB0ZR2-M04J50-RF",
-      "name": "ASUS Vivobook Go 15 E1504FA-BQ2116WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 59493.0,
-      "original_price_inr": 99990.0,
-      "savings_inr": 40497.0,
-      "recorded_low_inr": 59493.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0,
-        59493.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 59493.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 59493.0
-        }
-      ],
-      "highest_recorded_price_inr": 59493.0,
-      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2116ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504fa_mxd_blck_nfnrgrprnt_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB16P1-M00250-RF",
       "name": "ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop)",
       "category": "vivobook",
@@ -1029,8 +1068,9 @@
       "recorded_low_inr": 60792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        60792.0,
         60792.0,
         60792.0
       ],
@@ -1041,6 +1081,10 @@
         },
         {
           "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 60792.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
           "price_inr": 60792.0
         }
       ],
@@ -1058,6 +1102,90 @@
         "cpu": "AMD Ryzen™ AI 5 330 processor"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, to ensure all-day productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M000B0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN009WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 63992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 95998.0,
+      "recorded_low_inr": 63992.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 11,
+      "price_trend": [
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        73493.0,
+        63992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 73493.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 63992.0
+        }
+      ],
+      "highest_recorded_price_inr": 73493.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in009ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T08:46:36.951201+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1158,8 +1286,9 @@
       "recorded_low_inr": 67893.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 3,
       "price_trend": [
+        67893.0,
         67893.0,
         67893.0
       ],
@@ -1170,6 +1299,10 @@
         },
         {
           "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 67893.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
           "price_inr": 67893.0
         }
       ],
@@ -1275,85 +1408,6 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V440 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V440 AiO delivers immersive sound and an exceptional entertainment experience.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB17T1-M000B0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN009WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 73493.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 86497.0,
-      "recorded_low_inr": 73493.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 10,
-      "price_trend": [
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0,
-        73493.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 73493.0
-        },
-        {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 73493.0
-        }
-      ],
-      "highest_recorded_price_inr": 73493.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in009ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1531,7 +1585,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1691,7 +1745,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-30T21:29:44.059379+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-vm670_wht_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1701,6 +1755,78 @@
         "wifi": "Wi-Fi 7"
       },
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The Refurbished ASUS V670 AiO is sleek, minimalist all-in-one PC that’s packed with power. The slim-bezel NanoEdge achieves a remarkable 93% screen-to-body ratio, amplifying your visual experience with 100% sRGB color accuracy and 178° wide-view technology. Powered by an AMD Ryzen™ AI 7 350 processor, and 16 GB DDR5 memory, ASUS V670 AiO handles even the most demanding applications and multitasking — smoothly and efficiently. Connectivity is advanced, with the latest, ultrafast WiFi 7. Even audio is next level, with Dolby® Atmos and two-way AI-powered noise-canceling technology — ensuring ",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14W3-M02E60-RF",
+      "name": "ASUS Zenbook 14 UX3405CA-QL1691WS (Refurbished Laptop)",
+      "category": "zenbook",
+      "price_inr": 115192.0,
+      "original_price_inr": 228990.0,
+      "savings_inr": 113798.0,
+      "recorded_low_inr": 115192.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 8,
+      "price_trend": [
+        228990.0,
+        228990.0,
+        228990.0,
+        228990.0,
+        228990.0,
+        228990.0,
+        228990.0,
+        115192.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 228990.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 115192.0
+        }
+      ],
+      "highest_recorded_price_inr": 228990.0,
+      "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1691ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T08:46:36.951201+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "Intel® Graphics",
+        "cpu": "Intel® Core™ Ultra processor"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Amplify your efficiency and stay seamlessly connected with the refurbished ASUS Zenbook 14. This cutting-edge ultraportable boasts all the essential ports for versatile connectivity, ensuring you''re always ready for any task. Powered by the Intel® Core™ Ultra processor (Series 2) and an enhanced extended-life battery, the Zenbook 14 is your go-to productivity laptop for an uninterrupted workflow, wherever you are.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1783,7 +1909,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux5406aa_antrm_gry_rf_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1878,7 +2004,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux8407aa_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -1891,87 +2017,106 @@
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The Refurbished Zenbook DUO is the world''s most compact dual-screen laptop, offering a revolutionary multitasking experience for mobile professionals and creators. Featuring dual 3K 144Hz ASUS Lumina Pro OLED touchscreens, it provides a sprawling workspace and exceptional visual clarity, all in a highly portable form factor.",
       "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB14W3-M02E60-RF",
-      "name": "ASUS Zenbook 14 UX3405CA-QL1691WS (Refurbished Laptop)",
-      "category": "zenbook",
-      "price_inr": 228990.0,
-      "original_price_inr": null,
-      "savings_inr": null,
-      "recorded_low_inr": 228990.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 7,
-      "price_trend": [
-        228990.0,
-        228990.0,
-        228990.0,
-        228990.0,
-        228990.0,
-        228990.0,
-        228990.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 228990.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 228990.0
-        }
-      ],
-      "highest_recorded_price_inr": 228990.0,
-      "url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1691ws-oled-touchscreen-ai-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "gpu": "Intel® Graphics",
-        "cpu": "Intel® Core™ Ultra processor"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Amplify your efficiency and stay seamlessly connected with the refurbished ASUS Zenbook 14. This cutting-edge ultraportable boasts all the essential ports for versatile connectivity, ensuring you''re always ready for any task. Powered by the Intel® Core™ Ultra processor (Series 2) and an enhanced extended-life battery, the Zenbook 14 is your go-to productivity laptop for an uninterrupted workflow, wherever you are.",
-      "condition": "ASUS refurbished"
     }
   ],
   "cheapest_available": [
     {
+      "part_number": "90NB0ZR1-M07NA0-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 38392.0,
+      "original_price_inr": 81990.0,
+      "savings_inr": 43598.0,
+      "recorded_low_inr": 38392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 11,
+      "price_trend": [
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        38392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 38392.0
+        }
+      ],
+      "highest_recorded_price_inr": 50392.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "condition": "ASUS refurbished"
+    },
+    {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 44242.0,
+      "price_inr": 39992.0,
       "original_price_inr": 72990.0,
-      "savings_inr": 28748.0,
-      "recorded_low_inr": 44242.0,
+      "savings_inr": 32998.0,
+      "recorded_low_inr": 39992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 12,
+      "observations": 13,
       "price_trend": [
         44242.0,
         44242.0,
@@ -1983,7 +2128,7 @@
         44242.0,
         44242.0,
         44242.0,
-        44242.0
+        39992.0
       ],
       "price_history_points": [
         {
@@ -2033,6 +2178,10 @@
         {
           "checked_at": "2026-12-31T01:55:09.040112+00:00",
           "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 39992.0
         }
       ],
       "highest_recorded_price_inr": 44242.0,
@@ -2052,104 +2201,16 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T1-M00080-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 45592.0,
-      "original_price_inr": 86990.0,
-      "savings_inr": 41398.0,
-      "recorded_low_inr": 45592.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 45592.0
-        }
-      ],
-      "highest_recorded_price_inr": 45592.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB13Y1-M01R00-RF",
       "name": "ASUS Vivobook 15 X1504VAP-BQ1322WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 46193.0,
+      "price_inr": 42392.0,
       "original_price_inr": 84990.0,
-      "savings_inr": 38797.0,
-      "recorded_low_inr": 46193.0,
+      "savings_inr": 42598.0,
+      "recorded_low_inr": 42392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 11,
       "price_trend": [
         46193.0,
         46193.0,
@@ -2160,7 +2221,8 @@
         46193.0,
         46193.0,
         46193.0,
-        46193.0
+        46193.0,
+        42392.0
       ],
       "price_history_points": [
         {
@@ -2202,6 +2264,10 @@
         {
           "checked_at": "2026-12-31T16:49:34.577030+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
@@ -2214,6 +2280,98 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M00080-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 42392.0,
+      "original_price_inr": 86990.0,
+      "savings_inr": 44598.0,
+      "recorded_low_inr": 42392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "highest_recorded_price_inr": 45592.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
@@ -2394,7 +2552,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -2403,84 +2561,187 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB0ZR1-M07NA0-RF",
-      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "part_number": "90NB17T2-M000D0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 50392.0,
-      "original_price_inr": 81990.0,
-      "savings_inr": 31598.0,
-      "recorded_low_inr": 50392.0,
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 13,
       "price_trend": [
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
       ],
       "price_history_points": [
         {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
         }
       ],
-      "highest_recorded_price_inr": 50392.0,
-      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M000E0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
+        }
+      ],
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "hard_not_found_checks": 0
       },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -2579,236 +2840,198 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T2-M000D0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
-        }
-      ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB17T1-M000E0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
-        }
-      ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB16B1-M00150-RF",
-      "name": "ASUS Vivobook S14 S3407QA-KP020WS; Copilot+ PC (Refurbished Laptop)",
+      "part_number": "90NB0ZR1-M04J40-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
       "category": "vivobook",
       "price_inr": 57592.0,
-      "original_price_inr": 92990.0,
-      "savings_inr": 35398.0,
+      "original_price_inr": 87990.0,
+      "savings_inr": 30398.0,
       "recorded_low_inr": 57592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 13,
       "price_trend": [
-        57592.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
         57592.0
       ],
       "price_history_points": [
         {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 57592.0
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
         },
         {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
           "price_inr": 57592.0
         }
       ],
-      "highest_recorded_price_inr": 57592.0,
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407qa-kp020ws-refurbished-laptop.html",
+      "highest_recorded_price_inr": 59493.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__5.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X processor",
-        "display": "16:10 2.5K IPS display and immersive sound for better video calls and streaming"
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
       },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless AI with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this ASUS Copilot+ PC helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, while the Snapdragon® X processor and long battery life1 ensure all-day productivity. Enjoy stunning visuals on the vibrant 16:10 2.5K IPS display and immersive sound for better video calls and streaming. Built for a balanced lifestyle, the refurbished ASUS Vivobook S14 does more for you",
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     }
   ],
   "at_or_below_recorded_low": [
     {
+      "part_number": "90NB0ZR1-M07NA0-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 38392.0,
+      "original_price_inr": 81990.0,
+      "savings_inr": 43598.0,
+      "recorded_low_inr": 38392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 11,
+      "price_trend": [
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        50392.0,
+        38392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 38392.0
+        }
+      ],
+      "highest_recorded_price_inr": 50392.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "condition": "ASUS refurbished"
+    },
+    {
       "part_number": "90NB0ZR3-M05810-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2117WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 44242.0,
+      "price_inr": 39992.0,
       "original_price_inr": 72990.0,
-      "savings_inr": 28748.0,
-      "recorded_low_inr": 44242.0,
+      "savings_inr": 32998.0,
+      "recorded_low_inr": 39992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 12,
+      "observations": 13,
       "price_trend": [
         44242.0,
         44242.0,
@@ -2820,7 +3043,7 @@
         44242.0,
         44242.0,
         44242.0,
-        44242.0
+        39992.0
       ],
       "price_history_points": [
         {
@@ -2870,6 +3093,10 @@
         {
           "checked_at": "2026-12-31T01:55:09.040112+00:00",
           "price_inr": 44242.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 39992.0
         }
       ],
       "highest_recorded_price_inr": 44242.0,
@@ -2889,104 +3116,16 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T1-M00080-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 45592.0,
-      "original_price_inr": 86990.0,
-      "savings_inr": 41398.0,
-      "recorded_low_inr": 45592.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 45592.0
-        }
-      ],
-      "highest_recorded_price_inr": 45592.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB13Y1-M01R00-RF",
       "name": "ASUS Vivobook 15 X1504VAP-BQ1322WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 46193.0,
+      "price_inr": 42392.0,
       "original_price_inr": 84990.0,
-      "savings_inr": 38797.0,
-      "recorded_low_inr": 46193.0,
+      "savings_inr": 42598.0,
+      "recorded_low_inr": 42392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 11,
       "price_trend": [
         46193.0,
         46193.0,
@@ -2997,7 +3136,8 @@
         46193.0,
         46193.0,
         46193.0,
-        46193.0
+        46193.0,
+        42392.0
       ],
       "price_history_points": [
         {
@@ -3039,6 +3179,10 @@
         {
           "checked_at": "2026-12-31T16:49:34.577030+00:00",
           "price_inr": 46193.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
         }
       ],
       "highest_recorded_price_inr": 46193.0,
@@ -3051,6 +3195,98 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M00080-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN006WS  (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 42392.0,
+      "original_price_inr": 86990.0,
+      "savings_inr": 44598.0,
+      "recorded_low_inr": 42392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "highest_recorded_price_inr": 45592.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
@@ -3231,7 +3467,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
@@ -3240,84 +3476,187 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB0ZR1-M07NA0-RF",
-      "name": "ASUS Vivobook Go 15 E1504FA-BQ5489WS (Refurbished Laptop)",
+      "part_number": "90NB17T2-M000D0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
       "category": "vivobook",
-      "price_inr": 50392.0,
-      "original_price_inr": 81990.0,
-      "savings_inr": 31598.0,
-      "recorded_low_inr": 50392.0,
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 10,
+      "observations": 13,
       "price_trend": [
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0,
-        50392.0
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
       ],
       "price_history_points": [
         {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
         },
         {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 50392.0
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
         }
       ],
-      "highest_recorded_price_inr": 50392.0,
-      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T01:55:09.040112+00:00",
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T1-M000E0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 51992.0,
+      "original_price_inr": 159990.0,
+      "savings_inr": 107998.0,
+      "recorded_low_inr": 51992.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 13,
+      "price_trend": [
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        55992.0,
+        51992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 55992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
+        }
+      ],
+      "highest_recorded_price_inr": 55992.0,
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "hard_not_found_checks": 0
       },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -3416,221 +3755,97 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T2-M000D0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN011WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
-        }
-      ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB17T1-M000E0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN012WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 55992.0,
-      "original_price_inr": 159990.0,
-      "savings_inr": 103998.0,
-      "recorded_low_inr": 55992.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 12,
-      "price_trend": [
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0,
-        55992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 55992.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 55992.0
-        }
-      ],
-      "highest_recorded_price_inr": 55992.0,
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB16B1-M00150-RF",
-      "name": "ASUS Vivobook S14 S3407QA-KP020WS; Copilot+ PC (Refurbished Laptop)",
+      "part_number": "90NB0ZR1-M04J40-RF",
+      "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
       "category": "vivobook",
       "price_inr": 57592.0,
-      "original_price_inr": 92990.0,
-      "savings_inr": 35398.0,
+      "original_price_inr": 87990.0,
+      "savings_inr": 30398.0,
       "recorded_low_inr": 57592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 2,
+      "observations": 13,
       "price_trend": [
-        57592.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
+        59493.0,
         57592.0
       ],
       "price_history_points": [
         {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 57592.0
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 59493.0
         },
         {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 59493.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
           "price_inr": 57592.0
         }
       ],
-      "highest_recorded_price_inr": 57592.0,
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407qa-kp020ws-refurbished-laptop.html",
+      "highest_recorded_price_inr": 59493.0,
+      "url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2113ws-amd-ryzen-student-laptop-refurbished-laptop.html",
       "url_check": {
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
+        "checked_at": "2026-12-31T22:21:17.727740+00:00",
         "hard_not_found_checks": 0
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__5.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X processor",
-        "display": "16:10 2.5K IPS display and immersive sound for better video calls and streaming"
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
       },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless AI with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this ASUS Copilot+ PC helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, while the Snapdragon® X processor and long battery life1 ensure all-day productivity. Enjoy stunning visuals on the vibrant 16:10 2.5K IPS display and immersive sound for better video calls and streaming. Built for a balanced lifestyle, the refurbished ASUS Vivobook S14 does more for you",
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     }
   ],
@@ -3641,6 +3856,459 @@
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB1681-M00650-RF",
+      "name": "ASUS Vivobook S14 S3407VA-LY075WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 51992.0,
+      "last_seen_price_inr": 51992.0,
+      "original_price_inr": 80990.0,
+      "recorded_low_inr": 51992.0,
+      "highest_recorded_price_inr": 51992.0,
+      "observations": 3,
+      "price_trend": [
+        51992.0,
+        51992.0,
+        51992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 51992.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 51992.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 51992.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-asus-vivobook-s14-s3407va-ly075ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T08:46:36.951201+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__4.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refubished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with 13th Gen Intel® Core™ processor and up to 18 hours of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the refurbished ASUS Vivobook S14 does more for you, giving you back",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB17T2-M00070-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-IN005WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 42392.0,
+      "last_seen_price_inr": 42392.0,
+      "original_price_inr": 86990.0,
+      "recorded_low_inr": 42392.0,
+      "highest_recorded_price_inr": 45592.0,
+      "observations": 13,
+      "price_trend": [
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        45592.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 45592.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-29T19:05:31.682236+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1842-M006E0-RF",
+      "name": "ASUS Vivobook 15 M1502NAQ-BQ119WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 47242.0,
+      "last_seen_price_inr": 47242.0,
+      "original_price_inr": 111990.0,
+      "recorded_low_inr": 47242.0,
+      "highest_recorded_price_inr": 47243.0,
+      "observations": 8,
+      "price_trend": [
+        47243.0,
+        47243.0,
+        47243.0,
+        47243.0,
+        47243.0,
+        47243.0,
+        47243.0,
+        47242.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 47243.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 47242.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-15-m1502naq-bq119ws-amd-ryzen-laptop-html-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1502naq_clr_slvr_fngrprnt_rf_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "AMD Ryzen™ 5 Processor"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Stamp your style on the world with the refurbished Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful AMD Ryzen™ 5 Processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB13U2-M00MD0-RF",
+      "name": "ASUS Vivobook 14 X1404VAP-EB1541WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 44242.0,
+      "last_seen_price_inr": 44242.0,
+      "original_price_inr": 95990.0,
+      "recorded_low_inr": 44242.0,
+      "highest_recorded_price_inr": 44243.0,
+      "observations": 8,
+      "price_trend": [
+        44243.0,
+        44243.0,
+        44243.0,
+        44243.0,
+        44243.0,
+        44243.0,
+        44243.0,
+        44242.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 44243.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 44242.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1541ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1__1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB13U2-M00MF0-RF",
+      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 42742.0,
+      "last_seen_price_inr": 42742.0,
+      "original_price_inr": 95990.0,
+      "recorded_low_inr": 42742.0,
+      "highest_recorded_price_inr": 42743.0,
+      "observations": 8,
+      "price_trend": [
+        42743.0,
+        42743.0,
+        42743.0,
+        42743.0,
+        42743.0,
+        42743.0,
+        42743.0,
+        42742.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 42743.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 42742.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-25T08:13:11.907124+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {},
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0NA1-M00790-RF",
+      "name": "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
+      "category": "tuf",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 97993.0,
+      "last_seen_price_inr": 97993.0,
+      "original_price_inr": 161990.0,
+      "recorded_low_inr": 97993.0,
+      "highest_recorded_price_inr": 104993.0,
+      "observations": 3,
+      "price_trend": [
+        104993.0,
+        104993.0,
+        97993.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 104993.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 104993.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 97993.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jhr-rv135ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fa608pp_jgr_gry_1zn_rgb_kbd_1a__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "NVIDIA® GeForce RTX™ 5050 GPU",
+        "display": "40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming"
+      },
+      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The ASUS TUF Gaming F16 is equipped with an Intel 14th Gen processor, NVIDIA® GeForce RTX™ 5050 GPU, and a 40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming. It also features a durable MIL-STD-810H build, advanced cooling with Arc Flow Fans™, and Dolby Atmos® audio for an immersive experience.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NR0MZ6-M00BS0-RF",
+      "name": "ASUS TUF Gaming F16 FX607VJB-RL215WS (Refurbished Laptop)",
+      "category": "tuf",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 67193.0,
+      "last_seen_price_inr": 67193.0,
+      "original_price_inr": 99990.0,
+      "recorded_low_inr": 67193.0,
+      "highest_recorded_price_inr": 67193.0,
+      "observations": 3,
+      "price_trend": [
+        67193.0,
+        67193.0,
+        67193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 67193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl215ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__4.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "gpu": "NVIDIA RTX 3050 GPU",
+        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+        "display": "40.64cm (16), WUXGA (1920 x 1200) 16 : 10 aspect ratio, IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
+        "cpu": "Intel Core 5 210H processor"
+      },
+      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 FX607VJB-RL215WS, it has the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB10J2-M021Z0-RF",
       "name": "ASUS Vivobook 15 X1504VA-NJ546WS (Refurbished Laptop)",
@@ -4282,297 +4950,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17T2-M00070-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-IN005WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-31T01:55:09.040112+00:00",
-      "price_inr": 45592.0,
-      "last_seen_price_inr": 45592.0,
-      "original_price_inr": 86990.0,
-      "recorded_low_inr": 45592.0,
-      "highest_recorded_price_inr": 45592.0,
-      "observations": 12,
-      "price_trend": [
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0,
-        45592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 45592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 45592.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in005ws-intel-core-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-29T19:05:31.682236+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1842-M006E0-RF",
-      "name": "ASUS Vivobook 15 M1502NAQ-BQ119WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-31T01:55:09.040112+00:00",
-      "price_inr": 47243.0,
-      "last_seen_price_inr": 47243.0,
-      "original_price_inr": 111990.0,
-      "recorded_low_inr": 47243.0,
-      "highest_recorded_price_inr": 47243.0,
-      "observations": 7,
-      "price_trend": [
-        47243.0,
-        47243.0,
-        47243.0,
-        47243.0,
-        47243.0,
-        47243.0,
-        47243.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 47243.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 47243.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-15-m1502naq-bq119ws-amd-ryzen-laptop-html-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1502naq_clr_slvr_fngrprnt_rf_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "AMD Ryzen™ 5 Processor"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Stamp your style on the world with the refurbished Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful AMD Ryzen™ 5 Processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB13U2-M00MD0-RF",
-      "name": "ASUS Vivobook 14 X1404VAP-EB1541WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-31T01:55:09.040112+00:00",
-      "price_inr": 44243.0,
-      "last_seen_price_inr": 44243.0,
-      "original_price_inr": 95990.0,
-      "recorded_low_inr": 44243.0,
-      "highest_recorded_price_inr": 44243.0,
-      "observations": 7,
-      "price_trend": [
-        44243.0,
-        44243.0,
-        44243.0,
-        44243.0,
-        44243.0,
-        44243.0,
-        44243.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 44243.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 44243.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1541ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1__1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB13U2-M00MF0-RF",
-      "name": "ASUS Vivobook 14 X1404VAP-EB1521WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-31T01:55:09.040112+00:00",
-      "price_inr": 42743.0,
-      "last_seen_price_inr": 42743.0,
-      "original_price_inr": 95990.0,
-      "recorded_low_inr": 42743.0,
-      "highest_recorded_price_inr": 42743.0,
-      "observations": 7,
-      "price_trend": [
-        42743.0,
-        42743.0,
-        42743.0,
-        42743.0,
-        42743.0,
-        42743.0,
-        42743.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 42743.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 42743.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-25T08:13:11.907124+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB14Y1-M00D90-RF",
       "name": "ASUS Vivobook 14 Flip TP3407SA-SG183WS; Copilot+ PC (Refurbished Laptop)",
       "category": "vivobook",
@@ -4641,134 +5018,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB1681-M00650-RF",
-      "name": "ASUS Vivobook S14 S3407VA-LY075WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-30T21:29:44.059379+00:00",
-      "price_inr": 51992.0,
-      "last_seen_price_inr": 51992.0,
-      "original_price_inr": 80990.0,
-      "recorded_low_inr": 51992.0,
-      "highest_recorded_price_inr": 51992.0,
-      "observations": 2,
-      "price_trend": [
-        51992.0,
-        51992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 51992.0
-        },
-        {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
-          "price_inr": 51992.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-asus-vivobook-s14-s3407va-ly075ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T08:46:36.951201+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__4.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refubished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with 13th Gen Intel® Core™ processor and up to 18 hours of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the refurbished ASUS Vivobook S14 does more for you, giving you back",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NR0NA1-M00790-RF",
-      "name": "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
-      "category": "tuf",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-30T21:29:44.059379+00:00",
-      "price_inr": 104993.0,
-      "last_seen_price_inr": 104993.0,
-      "original_price_inr": 161990.0,
-      "recorded_low_inr": 104993.0,
-      "highest_recorded_price_inr": 104993.0,
-      "observations": 2,
-      "price_trend": [
-        104993.0,
-        104993.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 104993.0
-        },
-        {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
-          "price_inr": 104993.0
-        }
-      ],
-      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx608jhr-rv135ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fa608pp_jgr_gry_1zn_rgb_kbd_1a__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "gpu": "NVIDIA® GeForce RTX™ 5050 GPU",
-        "display": "40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming"
-      },
-      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The ASUS TUF Gaming F16 is equipped with an Intel 14th Gen processor, NVIDIA® GeForce RTX™ 5050 GPU, and a 40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming. It also features a durable MIL-STD-810H build, advanced cooling with Arc Flow Fans™, and Dolby Atmos® audio for an immersive experience.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NR0MZ6-M00BS0-RF",
-      "name": "ASUS TUF Gaming F16 FX607VJB-RL215WS (Refurbished Laptop)",
-      "category": "tuf",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-30T21:29:44.059379+00:00",
-      "price_inr": 67193.0,
-      "last_seen_price_inr": 67193.0,
-      "original_price_inr": 99990.0,
-      "recorded_low_inr": 67193.0,
-      "highest_recorded_price_inr": 67193.0,
-      "observations": 2,
-      "price_trend": [
-        67193.0,
-        67193.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
-          "price_inr": 67193.0
-        }
-      ],
-      "url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl215ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__4.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "gpu": "NVIDIA RTX 3050 GPU",
-        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
-        "display": "40.64cm (16), WUXGA (1920 x 1200) 16 : 10 aspect ratio, IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
-        "cpu": "Intel Core 5 210H processor"
-      },
-      "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 FX607VJB-RL215WS, it has the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NR0M53-M00680-RF",
       "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
       "category": "rog",
@@ -4776,7 +5025,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -4819,7 +5068,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -4865,7 +5114,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -4913,7 +5162,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -4956,7 +5205,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -5002,7 +5251,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -5049,7 +5298,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -5096,7 +5345,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -5143,7 +5392,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -5190,7 +5439,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -5239,7 +5488,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -5284,7 +5533,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -5332,7 +5581,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -5380,7 +5629,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -5428,7 +5677,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -5476,7 +5725,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 41,
+      "missing_checks": 42,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,
