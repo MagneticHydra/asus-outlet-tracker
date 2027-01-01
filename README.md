@@ -124,3 +124,5 @@ uses no paid hosting, API key, or third-party analytics.
 ## Zero-cost Cloudflare scheduler
 
 See [`cloudflare-worker/README.md`](cloudflare-worker/README.md) for the Cloudflare Workers Free scheduler and Discord HTTP interactions setup. This is the intended $0 hosting route; it does not require a permanently running VM or a paid plan.
+
+<!-- Cloudflare runtime-secret redeploy check -->
