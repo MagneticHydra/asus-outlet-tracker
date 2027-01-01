@@ -349,6 +349,7 @@ def make_product_embed(
     checked_at: str,
     price_history: dict | None = None,
 ) -> dict:
+    """Build a compact product card with only verified, available details."""
     title, color = current_status(product, state, checked_at)
     name = str(product.get("name") or "ASUS refurbished product")[:256]
     url = safe_asus_url(product.get("url"))
@@ -358,9 +359,14 @@ def make_product_embed(
         not parse_time(card_timestamp) or parse_time(price_event_time) > parse_time(card_timestamp)
     ):
         card_timestamp = price_event_time
+
+    category = str(product.get("category") or "other").strip().upper()
+    description_parts = [f"**{name}**"]
+    if category:
+        description_parts.append(f"`{category}` · ASUS refurbished")
     embed = {
         "title": title,
-        "description": f"**{name}**",
+        "description": "\n".join(description_parts),
         "color": color,
         "fields": [],
         "footer": {"text": "ASUS India • Refurbished Outlet Tracker"},
@@ -373,170 +379,107 @@ def make_product_embed(
     original = product.get("original_price_inr")
     price_text = money(price)
     if isinstance(original, (int, float)) and isinstance(price, (int, float)) and original > price:
-        discount = round((original - price) / original * 100)
-        price_text += f" (was {money(original)} • {discount}% off)"
+        savings = original - price
+        discount = round((savings / original) * 100)
+        price_text += f"  •  ~~{money(original)}~~  •  Save {money(savings)} ({discount}% off)"
     elif isinstance(original, (int, float)):
-        price_text += f" (list {money(original)})"
+        price_text += f"  •  List price {money(original)}"
     add_field(embed["fields"], "💰 Price", price_text)
+
+    if product.get("missing_from_outlet"):
+        missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
+        availability_text = (
+            "Recently removed · may return shortly"
+            if missing_age is None or missing_age < UNAVAILABLE_GRACE_SECONDS
+            else "Not currently listed · stock unconfirmed"
+        )
+    elif product.get("availability") == "available":
+        availability_text = "Available"
+    elif product.get("availability") == "sold_out_or_notify":
+        availability_text = "Notify Me / temporarily unavailable"
+    else:
+        availability_text = "Availability not confirmed by ASUS"
+    add_field(embed["fields"], "📦 Availability", availability_text, True)
+    add_field(embed["fields"], "🔖 Product code", product.get("part_number"), True)
+
+    condition = product.get("condition") or "ASUS refurbished"
+    add_field(embed["fields"], "♻️ Condition", condition, True)
+    add_field(embed["fields"], "🎟️ Includes", product.get("included_benefit"))
+
+    specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
+
+    def spec_value(key: str) -> str | None:
+        value = specs.get(key)
+        if value is None or not str(value).strip():
+            return None
+        cleaned = "\n".join(
+            " ".join(line.split())
+            for line in str(value).replace(";", "\n").splitlines()
+            if line.strip()
+        )
+        return cleaned[:450] if cleaned else None
+
+    key_specs = (
+        ("⚙️ CPU", "cpu"),
+        ("🎮 GPU", "gpu"),
+        ("💾 RAM", "ram"),
+        ("💽 Storage", "storage"),
+        ("🖥️ Display", "display"),
+    )
+
+    gpu_text = spec_value("gpu")
+    tgp_value = spec_value("gpu_tgp")
+    vram_value = spec_value("gpu_vram") or spec_value("vram")
+    if gpu_text and tgp_value and tgp_value.lower() not in gpu_text.lower():
+        gpu_text += f" · TGP {tgp_value}"
+    if gpu_text and vram_value and vram_value.lower() not in gpu_text.lower():
+        gpu_text += f" · {vram_value} VRAM"
+
+    for label, key in key_specs:
+        value = gpu_text if key == "gpu" else spec_value(key)
+        if key == "display" and value and spec_value("display_source_conflict"):
+            value += "\n⚠️ " + str(spec_value("display_source_conflict"))[:250]
+        add_field(embed["fields"], label, value, True)
+
+    # Only include secondary specs when ASUS supplied them; never print "Not reported" fillers.
+    secondary_specs = []
+    for key, label in (
+        ("battery", "Battery"),
+        ("weight", "Weight"),
+        ("wifi", "Wi-Fi"),
+        ("ports", "Ports"),
+    ):
+        value = spec_value(key)
+        if value:
+            secondary_specs.append(f"**{label}:** {value}")
+    if secondary_specs:
+        add_field(embed["fields"], "＋ More verified specs", "\n".join(secondary_specs))
+
     archived = (price_history or {}).get("products", {}).get(
         str(product.get("part_number") or product.get("url") or product.get("name") or ""), {}
     )
     if isinstance(archived, dict) and isinstance(archived.get("lowest_price_inr"), (int, float)):
         lowest = archived["lowest_price_inr"]
         observations = archived.get("observations", [])
-        history_lines = [f"Lowest recorded: **{money(lowest)}**"]
+        observation_count = len(observations) if isinstance(observations, list) else 0
+        history_lines = [f"Lowest tracked: **{money(lowest)}**"]
         if isinstance(price, (int, float)):
             if price > lowest:
-                history_lines.append(f"Current is {money(price - lowest)} above that low")
+                history_lines.append(f"Current is {money(price - lowest)} above the tracked low")
             elif price == lowest:
-                history_lines.append("Current price matches the recorded low")
+                history_lines.append("🏆 At the lowest price recorded")
+        if observation_count:
+            history_lines.append(f"Price checks: {observation_count}")
         if isinstance(observations, list):
-            history_lines.append(f"Tracked observations: {len(observations)}")
             sparkline = price_sparkline(observations)
             if sparkline:
-                history_lines.append(f"Trend (old → new): {sparkline}")
-            if len(observations) > 1 and isinstance(price, (int, float)) and price == lowest:
-                history_lines.append("🏆 At the lowest price recorded by this tracker")
-        add_field(embed["fields"], "📉 Price History", "\n".join(history_lines))
-    add_field(embed["fields"], "📦 Condition", product.get("condition") or "ASUS refurbished")
-    add_field(embed["fields"], "🔗 Product Code", product.get("part_number"))
-    add_field(embed["fields"], "🎟️ Includes", product.get("included_benefit"))
+                history_lines.append(f"Trend: {sparkline}")
+        add_field(embed["fields"], "📉 Price history", "\n".join(history_lines))
 
-    specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
-    missing_spec = "Not reported in the verified ASUS source for this model/part number."
-
-    def spec_value(key: str) -> str | None:
-        value = specs.get(key)
-        if value is None or not str(value).strip():
-            return None
-        return "\n".join(
-            " ".join(line.split())
-            for line in str(value).splitlines()
-            if line.strip()
-        )
-
-    def spec_group(items: tuple[tuple[str, str], ...]) -> str:
-        lines = [
-            f"{label}: {spec_value(key)}"
-            for key, label in items
-            if spec_value(key)
-        ]
-        return "\n".join(lines) if lines else missing_spec
-
-    gpu_text = spec_value("gpu") or ""
-    tgp_value = spec_value("gpu_tgp")
-    if not tgp_value:
-        tgp_match = re.search(
-            r"(?:up to\s*)?\d{2,3}(?:\.\d+)?\s*W"
-            r"(?:\s*\(\s*\d{2,3}\s*W\s*\+\s*\d{1,2}\s*W\s*\))?",
-            gpu_text,
-            re.I,
-        )
-        tgp_value = tgp_match.group(0) if tgp_match else None
-    vram_value = spec_value("gpu_vram") or spec_value("vram")
-    if not vram_value:
-        vram_match = re.search(
-            r"\b\d+(?:\.\d+)?\s*GB\s*GDDR\dX?\b",
-            gpu_text,
-            re.I,
-        )
-        vram_value = vram_match.group(0) if vram_match else None
-    gpu_power_memory = []
-    if tgp_value:
-        gpu_power_memory.append(f"TGP / graphics power: {tgp_value}")
-    if vram_value:
-        gpu_power_memory.append(f"Dedicated VRAM: {vram_value}")
-    add_field(embed["fields"], "⚙️ CPU", spec_value("cpu") or missing_spec, True)
-    add_field(embed["fields"], "🎮 GPU", gpu_text or missing_spec, True)
-    add_field(
-        embed["fields"],
-        "⚡ GPU TGP / VRAM",
-        "\n".join(gpu_power_memory) if gpu_power_memory else missing_spec,
-        True,
-    )
-    add_field(embed["fields"], "💾 RAM", spec_value("ram") or missing_spec, True)
-    add_field(embed["fields"], "💽 Storage", spec_value("storage") or missing_spec, True)
-
-    display_text = spec_value("display") or missing_spec
-    if spec_value("display_source_conflict"):
-        display_text += "\n⚠️ " + str(spec_value("display_source_conflict"))
-    add_field(embed["fields"], "🖥️ Display", display_text)
-    add_field(
-        embed["fields"],
-        "🎨 Display gamut / brightness / HDR",
-        spec_group((
-            ("additional_features", "ASUS additional display details"),
-            ("display_details", "Display details"),
-            ("display_brightness", "Brightness"),
-            ("display_gamut", "Colour gamut"),
-            ("hdr", "HDR support / peak brightness"),
-        )),
-    )
-    add_field(
-        embed["fields"],
-        "🪟 OS & 🧠 NPU / AI",
-        spec_group((
-            ("os", "Operating system"),
-            ("npu", "NPU"),
-            ("myasus_features", "AI / MyASUS features"),
-        )),
-    )
-    add_field(
-        embed["fields"],
-        "📡 Network & wireless",
-        spec_group((
-            ("network", "Network"),
-            ("wifi", "Wi-Fi"),
-            ("bluetooth", "Bluetooth"),
-        )),
-    )
-    add_field(
-        embed["fields"],
-        "🔋 Battery & power",
-        spec_group((("battery", "Battery"), ("power", "Power adapter"))),
-    )
-    add_field(
-        embed["fields"],
-        "🔌 Ports & expansion",
-        spec_group((("ports", "I/O ports"), ("expansion_slots", "Expansion slots"))),
-    )
-    add_field(
-        embed["fields"],
-        "📷 Camera & 🔊 audio",
-        spec_group((("camera", "Camera"), ("audio", "Audio / speakers"))),
-    )
-    add_field(
-        embed["fields"],
-        "⌨️ Keyboard & touchpad",
-        spec_group((("keyboard", "Keyboard / touchpad"), ("touchpad", "Touchpad"))),
-    )
-    add_field(
-        embed["fields"],
-        "📐 Build & dimensions",
-        spec_group((
-            ("weight", "Weight"),
-            ("dimensions", "Dimensions"),
-            ("chassis_material", "Chassis material"),
-            ("military_grade", "Durability"),
-            ("color", "Colour"),
-        )),
-    )
-    add_field(
-        embed["fields"],
-        "🛡️ Software & security",
-        spec_group((
-            ("built_in_apps", "Built-in apps"),
-            ("office", "Microsoft Office"),
-            ("security", "Security"),
-            ("compliance", "Compliance"),
-            ("in_the_box", "In the box"),
-        )),
-    )
-
+    links = []
+    if url:
+        links.append(f"[ASUS Store listing]({url})")
     source = product.get("spec_source") if isinstance(product.get("spec_source"), dict) else {}
-    source_label = source.get("label") or (
-        "Spec source metadata was not recorded by the enrichment job."
-    )
     source_urls = []
     for candidate in source.get("urls", []) if isinstance(source.get("urls"), list) else []:
         verified_url = safe_asus_url(candidate)
@@ -547,73 +490,14 @@ def make_product_embed(
         if source_url:
             source_urls.append(source_url)
     if source_urls:
-        source_label += "\n" + "\n".join(source_urls)
-    add_field(embed["fields"], "🔎 Spec verification", source_label)
-
-    if product.get("missing_from_outlet"):
-        missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
-        status_text = "Recently removed • may return shortly" if missing_age is None or missing_age < UNAVAILABLE_GRACE_SECONDS else "Not currently listed • stock unconfirmed"
-        add_field(embed["fields"], "⏱️ Availability", status_text)
-    elif product.get("availability") == "available":
-        if state.get("last_transition") == "restock" and state.get("restocked_after_seconds") is not None:
-            add_field(embed["fields"], "⏱️ Restocked after", duration(state["restocked_after_seconds"]))
-        else:
-            add_field(embed["fields"], "⏱️ First seen by tracker", state.get("first_seen_at"))
-    elif product.get("availability") == "sold_out_or_notify":
-        if state.get("listed_for_seconds") is not None:
-            add_field(embed["fields"], "⏱️ Listed for", duration(state["listed_for_seconds"]))
-        unavailable_since = state.get("unavailable_since") or state.get("status_changed_at")
-        age = elapsed_seconds(unavailable_since, checked_at)
-        if product.get("missing_from_outlet"):
-            status_text = "Recently removed • may return shortly" if age is None or age < UNAVAILABLE_GRACE_SECONDS else "No longer listed on the ASUS outlet page"
-        else:
-            status_text = "Notify Me / unavailable" if age is None or age < UNAVAILABLE_GRACE_SECONDS else "Temporarily unavailable"
-        since = parse_time(unavailable_since)
-        since_text = since.astimezone().strftime("%d %b %I:%M %p") if since else "Unknown"
-        add_field(embed["fields"], "⏱️ Availability", f"{status_text}\nSince {since_text}")
-    else:
-        add_field(embed["fields"], "⏱️ Availability", "ASUS did not expose a clear Buy or Notify Me state during this check.")
-
-    url_check = product.get("url_check") if isinstance(product.get("url_check"), dict) else {}
-    url_status = url_check.get("status")
-    if url_status == "ghost_suspected":
-        code = url_check.get("http_status") or 404
-        add_field(
-            embed["fields"],
-            "🔎 Outlet Page Check",
-            f"HTTP {code} on two consecutive checks. The product page may be stale; stock status is unchanged.",
-        )
-    elif url_status == "not_found_once":
-        code = url_check.get("http_status") or 404
-        add_field(
-            embed["fields"],
-            "🔎 Outlet Page Check",
-            f"HTTP {code} once. Waiting for another check; no availability change has been made.",
-        )
-
-    last_price = state.get("last_price_event")
-    if isinstance(last_price, dict):
-        when = parse_time(last_price.get("checked_at"))
-        age = elapsed_seconds(last_price.get("checked_at"), checked_at)
-        if age is not None and age < 7 * 86400:
-            label = "Price dropped" if last_price.get("type") == "price_drop" else "Price increased"
-            add_field(
-                embed["fields"],
-                "Latest Price Update",
-                f"{label}: {money(last_price.get('old_price_inr'))} → {money(last_price.get('new_price_inr'))}",
-            )
-
-    links = []
-    if url:
-        links.append(f"[Direct ASUS Store Link]({url})")
-    links.append(f"[ASUS Outlet Page]({OUTLET_URL})")
-    add_field(embed["fields"], "🔗 Links", " • ".join(links))
+        links.append(f"[ASUS tech specs]({source_urls[0]})")
+    links.append(f"[ASUS Outlet]({OUTLET_URL})")
+    add_field(embed["fields"], "🔗 Links", "  •  ".join(links))
 
     image_url = safe_asus_url(product.get("image_url"))
     if image_url:
         embed["thumbnail"] = {"url": image_url}
     return embed
-
 
 def make_embed(event: dict) -> dict:
     """Legacy event embed retained for test/compatibility helpers."""
