@@ -423,8 +423,8 @@ def make_product_embed(
     tgp_value = spec_value("gpu_tgp")
     if not tgp_value:
         tgp_match = re.search(
-            r"(?:up to\\s*)?\\d{2,3}(?:\\.\\d+)?\\s*W"
-            r"(?:\\s*\\(\\s*\\d{2,3}\\s*W\\s*\\+\\s*\\d{1,2}\\s*W\\s*\\))?",
+            r"(?:up to\s*)?\d{2,3}(?:\.\d+)?\s*W"
+            r"(?:\s*\(\s*\d{2,3}\s*W\s*\+\s*\d{1,2}\s*W\s*\))?",
             gpu_text,
             re.I,
         )
@@ -432,7 +432,7 @@ def make_product_embed(
     vram_value = spec_value("gpu_vram") or spec_value("vram")
     if not vram_value:
         vram_match = re.search(
-            r"\\b\\d+(?:\\.\\d+)?\\s*GB\\s*GDDR\\dX?\\b",
+            r"\b\d+(?:\.\d+)?\s*GB\s*GDDR\dX?\b",
             gpu_text,
             re.I,
         )
