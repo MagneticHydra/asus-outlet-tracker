@@ -361,6 +361,8 @@ function modelAutocompleteChoices(products, query, savedItems = []) {
     if (saved && matches(saved)) addChoice("Saved: " + saved, saved);
   }
 
+  const custom = String(query || "").trim().replace(/\\s+/g, " ");
+  const productChoiceLimit = custom.length >= 2 ? 24 : 25;
   for (const product of products) {
     const partNumber = String(product.part_number || "").trim();
     const value = partNumber || product.name;
@@ -375,13 +377,11 @@ function modelAutocompleteChoices(products, query, savedItems = []) {
     const suffix = (partNumber ? " • " + partNumber : "") + price + " • " + status;
     const label = String(product.name || "ASUS refurbished product").slice(0, Math.max(1, 100 - suffix.length)) + suffix;
     addChoice(label, value);
-    if (choices.length >= 25) break;
+    if (choices.length >= productChoiceLimit) break;
   }
 
-  const custom = String(query || "").trim().replace(/\\s+/g, " ");
-  if (custom.length >= 2 && choices.length < 25) {
-    const alreadyPresent = seen.has(normalizeWatchQuery(custom));
-    if (!alreadyPresent) addChoice("Use custom text: " + custom, custom);
+  if (custom.length >= 2 && !seen.has(normalizeWatchQuery(custom))) {
+    addChoice("Use custom text: " + custom, custom);
   }
 
   return choices.slice(0, 25);
