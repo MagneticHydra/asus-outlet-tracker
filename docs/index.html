@@ -1143,25 +1143,190 @@ function bindChart(points){
     circle.addEventListener("blur",()=>{tooltip.classList.remove("visible");crosshair.style.opacity="0";});
   });
 }
+const CORE_SPEC_KEYS=["cpu","gpu","ram","storage","display"];
+const SPEC_LABELS={
+  os:"OS",cpu:"CPU",gpu:"GPU",ram:"RAM",npu:"NPU",display:"Display",
+  storage:"Storage",expansion_slots:"Expansion slots",wifi:"Wi-Fi",
+  "i/o ports":"I/O ports",ports:"I/O ports",io_ports:"I/O ports",
+  color_gamut:"Color gamut",refresh_rate:"Refresh rate",
+  display_source_conflict:"Display source conflict",gpu_tgp:"GPU TGP",
+  gpu_vram:"GPU VRAM",vram:"VRAM",cpu_cores:"CPU cores",threads:"Threads",
+  battery:"Battery",weight:"Weight",dimensions:"Dimensions",camera:"Camera",
+  keyboard:"Keyboard",audio:"Audio",network:"Network",power:"Power",
+  bluetooth:"Bluetooth",color:"Color",office:"Office",security:"Security",
+  chassis_material:"Chassis material",ports:"I/O ports"
+};
+function specLabel(key){
+  const normalized=String(key??"")
+    .replace(/([a-z0-9])([A-Z])/g,"$1 $2")
+    .replace(/[_-]+/g," ")
+    .replace(/\s+/g," ")
+    .trim()
+    .toLowerCase();
+  return SPEC_LABELS[normalized]||normalized.replace(/\b\w/g,char=>char.toUpperCase());
+}
+function missingCoreSpecs(product){
+  const specs=product.specs&&typeof product.specs==="object"?product.specs:{};
+  const declared=Array.isArray(product.missing_core_specs)?product.missing_core_specs:[];
+  return CORE_SPEC_KEYS.filter(key=>declared.includes(key)||!String(specs[key]??"").trim());
+}
+function specSourceLabel(product){
+  const source=product.spec_source&&typeof product.spec_source==="object"?product.spec_source:{};
+  return source.label||"Specification source not recorded in this feed";
+}
+function specCompletenessLabel(product){
+  const missing=missingCoreSpecs(product);
+  if(product.spec_status==="unverified"&&!product.spec_source)return "Source not recorded";
+  if(product.spec_status==="ok"&&!missing.length)return "Core specifications recorded";
+  if(missing.length)return "Partial · Not reported: "+missing.map(specLabel).join(", ");
+  return product.spec_status==="partial"?"Partial · Some fields unavailable":"Not confirmed";
+}
+function trustedSpecUrls(source){
+  if(!source||typeof source!=="object")return [];
+  const candidates=[...(Array.isArray(source.urls)?source.urls:[]),source.url].filter(Boolean);
+  return [...new Set(candidates.filter(value=>typeof value==="string"&&/^https:\/\/(?:www\.)?asus\.com\//i.test(value)||typeof value==="string"&&/^https:\/\/in\.store\.asus\.com\//i.test(value)))];
+}
+function historyPointsInRange(points,range,now){
+  const end=now instanceof Date?now:new Date();
+  const valid=(Array.isArray(points)?points:[]).filter(point=>{
+    if(!point||!Number.isFinite(point.price_inr)||!point.checked_at)return false;
+    const time=Date.parse(point.checked_at);
+    return Number.isFinite(time)&&time<=end.getTime();
+  }).slice().sort((a,b)=>Date.parse(a.checked_at)-Date.parse(b.checked_at));
+  if(range==="Overall")return valid;
+  const start=new Date(end.getTime());
+  if(range==="1M")start.setMonth(start.getMonth()-1);
+  else if(range==="3M")start.setMonth(start.getMonth()-3);
+  else if(range==="1Y")start.setFullYear(start.getFullYear()-1);
+  else return valid;
+  return valid.filter(point=>Date.parse(point.checked_at)>=start.getTime());
+}
+function historyWindowLabel(points,range,now){
+  if(range==="Overall"){
+    if(!points.length)return "Overall recorded history · no dated observations";
+    return "Overall recorded history: "+dateLabel(points[0].checked_at)+" – "+dateLabel(points[points.length-1].checked_at);
+  }
+  const end=now instanceof Date?now:new Date();
+  const start=new Date(end.getTime());
+  if(range==="1M")start.setMonth(start.getMonth()-1);
+  else if(range==="3M")start.setMonth(start.getMonth()-3);
+  else if(range==="1Y")start.setFullYear(start.getFullYear()-1);
+  const description=range==="1M"?"rolling calendar month":range==="3M"?"rolling 3 calendar months":"rolling calendar year";
+  return range+" ("+description+") · "+dateLabel(start.toISOString())+" – "+dateLabel(end.toISOString());
+}
+function renderPriceHistory(product,range,panel){
+  const now=new Date();
+  const points=historyPointsInRange(product.price_history_points,range,now);
+  panel.querySelectorAll("[data-history-range]").forEach(button=>{
+    const active=button.dataset.historyRange===range;
+    button.setAttribute("aria-pressed",String(active));
+  });
+  panel.querySelector("#historyRangeWindow").textContent=historyWindowLabel(points,range,now);
+  const summary=panel.querySelector("#historySummary");
+  const chart=panel.querySelector("#historyChart");
+  const disclosure=panel.querySelector("#priceChecksDisclosure");
+  const list=panel.querySelector("#priceChecksList");
+  chart.innerHTML="";
+  if(!points.length){
+    summary.textContent="No dated price checks fall within this time window.";
+    disclosure.hidden=true;
+    list.innerHTML="";
+    return;
+  }
+  const prices=points.map(point=>point.price_inr);
+  const uniquePrices=new Set(prices);
+  const first=points[0],last=points[points.length-1];
+  const low=Math.min(...prices),high=Math.max(...prices);
+  const coverage=dateLabel(first.checked_at)+" – "+dateLabel(last.checked_at);
+  if(points.length===1){
+    summary.textContent="1 dated price check recorded in this range ("+coverage+"). A single check cannot establish a price change.";
+  }else if(uniquePrices.size===1){
+    summary.textContent="No price change recorded in this range · "+points.length+" price checks from "+coverage+".";
+  }else{
+    const net=last.price_inr-first.price_inr;
+    let changeText;
+    if(net<0)changeText="Recorded price decrease: "+fmt(Math.abs(net))+" ("+fmt(first.price_inr)+" to "+fmt(last.price_inr)+").";
+    else if(net>0)changeText="Recorded price increase: "+fmt(net)+" ("+fmt(first.price_inr)+" to "+fmt(last.price_inr)+").";
+    else changeText="Prices varied between "+fmt(low)+" and "+fmt(high)+"; the first and last recorded prices are equal.";
+    summary.textContent=changeText+" "+points.length+" price checks · "+coverage+".";
+    chart.innerHTML=detailChart(points);
+    bindChart(points);
+  }
+  disclosure.hidden=false;
+  disclosure.querySelector("summary").textContent="Show recorded price checks ("+points.length+")";
+  list.innerHTML=points.slice().reverse().map(point=>
+    '<div class="history-row"><span>'+esc(dateLabel(point.checked_at))+'</span><strong>'+esc(fmt(point.price_inr))+'</strong></div>'
+  ).join("");
+}
+function bindMagneticControls(root){
+  if(!root||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  root.querySelectorAll("[data-magnetic]").forEach(button=>{
+    if(button.dataset.magneticBound==="true")return;
+    button.dataset.magneticBound="true";
+    button.addEventListener("pointermove",event=>{
+      if(event.pointerType!=="mouse")return;
+      const rect=button.getBoundingClientRect();
+      const x=Math.max(-1.35,Math.min(1.35,(event.clientX-(rect.left+rect.width/2))*.045));
+      const y=Math.max(-1.35,Math.min(1.35,(event.clientY-(rect.top+rect.height/2))*.045));
+      button.style.transform="translate("+x.toFixed(2)+"px,"+y.toFixed(2)+"px)";
+    });
+    button.addEventListener("pointerleave",()=>{button.style.transform="";});
+    button.addEventListener("blur",()=>{button.style.transform="";});
+  });
+}
+function historyPanelMarkup(){
+  return '<div class="history-ranges" role="group" aria-label="Price history time range">'+
+    ["1M","3M","1Y","Overall"].map((range,index)=>
+      '<button type="button" class="history-range-button" data-history-range="'+range+'" data-magnetic aria-pressed="'+String(index===3)+'">'+range+'</button>'
+    ).join("")+
+    '</div><p class="history-range-window" id="historyRangeWindow"></p>'+
+    '<p class="history-summary" id="historySummary" aria-live="polite"></p>'+
+    '<div id="historyChart"></div>'+
+    '<details class="price-checks" id="priceChecksDisclosure" hidden><summary></summary><div class="history-list" id="priceChecksList"></div></details>'+
+    '<p class="history-note">These are tracker price checks, not ASUS’s complete historical price record.</p>';
+}
 function openDetails(key,trigger){
   const product=all.concat(archived).find(item=>keyOf(item)===key);
   if(!product)return;
   document.querySelector("#detailTitle").textContent=product.name||"Product details";
-  const history=(product.price_history_points||[]).filter(point=>Number.isFinite(point.price_inr)).slice().sort((a,b)=>Date.parse(b.checked_at)-Date.parse(a.checked_at));
-  const recent=history.slice(0,12).map(point=>'<div class="history-row"><span>'+dateLabel(point.checked_at)+'</span><strong>'+fmt(point.price_inr)+'</strong></div>').join("");
-  const specs=Object.entries(product.specs||{});
-  const specHTML=specs.length
-    ?'<h3 class="detail-section-title">Specifications</h3><div class="spec-grid">'+specs.map(([name,value])=>'<div class="spec-item"><small>'+esc(name.replace(/_/g," "))+'</small><strong>'+esc(value)+'</strong></div>').join("")+'</div>'
-    :'<p class="history-note">No verified specifications are recorded for this listing yet.</p>';
-  const listingNote=product.archive_status
-    ?'<p class="history-note">'+esc(product.status_label||"Past listing")+' · Last seen '+(product.last_seen_at?dateLabel(product.last_seen_at):"date unavailable")+'</p>'
+  const rawSpecs=product.specs&&typeof product.specs==="object"?product.specs:{};
+  const missing=missingCoreSpecs(product);
+  const keys=Array.from(new Set([...CORE_SPEC_KEYS,...Object.keys(rawSpecs).filter(name=>name!=="display_source_conflict")]));
+  const specHTML='<h3 class="detail-section-title">Specifications</h3><div class="spec-grid">'+
+    keys.map(name=>{
+      const value=String(rawSpecs[name]??"").trim()|| (CORE_SPEC_KEYS.includes(name)?"Not reported by ASUS":"Not recorded");
+      return '<div class="spec-item"><small>'+esc(specLabel(name))+'</small><strong>'+esc(value)+'</strong></div>';
+    }).join("")+'</div>';
+  const source=product.spec_source&&typeof product.spec_source==="object"?product.spec_source:{};
+  const urls=trustedSpecUrls(source);
+  const sourceHTML='<div class="spec-provenance"><strong>Specification provenance · '+esc(product.spec_status||"not recorded")+'</strong>'+
+    '<p>'+esc(specSourceLabel(product))+'</p>'+
+    (missing.length?'<p>Not reported by ASUS: '+esc(missing.map(specLabel).join(", "))+'.</p>':"")+
+    (urls.length?'<div class="spec-source-links">'+urls.map((url,index)=>
+      '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(index===0?"ASUS specification source":"Additional ASUS source")+' ↗</a>'
+    ).join("")+'</div>':"")+
+    '</div>';
+  const warning=rawSpecs.display_source_conflict
+    ?'<div class="spec-warning" role="note"><strong>ASUS source conflict</strong><br>'+esc(rawSpecs.display_source_conflict)+'</div>'
     :"";
+  const listingNote=product.archive_status
+    ?'<p class="history-note">'+esc(product.status_label||"Past listing")+' · Last seen '+(product.last_seen_at?esc(dateLabel(product.last_seen_at)):"date unavailable")+'</p>'
+    :"";
+  const price=Number.isFinite(product.price_inr)?fmt(product.price_inr):"Not recorded";
   const body='<div class="detail-tags">'+esc((product.category||"other").toUpperCase())+' · '+esc(product.part_number||"Part number unavailable")+'</div>'+
-    '<div class="detail-stats"><div class="detail-stat"><small>'+(product.archive_status?"Last listed price":"Current listed price")+'</small><strong>'+(Number.isFinite(product.price_inr)?fmt(product.price_inr):"—")+'</strong></div><div class="detail-stat"><small>Recorded low</small><strong>'+(Number.isFinite(product.recorded_low_inr)?fmt(product.recorded_low_inr):"—")+'</strong></div><div class="detail-stat"><small>Highest recorded</small><strong>'+(Number.isFinite(product.highest_recorded_price_inr)?fmt(product.highest_recorded_price_inr):"—")+'</strong></div></div>'+
-    specHTML+listingNote+'<h3 class="detail-section-title">Price history</h3>'+detailChart(product.price_history_points||[])+'<h3 class="detail-section-title">Recent observations</h3><div class="history-list">'+(recent||'<p class="history-note">No dated observations are available yet.</p>')+'</div><a class="modal-cta" href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">View on ASUS <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>';
+    '<div class="detail-stats"><div class="detail-stat"><small>'+(product.archive_status?"Last listed price":"Current listed price")+'</small><strong>'+price+'</strong></div><div class="detail-stat"><small>Recorded low</small><strong>'+(Number.isFinite(product.recorded_low_inr)?fmt(product.recorded_low_inr):"—")+'</strong></div><div class="detail-stat"><small>Highest recorded</small><strong>'+(Number.isFinite(product.highest_recorded_price_inr)?fmt(product.highest_recorded_price_inr):"—")+'</strong></div></div>'+
+    specHTML+sourceHTML+warning+listingNote+
+    '<h3 class="detail-section-title">Price history</h3><section id="priceHistoryPanel" aria-label="Price history">'+historyPanelMarkup()+'</section>'+
+    '<a class="modal-cta" href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener noreferrer">View on ASUS <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>';
   document.querySelector("#detailBody").innerHTML=body;
+  const historyPanel=document.querySelector("#priceHistoryPanel");
+  historyPanel.querySelectorAll("[data-history-range]").forEach(button=>{
+    button.addEventListener("click",()=>renderPriceHistory(product,button.dataset.historyRange,historyPanel));
+  });
+  bindMagneticControls(historyPanel);
+  renderPriceHistory(product,"Overall",historyPanel);
   showDialog(document.querySelector("#detailModal"),trigger);
-  bindChart(product.price_history_points||[]);
 }
 document.querySelector("#closeModal").addEventListener("click",()=>document.querySelector("#detailModal").close());
 document.querySelector("#detailModal").addEventListener("click",event=>{if(event.target===event.currentTarget)event.currentTarget.close();});
