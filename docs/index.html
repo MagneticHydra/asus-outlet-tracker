@@ -104,7 +104,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
 .status-wrap{position:relative;min-width:0}
 .live-pill{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:40px;padding:0 11px;
+  min-height:44px;padding:0 11px;
   border:1px solid var(--border);border-radius:999px;background:var(--surface);
   color:var(--text);font-size:12px;font-weight:550;white-space:nowrap;
 }
@@ -115,7 +115,7 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
 .updated-label{color:var(--muted);font-size:12px;white-space:nowrap}
 .theme-toggle{
   position:relative;isolation:isolate;overflow:hidden;
-  display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;padding:0;
+  display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;
   border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--text);
 }
 .theme-toggle:before{
@@ -204,9 +204,9 @@ main{padding-top:35px}
   border:1px solid var(--border);border-radius:999px;background:var(--surface);
   color:var(--muted);font-size:12px;
 }
-.filter-pill button{display:grid;place-items:center;width:22px;height:22px;padding:0;border:0;background:transparent;color:var(--muted)}
+ .filter-pill button{display:grid;place-items:center;min-width:32px;min-height:32px;padding:0;border:0;background:transparent;color:var(--muted)}
 .filter-pill .icon{width:13px;height:13px}
-.text-button{min-height:40px;padding:0 5px;border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:550}
+ .text-button{min-height:44px;padding:0 5px;border:0;background:transparent;color:var(--accent);font-size:13px;font-weight:550}
 .text-button:hover{text-decoration:underline}
 
 /* =========================================================
@@ -236,7 +236,7 @@ main{padding-top:35px}
 .filter-group-title{font-size:14px;font-weight:650}
 .categories{display:flex;flex-wrap:wrap;gap:7px}
 .chip{
-  min-height:42px;padding:0 14px;border:1px solid var(--border);border-radius:999px;
+  min-height:44px;padding:0 14px;border:1px solid var(--border);border-radius:999px;
   background:var(--surface);color:var(--muted);font-size:14px;font-weight:500;
 }
 .chip.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
@@ -255,6 +255,7 @@ main{padding-top:35px}
   background:var(--accent);color:#fff;font-size:14px;font-weight:600;
 }
 @media(max-width:600px){
+  .filter-pill button{min-width:44px;min-height:44px}
   .filter-sheet{
     position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:min(88dvh,760px);
     margin:0;border-radius:16px 16px 0 0;border-bottom:0;
@@ -315,9 +316,14 @@ main{padding-top:35px}
 .icon-button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .icon-button .icon{width:18px;height:18px}
 .skeleton-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:16px 0 58px}
-.skeleton-card{height:220px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
-.skeleton-card:before{content:"";display:block;width:210px;height:100%;background:var(--surface-secondary)}
-.skeleton-card:after{content:"";display:block}
+.skeleton-card{height:220px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.skeleton-media{height:100%;border-radius:8px;background:var(--surface-secondary)}
+.skeleton-lines{display:grid;align-content:center;gap:12px}
+.skeleton-lines span{display:block;height:12px;border-radius:6px;background:var(--surface-secondary)}
+.skeleton-lines span:first-child{width:40%;height:10px}
+.skeleton-lines span:nth-child(2){width:85%;height:17px}
+.skeleton-lines span:nth-child(3){width:64%}
+.skeleton-lines span:last-child{width:46%;height:17px}
 .empty-state{
   grid-column:1/-1;display:flex;align-items:center;gap:18px;
   min-height:190px;padding:24px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);
@@ -426,8 +432,8 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
   .product-media{width:100%;height:190px;min-height:190px;aspect-ratio:auto}
   .product-content{flex:1;padding:15px}
   .product-name{font-size:16px}
-  .skeleton-card{height:420px}
-  .skeleton-card:before{width:100%;height:190px}
+  .skeleton-card{height:420px;grid-template-columns:1fr;grid-template-rows:190px 1fr}
+  .skeleton-media{width:100%;height:190px}
 }
 @media(max-width:600px){
   .container{width:calc(100% - 28px)}
@@ -461,8 +467,8 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
   .product-primary{flex:1;min-height:46px;font-size:14px}
   .icon-button{width:46px;height:46px;flex-basis:46px}
   .skeleton-grid{grid-template-columns:1fr}
-  .skeleton-card{height:370px}
-  .skeleton-card:before{height:180px}
+  .skeleton-card{height:370px;grid-template-rows:180px 1fr}
+  .skeleton-media{height:180px}
   .detail-stats{grid-template-columns:1fr 1fr}
   .detail-stat:first-child{grid-column:span 2}
   .spec-grid{grid-template-columns:1fr 1fr}
@@ -503,12 +509,7 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
    LOADING SHIMMER
    ========================================================= */
 .skeleton-card{position:relative;background:var(--surface)}
-.skeleton-card:after{
-  position:absolute;inset:0;content:"";pointer-events:none;
-  background:linear-gradient(105deg,transparent 35%,rgba(128,128,128,.09) 50%,transparent 65%);
-  transform:translateX(-100%);animation:skeleton-shimmer 1.5s ease-in-out infinite;
-}
-@keyframes skeleton-shimmer{to{transform:translateX(100%)}}
+
 </style>
 </head>
 <body>
@@ -588,7 +589,7 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
 
     <div class="product-grid" id="products" aria-live="polite" aria-busy="true">
       <div class="skeleton-grid" id="skeletonGrid" aria-hidden="true">
-        <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-lines"><span></span><span></span><span></span><span></span></div></div><div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-lines"><span></span><span></span><span></span><span></span></div></div><div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-lines"><span></span><span></span><span></span><span></span></div></div><div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-lines"><span></span><span></span><span></span><span></span></div></div>
       </div>
     </div>
   </section>
@@ -810,7 +811,6 @@ async function loadStatus(){
     document.querySelector("#healthLastRun").textContent="The catalogue is separate from the system-status feed.";
   }
 }
-function renderStatusTestBoundary(){}
 const statusToggle=document.querySelector("#statusToggle");
 const statusPopover=document.querySelector("#system-status");
 statusToggle.addEventListener("click",()=>{
