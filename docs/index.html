@@ -112,7 +112,6 @@ button,a,input,select{ -webkit-tap-highlight-color:transparent }
 .live-pill[data-state="warn"] .live-dot{background:var(--amber)}
 .live-pill[data-state="bad"] .live-dot{background:var(--red)}
 .live-count{color:var(--muted);font-variant-numeric:tabular-nums}
-.updated-label{color:var(--muted);font-size:12px;white-space:nowrap}
 .theme-toggle{
   position:relative;isolation:isolate;overflow:hidden;
   display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;
@@ -442,7 +441,6 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
   .brand-mark{width:25px;height:25px}
   .nav-actions{gap:6px}
   .live-pill{min-height:40px;padding:0 9px;font-size:12px;gap:6px}
-  .updated-label{display:none}
   .theme-toggle{width:40px;height:40px;flex-basis:40px}
   main{padding-top:25px}
   .page-heading{margin-bottom:17px}
@@ -543,7 +541,6 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
           <div class="status-footer"><span id="healthLastRun">Latest workflow: awaiting status data.</span><a id="healthRunLink" href="#" target="_blank" rel="noopener" hidden>Open workflow ↗</a></div>
         </aside>
       </div>
-      <span class="updated-label" id="updated">Last updated —</span>
       <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light or dark mode">
         <svg class="icon sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <svg class="icon moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
