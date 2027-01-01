@@ -272,6 +272,17 @@ class DetectEventsTests(unittest.TestCase):
         events = detect_events({"p1": old}, {"p1": self.product}, self.now)
         self.assertEqual([event["type"] for event in events], ["restock"])
 
+    def test_price_drop_and_unavailable_transition_are_both_reported(self):
+        old = dict(self.product, price_inr=104993, availability="available")
+        new = dict(self.product, price_inr=97993, availability="sold_out_or_notify")
+        events = detect_events({"p1": old}, {"p1": new}, self.now)
+        self.assertEqual(
+            [event["type"] for event in events],
+            ["price_drop", "became_unavailable_or_notify"],
+        )
+        self.assertEqual(events[0]["new_price_inr"], 97993)
+        self.assertEqual(events[1]["product"]["availability"], "sold_out_or_notify")
+
     def test_unknown_to_sold_out_is_reported_once_as_unavailable(self):
         old = dict(self.product, availability="unknown")
         new = dict(self.product, availability="sold_out_or_notify")
