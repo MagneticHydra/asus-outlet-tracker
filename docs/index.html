@@ -1,580 +1,1507 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c12" id="themeColor"><meta name="description" content="Browse ASUS India refurbished outlet listings, compare specifications and follow tracked prices."><title>ASUS Outlet Radar · Refurbished, reimagined</title><script>try{const saved=localStorage.getItem("outlet-theme");if(saved==="dark"||saved==="light")document.documentElement.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A0B0D" id="themeColor">
+<meta name="description" content="ASUS Outlet Radar tracks ASUS India refurbished outlet listings, observed prices, product details and price history.">
+<title>ASUS Outlet Radar — refurbished, tracked.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+try {
+  const saved = localStorage.getItem("outlet-theme");
+  if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+  else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+  else document.documentElement.dataset.theme = "light";
+} catch (error) { document.documentElement.dataset.theme = "dark"; }
+</script>
 <style>
+/* =========================================================
+   DESIGN TOKENS — solid surfaces, restrained cyan accent
+   ========================================================= */
 :root{
   color-scheme:light;
-  --bg:#f4f5f7;--bg-elevated:#fff;--surface:rgba(255,255,255,.76);--surface-strong:#fff;
-  --surface-soft:#edf0f4;--text:#101820;--muted:#68727e;--muted-2:#89939f;
-  --line:rgba(24,39,56,.11);--line-strong:rgba(24,39,56,.18);
-  --accent:#00a3d9;--accent-strong:#007da8;--accent-soft:rgba(0,163,217,.10);
-  --green:#078b69;--warn:#b56a12;--danger:#c34b46;
-  --shadow:0 18px 55px rgba(20,37,56,.08);--shadow-hover:0 26px 70px rgba(20,37,56,.14);
-  --glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.76);
-  --header:rgba(248,250,252,.78);--chip:rgba(255,255,255,.68);
-  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.22,1.15,.36,1);
+  --bg:oklch(98.2% .004 250);
+  --surface:oklch(100% 0 0);
+  --surface-2:oklch(96.4% .006 250);
+  --surface-3:oklch(93.8% .009 245);
+  --text:oklch(18.5% .018 252);
+  --muted:oklch(49% .018 252);
+  --subtle:oklch(64% .016 252);
+  --line:oklch(88.5% .012 250);
+  --line-strong:oklch(80% .015 250);
+  --accent:oklch(78% .13 205);
+  --accent-strong:oklch(48% .12 211);
+  --accent-ink:oklch(19% .035 220);
+  --accent-soft:oklch(94% .045 205);
+  --green:oklch(55% .13 155);
+  --amber:oklch(66% .13 72);
+  --red:oklch(57% .17 28);
+  --header:oklch(99% .004 250 / .88);
+  --shadow-1:0 1px 2px oklch(24% .02 250 / .035),0 5px 16px oklch(24% .02 250 / .035);
+  --shadow-2:0 2px 4px oklch(24% .02 250 / .045),0 12px 30px oklch(24% .02 250 / .065),0 0 28px oklch(75% .12 205 / .055);
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-in-out:cubic-bezier(.77,0,.175,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --press:130ms;
+  --hover:180ms;
+  --dropdown:220ms;
+  --modal:380ms;
+  --reveal:520ms;
+  --radius-sm:10px;
+  --radius-md:14px;
+  --radius-lg:20px;
+  --radius-xl:28px;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace;
+  --display:"Space Grotesk",Inter,system-ui,sans-serif;
+  --ui:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --content:1440px;
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#080c12;--bg-elevated:#0d131c;--surface:rgba(18,27,39,.72);--surface-strong:#111b28;
-  --surface-soft:#131e2b;--text:#eef4fa;--muted:#9aa8b8;--muted-2:#718194;
-  --line:rgba(215,231,246,.10);--line-strong:rgba(215,231,246,.18);
-  --accent:#59d5ff;--accent-strong:#20b9ed;--accent-soft:rgba(89,213,255,.11);
-  --green:#64ddb0;--warn:#f3c17a;--danger:#ff918c;
-  --shadow:0 20px 60px rgba(0,0,0,.28);--shadow-hover:0 30px 90px rgba(0,0,0,.44);
-  --glass:rgba(15,24,35,.72);--glass-border:rgba(204,228,248,.13);
-  --header:rgba(8,13,20,.72);--chip:rgba(18,29,42,.72);
+  --bg:oklch(13.5% .008 255);
+  --surface:oklch(17.5% .012 255);
+  --surface-2:oklch(20.5% .014 255);
+  --surface-3:oklch(24% .016 255);
+  --text:oklch(94% .008 245);
+  --muted:oklch(70% .014 245);
+  --subtle:oklch(56% .016 245);
+  --line:oklch(29% .014 255);
+  --line-strong:oklch(38% .016 255);
+  --accent:oklch(82% .13 205);
+  --accent-strong:oklch(80% .12 205);
+  --accent-ink:oklch(16% .02 235);
+  --accent-soft:oklch(25% .045 218);
+  --green:oklch(74% .13 155);
+  --amber:oklch(78% .13 76);
+  --red:oklch(72% .16 28);
+  --header:oklch(15% .01 255 / .9);
+  --shadow-1:0 1px 2px oklch(0% 0 0 / .22),0 6px 18px oklch(0% 0 0 / .13);
+  --shadow-2:0 2px 5px oklch(0% 0 0 / .28),0 14px 34px oklch(0% 0 0 / .24),0 0 28px oklch(74% .13 205 / .08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:105px}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;transition:background .35s ease,color .35s ease;overflow-x:hidden}
-body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.18}
-body:before{width:440px;height:440px;right:-180px;top:120px;background:var(--accent)}
-body:after{width:380px;height:380px;left:-210px;top:52%;background:#6c8dff;opacity:.10}
-a{color:var(--accent-strong);text-decoration:none}
-a:hover{color:var(--accent);text-decoration:none}
-button,input,select{font:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;min-width:320px;overflow-x:hidden;background:var(--bg);color:var(--text);font:14px/1.55 var(--ui);letter-spacing:-.012em}
+body,button,input,select{font-family:var(--ui)}
+button,input,select{font-size:inherit}
 button{color:inherit}
-.topline{background:var(--surface-soft);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center;padding:6px 12px;letter-spacing:.055em;text-transform:uppercase}
-.site-header{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
-.nav-inner{max-width:1500px;min-height:68px;margin:auto;padding:0 34px;display:flex;align-items:center;gap:30px}
-.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.065em;color:var(--text);white-space:nowrap}
-.brand-mark{width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--text);border-radius:8px;font-size:12px;letter-spacing:-.08em;font-weight:900}
-.brand span{color:var(--accent)}
-.nav-copy{color:var(--muted);font-size:13px;flex:1}
-.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
-.nav-links a{color:var(--muted);transition:color .2s ease}
-.nav-links a:hover{color:var(--accent)}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--green);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:750;white-space:nowrap;backdrop-filter:blur(14px)}
-.live-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
-.theme-toggle{width:38px;height:38px;border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(14px);transition:transform .35s var(--spring),background .25s,border-color .25s}
-.theme-toggle:hover{background:var(--accent-soft);border-color:var(--accent)}
-.category-bar{background:transparent;border-bottom:1px solid var(--line)}
-.category-bar .nav-inner{min-height:40px;font-size:12px;color:var(--muted);gap:24px}
-.category-bar a{color:var(--muted);transition:color .2s}
-.category-bar a:hover{color:var(--accent)}
-.wrap{max-width:1500px;margin:auto;padding:34px 34px 76px}
-.hero{position:relative;isolation:isolate;min-height:290px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:center;gap:40px;padding:38px 46px;margin:0 0 24px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(120deg,rgba(4,25,42,.97),rgba(9,51,76,.91) 55%,rgba(9,100,132,.88));color:#f4f9fd;box-shadow:var(--shadow)}
-:root[data-theme="light"] .hero{background:linear-gradient(120deg,#071b2b,#0b3d5b 62%,#087aa0)}
-.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:13%;top:-265px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 82px rgba(255,255,255,.02),0 0 0 130px rgba(255,255,255,.015)}
-.hero:after{content:"";position:absolute;z-index:-1;right:-100px;bottom:-240px;width:520px;height:400px;background:radial-gradient(ellipse,rgba(80,216,255,.25),transparent 66%);filter:blur(16px)}
-.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.hero .eyebrow{color:#8de7ff}
-.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 14px;font-weight:680;max-width:760px}
-.hero h1 span{display:block;color:#9beaff!important}
-.hero p{margin:0;color:rgba(239,247,252,.72);max-width:620px;font-size:15px;line-height:1.7}
-.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}
-.hero-cta{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;border-radius:99px;color:#071b28;background:#b4efff;font-weight:800;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .35s var(--spring),box-shadow .3s,background .25s}
-.hero-cta:hover{color:#071b28;background:#d2f7ff;box-shadow:0 14px 32px rgba(0,0,0,.23)}
-.hero-note{font-size:12px;color:rgba(239,247,252,.62)}
-.hero-glass{justify-self:end;width:min(100%,360px);padding:22px;border-radius:22px;border:1px solid rgba(255,255,255,.23);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px rgba(0,0,0,.16);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);transform:perspective(900px) rotateY(-7deg) rotateX(2deg);transition:transform .65s var(--spring)}
-.hero-glass:hover{transform:perspective(900px) rotateY(0) rotateX(0) translateY(-4px)}
-.hero-glass-top{display:flex;justify-content:space-between;align-items:center;color:#c7f5ff;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
-.hero-glass-symbol{width:42px;height:42px;border:1px solid rgba(255,255,255,.32);border-radius:13px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.10)}
-.hero-glass-title{font-size:27px;line-height:1.1;letter-spacing:-.04em;font-weight:700;margin:22px 0 7px}
-.hero-glass-copy{font-size:12px;color:rgba(239,247,252,.67)}
-.hero-glass-line{height:1px;background:rgba(255,255,255,.19);margin:18px 0}
-.hero-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.hero-point strong{display:block;font-size:13px;color:#fff}
-.hero-point small{display:block;margin-top:3px;font-size:10px;color:rgba(239,247,252,.6)}
-.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:27px 0 14px}
-.sectionhead h2{margin:0;font-size:23px;font-weight:670;letter-spacing:-.045em}
-.sectionhead small,.meta{color:var(--muted)}
-.status-panel{margin:0 0 22px;padding:17px 19px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
-.status-panel .sectionhead{margin:0 0 13px}
-.status-panel .sectionhead h2{font-size:15px;letter-spacing:-.02em}
-.health-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.health-card{min-width:0;padding:12px 13px;background:var(--surface);border:1px solid var(--line);border-radius:13px}
-.health-card small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em}
-.health-value{display:block;margin:5px 0 2px;font-size:16px;font-weight:750;overflow-wrap:anywhere}
-.health-good{color:var(--green)}.health-warn{color:var(--warn)}.health-bad{color:var(--danger)}
-.health-meta{color:var(--muted);font-size:10px;line-height:1.5}
-.status-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:10px}
-.status-footer a{color:var(--accent-strong);font-weight:750}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
-.stat{position:relative;overflow:hidden;padding:18px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;box-shadow:0 8px 26px rgba(15,36,56,.045);backdrop-filter:blur(17px);transition:transform .45s var(--spring),box-shadow .35s,border-color .25s}
-.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-strong)}
-.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
-.stat strong{font-size:26px;font-weight:740;letter-spacing:-.045em;color:var(--text)}
-.catalog-shell{margin-top:18px}
-.catalog-heading{margin-bottom:14px}
-.catalog-heading h2{font-size:27px}
-.catalog-tabs{display:flex;gap:8px;margin:0 0 12px}
-.catalog-tab{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:99px;padding:9px 16px;font:inherit;font-size:12px;font-weight:720;cursor:pointer;backdrop-filter:blur(14px);transition:transform .35s var(--spring),background .2s,border-color .2s,color .2s}
-.catalog-tab:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--text)}
-.catalog-tab.active{color:var(--text);background:var(--accent-soft);border-color:rgba(0,163,217,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.toolbar{position:sticky;top:68px;z-index:10;padding:12px;margin:0 0 12px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;border:1px solid var(--glass-border);border-radius:18px;background:var(--glass);box-shadow:0 10px 35px rgba(14,34,52,.07);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
-.toolbar input,.toolbar select{background:var(--surface-strong);color:var(--text);border:1px solid var(--line-strong);border-radius:11px;padding:10px 12px;font:inherit;font-size:12px;min-height:40px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
-.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.toolbar input::placeholder{color:var(--muted-2)}
-.toolbar input[type=search]{flex:1;min-width:230px}
-.toolbar input[type=number]{width:105px;min-width:0}
-.toolbar select{max-width:205px}
-#resetFilters{border:1px solid var(--line-strong);background:var(--surface-strong);color:var(--text);border-radius:11px;padding:9px 13px;font-size:12px;cursor:pointer;transition:transform .35s var(--spring),border-color .2s,background .2s}
-#resetFilters:hover{border-color:var(--accent);background:var(--accent-soft)}
-.categories{display:flex;gap:8px;overflow:auto;padding:3px 1px 16px;scrollbar-width:thin}
-.chip{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:99px;padding:8px 15px;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:650;backdrop-filter:blur(12px);transition:transform .35s var(--spring),background .2s,border-color .2s,color .2s}
-.chip:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--text)}
-.chip.active{border-color:rgba(0,163,217,.43);background:var(--accent-soft);color:var(--accent-strong);font-weight:780;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-:root[data-theme="dark"] .chip.active{color:#9ce8ff}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.product{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:21px;background:var(--surface);box-shadow:0 10px 34px rgba(17,39,59,.045);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transition:transform .28s var(--spring),border-color .3s,box-shadow .35s,background .3s;will-change:transform}
-.product:hover{border-color:rgba(0,163,217,.34);box-shadow:var(--shadow-hover)}
-.product:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 28%,transparent 75%,rgba(255,255,255,.045));opacity:.5}
-.photo{height:218px;background:linear-gradient(145deg,var(--surface-soft),transparent 72%);display:grid;place-items:center;padding:19px 22px 10px;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:contain;transition:transform .75s var(--spring),filter .5s;filter:drop-shadow(0 15px 15px rgba(0,0,0,.07))}
-.product:hover .photo img{transform:scale(1.045) translateY(-3px)}
-.photo span{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.12em}
-.body{position:relative;z-index:1;padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
-.name{font-size:15px;font-weight:650;line-height:1.38;margin:8px 0 12px;min-height:42px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.025em}
-.tag{font-size:9px;color:var(--accent-strong);letter-spacing:.13em}
-.price{font-size:26px;line-height:1.15;font-weight:760;letter-spacing:-.055em;color:var(--text)}
-.old{color:var(--muted-2);text-decoration:line-through;font-size:12px;margin-left:7px}
-.meta{font-size:11px;margin-top:6px;line-height:1.45}
-.low{color:var(--green);font-size:11px;font-weight:750;margin-top:9px}
-.spark{font:13px/1.3 ui-monospace,monospace;letter-spacing:2px;color:var(--accent);margin-top:9px}
-.spark-label{font:10px system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-top:3px}
-.actions{margin-top:auto;padding-top:16px;display:grid;gap:8px}
-.view{display:block;text-align:center;background:linear-gradient(135deg,#a4edff,#66d5f3);border:1px solid rgba(74,205,239,.55);color:#062335;font-weight:800;padding:10px 13px;border-radius:99px;font-size:12px;text-decoration:none;box-shadow:0 5px 16px rgba(0,163,217,.16);transition:transform .35s var(--spring),box-shadow .3s,filter .2s}
-.view:hover{color:#062335;filter:saturate(1.13);box-shadow:0 10px 23px rgba(0,163,217,.23);text-decoration:none}
-.details{display:block;width:100%;background:transparent;border:1px solid var(--line-strong);color:var(--text);padding:9px 10px;border-radius:99px;font:inherit;font-size:11px;font-weight:680;cursor:pointer;transition:transform .35s var(--spring),background .2s,border-color .2s}
-.details:hover{background:var(--accent-soft);border-color:var(--accent)}
-.compare-add{width:100%;cursor:pointer;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:99px;padding:7px;font:inherit;font-size:11px;transition:color .2s,background .2s}
-.compare-add:hover{color:var(--accent-strong);background:var(--accent-soft)}
-.state-pill{display:inline-flex;align-self:flex-start;border:1px solid rgba(7,139,105,.22);background:rgba(7,139,105,.08);color:var(--green);border-radius:99px;padding:4px 9px;font-size:10px;font-weight:760;margin:2px 0 8px}
-.page-warning{border-color:rgba(195,75,70,.3);background:rgba(195,75,70,.09);color:var(--danger)}
-.archive-note{color:var(--warn);font-size:11px;margin-top:6px}
-.empty{padding:38px 25px;text-align:center;color:var(--muted);grid-column:1/-1;border:1px dashed var(--line-strong);border-radius:20px;background:var(--surface)}
-.footer{color:var(--muted);font-size:11px;line-height:1.7;margin-top:35px;border-top:1px solid var(--line);padding-top:18px}
-.modal{width:min(780px,calc(100% - 24px));max-height:88vh;overflow:auto;background:var(--bg-elevated);color:var(--text);border:1px solid var(--line-strong);border-radius:24px;padding:0;box-shadow:0 28px 100px rgba(0,0,0,.3);backdrop-filter:blur(28px)}
-.modal::backdrop{background:rgba(3,10,18,.60);backdrop-filter:blur(7px)}
-.modal-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;background:var(--glass);backdrop-filter:blur(18px)}
-.modal-head h2{font-size:21px;letter-spacing:-.035em}
-.modal-body{padding:22px}
-.close{background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:50%;width:36px;height:36px;cursor:pointer;transition:transform .35s var(--spring),background .2s}
-.close:hover{transform:rotate(90deg);background:var(--accent-soft)}
-.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.detail-stat{background:var(--surface-soft);border:1px solid var(--line);border-radius:13px;padding:12px}
-.detail-stat small{display:block;color:var(--muted);font-size:10px;font-weight:760}
-.detail-stat strong{font-size:17px}
-.chart-wrap{background:var(--surface-soft);border:1px solid var(--line);border-radius:15px;padding:13px;margin:16px 0}
-.chart-wrap svg{width:100%;height:auto;display:block}
-.history-list{display:grid;gap:8px;margin-top:12px}
-.history-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
-.history-note{color:var(--muted);font-size:12px}
-.compare-dock{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(760px,94%);background:var(--glass);border:1px solid var(--glass-border);border-radius:19px;padding:12px;z-index:25;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-hover);backdrop-filter:blur(24px) saturate(160%);color:var(--text)}
-.compare-dock[hidden]{display:none}
-.compare-dock button{cursor:pointer;color:var(--text);background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;padding:8px 13px;font:inherit;font-size:12px;font-weight:750}
-.compare-table{overflow:auto}
-.compare-table table{border-collapse:collapse;width:100%;font-size:13px}
-.compare-table th,.compare-table td{padding:10px;text-align:left;border:1px solid var(--line);min-width:125px}
-.compare-table .different{background:var(--accent-soft)}
-.reveal{opacity:0;transform:translateY(18px) scale(.99)}
-.reveal.is-visible{opacity:1;transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(0) scale(1)}
-.magnetic{--mag-x:0px;--mag-y:0px;transform:translate3d(var(--mag-x),var(--mag-y),0);transition:transform .38s var(--spring),box-shadow .3s,background .25s}
-.product.magnetic{transform:none}
-@media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{gap:14px}}
-@media(max-width:780px){.nav-inner{padding:0 17px;gap:15px;min-height:62px}.nav-links{display:none}.nav-copy{display:none}.wrap{padding:21px 17px 54px}.hero{grid-template-columns:1fr;gap:26px;padding:29px 27px;min-height:0}.hero-glass{justify-self:start;width:min(100%,420px);transform:none}.hero h1{font-size:clamp(35px,7vw,52px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{top:62px}.toolbar input[type=search]{min-width:100%}.toolbar select{flex:1;max-width:none}.photo{height:180px}.category-bar .nav-inner{overflow:auto;gap:18px}.category-bar .nav-inner{padding:0 17px}}
-@media(max-width:540px){.topline{font-size:9px}.brand{font-size:17px}.brand-mark{width:25px;height:25px}.live{font-size:9px;padding:6px 9px}.nav-inner{gap:9px}.nav-actions{margin-left:auto}.wrap{padding:15px 11px 45px}.hero{padding:24px 20px;border-radius:21px}.hero h1{font-size:35px}.hero p{font-size:13px}.hero-glass{padding:17px;border-radius:17px}.hero-glass-title{font-size:23px}.stats{gap:7px}.stat{padding:12px;border-radius:13px}.stat strong{font-size:22px}.sectionhead h2{font-size:20px}.status-panel{padding:13px;border-radius:16px}.health-grid{grid-template-columns:1fr 1fr;gap:7px}.health-card{padding:9px}.health-value{font-size:14px}.health-meta{font-size:9px}.grid{gap:9px}.photo{height:135px;padding:10px}.product{border-radius:15px}.body{padding:10px}.name{font-size:12px;min-height:49px;margin:6px 0 9px}.price{font-size:19px}.old{font-size:10px;margin-left:3px}.meta{font-size:9px}.tag{font-size:8px}.actions{gap:5px;padding-top:12px}.view{font-size:10px;padding:8px 5px}.details,.compare-add{font-size:10px;padding:7px 4px}.detail-stats{grid-template-columns:1fr 1fr}.catalog-tab{padding:8px 11px;font-size:11px}.toolbar{padding:9px;border-radius:14px;gap:7px}.toolbar input[type=number]{flex:1;width:0}.toolbar select{min-width:42%;font-size:11px}.toolbar #sort{min-width:100%}.categories{padding-bottom:11px}.footer{font-size:10px}}
-@media(hover:none),(pointer:coarse){.product:hover{transform:none}.hero-glass:hover{transform:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+button:active,a:active{transform:scale(.97)}
+:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
+[hidden]{display:none!important}
+.num,.price,.stat-value,.health-value,.ticker-price{font-family:var(--mono);font-variant-numeric:tabular-nums lining-nums}
+svg{display:block}
+.container{width:min(var(--content),calc(100% - 64px));margin-inline:auto}
+.icon{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scroll-progress{position:fixed;z-index:100;inset:0 0 auto;height:2px;pointer-events:none;background:var(--accent);transform:scaleX(0);transform-origin:left center}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
-/* refined glass + pointer-light layer, adapted for the existing vanilla dashboard */
-:root{
-  --glass-blur:26px;
-  --glass-sheen:rgba(255,255,255,.34);
-  --motion-spring:cubic-bezier(.18,.92,.22,1.12);
-}
-:root[data-theme="dark"]{
-  --glass-sheen:rgba(204,235,255,.13);
-}
-.site-header{
-  background:color-mix(in srgb,var(--header) 88%,transparent);
-  box-shadow:0 1px 0 rgba(255,255,255,.035),0 12px 36px rgba(0,0,0,.035);
-}
-.hero{
-  background-size:150% 150%;
-  animation:hero-drift 18s ease-in-out infinite alternate;
-}
-.hero-glass{
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.045) 58%,rgba(120,220,255,.075));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.36),inset 0 -1px 0 rgba(255,255,255,.08),0 28px 75px rgba(0,0,0,.22);
-}
-.hero-glass:after{
-  content:"";position:absolute;inset:-1px;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(115deg,transparent 15%,rgba(255,255,255,.16) 38%,transparent 58%);
-  transform:translateX(-110%);transition:transform 1.1s var(--ease);
-}
-.hero-glass:hover:after{transform:translateX(110%)}
-.status-panel,.toolbar,.stat,.product,.compare-dock{
-  box-shadow:inset 0 1px 0 var(--glass-sheen),var(--shadow);
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(175%);
-  backdrop-filter:blur(var(--glass-blur)) saturate(175%);
-}
-.product{
-  isolation:isolate;
-  background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--surface) 82%,var(--accent-soft)));
-}
-.product:before{
-  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
-  opacity:0;transition:opacity .35s ease;
-  background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),rgba(93,213,255,.17),transparent 62%);
-}
+/* =========================================================
+   HEADER — the only always-on glass surface
+   ========================================================= */
+.site-header{position:sticky;top:0;z-index:40;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(22px) saturate(150%);-webkit-backdrop-filter:blur(22px) saturate(150%)}
+.nav-inner{min-height:74px;display:flex;align-items:center;gap:34px}
+.brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap}
+.brand-mark{width:34px;height:34px;color:var(--accent-strong)}
+.brand-name{font:700 15px/1 var(--display);letter-spacing:-.045em}
+.brand-name span{color:var(--muted);font-weight:500}
+.nav-links{display:flex;align-items:center;gap:30px;margin-left:auto}
+.nav-links a{position:relative;color:var(--muted);font-size:12px;font-weight:600;transition:color var(--hover) var(--ease-out)}
+.nav-links a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:1px;background:var(--accent);transition:right var(--hover) var(--ease-out)}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover:after{right:0}
+.nav-actions{display:flex;align-items:center;gap:14px;margin-left:8px}
+.status-wrap{position:relative}
+.live-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--surface);cursor:pointer;font-size:10px;font-weight:700;white-space:nowrap;transition:border-color var(--hover),background var(--hover)}
+.live-pill:hover{border-color:var(--line-strong);background:var(--surface-2)}
+.live-dot{position:relative;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in oklch,var(--green) 15%,transparent)}
+.live-dot:after{content:"";position:absolute;inset:-4px;border:1px solid var(--green);border-radius:50%;opacity:.45;animation:live-pulse 2.1s ease-out infinite}
+.live-pill[data-state="warn"] .live-dot{background:var(--amber);box-shadow:0 0 0 3px color-mix(in oklch,var(--amber) 15%,transparent)}
+.live-pill[data-state="bad"] .live-dot{background:var(--red);box-shadow:0 0 0 3px color-mix(in oklch,var(--red) 15%,transparent)}
+.live-label{color:var(--text)}
+.live-count{color:var(--muted);font-family:var(--mono);font-weight:500}
+.updated-label{color:var(--subtle);font-size:10px;white-space:nowrap}
+.theme-toggle{position:relative;isolation:isolate;overflow:hidden;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer}
+.theme-toggle:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--accent-soft);clip-path:circle(0 at 50% 50%);transition:clip-path 420ms var(--ease-out)}
+.theme-toggle:hover:before{clip-path:circle(72% at 50% 50%)}
+.theme-toggle .sun,.theme-toggle .moon{position:absolute;transition:opacity 180ms,transform 220ms var(--ease-out)}
+:root:not([data-theme="dark"]) .theme-toggle .sun{opacity:1;transform:rotate(0) scale(1)}
+:root:not([data-theme="dark"]) .theme-toggle .moon{opacity:0;transform:rotate(-35deg) scale(.6)}
+:root[data-theme="dark"] .theme-toggle .sun{opacity:0;transform:rotate(35deg) scale(.6)}
+:root[data-theme="dark"] .theme-toggle .moon{opacity:1;transform:rotate(0) scale(1)}
+.status-popover{position:absolute;top:calc(100% + 13px);right:0;width:min(390px,calc(100vw - 32px));padding:18px;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-2);transform-origin:top right;z-index:60}
+.status-popover[hidden]{display:none}
+.status-popover-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.status-popover-head h2{margin:0;font:600 15px var(--display);letter-spacing:-.025em}
+.status-popover-head span{font:10px var(--mono);color:var(--muted)}
+.health-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.health-card{min-width:0;padding:11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}
+.health-card small{display:block;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.health-value{display:block;margin:5px 0 3px;font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.health-good{color:var(--green)}.health-warn{color:var(--amber)}.health-bad{color:var(--red)}
+.health-meta{color:var(--muted);font-size:10px;line-height:1.45}
+.status-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;color:var(--muted);font-size:10px}
+.status-footer a{color:var(--accent-strong);font-weight:700}
+
+/* =========================================================
+   HERO — editorial copy + one featured live deal
+   ========================================================= */
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);align-items:center;gap:clamp(36px,6vw,90px);padding:76px 0 42px}
+.hero-copy{max-width:730px}
+.hero h1{margin:0;font:600 clamp(48px,6.6vw,88px)/.98 var(--display);letter-spacing:-.075em}
+.hero-line{display:block;overflow:hidden;opacity:0;filter:blur(8px);transform:translateY(18px);transition:opacity 560ms var(--ease-out),filter 560ms var(--ease-out),transform 560ms var(--ease-out)}
+.hero-line.is-visible{opacity:1;filter:blur(0);transform:translateY(0)}
+.hero-line + .hero-line{color:var(--accent-strong)}
+.hero-copy p{max-width:550px;margin:24px 0 27px;color:var(--muted);font-size:15px;line-height:1.8}
+.hero-actions{display:flex;align-items:center;gap:18px}
+.magnetic-wrap{display:inline-flex;position:relative}
+.hero-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:49px;padding:0 20px;border:1px solid var(--accent);border-radius:var(--radius-sm);background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:750;letter-spacing:-.01em}
+.hero-cta:hover{background:color-mix(in oklch,var(--accent) 88%,white);color:var(--accent-ink)}
+.magnetic-inner{--mag-x:0px;--mag-y:0px;transform:translate3d(var(--mag-x),var(--mag-y),0)}
+.magnetic-label{display:inline-flex;align-items:center;gap:12px;transform:translate3d(calc(var(--mag-x)*-.15),calc(var(--mag-y)*-.15),0);pointer-events:none}
+.hero-caption{color:var(--subtle);font-size:10px;letter-spacing:.025em}
+.featured-deal{position:relative;isolation:isolate;min-height:320px;overflow:hidden;padding:24px;border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:oklch(18% .014 250);color:oklch(96% .006 245);box-shadow:var(--shadow-2)}
+.featured-deal:before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;background:conic-gradient(from var(--beam-angle,0deg),transparent 0 65%,oklch(82% .13 205 / .95) 76%,oklch(82% .13 205 / .2) 82%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:border-beam 7s linear infinite}
+.featured-deal:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(420px circle at var(--fx,80%) var(--fy,25%),oklch(82% .13 205 / .12),transparent 68%)}
+.featured-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.featured-kicker{color:oklch(80% .02 220);font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.discount-badge{display:inline-flex;align-items:center;justify-content:center;padding:6px 9px;border:1px solid oklch(80% .13 205 / .38);border-radius:6px;background:oklch(75% .12 205 / .12);color:oklch(88% .11 205);font:700 10px var(--mono);white-space:nowrap}
+.featured-main{display:grid;grid-template-columns:1fr 155px;align-items:center;gap:16px;margin-top:24px}
+.featured-copy{min-width:0}
+.featured-category{color:oklch(76% .11 205);font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.featured-name{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:9px 0 12px;font:600 22px/1.18 var(--display);letter-spacing:-.045em}
+.featured-price{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.featured-price strong{font:600 25px/1.2 var(--mono);font-variant-numeric:tabular-nums;color:#fff}
+.featured-price del{color:oklch(68% .015 240);font:11px var(--mono)}
+.featured-savings{margin-top:8px;color:oklch(79% .13 155);font:600 10px var(--mono)}
+.featured-visual{display:grid;place-items:center;min-height:145px}
+.featured-image{width:100%;height:140px;object-fit:contain;filter:drop-shadow(0 14px 18px oklch(0% 0 0 / .38))}
+.featured-image-fallback{display:grid;place-items:center;width:100%;height:130px;border:1px solid oklch(100% 0 0 / .1);border-radius:12px;color:oklch(70% .02 240);font:700 9px var(--mono);letter-spacing:.1em}
+.featured-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:19px;padding-top:15px;border-top:1px solid oklch(100% 0 0 / .12)}
+.featured-trend{width:118px;height:32px}
+.featured-link{display:inline-flex;align-items:center;gap:7px;color:oklch(88% .09 205);font-size:10px;font-weight:700}
+.featured-link:hover{color:#fff}
+.featured-empty{display:flex;min-height:265px;flex-direction:column;justify-content:center;gap:8px;color:oklch(80% .012 240)}
+.featured-empty strong{font:600 20px var(--display);color:#fff}
+
+/* =========================================================
+   PRICE MOVEMENT TICKER — rAF spring driven
+   ========================================================= */
+.ticker-shell{overflow:hidden;border-block:1px solid var(--line);background:var(--surface-2)}
+.ticker-inner{display:flex;align-items:center;min-height:45px;gap:20px}
+.ticker-label{flex:0 0 auto;color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+.ticker-window{flex:1;min-width:0;overflow:hidden}
+.ticker-track{display:flex;width:max-content;will-change:transform}
+.ticker-segment{display:flex;align-items:center;gap:30px;padding-right:30px;white-space:nowrap}
+.ticker-item{display:inline-flex;align-items:center;gap:9px;color:var(--muted);font-size:10px}
+.ticker-item strong{color:var(--text);font-weight:650}
+.ticker-price{color:var(--green);font-size:10px}
+.ticker-separator{width:3px;height:3px;border-radius:50%;background:var(--subtle)}
+.ticker-shell:hover .ticker-track{cursor:default}
+.ticker-window:focus-within{outline:1px solid var(--accent);outline-offset:-1px}
+
+/* =========================================================
+   STATS — compact bento, all numbers tick on reveal
+   ========================================================= */
+.stats-section{padding:45px 0 60px}
+.section-overline{color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.stats-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}
+.stats-heading h2,.catalog-heading h2{margin:5px 0 0;font:600 25px/1.15 var(--display);letter-spacing:-.05em}
+.stats-note{color:var(--subtle);font-size:10px}
+.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px}
+.stat{position:relative;min-width:0;min-height:133px;overflow:hidden;padding:19px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-1)}
+.stat:first-child{grid-row:span 1;display:flex;flex-direction:column;justify-content:space-between}
+.stat-label{color:var(--muted);font-size:10px;font-weight:600}
+.stat-value{display:block;margin-top:11px;font-size:clamp(20px,2.4vw,29px);font-weight:600;letter-spacing:-.06em}
+.stat:first-child .stat-value{font-size:36px}
+.stat-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:11px}
+.stat-foot small{color:var(--subtle);font-size:9px}
+.stat-spark{width:70px;height:22px;color:var(--accent-strong);opacity:.85}
+.stat-spark path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stat-spark circle{fill:var(--accent)}
+
+/* =========================================================
+   CATALOGUE — controls, sliding tabs/chips and product grid
+   ========================================================= */
+.catalog-shell{padding:8px 0 76px;scroll-margin-top:96px}
+.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:19px}
+.catalog-heading h2{font-size:32px}
+.catalog-subtitle{margin:8px 0 0;color:var(--muted);font-size:12px}
+.catalog-meta{color:var(--subtle);font:10px var(--mono);white-space:nowrap}
+.catalog-tabs{position:relative;display:flex;align-items:center;gap:4px;width:max-content;max-width:100%;padding:4px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.catalog-tab{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;min-height:35px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:650;cursor:pointer;white-space:nowrap}
+.catalog-tab.active{color:var(--text)}
+.catalog-tab span{font:10px var(--mono);color:var(--subtle)}
+.sliding-indicator{position:absolute;left:4px;top:4px;bottom:4px;width:1px;border-radius:8px;background:var(--surface);box-shadow:0 1px 3px oklch(0% 0 0 / .09);transform:translate3d(var(--indicator-x,0px),0,0) scaleX(var(--indicator-scale,1));transform-origin:left center;pointer-events:none}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.search-wrap{position:relative;display:flex;align-items:center;flex:1 1 270px;min-width:210px}
+.search-wrap .icon{position:absolute;left:13px;color:var(--subtle);width:16px;height:16px;pointer-events:none}
+#search{width:100%;height:42px;padding:0 55px 0 38px;border:1px solid var(--line);border-radius:var(--radius-sm);outline:none;background:var(--surface);color:var(--text);font-size:11px;transition:border-color var(--hover),box-shadow var(--hover)}
+#search::placeholder{color:var(--subtle)}
+#search:focus,.toolbar select:focus,.price-segment input:focus{border-color:var(--accent-strong);box-shadow:0 0 0 3px var(--accent-soft)}
+.shortcut{position:absolute;right:10px;display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border:1px solid var(--line);border-radius:5px;color:var(--subtle);font:10px var(--mono);pointer-events:none}
+.price-segment{display:flex;align-items:center;gap:0;height:42px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);overflow:hidden}
+.price-segment label{display:flex;align-items:center;gap:5px;height:100%;padding:0 9px;color:var(--subtle);font-size:9px}
+.price-segment input{width:78px;height:100%;padding:0 4px;border:0;border-radius:0;outline:0;background:transparent;color:var(--text);font:10px var(--mono);font-variant-numeric:tabular-nums}
+.price-divider{height:18px;width:1px;background:var(--line)}
+.toolbar select{height:42px;max-width:195px;padding:0 30px 0 11px;border:1px solid var(--line);border-radius:var(--radius-sm);outline:none;background:var(--surface);color:var(--text);font-size:10px;cursor:pointer}
+#archiveStatus{max-width:195px}
+.result-meta{display:flex;align-items:center;gap:13px;flex-wrap:wrap;min-height:29px;margin:0 0 7px;color:var(--muted);font-size:10px}
+#resultCount{color:var(--text);font:600 10px var(--mono)}
+.active-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.filter-pill{display:inline-flex;align-items:center;gap:7px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:9px}
+.filter-pill button{display:grid;place-items:center;width:14px;height:14px;padding:0;border:0;background:transparent;color:var(--subtle);cursor:pointer}
+.filter-pill .icon{width:11px;height:11px}
+.text-button{padding:0;border:0;background:transparent;color:var(--accent-strong);font-size:10px;font-weight:650;cursor:pointer}
+.text-button:hover{text-decoration:underline}
+.categories{position:relative;display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;overflow:auto;padding:3px 0 13px;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.chip{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:10px;font-weight:600;white-space:nowrap;cursor:pointer}
+.chip.active{color:var(--text)}
+.categories .sliding-indicator{top:3px;bottom:13px;border-radius:8px;background:var(--surface-3);box-shadow:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
+.product{--rx:0deg;--ry:0deg;--reveal-y:24px;--reveal-scale:.98;--mx:50%;--my:30%;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--reveal-y)) scale(var(--reveal-scale));transform-style:preserve-3d;opacity:0;filter:blur(8px);content-visibility:auto;contain-intrinsic-size:440px}
+.product.is-visible{opacity:1;filter:blur(0)}
+.product:before{content:"";position:absolute;inset:-1px;z-index:5;pointer-events:none;border:1px solid transparent;border-radius:inherit;background:radial-gradient(240px circle at var(--mx) var(--my),oklch(82% .13 205 / .36),transparent 68%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--hover) var(--ease-out)}
 .product:hover:before{opacity:1}
-.product .photo,.product .body{position:relative;z-index:1}
-.photo{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--accent-soft) 72%,transparent),transparent 70%),linear-gradient(145deg,var(--surface-soft),transparent 72%)}
-.view,.details,.compare-add,.catalog-tab,.chip,.theme-toggle,#resetFilters{
-  -webkit-tap-highlight-color:transparent;
+.product:after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;background:radial-gradient(380px circle at var(--mx) var(--my),oklch(100% 0 0 / .10),transparent 70%);opacity:0;transition:opacity var(--hover)}
+.product:hover:after{opacity:1}
+.product-media{position:relative;display:grid;place-items:center;height:194px;padding:18px 22px 11px;background:var(--surface-2);overflow:hidden}
+.product-image{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px oklch(0% 0 0 / .1));transform:translateZ(18px);transition:filter var(--hover) var(--ease-out)}
+.image-fallback{display:none;align-items:center;justify-content:center;width:100%;height:100%;color:var(--subtle);font:700 9px var(--mono);letter-spacing:.12em}
+.product-media.image-missing .image-fallback{display:flex}
+.product-media.image-missing .product-image{display:none}
+.product-badges{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:start;gap:8px;z-index:2}
+.product-badge{display:inline-flex;align-items:center;padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text);font:600 9px var(--mono)}
+.product-badge.discount{border-color:color-mix(in oklch,var(--green) 28%,var(--line));background:color-mix(in oklch,var(--green) 9%,var(--surface));color:var(--green)}
+.product-badge.archive{background:var(--surface-3);color:var(--muted)}
+.product-content{display:flex;flex:1;flex-direction:column;padding:15px 16px 14px}
+.product-kicker{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.product-kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--subtle)}
+.product-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;margin:8px 0 12px;color:var(--text);font:600 15px/1.38 var(--display);letter-spacing:-.035em}
+.product-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price{font-size:22px;font-weight:600;letter-spacing:-.055em;color:var(--text)}
+.old-price{color:var(--subtle);font:10px var(--mono);text-decoration:line-through}
+.savings-pill{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin-top:9px;padding:5px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font:600 9px var(--mono)}
+.product-sparkline{display:block;width:100%;height:36px;margin:10px 0 0;overflow:visible}
+.product-sparkline path.area{fill:url(#sparkArea)}
+.product-sparkline path.line{fill:none;stroke:var(--accent-strong);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.product-sparkline circle{fill:var(--accent-strong);stroke:var(--surface);stroke-width:2}
+.product-meta{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:7px;color:var(--subtle);font-size:9px}
+.archive-meta{margin-top:8px;color:var(--amber);font-size:9px}
+.product-actions{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:15px}
+.product-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:750;white-space:nowrap}
+.product-primary:hover{color:var(--accent-ink);background:color-mix(in oklch,var(--accent) 90%,white)}
+.icon-button{display:grid;place-items:center;flex:0 0 auto;width:38px;height:38px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--muted);cursor:pointer;transition:border-color var(--hover),color var(--hover),background var(--hover)}
+.icon-button:hover{border-color:var(--accent-strong);color:var(--accent-strong);background:var(--accent-soft)}
+.icon-button .icon{width:16px;height:16px}
+.product.featured-product{grid-column:span 2;display:grid;grid-template-columns:minmax(190px,.85fr) minmax(0,1.15fr);min-height:360px;border-color:color-mix(in oklch,var(--accent) 28%,var(--line));background:var(--surface)}
+.product.featured-product .product-media{height:100%;min-height:360px;padding:34px}
+.product.featured-product .product-image{max-height:250px}
+.product.featured-product .product-content{justify-content:center;padding:26px}
+.product.featured-product .product-name{font-size:21px;line-height:1.25;min-height:0}
+.product.featured-product .price{font-size:29px}
+.product.featured-product .product-sparkline{max-width:260px;margin-top:17px}
+.product.featured-product:before{background:radial-gradient(300px circle at var(--mx) var(--my),oklch(82% .13 205 / .42),transparent 68%) border-box}
+.empty-state{grid-column:1/-1;display:grid;grid-template-columns:120px 1fr;align-items:center;gap:20px;min-height:220px;padding:28px;border:1px dashed var(--line-strong);border-radius:var(--radius-lg);background:var(--surface)}
+.empty-art{width:110px;height:110px;color:var(--subtle)}
+.empty-state h3{margin:0 0 6px;font:600 18px var(--display)}
+.empty-state p{margin:0;color:var(--muted);font-size:11px}
+.skeleton-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.skeleton-card{height:395px;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface)}
+.skeleton-media,.skeleton-line{position:relative;overflow:hidden;background:var(--surface-2)}
+.skeleton-media{height:194px}
+.skeleton-content{display:grid;gap:12px;padding:18px}
+.skeleton-line{height:10px;border-radius:5px}
+.skeleton-line.short{width:38%}.skeleton-line.mid{width:67%}.skeleton-line.long{width:90%;height:18px}
+.skeleton-media:after,.skeleton-line:after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,color-mix(in oklch,var(--accent) 9%,var(--surface)),transparent);animation:shimmer 1.55s ease-in-out infinite}
+
+/* =========================================================
+   MODALS — the third and final glass surface
+   ========================================================= */
+.modal{width:min(820px,calc(100% - 28px));max-width:none;max-height:min(88vh,900px);overflow:auto;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:color-mix(in oklch,var(--surface) 91%,transparent);color:var(--text);box-shadow:0 25px 90px oklch(0% 0 0 / .28);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.modal::backdrop{background:oklch(8% .01 250 / .58)}
+.modal[open]{animation:modal-in var(--modal) var(--ease-out) both}
+.modal-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--surface)}
+.modal-head h2{margin:4px 0 0;font:600 21px var(--display);letter-spacing:-.04em}
+.modal-kicker{color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+.modal-body{padding:22px}
+.close{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface-2);color:var(--muted);cursor:pointer}
+.close:hover{color:var(--text);border-color:var(--line-strong)}
+.detail-overview{display:flex;justify-content:space-between;gap:16px;align-items:start;margin-bottom:15px}
+.detail-tags{color:var(--muted);font-size:10px}
+.detail-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:16px 0 22px}
+.detail-stat{padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface-2)}
+.detail-stat small{display:block;color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.detail-stat strong{display:block;margin-top:6px;font:600 14px var(--mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.detail-section-title{margin:22px 0 10px;font:600 14px var(--display);letter-spacing:-.025em}
+.spec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.spec-item{min-width:0;padding:11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface)}
+.spec-item small{display:block;color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase}
+.spec-item strong{display:block;margin-top:5px;font-size:11px;overflow-wrap:anywhere}
+.chart-wrap{position:relative;padding:14px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-2)}
+.price-chart{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}
+.price-chart .chart-grid{stroke:var(--line);stroke-width:1}
+.price-chart .chart-area{fill:url(#detailArea)}
+.price-chart .chart-line{fill:none;stroke:var(--accent-strong);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.price-chart .chart-point{fill:var(--accent-strong);stroke:var(--surface);stroke-width:2}
+.price-chart .chart-crosshair{stroke:var(--muted);stroke-dasharray:4 4;stroke-width:1;opacity:0}
+.chart-tooltip{position:absolute;z-index:2;top:12px;left:12px;max-width:190px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);box-shadow:var(--shadow-1);opacity:0;pointer-events:none;transition:opacity 120ms}
+.chart-tooltip.visible{opacity:1}
+.chart-tooltip small{display:block;color:var(--muted);font-size:9px}
+.chart-tooltip strong{display:block;margin-top:3px;font:600 11px var(--mono)}
+.history-list{display:grid;gap:0;margin-top:10px}
+.history-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:10px}
+.history-row span{color:var(--muted)}
+.history-row strong{font:600 10px var(--mono)}
+.history-note{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.65}
+.modal-cta{display:inline-flex;align-items:center;gap:8px;margin-top:17px;padding:11px 14px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-size:10px;font-weight:750}
+.compare-dock{position:fixed;z-index:50;left:50%;bottom:18px;display:flex;align-items:center;gap:13px;width:min(780px,calc(100% - 28px));min-height:66px;padding:10px 13px;border:1px solid var(--line-strong);border-radius:16px;background:var(--header);box-shadow:var(--shadow-2);backdrop-filter:blur(22px) saturate(145%);-webkit-backdrop-filter:blur(22px) saturate(145%);transform:translate3d(-50%,var(--dock-y,130px),0)}
+.compare-thumbs{display:flex;align-items:center;min-width:0;flex:1}
+.compare-thumb{width:34px;height:34px;margin-left:-7px;border:2px solid var(--surface);border-radius:8px;background:var(--surface-2);object-fit:contain}
+.compare-thumb:first-child{margin-left:0}
+.compare-thumb-fallback{display:grid;place-items:center;color:var(--subtle);font:8px var(--mono)}
+.compare-count{white-space:nowrap;font:600 10px var(--mono)}
+.compare-actions{display:flex;align-items:center;gap:7px}
+.dock-button{height:36px;padding:0 13px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font-size:10px;font-weight:700;cursor:pointer}
+.dock-button.primary{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.dock-button:disabled{opacity:.42;cursor:not-allowed}
+.compare-table{overflow:auto}
+.compare-table table{width:100%;border-collapse:separate;border-spacing:0;font-size:10px}
+.compare-table th,.compare-table td{min-width:125px;padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare-table thead th{position:sticky;top:0;z-index:2;background:var(--surface-2);font:600 10px var(--display)}
+.compare-table th:first-child{position:sticky;left:0;z-index:3;min-width:135px;background:var(--surface-2);color:var(--muted)}
+.compare-table td.different{background:var(--accent-soft);color:var(--text)}
+.compare-table tbody th{font-weight:600}
+.compare-product{display:flex;align-items:center;gap:8px;max-width:185px}
+.compare-product img{width:38px;height:34px;object-fit:contain}
+.compare-product span{line-height:1.35}
+.compare-actions-row a{color:var(--accent-strong);font-weight:700}
+.toast-region{position:fixed;z-index:80;right:20px;bottom:100px;display:grid;gap:8px;pointer-events:none}
+.toast{display:flex;align-items:center;gap:9px;max-width:min(360px,calc(100vw - 40px));padding:11px 13px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);box-shadow:var(--shadow-2);color:var(--text);font-size:10px;opacity:0;filter:blur(4px);transform:translateY(8px);transition:opacity 180ms,filter 180ms,transform 180ms var(--ease-out)}
+.toast.visible{opacity:1;filter:blur(0);transform:translateY(0)}
+.toast .icon{color:var(--green);width:15px;height:15px}
+.footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted)}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:10px}
+.footer-row a{display:inline-flex;align-items:center;gap:6px;color:var(--accent-strong);font-weight:700}
+.legal-details{margin-top:13px;border-top:1px solid var(--line);padding-top:12px}
+.legal-details summary{width:max-content;color:var(--muted);font-size:10px;cursor:pointer}
+.legal-details p{max-width:950px;color:var(--subtle);font-size:10px;line-height:1.7}
+.back-top{position:fixed;z-index:35;right:22px;bottom:22px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);box-shadow:var(--shadow-1);opacity:0;filter:blur(3px);transform:translateY(8px);pointer-events:none;transition:opacity 180ms,filter 180ms,transform 180ms var(--ease-out),background var(--hover)}
+.back-top.visible{opacity:1;filter:blur(0);transform:translateY(0);pointer-events:auto}
+.back-top:hover{background:var(--accent-soft);border-color:var(--accent-strong)}
+@keyframes live-pulse{0%{transform:scale(.65);opacity:.6}80%,100%{transform:scale(1.7);opacity:0}}
+@keyframes border-beam{to{--beam-angle:360deg}}
+@keyframes shimmer{to{transform:translateX(100%)}}
+@keyframes modal-in{from{opacity:0;filter:blur(4px);transform:translateY(12px) scale(.95)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+@property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+
+/* =========================================================
+   RESPONSIVE + REDUCED MOTION
+   ========================================================= */
+@media(max-width:1100px){
+  .hero{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:34px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .product.featured-product{grid-column:span 2}
 }
-.view:active,.details:active,.catalog-tab:active,.chip:active,.theme-toggle:active,#resetFilters:active{
-  transform:scale(.97);
+@media(max-width:760px){
+  .container{width:calc(100% - 36px)}
+  .nav-inner{min-height:64px;gap:13px}
+  .brand-name{font-size:13px}
+  .brand-mark{width:30px;height:30px}
+  .nav-links{gap:15px}
+  .nav-links a{font-size:10px}
+  .nav-actions{gap:8px;margin-left:auto}
+  .updated-label{display:none}
+  .live-pill{padding:7px 9px}
+  .live-count{display:none}
+  .hero{grid-template-columns:1fr;gap:28px;padding:56px 0 30px}
+  .hero h1{font-size:clamp(46px,10vw,70px)}
+  .hero-copy p{font-size:13px;margin:18px 0 22px}
+  .featured-deal{min-height:275px}
+  .featured-main{grid-template-columns:1fr 125px}
+  .featured-image{height:120px}
+  .ticker-inner{gap:13px;min-height:42px}
+  .ticker-label{font-size:8px}
+  .stats-section{padding:34px 0 46px}
+  .stats-heading h2{font-size:22px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat{min-height:116px;padding:15px}
+  .stat:first-child .stat-value{font-size:29px}
+  .catalog-heading h2{font-size:27px}
+  .catalog-head{align-items:start}
+  .catalog-meta{display:none}
+  .toolbar select{max-width:none;flex:1 1 145px}
+  .search-wrap{flex-basis:100%}
+  .price-segment{flex:1}
+  .price-segment label{flex:1}
+  .price-segment input{width:100%;min-width:30px}
+  .grid{gap:10px}
+  .product-media{height:164px;padding:14px}
+  .product-content{padding:13px}
+  .product-name{font-size:13px;min-height:54px}
+  .price{font-size:18px}
+  .product-primary{font-size:9px;padding:0 7px}
+  .product-actions{gap:6px}
+  .icon-button{width:34px;height:36px}
+  .product.featured-product{min-height:310px}
+  .product.featured-product .product-media{min-height:310px;padding:18px}
+  .product.featured-product .product-content{padding:17px}
+  .product.featured-product .product-name{font-size:17px}
+  .product.featured-product .price{font-size:22px}
+  .skeleton-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toast-region{right:12px;bottom:88px}
+  .back-top{right:14px;bottom:14px}
 }
-.toolbar{border-color:color-mix(in srgb,var(--glass-border) 70%,var(--accent) 12%)}
-.modal{box-shadow:0 34px 110px rgba(0,0,0,.42),inset 0 1px 0 var(--glass-sheen)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-@keyframes hero-drift{
-  0%{background-position:0% 50%}
-  100%{background-position:100% 50%}
+@media(max-width:480px){
+  .container{width:calc(100% - 28px)}
+  .nav-inner{gap:9px}
+  .brand{gap:7px}
+  .brand-name{font-size:11px}
+  .brand-mark{width:27px;height:27px}
+  .nav-links{gap:10px}
+  .nav-links a{font-size:9px}
+  .live-pill{gap:6px;font-size:9px;padding:7px}
+  .theme-toggle{width:33px;height:33px}
+  .hero{padding-top:45px}
+  .hero h1{font-size:44px}
+  .hero-caption{font-size:9px}
+  .featured-deal{padding:17px;border-radius:20px}
+  .featured-main{grid-template-columns:1fr 100px;gap:8px}
+  .featured-name{font-size:18px}
+  .featured-price strong{font-size:20px}
+  .featured-visual{min-height:110px}
+  .featured-image{height:105px}
+  .featured-foot{margin-top:13px;padding-top:12px}
+  .featured-trend{width:90px}
+  .stats-heading{align-items:start;flex-direction:column;gap:7px}
+  .stat{min-height:104px;padding:12px}
+  .stat-label{font-size:9px}
+  .stat-value{font-size:18px}
+  .catalog-head{margin-bottom:14px}
+  .catalog-heading h2{font-size:23px}
+  .catalog-subtitle{font-size:10px}
+  .catalog-tab{padding:0 9px;font-size:10px}
+  .toolbar{gap:6px}
+  .toolbar select{font-size:9px;padding-left:8px}
+  .grid{grid-template-columns:1fr;gap:11px}
+  .product{display:grid;grid-template-columns:112px minmax(0,1fr);min-height:220px}
+  .product-media{height:100%;min-height:220px;padding:12px 8px}
+  .product-badges{top:7px;left:7px;right:7px}
+  .product-badge{font-size:8px;padding:4px 5px}
+  .product-content{padding:12px 11px}
+  .product-name{min-height:0;margin:6px 0 9px;font-size:12px}
+  .price{font-size:17px}
+  .old-price{font-size:8px}
+  .savings-pill{margin-top:6px;font-size:8px;padding:4px 5px}
+  .product-sparkline{height:25px;margin-top:7px}
+  .product-meta{display:none}
+  .product-actions{padding-top:9px;gap:5px}
+  .product-primary{height:33px;font-size:8px}
+  .icon-button{width:31px;height:33px}
+  .product.featured-product{grid-column:span 1;display:grid;grid-template-columns:112px minmax(0,1fr);min-height:245px}
+  .product.featured-product .product-media{min-height:245px;height:100%;padding:15px 8px}
+  .product.featured-product .product-content{padding:12px 11px}
+  .product.featured-product .product-name{font-size:13px}
+  .product.featured-product .price{font-size:17px}
+  .product.featured-product .product-sparkline{margin-top:7px}
+  .empty-state{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .skeleton-grid{grid-template-columns:1fr}
+  .skeleton-card{height:260px}
+  .skeleton-media{height:115px}
+  .detail-stats{grid-template-columns:1fr 1fr}
+  .detail-stats .detail-stat:first-child{grid-column:span 2}
+  .modal-body{padding:16px}
+  .modal-head{padding:15px 16px}
+  .modal-head h2{font-size:18px}
+  .compare-dock{bottom:10px;gap:8px;padding:8px 9px}
+  .compare-thumb{width:28px;height:28px}
+  .compare-count{font-size:9px}
+  .dock-button{height:32px;padding:0 9px;font-size:9px}
+  .footer-row{align-items:flex-start;flex-direction:column;gap:8px}
 }
-@media(max-width:700px){
-  :root{--glass-blur:18px}
-  .hero{animation:none}
-  .product:before{display:none}
+@media(hover:hover) and (pointer:fine){
+  .product{cursor:default}
+  .product-image{transition:filter var(--hover) var(--ease-out)}
+  .product:hover .product-image{filter:drop-shadow(0 15px 16px oklch(0% 0 0 / .16))}
 }
 @media(prefers-reduced-motion:reduce){
-  .hero{animation:none}
-  .hero-glass:after{display:none}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .live-dot:after,.featured-deal:before{animation:none!important}
+  .ticker-track{transform:none!important}
+  .hero-line{opacity:1;filter:none;transform:none}
 }
-
-</style></head><!-- dashboard release: live catalogue feed + price trends -->
+</style>
+</head>
 <body>
-<div class="topline">Independent ASUS India refurbished outlet tracker &nbsp;·&nbsp; Prices reflect latest successful observation</div>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- HEADER -->
 <header class="site-header">
-  <div class="nav-inner">
-    <a class="brand" href="#" aria-label="ASUS Outlet Radar home"><span class="brand-mark">A</span><span style="color:inherit">ASUS <span>OUTLET</span></span></a>
-    <div class="nav-copy">Refurbished, reimagined.</div>
+  <div class="container nav-inner">
+    <a class="brand" href="#" aria-label="ASUS Outlet Radar home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="15.2" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        <circle cx="20" cy="20" r="9.1" stroke="currentColor" stroke-width="1.2" fill="none" opacity=".55"/>
+        <path d="M20 4.8v15.2l10.8 10.8" stroke="currentColor" stroke-width="1.6" fill="none"/>
+        <circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+        <path d="M4.8 20h4.1M31.1 20h4.1M20 31.1v4.1" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">ASUS OUTLET <span>RADAR</span></span>
+    </a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="#catalogue">Explore</a>
-      <a href="#system-status">System status</a>
+      <a href="#system-status">Status</a>
       <a href="#about">About</a>
     </nav>
     <div class="nav-actions">
-      <div class="live"><span class="live-dot" aria-hidden="true"></span> LIVE TRACKER</div>
-      <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light or dark mode"><span id="themeIcon" aria-hidden="true">☾</span></button>
+      <div class="status-wrap">
+        <button class="live-pill" id="statusToggle" type="button" aria-expanded="false" aria-controls="system-status" data-state="warn">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="live-label" id="liveLabel">Scraper: Checking</span>
+          <span class="live-count" id="liveCount">— live</span>
+        </button>
+        <aside class="status-popover" id="system-status" hidden aria-labelledby="statusTitle">
+          <div class="status-popover-head">
+            <h2 id="statusTitle">System status</h2>
+            <span id="statusUpdated">Waiting for feed</span>
+          </div>
+          <div class="health-grid">
+            <div class="health-card"><small>Scraper</small><strong class="health-value health-warn" id="healthScraper">Checking</strong><div class="health-meta" id="healthScraperMeta">Waiting for status data.</div></div>
+            <div class="health-card"><small>Catalogue</small><strong class="health-value" id="healthCatalogue">—</strong><div class="health-meta" id="healthCatalogueMeta">Available and archived records.</div></div>
+            <div class="health-card"><small>ASUS product links</small><strong class="health-value" id="healthLinks">—</strong><div class="health-meta" id="healthLinksMeta">Conservative URL checks.</div></div>
+            <div class="health-card"><small>Notifications</small><strong class="health-value health-warn" id="healthDiscord">Checking</strong><div class="health-meta" id="healthDiscordMeta">Notification status.</div></div>
+          </div>
+          <div class="status-footer"><span id="healthLastRun">Latest workflow: awaiting status data.</span><a id="healthRunLink" href="#" target="_blank" rel="noopener" hidden>Workflow <span aria-hidden="true">↗</span></a></div>
+        </aside>
+      </div>
+      <span class="updated-label" id="updated">Updated —</span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light or dark mode">
+        <svg class="icon sun" id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+        <svg class="icon moon" id="themeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"/></svg>
+      </button>
     </div>
   </div>
 </header>
-<nav class="category-bar" aria-label="Product families">
-  <div class="nav-inner">
-    <a href="#catalogue">All products</a>
-    <a href="#catalogue" data-quick-cat="vivobook">Vivobook</a>
-    <a href="#catalogue" data-quick-cat="zenbook">Zenbook</a>
-    <a href="#catalogue" data-quick-cat="tuf">TUF Gaming</a>
-    <a href="#catalogue" data-quick-cat="rog">ROG</a>
-    <a href="#catalogue" data-quick-cat="aio">All-in-One</a>
-  </div>
-</nav>
-<main class="wrap">
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow">ASUS INDIA · REFURBISHED OUTLET</div>
-    <h1>Great tech.<br><span>A smarter second life.</span></h1>
-    <p>Explore ASUS refurbished listings, compare the details that matter and track every price movement — all in one place.</p>
-    <div class="hero-actions">
-      <a class="hero-cta magnetic" href="#catalogue">Explore the catalogue <span aria-hidden="true">↗</span></a>
-      <span class="hero-note">Independent community project · Not affiliated with ASUS</span>
+
+<main>
+  <!-- HERO + FEATURED DEAL -->
+  <section class="container hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <h1 id="heroTitle">
+        <span class="hero-line">The second life</span>
+        <span class="hero-line">of great tech.</span>
+      </h1>
+      <p>Find the ASUS outlet listings worth a closer look. Compare verified details, follow recorded prices and see what has actually changed.</p>
+      <div class="hero-actions">
+        <span class="magnetic-wrap">
+          <a class="hero-cta magnetic-inner" id="heroCta" href="#catalogue">
+            <span class="magnetic-label">Explore the catalogue
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </span>
+          </a>
+        </span>
+        <span class="hero-caption">Independent project · Not affiliated with ASUS</span>
+      </div>
     </div>
-  </div>
-  <aside class="hero-glass" aria-label="Tracker features">
-    <div class="hero-glass-top"><span>OUTLET RADAR / INDIA</span><span class="hero-glass-symbol" aria-hidden="true">✳</span></div>
-    <div class="hero-glass-title">Know the price.<br>Know the product.</div>
-    <div class="hero-glass-copy">Clear specs. Recorded prices. No guesswork.</div>
-    <div class="hero-glass-line"></div>
-    <div class="hero-points">
-      <div class="hero-point"><strong>Price history</strong><small>Track observed changes</small></div>
-      <div class="hero-point"><strong>Spec details</strong><small>Compare verified data</small></div>
+    <article class="featured-deal" id="featuredDeal" aria-label="Featured deal">
+      <div class="featured-top"><span class="featured-kicker">The standout listing</span><span class="discount-badge" id="featuredDiscount">—</span></div>
+      <div class="featured-main">
+        <div class="featured-copy">
+          <div class="featured-category" id="featuredCategory">ASUS OUTLET · INDIA</div>
+          <h2 class="featured-name" id="featuredName">Finding the standout deal…</h2>
+          <div class="featured-price"><strong id="featuredPrice">—</strong><del id="featuredOldPrice"></del></div>
+          <div class="featured-savings" id="featuredSavings"></div>
+        </div>
+        <div class="featured-visual">
+          <img class="featured-image" id="featuredImage" alt="" loading="lazy" decoding="async" hidden>
+          <span class="featured-image-fallback" id="featuredImageFallback">ASUS REFURBISHED</span>
+        </div>
+      </div>
+      <div class="featured-foot">
+        <svg class="featured-trend" id="featuredTrend" viewBox="0 0 160 42" role="img" aria-label="Recorded price movement"></svg>
+        <a class="featured-link" id="featuredLink" href="#catalogue">Explore this deal <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </div>
+    </article>
+  </section>
+
+  <!-- LIVE PRICE MOVEMENT TICKER -->
+  <section class="ticker-shell" aria-label="Largest observed price drops">
+    <div class="container ticker-inner">
+      <span class="ticker-label">Price movements</span>
+      <div class="ticker-window" id="tickerWindow">
+        <div class="ticker-track" id="tickerTrack">
+          <div class="ticker-segment"><span class="ticker-item">Loading observed price movements…</span></div>
+        </div>
+      </div>
     </div>
-  </aside>
-</section>
-<section class="status-panel" id="system-status" aria-labelledby="statusTitle">
-<div class="sectionhead"><h2 id="statusTitle">Tracker system status</h2><small id="statusUpdated">Loading health report…</small></div>
-<div class="health-grid">
-<div class="health-card"><small>SCRAPER</small><strong class="health-value health-warn" id="healthScraper">Checking…</strong><div class="health-meta" id="healthScraperMeta">Waiting for status data.</div></div>
-<div class="health-card"><small>CATALOGUE</small><strong class="health-value" id="healthCatalogue">—</strong><div class="health-meta" id="healthCatalogueMeta">Available and archived records.</div></div>
-<div class="health-card"><small>ASUS PRODUCT LINKS</small><strong class="health-value" id="healthLinks">—</strong><div class="health-meta" id="healthLinksMeta">Conservative URL checks.</div></div>
-<div class="health-card"><small>DISCORD DELIVERY</small><strong class="health-value health-warn" id="healthDiscord">Checking…</strong><div class="health-meta" id="healthDiscordMeta">Webhook and personal-alert summary.</div></div>
-</div>
-<div class="status-footer"><span id="healthLastRun">Last workflow: awaiting status data.</span><a id="healthRunLink" href="#" target="_blank" rel="noopener" hidden>Open latest workflow run ↗</a></div>
-</section>
-<section class="stats"><div class="stat"><small>Available with confirmed price</small><strong id="count">—</strong></div><div class="stat"><small>Cheapest listed</small><strong id="cheapest">—</strong></div><div class="stat"><small>At recorded low</small><strong id="lows">—</strong></div></section>
-<section class="catalog-shell" id="catalogue">
-<div class="sectionhead catalog-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Explore refurbished ASUS</h2></div><small id="updated">Loading tracker data…</small></div>
-<div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Catalogue views">
-<button class="catalog-tab active" data-view="available" role="tab" aria-selected="true">Available <span id="availableTabCount">—</span></button>
-<button class="catalog-tab" data-view="archive" role="tab" aria-selected="false">Sold out & past listings <span id="archiveTabCount">—</span></button>
-</div>
-<div class="toolbar"><input id="search" type="search" placeholder="Search model, SKU, CPU, GPU, RAM, SSD…"><input id="minPrice" type="number" min="0" placeholder="Min ₹" aria-label="Minimum price" style="width:105px"><input id="maxPrice" type="number" min="0" placeholder="Max ₹" aria-label="Maximum price" style="width:105px"><select id="condition" aria-label="Condition"><option value="">All conditions</option></select><select id="archiveStatus" aria-label="Archive status" hidden><option value="">All archive statuses</option><option value="notify_me">Notify Me / unavailable</option><option value="not_listed">Not listed · confirmed absent</option><option value="recently_removed">Recently removed</option><option value="availability_unconfirmed">Availability unconfirmed</option><option value="available_unpriced">Available · price not captured</option></select><button class="chip" id="resetFilters">Reset filters</button><select id="sort"><option value="price">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="savings">Biggest listed savings</option><option value="discount">Biggest discount %</option><option value="near-low">Closest to recorded low</option><option value="name">Name: A–Z</option></select></div>
-<nav class="categories" id="categories" aria-label="Filter by product family"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="vivobook">Vivobook</button><button class="chip" data-cat="zenbook">Zenbook</button><button class="chip" data-cat="tuf">TUF</button><button class="chip" data-cat="rog">ROG</button><button class="chip" data-cat="aio">AIO</button><button class="chip" data-cat="other">Others</button></nav>
-<div class="grid" id="products"><div class="empty">Fetching the latest ASUS outlet snapshot…</div></div>\n<dialog class="modal" id="detailModal"><div class="modal-head"><div><div class="eyebrow">PRODUCT PRICE INTELLIGENCE</div><h2 id="detailTitle" style="margin:6px 0 0;font-size:20px">Product details</h2></div><button class="close" id="closeModal" aria-label="Close details">✕</button></div><div class="modal-body" id="detailBody"></div></dialog>
-<div class="compare-dock" id="compareDock" hidden><strong id="compareCount"></strong><button id="compareOpen">Compare</button><button id="compareClear">Clear</button></div><dialog class="modal" id="compareModal"><div class="modal-head"><h2>Compare laptops</h2><button class="close" id="compareClose">✕</button></div><div class="modal-body compare-table" id="compareBody"></div></dialog>
-</section>
-<footer class="footer" id="about">Data source: ASUS India refurbished outlet. Available prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. Archived prices are last-observed listing prices, not current offers. “Not listed” means absent from multiple successful catalogue checks; it does not prove an item is sold out. “Notify Me / unavailable” is shown only when ASUS explicitly reports that state. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. A product-page warning appears only after two consecutive ASUS 404/410 checks; it does not change Buy/Notify Me availability and may still need manual review. This is an independent community project and is not affiliated with ASUS.</footer>
-</main><script>
-const DATA_URL="./data/price_leaderboard.json",STATUS_URL="./data/system_status.json";let all=[],archived=[],category="all",viewMode="available";const selected=new Set();
-const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const searchText=p=>[p.name,p.part_number,p.category,p.condition,p.archive_status,p.status_label,...Object.entries(p.specs||{}).flatMap(([k,v])=>[k,v])].filter(v=>v!=null).join(" ").toLowerCase();
-const spark=values=>{const a=(values||[]).filter(v=>typeof v==="number"&&Number.isFinite(v));if(a.length<2)return "";const blocks="▁▂▃▄▅▆▇█",lo=Math.min(...a),hi=Math.max(...a);return a.map(v=>blocks[hi===lo?3:Math.round((v-lo)/(hi-lo)*7)]).join("")};
+  </section>
 
-const dateLabel=value=>{const d=value?new Date(value):null;return d&&!Number.isNaN(d.getTime())?d.toLocaleString("en-IN"):"Time unavailable"};
-function healthValue(id,value,state){
-const node=document.querySelector("#"+id);node.textContent=value;
-node.classList.remove("health-good","health-warn","health-bad");
-node.classList.add(state||"health-warn");
+  <!-- STATS BENTO -->
+  <section class="container stats-section" aria-labelledby="statsTitle">
+    <div class="stats-heading">
+      <div><span class="section-overline">The outlet, at a glance</span><h2 id="statsTitle">A clearer view of the value.</h2></div>
+      <span class="stats-note">Based on the latest successful catalogue snapshot</span>
+    </div>
+    <div class="stats">
+      <article class="stat">
+        <span class="stat-label">Available now</span>
+        <strong class="stat-value" id="count">—</strong>
+        <div class="stat-foot"><small>Priced listings in the current catalogue</small><svg class="stat-spark" viewBox="0 0 70 22" aria-hidden="true"><path d="M1 18 12 16 20 17 29 9 39 12 48 6 58 8 69 2"/><circle cx="69" cy="2" r="2"/></svg></div>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Cheapest listed</span>
+        <strong class="stat-value" id="cheapest">—</strong>
+        <div class="stat-foot"><small>Lowest current asking price</small><svg class="stat-spark" viewBox="0 0 70 22" aria-hidden="true"><path d="M1 4 12 8 21 7 30 11 39 9 49 15 58 12 69 18"/><circle cx="69" cy="18" r="2"/></svg></div>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Average discount</span>
+        <strong class="stat-value" id="avgDiscount">—</strong>
+        <div class="stat-foot"><small>Versus each listed original price</small><svg class="stat-spark" viewBox="0 0 70 22" aria-hidden="true"><path d="M1 18 12 15 21 17 30 8 39 11 49 6 58 8 69 3"/><circle cx="69" cy="3" r="2"/></svg></div>
+      </article>
+      <article class="stat">
+        <span class="stat-label">Tracked savings</span>
+        <strong class="stat-value" id="totalSavings">—</strong>
+        <div class="stat-foot"><small>Combined listed savings across live stock</small><svg class="stat-spark" viewBox="0 0 70 22" aria-hidden="true"><path d="M1 19 11 18 20 13 30 14 39 8 48 10 58 4 69 2"/><circle cx="69" cy="2" r="2"/></svg></div>
+      </article>
+    </div>
+    <span id="lows" hidden aria-hidden="true">—</span>
+  </section>
+
+  <!-- CATALOGUE -->
+  <section class="container catalog-shell" id="catalogue" aria-labelledby="catalogueTitle">
+    <div class="catalog-head">
+      <div class="catalog-heading">
+        <span class="section-overline">Browse the outlet</span>
+        <h2 id="catalogueTitle">Find your next machine.</h2>
+        <p class="catalog-subtitle">Search the catalogue, narrow it down, then compare the details.</p>
+      </div>
+      <span class="catalog-meta" id="catalogMeta">ASUS INDIA / REFURBISHED</span>
+    </div>
+
+    <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Catalogue views">
+      <span class="sliding-indicator" id="tabsIndicator" aria-hidden="true"></span>
+      <button class="catalog-tab active" data-view="available" role="tab" aria-selected="true">Available <span id="availableTabCount">—</span></button>
+      <button class="catalog-tab" data-view="archive" role="tab" aria-selected="false">Past listings <span id="archiveTabCount">—</span></button>
+    </div>
+
+    <div class="toolbar" role="search">
+      <label class="search-wrap" for="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input id="search" type="search" autocomplete="off" placeholder="Search model, SKU, CPU, GPU, RAM, SSD…" aria-label="Search the ASUS outlet catalogue">
+        <kbd class="shortcut" aria-hidden="true">/</kbd>
+      </label>
+      <div class="price-segment" aria-label="Price range">
+        <label>₹ <input id="minPrice" type="number" min="0" inputmode="numeric" placeholder="Min" aria-label="Minimum price"></label>
+        <span class="price-divider" aria-hidden="true"></span>
+        <label>₹ <input id="maxPrice" type="number" min="0" inputmode="numeric" placeholder="Max" aria-label="Maximum price"></label>
+      </div>
+      <select id="condition" aria-label="Condition"><option value="">All conditions</option></select>
+      <select id="archiveStatus" aria-label="Archive status" hidden>
+        <option value="">All archive statuses</option><option value="notify_me">Notify Me / unavailable</option><option value="not_listed">Not listed · confirmed absent</option><option value="recently_removed">Recently removed</option><option value="availability_unconfirmed">Availability unconfirmed</option><option value="available_unpriced">Available · price not captured</option>
+      </select>
+      <select id="sort" aria-label="Sort catalogue">
+        <option value="price">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="savings">Biggest listed savings</option><option value="discount">Biggest discount %</option><option value="near-low">Closest to recorded low</option><option value="name">Name: A–Z</option>
+      </select>
+      <button class="text-button" id="resetFilters" type="button">Reset</button>
+    </div>
+
+    <div class="result-meta">
+      <span id="resultCount" aria-live="polite">0 results</span>
+      <div class="active-filters" id="activeFilters" aria-label="Active filters"></div>
+    </div>
+
+    <nav class="categories" id="categories" aria-label="Filter by product family">
+      <span class="sliding-indicator" id="categoryIndicator" aria-hidden="true"></span>
+      <button class="chip active" data-cat="all" type="button">All</button>
+      <button class="chip" data-cat="vivobook" type="button">Vivobook</button>
+      <button class="chip" data-cat="zenbook" type="button">Zenbook</button>
+      <button class="chip" data-cat="tuf" type="button">TUF</button>
+      <button class="chip" data-cat="rog" type="button">ROG</button>
+      <button class="chip" data-cat="aio" type="button">All-in-One</button>
+      <button class="chip" data-cat="other" type="button">Others</button>
+    </nav>
+
+    <div class="grid" id="products" aria-live="polite" aria-busy="true">
+      <div class="skeleton-grid" id="skeletonGrid" aria-hidden="true">
+        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-content"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line mid"></div><div class="skeleton-line long"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-content"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line mid"></div><div class="skeleton-line long"></div></div></div>
+        <div class="skeleton-card"><div class="skeleton-media"></div><div class="skeleton-content"><div class="skeleton-line short"></div><div class="skeleton-line long"></div><div class="skeleton-line mid"></div><div class="skeleton-line long"></div></div></div>
+      </div>
+    </div>
+
+    <!-- DETAIL MODAL -->
+    <dialog class="modal" id="detailModal" aria-labelledby="detailTitle">
+      <div class="modal-head">
+        <div><span class="modal-kicker">Product intelligence</span><h2 id="detailTitle">Product details</h2></div>
+        <button class="close" id="closeModal" type="button" aria-label="Close details"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="modal-body" id="detailBody"></div>
+    </dialog>
+
+    <!-- COMPARE DOCK + MODAL -->
+    <div class="compare-dock" id="compareDock" hidden>
+      <div class="compare-thumbs" id="compareThumbs" aria-hidden="true"></div>
+      <strong class="compare-count" id="compareCount">0 / 4 selected</strong>
+      <div class="compare-actions"><button class="dock-button primary" id="compareOpen" type="button" disabled>Compare</button><button class="dock-button" id="compareClear" type="button">Clear</button></div>
+    </div>
+    <dialog class="modal" id="compareModal" aria-labelledby="compareTitle">
+      <div class="modal-head"><div><span class="modal-kicker">Side by side</span><h2 id="compareTitle">Compare products</h2></div><button class="close" id="compareClose" type="button" aria-label="Close comparison"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="modal-body compare-table" id="compareBody"></div>
+    </dialog>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="container footer" id="about">
+  <div class="footer-row"><span>ASUS Outlet Radar · Independent tracking for smarter second-life tech.</span><a href="https://github.com/MagneticHydra/asus-outlet-tracker" target="_blank" rel="noopener">Source on GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+  <details class="legal-details">
+    <summary>How this data works</summary>
+    <p>Data source: ASUS India refurbished outlet. Available prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. Archived prices are last-observed listing prices, not current offers. “Not listed” means absent from multiple successful catalogue checks; it does not prove an item is sold out. “Notify Me / unavailable” is shown only when ASUS explicitly reports that state. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. A product-page warning appears only after two consecutive ASUS 404/410 checks; it does not change Buy/Notify Me availability and may still need manual review. Prices and discounts are observed values and can change on ASUS at any time. This is an independent community project and is not affiliated with ASUS.</p>
+  </details>
+</footer>
+
+<div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6M12 8v13"/></svg></button>
+
+<script>
+"use strict";
+
+/* =========================================================
+   DATA CONTRACT + SMALL UTILITIES
+   ========================================================= */
+const DATA_URL = "./data/price_leaderboard.json";
+const STATUS_URL = "./data/system_status.json";
+let all = [], archived = [], category = "all", viewMode = "available", dataGeneratedAt = null, systemStatus = null;
+const selected = new Set();
+const fmt = n => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
+const fmtNumber = n => new Intl.NumberFormat("en-IN",{maximumFractionDigits:0}).format(n);
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const searchText = p => [p.name,p.part_number,p.category,p.condition,p.archive_status,p.status_label,...Object.entries(p.specs||{}).flatMap(([k,v])=>[k,v])].filter(v=>v!=null).join(" ").toLowerCase();
+const dateLabel = value => { const d=value?new Date(value):null; return d&&!Number.isNaN(d.getTime())?d.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"Time unavailable"; };
+const discountOf = p => p.original_price_inr>0 && Number.isFinite(p.price_inr) ? Math.max(0,Math.round((1-p.price_inr/p.original_price_inr)*100)) : 0;
+const keyOf = p => String(p.part_number || p.name || "");
+
+/* =========================================================
+   REQUEST ANIMATION FRAME SPRING ENGINE
+   Retains velocity through interrupted targets. All magnetic,
+   tilt, spotlight, ticker, dock and count-up motion use this.
+   ========================================================= */
+const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const springNodes = new Set();
+let springFrame = 0, springLastTime = 0;
+function startSpringLoop(){
+  if (!springFrame && !reduceMotion) springFrame = requestAnimationFrame(stepSprings);
 }
-async function loadStatus(){
-try{
-const response=await fetch(STATUS_URL+"?t="+Date.now(),{cache:"no-store"});
-if(!response.ok)throw Error("HTTP "+response.status);
-const status=await response.json();
-const scraper=status.scraper||{},workflow=status.workflow||{},catalogue=status.catalogue||{},discord=status.discord||{};
-const last=scraper.last_successful_at?Date.parse(scraper.last_successful_at):NaN;
-const ageMinutes=Number.isFinite(last)?Math.max(0,(Date.now()-last)/60000):Infinity;
-let scrapeLabel="No successful scrape",scrapeState="health-warn";
-if(workflow.scrape_outcome==="failure"){scrapeLabel="Latest scrape failed";scrapeState="health-bad";}
-else if(workflow.outcome==="failure"){scrapeLabel="Workflow needs attention";scrapeState="health-warn";}
-else if(ageMinutes<=45){scrapeLabel="Fresh";scrapeState="health-good";}
-else if(ageMinutes<=180){scrapeLabel="Delayed";scrapeState="health-warn";}
-else if(Number.isFinite(last)){scrapeLabel="Stale";scrapeState="health-bad";}
-healthValue("healthScraper",scrapeLabel,scrapeState);
-const parsed=Number.isFinite(scraper.parsed_product_count)?scraper.parsed_product_count:"—";
-document.querySelector("#healthScraperMeta").textContent="Last successful scrape: "+dateLabel(scraper.last_successful_at)+" · "+parsed+" listings parsed.";
-const available=Number.isFinite(catalogue.available_priced_count)?catalogue.available_priced_count:0;
-const archive=Number.isFinite(catalogue.archive_count)?catalogue.archive_count:0;
-healthValue("healthCatalogue",available+" available","health-good");
-document.querySelector("#healthCatalogueMeta").textContent=archive+" archived listings · "+(Number.isFinite(scraper.tracked_product_count)?scraper.tracked_product_count:"—")+" tracked records.";
-const checks=scraper.product_page_checks||{};
-const checked=Number(checks.checked||0),ghost=Number(checks.ghost_suspected||0),unknown=Number(checks.unknown||0),reachable=Number(checks.reachable||0);
-healthValue("healthLinks",ghost?ghost+" suspected":checked?reachable+" reachable":"Awaiting checks",ghost?"health-bad":checked?"health-good":"health-warn");
-document.querySelector("#healthLinksMeta").textContent=checked+" checked in latest batch · "+unknown+" inconclusive · two 404/410 checks required for a warning.";
-const summary=discord.summary||{},events=summary.public_events||{},watch=summary.personal_watchlists||{},cards=summary.product_cards||{};
-let discordLabel="No report yet",discordState="health-warn",discordMeta="No notification summary has been saved.";
-if(discord.last_run_outcome==="failure"||events.status==="failed"||watch.status==="failed"){
-discordLabel="Needs attention";discordState="health-bad";discordMeta="A notification step reported an error. Check the workflow log.";
-}else if(summary.generated_at){
-const destinations=Number(events.destinations_configured||0),watchReady=watch.configured===true;
-if(!destinations){discordLabel="No event channels";discordState="health-warn";}
-else if(!watchReady){discordLabel="Public alerts only";discordState="health-warn";}
-else{discordLabel="Operational";discordState="health-good";}
-discordMeta=destinations+" webhook destinations · "+Number(events.deliveries||0)+" event deliveries · "+Number(watch.dm_deliveries||0)+" personal DMs · "+Number(cards.created||0)+" cards created / "+Number(cards.edited||0)+" edited.";
+function stepSprings(now){
+  springFrame = 0;
+  const dt = Math.min(.032,Math.max(.001,(now-springLastTime)/1000 || 1/60));
+  springLastTime = now;
+  springNodes.forEach(node=>{
+    if (node.continuous && !node.paused) node.target -= node.speed*dt;
+    const acceleration = (node.stiffness*(node.target-node.value)-node.damping*node.velocity)/node.mass;
+    node.velocity += acceleration*dt;
+    node.value += node.velocity*dt;
+    if (Math.abs(node.target-node.value)<.015 && Math.abs(node.velocity)<.02){
+      node.value=node.target; node.velocity=0;
+      node.update(node.value);
+      springNodes.delete(node);
+      if (node.onRest) node.onRest();
+    }else node.update(node.value);
+    if (node.continuous && node.loopWidth>0 && node.value < -node.loopWidth){
+      node.value += node.loopWidth;
+      node.target += node.loopWidth;
+      node.update(node.value);
+    }
+  });
+  if (springNodes.size) startSpringLoop();
 }
-healthValue("healthDiscord",discordLabel,discordState);
-document.querySelector("#healthDiscordMeta").textContent=discordMeta+(discord.last_attempt_at?" Last notifier attempt: "+dateLabel(discord.last_attempt_at)+".":"");
-const outcome=workflow.outcome||"unknown";
-document.querySelector("#healthLastRun").textContent="Latest workflow: "+outcome.toUpperCase()+(workflow.run_number?" · run #"+workflow.run_number:"")+" · status snapshot "+dateLabel(status.generated_at);
-const runLink=document.querySelector("#healthRunLink");
-if(typeof workflow.run_url==="string"&&/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/actions\/runs\/\d+$/.test(workflow.run_url)){
-runLink.href=workflow.run_url;runLink.hidden=false;
-}else{runLink.hidden=true;}
-document.querySelector("#statusUpdated").textContent="Status updated "+dateLabel(status.generated_at);
-}catch(error){
-healthValue("healthScraper","Status unavailable","health-warn");
-healthValue("healthCatalogue","—","health-warn");
-healthValue("healthLinks","—","health-warn");
-healthValue("healthDiscord","—","health-warn");
-document.querySelector("#statusUpdated").textContent="Status feed unavailable";
-document.querySelector("#healthScraperMeta").textContent="The status feed will appear after the next tracker workflow.";
-document.querySelector("#healthLastRun").textContent="The catalogue remains separate from the system-status feed.";
+function springValue(initial, update, config){
+  const settings = Object.assign({stiffness:120,damping:25,mass:1},config||{});
+  const node = {value:initial,target:initial,velocity:0,update,stiffness:settings.stiffness,damping:settings.damping,mass:settings.mass,continuous:false,paused:false,speed:0,loopWidth:0,onRest:null};
+  node.to = target=>{
+    node.target=target;
+    node.onRest=null;
+    if (reduceMotion){node.value=target;node.velocity=0;node.update(node.value);return;}
+    springNodes.add(node);startSpringLoop();
+  };
+  node.whenRest = callback=>{node.onRest=callback;};
+  return node;
 }
+function setSpringVariable(el,name,value){
+  el.style.setProperty(name,typeof value==="number"?value.toFixed(2):value);
 }
 
-function render(){
-const archiveMode=viewMode==="archive";
-const source=archiveMode?archived:all;
-const q=document.querySelector("#search").value.trim().toLowerCase();
-const sort=document.querySelector("#sort").value;
-const min=document.querySelector("#minPrice").value;
-const max=document.querySelector("#maxPrice").value;
-const condition=document.querySelector("#condition").value;
-const archiveStatus=document.querySelector("#archiveStatus").value;
-let list=source.filter(p=>
-(category==="all"||p.category===category)&&
-(!q||q.split(/\s+/).every(t=>searchText(p).includes(t)))&&
-(!min||(Number.isFinite(p.price_inr)&&p.price_inr>=Number(min)))&&
-(!max||(Number.isFinite(p.price_inr)&&p.price_inr<=Number(max)))&&
-(!condition||p.condition===condition)&&
-(!archiveMode||!archiveStatus||p.archive_status===archiveStatus)
-);
-list.sort((a,b)=>{
-const ap=Number.isFinite(a.price_inr)?a.price_inr:Infinity;
-const bp=Number.isFinite(b.price_inr)?b.price_inr:Infinity;
-if(ap===Infinity&&bp!==Infinity)return 1;if(bp===Infinity&&ap!==Infinity)return -1;if(sort==="price-desc")return bp-ap;
-if(sort==="savings")return (b.savings_inr||0)-(a.savings_inr||0);
-if(sort==="discount")return ((b.original_price_inr&&b.price_inr)?(b.original_price_inr-b.price_inr)/b.original_price_inr:0)-((a.original_price_inr&&a.price_inr)?(a.original_price_inr-a.price_inr)/a.original_price_inr:0);
-if(sort==="near-low")return ((a.above_recorded_low_inr??Infinity)-(b.above_recorded_low_inr??Infinity));
-if(sort==="name")return String(a.name).localeCompare(String(b.name));
-return ap-bp;
-});
-const root=document.querySelector("#products");
-if(!list.length){
-root.innerHTML='<div class="empty">'+(archiveMode?'No past or unavailable listings match these filters.':'No available products match these filters.')+'</div>';
-return;
+/* =========================================================
+   SHARED SVG SPARKLINES
+   ========================================================= */
+function svgSparkline(values, className, width, height){
+  const data=(values||[]).filter(v=>typeof v==="number"&&Number.isFinite(v));
+  if(data.length<2 || new Set(data).size<2)return "";
+  const w=width||160,h=height||42,pad=3,lo=Math.min.apply(null,data),hi=Math.max.apply(null,data),span=hi-lo||1;
+  const pts=data.map((v,i)=>({x:pad+i*(w-pad*2)/(data.length-1),y:h-pad-(v-lo)*(h-pad*2)/span}));
+  const line=pts.map((p,i)=>(i?"L":"M")+p.x.toFixed(2)+" "+p.y.toFixed(2)).join(" ");
+  const area=line+" L "+pts[pts.length-1].x.toFixed(2)+" "+(h-pad)+" L "+pts[0].x.toFixed(2)+" "+(h-pad)+" Z";
+  const last=pts[pts.length-1];
+  return '<svg class="'+(className||"product-sparkline")+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sparkArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="area" d="'+area+'"/><path class="line" d="'+line+'"/><circle cx="'+last.x.toFixed(2)+'" cy="'+last.y.toFixed(2)+'" r="2.7"/></svg>';
 }
-root.innerHTML=list.map(p=>{
-const key=p.part_number||p.name;
-const hasPrice=Number.isFinite(p.price_inr);
-const priceText=hasPrice?fmt(p.price_inr):"Price not recorded";
-const status=archiveMode?'<div class="state-pill">'+esc(p.status_label||"Availability unconfirmed")+'</div>':'';
-const check=p.url_check||{};
-const pageCheck=check.status==="ghost_suspected"?'<div class="state-pill page-warning">⚠ Product page returned HTTP '+esc(check.http_status||404)+' twice · listing may be stale</div>':check.status==="not_found_once"?'<div class="meta">Product page check: HTTP '+esc(check.http_status||404)+' once · awaiting confirmation</div>':'';
-const priceCaption=archiveMode?'<div class="archive-note">Last listed price · not a current offer</div>':'';
-const priceHistory= p.price_trend&&p.price_trend.length>1?'<div class="spark">'+spark(p.price_trend)+'<div class="spark-label">recorded price trend</div></div>':'';
-const archiveMeta=archiveMode?'<div class="meta">Last seen: '+(p.last_seen_at?new Date(p.last_seen_at).toLocaleString("en-IN"):"Date unavailable")+(p.missing_checks>=2?' · absent in '+p.missing_checks+' successful checks':'')+'</div>':'';
-const lowMeta=p.at_recorded_low?'<div class="low">✓ at tracker-recorded low</div>':p.recorded_low_inr?'<div class="meta">Tracker low: '+fmt(p.recorded_low_inr)+'</div>':'';
-const observations='<div class="meta">'+(p.observations||0)+' price observations</div>';
-return '<article class="product reveal"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="">':'<span>ASUS REFURBISHED</span>')+'</div><div class="body"><div class="tag">'+esc((p.category||"other").toUpperCase())+(p.part_number?' · '+esc(p.part_number):'')+'</div><div class="name">'+esc(p.name||"ASUS refurbished product")+'</div>'+status+pageCheck+'<div><span class="price">'+priceText+'</span>'+(p.original_price_inr&&hasPrice?'<span class="old">'+fmt(p.original_price_inr)+'</span>':'')+'</div>'+priceCaption+archiveMeta+(!archiveMode&&p.savings_inr?'<div class="meta">Listed saving: '+fmt(p.savings_inr)+'</div>':'')+observations+priceHistory+lowMeta+'<div class="actions"><a class="view magnetic" href="'+esc(p.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">'+(archiveMode?'Open ASUS page':'View on ASUS')+' ↗</a><button class="details magnetic" data-detail="'+esc(key)+'">View price history & specs</button><button class="compare-add magnetic" data-compare="'+esc(key)+'">'+(selected.has(key)?'Remove from compare':'Add to compare')+'</button></div></div></article>';
-}).join("");
-enhanceProductCards();
-}async function load(){
-try{
-const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
-if(!r.ok)throw Error("HTTP "+r.status);
-const d=await r.json();
-all=Array.isArray(d.products)?d.products:[];
-archived=Array.isArray(d.archive_products)?d.archive_products:[];
-const conditions=document.querySelector("#condition");
-conditions.innerHTML='<option value="">All conditions</option>';
-[...new Set(all.concat(archived).map(p=>p.condition).filter(Boolean))].sort().forEach(c=>{
-const o=document.createElement("option");o.value=c;o.textContent=c;conditions.appendChild(o);
-});
-document.querySelector("#count").textContent=d.available_priced_count??all.length;
-document.querySelector("#cheapest").textContent=all.length?fmt(Math.min(...all.map(p=>p.price_inr))):"—";
-document.querySelector("#lows").textContent=d.at_or_below_recorded_low_count??(d.at_or_below_recorded_low||[]).length;
-document.querySelector("#availableTabCount").textContent="("+all.length+")";
-document.querySelector("#archiveTabCount").textContent="("+archived.length+")";
-document.querySelector("#updated").textContent=d.generated_at?"Updated "+new Date(d.generated_at).toLocaleString("en-IN"):"Awaiting first scrape";
-render();
-}catch(e){
-document.querySelector("#products").innerHTML='<div class="empty">Tracker data is not available yet. It will populate after a successful scrape.</div>';
-document.querySelector("#updated").textContent="Feed unavailable";
-}
-}
-function openDetails(key){const p=all.concat(archived).find(x=>(x.part_number||x.name)===key);if(!p)return;document.querySelector("#detailTitle").textContent=p.name||"ASUS product";const points=Array.isArray(p.price_history_points)?p.price_history_points:[];const valid=points.filter(x=>Number.isFinite(x.price_inr));const prices=valid.map(x=>x.price_inr);const low=p.recorded_low_inr,high=p.highest_recorded_price_inr;let chart='<div class="chart-wrap"><div class="tag">RECORDED PRICE HISTORY</div>';if(valid.length>1){const w=680,hh=210,pad=30,min=Math.min(...prices),max=Math.max(...prices),span=max-min||1;const coords=prices.map((v,i)=>({x:pad+i*(w-2*pad)/(prices.length-1),y:hh-pad-(v-min)*(hh-2*pad)/span}));const poly=coords.map(c=>c.x.toFixed(1)+","+c.y.toFixed(1)).join(" ");chart+='<svg viewBox="0 0 '+w+' '+hh+'" role="img" aria-label="Recorded product price trend"><line x1="'+pad+'" y1="'+(hh-pad)+'" x2="'+(w-pad)+'" y2="'+(hh-pad)+'" stroke="#35445c"/><polyline points="'+poly+'" fill="none" stroke="#69d8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+coords.map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="4" fill="#83e0ad"/>').join("")+'<text x="'+pad+'" y="16" fill="#91a0b7" font-size="11">'+fmt(max)+'</text><text x="'+pad+'" y="'+(hh-5)+'" fill="#91a0b7" font-size="11">'+fmt(min)+'</text></svg><div class="history-note">Each point is a recorded observation. Unchanged prices are sampled once daily; price changes are recorded immediately.</div>'; }else{chart+='<p class="history-note">'+(valid.length===1?'Only one observation is available so far. Trend lines will appear as more history is collected.':'No dated price observations are available yet.')+'</p>';}chart+='</div>';const rows=valid.slice().reverse().slice(0,12).map(x=>'<div class="history-row"><span>'+new Date(x.checked_at).toLocaleString("en-IN")+'</span><strong>'+fmt(x.price_inr)+'</strong></div>').join("");const escText=s=>esc(s);document.querySelector("#detailBody").innerHTML='<div class="tag">'+escText((p.category||"other").toUpperCase())+' · '+escText(p.part_number||"Part number unavailable")+'</div><div class="detail-stats"><div class="detail-stat"><small>'+(p.archive_status?"LAST LISTED PRICE":"CURRENT PRICE")+'</small><strong>'+(Number.isFinite(p.price_inr)?fmt(p.price_inr):"—")+'</strong></div><div class="detail-stat"><small>TRACKER LOW</small><strong>'+(Number.isFinite(low)?fmt(low):"—")+'</strong></div><div class="detail-stat"><small>TRACKER HIGH</small><strong>'+(Number.isFinite(high)?fmt(high):"—")+'</strong></div></div>'+(p.specs&&Object.keys(p.specs).length?'<h3>Key specifications</h3><div class="detail-stats">'+Object.entries(p.specs).map(([k,v])=>'<div class="detail-stat"><small>'+esc(k.replace(/_/g,' ').toUpperCase())+'</small><strong style="font-size:13px">'+esc(v)+'</strong></div>').join('')+'</div>':'')+(p.description?'<h3>Product overview</h3><p class="history-note" style="font-size:14px;line-height:1.65">'+esc(p.description)+'</p>':'')+(p.condition?'<p class="history-note">Condition: '+esc(p.condition)+'</p>':'')+(p.archive_status?'<p class="history-note"><strong>'+esc(p.status_label||"Past listing")+'</strong> · Last seen '+(p.last_seen_at?new Date(p.last_seen_at).toLocaleString("en-IN"):"date unavailable")+'</p>':'')+chart+'<h3>Recent observations</h3><div class="history-list">'+(rows||'<div class="history-note">No dated observations available.</div>')+'</div><p class="history-note">History starts when this tracker first observed the listing. It does not represent ASUS’s full historical pricing.</p><p><a class="view" href="'+esc(p.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">Open official ASUS listing ↗</a></p>';document.querySelector("#detailModal").showModal()}function updateDock(){const dock=document.querySelector("#compareDock");dock.hidden=selected.size===0;document.querySelector("#compareCount").textContent=selected.size+" / 4 selected";document.querySelector("#compareOpen").disabled=selected.size<2}
-document.querySelector("#products").addEventListener("click",e=>{const c=e.target.closest("button[data-compare]");if(c){const k=c.dataset.compare;if(selected.has(k))selected.delete(k);else if(selected.size<4)selected.add(k);else{document.querySelector("#compareCount").textContent="Maximum 4 selected";return}updateDock();render();return}const b=e.target.closest("button[data-detail]");if(b)openDetails(b.dataset.detail)});document.querySelector("#compareClear").addEventListener("click",()=>{selected.clear();updateDock();render()});
-document.querySelector("#compareClose").addEventListener("click",()=>document.querySelector("#compareModal").close());
-document.querySelector("#compareOpen").addEventListener("click",()=>{const items=[...selected].map(k=>all.concat(archived).find(p=>(p.part_number||p.name)===k)).filter(Boolean);if(items.length<2)return;const keys=[...new Set(items.flatMap(p=>Object.keys(p.specs||{})))];const rows=[["Price / last listed",...items.map(p=>Number.isFinite(p.price_inr)?fmt(p.price_inr):"—")],["Availability",...items.map(p=>p.status_label||"Available")],["Condition",...items.map(p=>p.condition||"Unknown")],...keys.map(k=>[k,...items.map(p=>p.specs?.[k]||"Unknown")])];document.querySelector("#compareBody").innerHTML='<table><thead><tr><th>Specification</th>'+items.map(p=>'<th>'+esc(p.name)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(([label,...vals])=>'<tr><th>'+esc(label)+'</th>'+vals.map(v=>'<td class="'+(new Set(vals).size>1?'different':'')+'">'+esc(v)+'</td>').join("")+'</tr>').join("")+'<tr><th>Listing</th>'+items.map(p=>'<td><a class="view" href="'+esc(p.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">ASUS ↗</a></td>').join("")+'</tr></tbody></table><p class="history-note">Highlighted rows differ. Unknown means the tracker has no verified value.</p>';document.querySelector("#compareModal").showModal()});
 
-document.querySelector("#catalogTabs").addEventListener("click",e=>{
-const b=e.target.closest("button[data-view]");
-if(!b)return;
-viewMode=b.dataset.view;
-document.querySelectorAll(".catalog-tab").forEach(x=>{
-const active=x===b;
-x.classList.toggle("active",active);
-x.setAttribute("aria-selected",String(active));
-});
-document.querySelector("#archiveStatus").hidden=viewMode!=="archive";
-document.querySelector("#sort").value="price";
-render();
-});
-document.querySelector("#archiveStatus").addEventListener("change",render);
-updateDock();addMagneticMotion();loadStatus();document.querySelector("#closeModal").addEventListener("click",()=>document.querySelector("#detailModal").close());document.querySelector("#detailModal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("#detailModal").close()});document.querySelector("#search").addEventListener("input",render);["#minPrice","#maxPrice","#condition"].forEach(id=>document.querySelector(id).addEventListener("input",render));document.querySelector("#resetFilters").addEventListener("click",()=>{["#search","#minPrice","#maxPrice","#condition","#archiveStatus"].forEach(id=>document.querySelector(id).value="");document.querySelector("#sort").value="price";category="all";document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x.dataset.cat==="all"));render()});document.querySelector("#sort").addEventListener("change",render);document.querySelector("#categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});load();
-
+/* =========================================================
+   THEME + CIRCULAR ICON REVEAL
+   ========================================================= */
 function applyTheme(theme){
   const next=theme==="dark"?"dark":"light";
   document.documentElement.dataset.theme=next;
-  try{localStorage.setItem("outlet-theme",next)}catch(e){}
-  const icon=document.querySelector("#themeIcon");
-  if(icon)icon.textContent=next==="dark"?"☀":"☾";
+  try{localStorage.setItem("outlet-theme",next);}catch(error){}
   const meta=document.querySelector("#themeColor");
-  if(meta)meta.content=next==="dark"?"#080c12":"#f4f5f7";
+  if(meta)meta.content=next==="dark"?"#0A0B0D":"#F7F8FA";
 }
-document.querySelector("#themeToggle").addEventListener("click",()=>{
-  const currentTheme=document.documentElement.dataset.theme||"light";
-  applyTheme(currentTheme==="dark"?"light":"dark");
+document.querySelector("#themeToggle").addEventListener("click",event=>{
+  const button=event.currentTarget;
+  button.classList.remove("is-flipping");
+  void button.offsetWidth;
+  applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  button.classList.add("is-flipping");
+  window.setTimeout(()=>button.classList.remove("is-flipping"),460);
 });
-applyTheme(document.documentElement.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+applyTheme(document.documentElement.dataset.theme || "dark");
 
-function addMagneticMotion(){
-  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
-  if(reduce||coarse)return;
-  document.querySelectorAll(".magnetic:not([data-magnetic])").forEach(el=>{
-    el.dataset.magnetic="1";
-    el.addEventListener("pointermove",event=>{
-      const rect=el.getBoundingClientRect();
-      const dx=(event.clientX-(rect.left+rect.width/2))*0.10;
-      const dy=(event.clientY-(rect.top+rect.height/2))*0.10;
-      el.style.setProperty("--mag-x",Math.max(-5,Math.min(5,dx))+"px");
-      el.style.setProperty("--mag-y",Math.max(-5,Math.min(5,dy))+"px");
-    });
-    el.addEventListener("pointerleave",()=>{
-      el.style.setProperty("--mag-x","0px");
-      el.style.setProperty("--mag-y","0px");
-    });
-  });
+/* =========================================================
+   STATUS FEED — discreet until the header pill is opened
+   ========================================================= */
+function healthValue(id,value,state){
+  const node=document.querySelector("#"+id);
+  if(!node)return;
+  node.textContent=value;
+  node.classList.remove("health-good","health-warn","health-bad");
+  node.classList.add(state||"health-warn");
 }
-function enhanceProductCards(){
-  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
-  const cards=document.querySelectorAll("#products .product");
-  if(!reduce&&!coarse){
-    cards.forEach(card=>{
-      card.addEventListener("pointermove",event=>{
-        const rect=card.getBoundingClientRect();
-        const x=(event.clientX-rect.left)/rect.width-.5;
-        const y=(event.clientY-rect.top)/rect.height-.5;
-        card.style.setProperty("--tilt-x",(x*2.1).toFixed(2)+"deg");
-        card.style.setProperty("--tilt-y",(-y*2.1).toFixed(2)+"deg");
-      });
-      card.addEventListener("pointerleave",()=>{
-        card.style.setProperty("--tilt-x","0deg");
-        card.style.setProperty("--tilt-y","0deg");
-      });
-    });
+function relativeTime(value){
+  const stamp=value?Date.parse(value):NaN;
+  if(!Number.isFinite(stamp))return "time unavailable";
+  const mins=Math.max(0,Math.floor((Date.now()-stamp)/60000));
+  if(mins<1)return "just now";
+  if(mins<60)return mins+"m ago";
+  const hours=Math.floor(mins/60);
+  if(hours<24)return hours+"h ago";
+  const days=Math.floor(hours/24);
+  return days+"d ago";
+}
+function statusSummary(scraper,catalogue,workflow){
+  const last=scraper.last_successful_at?Date.parse(scraper.last_successful_at):NaN;
+  const age=Number.isFinite(last)?Math.max(0,(Date.now()-last)/60000):Infinity;
+  let label="No recent scrape",state="warn";
+  if(workflow.scrape_outcome==="failure"){label="Scrape failed";state="bad";}
+  else if(workflow.outcome==="failure"){label="Needs attention";state="warn";}
+  else if(age<=45){label="Fresh";state="good";}
+  else if(age<=180){label="Delayed";state="warn";}
+  else if(Number.isFinite(last)){label="Stale";state="bad";}
+  return {label,state,age,last,live:Number(catalogue.available_priced_count||0)};
+}
+async function loadStatus(){
+  try{
+    const response=await fetch(STATUS_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const status=await response.json();
+    systemStatus=status;
+    const scraper=status.scraper||{},workflow=status.workflow||{},catalogue=status.catalogue||{},discord=status.discord||{};
+    const summary=statusSummary(scraper,catalogue,workflow);
+    const pill=document.querySelector("#statusToggle");
+    pill.dataset.state=summary.state;
+    document.querySelector("#liveLabel").textContent="Scraper: "+summary.label;
+    document.querySelector("#liveCount").textContent=summary.live+" live";
+    document.querySelector("#statusUpdated").textContent="Updated "+relativeTime(status.generated_at||scraper.last_successful_at);
+    document.querySelector("#healthScraperMeta").textContent="Last successful scrape: "+dateLabel(scraper.last_successful_at)+" · "+(Number.isFinite(scraper.parsed_product_count)?scraper.parsed_product_count:"—")+" listings parsed.";
+    healthValue("healthScraper",summary.label,summary.state==="good"?"health-good":summary.state==="bad"?"health-bad":"health-warn");
+    const available=Number.isFinite(catalogue.available_priced_count)?catalogue.available_priced_count:0;
+    const archive=Number.isFinite(catalogue.archive_count)?catalogue.archive_count:0;
+    healthValue("healthCatalogue",available+" available","health-good");
+    document.querySelector("#healthCatalogueMeta").textContent=archive+" archived listings · "+(Number.isFinite(scraper.tracked_product_count)?scraper.tracked_product_count:"—")+" tracked records.";
+    const checks=scraper.product_page_checks||{},checked=Number(checks.checked||0),ghost=Number(checks.ghost_suspected||0),unknown=Number(checks.unknown||0),reachable=Number(checks.reachable||0);
+    healthValue("healthLinks",ghost?ghost+" suspected":checked?reachable+" reachable":"Awaiting checks",ghost?"health-bad":checked?"health-good":"health-warn");
+    document.querySelector("#healthLinksMeta").textContent=checked+" checked in latest batch · "+unknown+" inconclusive · two 404/410 checks required for a warning.";
+    const summaryDiscord=discord.summary||{},events=summaryDiscord.public_events||{},watch=summaryDiscord.personal_watchlists||{},cards=summaryDiscord.product_cards||{};
+    let discordLabel="No report yet",discordState="health-warn",discordMeta="No notification summary has been saved.";
+    if(discord.last_run_outcome==="failure"||events.status==="failed"||watch.status==="failed"){
+      discordLabel="Needs attention";discordState="health-bad";discordMeta="A notification step reported an error. Check the workflow log.";
+    }else if(summaryDiscord.generated_at){
+      const destinations=Number(events.destinations_configured||0),watchReady=watch.configured===true;
+      if(!destinations){discordLabel="No event channels";}
+      else if(!watchReady){discordLabel="Public alerts only";}
+      else{discordLabel="Operational";discordState="health-good";}
+      discordMeta=destinations+" webhook destinations · "+Number(events.deliveries||0)+" event deliveries · "+Number(watch.dm_deliveries||0)+" personal DMs · "+Number(cards.created||0)+" cards created / "+Number(cards.edited||0)+" edited.";
+    }
+    healthValue("healthDiscord",discordLabel,discordState);
+    document.querySelector("#healthDiscordMeta").textContent=discordMeta+(discord.last_attempt_at?" Last attempt: "+dateLabel(discord.last_attempt_at)+".":"");
+    document.querySelector("#healthLastRun").textContent="Latest workflow: "+String(workflow.outcome||"unknown").toUpperCase()+(workflow.run_number?" · run #"+workflow.run_number:"")+" · "+dateLabel(status.generated_at);
+    const runLink=document.querySelector("#healthRunLink");
+    if(typeof workflow.run_url==="string"&&/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/actions\/runs\/\d+$/.test(workflow.run_url)){
+      runLink.href=workflow.run_url;runLink.hidden=false;
+    }else{runLink.hidden=true;}
+  }catch(error){
+    document.querySelector("#liveLabel").textContent="Scraper: Status unknown";
+    document.querySelector("#liveCount").textContent="— live";
+    document.querySelector("#statusToggle").dataset.state="warn";
+    document.querySelector("#statusUpdated").textContent="Status feed unavailable";
+    healthValue("healthScraper","Unavailable","health-warn");
+    healthValue("healthCatalogue","—","health-warn");
+    healthValue("healthLinks","—","health-warn");
+    healthValue("healthDiscord","—","health-warn");
+    document.querySelector("#healthScraperMeta").textContent="The status feed will appear after a successful tracker workflow.";
+    document.querySelector("#healthLastRun").textContent="The catalogue is separate from the system-status feed.";
   }
-  if("IntersectionObserver" in window && !reduce){
-    const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },{threshold:.07});
-    cards.forEach((card,index)=>{
-      card.style.transitionDelay=Math.min(index%6,5)*45+"ms";
-      observer.observe(card);
-    });
-  }else cards.forEach(card=>card.classList.add("is-visible"));
-  addMagneticMotion();
-  addCardSpotlights();
 }
-document.querySelectorAll("[data-quick-cat]").forEach(link=>{
-  link.addEventListener("click",()=>{
-    category=link.dataset.quickCat;
-    document.querySelectorAll(".chip[data-cat]").forEach(chip=>chip.classList.toggle("active",chip.dataset.cat===category));
-    render();
-  });
+const statusToggle=document.querySelector("#statusToggle");
+const statusPopover=document.querySelector("#system-status");
+statusToggle.addEventListener("click",()=>{
+  const open=statusPopover.hidden;
+  statusPopover.hidden=!open;
+  statusToggle.setAttribute("aria-expanded",String(open));
+  if(open)statusPopover.querySelector("a:not([hidden])")?.focus();
+});
+document.addEventListener("pointerdown",event=>{
+  if(!statusPopover.hidden&&!event.target.closest(".status-wrap")){
+    statusPopover.hidden=true;statusToggle.setAttribute("aria-expanded","false");
+  }
 });
 
-// Subtle pointer illumination inspired by component-library spotlight patterns.
-// Kept local to product cards; no canvas, external runtime, or extra dependency.
-function addCardSpotlights(){
-  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
-  if(reduce||coarse)return;
-  document.querySelectorAll("#products .product").forEach(card=>{
-    if(card.dataset.spotlight==="1")return;
-    card.dataset.spotlight="1";
-    card.addEventListener("pointermove",event=>{
-      const rect=card.getBoundingClientRect();
-      card.style.setProperty("--spot-x",(event.clientX-rect.left)+"px");
-      card.style.setProperty("--spot-y",(event.clientY-rect.top)+"px");
-    });
+/* =========================================================
+   INDICATOR MOTION — spring FLIP for tabs and categories
+   ========================================================= */
+function setupIndicator(container,indicator,selector){
+  const items=Array.from(container.querySelectorAll(selector));
+  if(!items.length)return;
+  const base=items[0].getBoundingClientRect().width;
+  indicator.style.width=base+"px";
+  const x=springValue(0,v=>setSpringVariable(indicator,"--indicator-x",v),{stiffness:300,damping:34});
+  const scale=springValue(1,v=>setSpringVariable(indicator,"--indicator-scale",v),{stiffness:300,damping:34});
+  function sync(){
+    const active=container.querySelector(selector+".active")||items[0];
+    x.to(active.offsetLeft-container.firstElementChild.offsetLeft);
+    scale.to(active.getBoundingClientRect().width/base);
+  }
+  sync();
+  return sync;
+}
+let syncTabs=null,syncCategories=null;
+syncTabs=setupIndicator(document.querySelector("#catalogTabs"),document.querySelector("#tabsIndicator"),".catalog-tab");
+syncCategories=setupIndicator(document.querySelector("#categories"),document.querySelector("#categoryIndicator"),".chip");
+window.addEventListener("resize",()=>{if(syncTabs)syncTabs();if(syncCategories)syncCategories();});
+
+/* =========================================================
+   MAGNETIC CTA — 0.3 strength, 120px falloff
+   ========================================================= */
+function setupMagnetic(){
+  const wrap=document.querySelector(".magnetic-wrap"),button=document.querySelector("#heroCta");
+  if(!wrap||!button||reduceMotion||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const sx=springValue(0,v=>setSpringVariable(button,"--mag-x",v),{stiffness:300,damping:32});
+  const sy=springValue(0,v=>setSpringVariable(button,"--mag-y",v),{stiffness:300,damping:32});
+  wrap.addEventListener("pointermove",event=>{
+    const rect=wrap.getBoundingClientRect(),dx=event.clientX-(rect.left+rect.width/2),dy=event.clientY-(rect.top+rect.height/2);
+    const distance=Math.hypot(dx,dy),falloff=Math.max(0,1-distance/120);
+    sx.to(dx*.3*falloff);sy.to(dy*.3*falloff);
   });
+  wrap.addEventListener("pointerleave",()=>{sx.to(0);sy.to(0);});
+}
+setupMagnetic();
+
+/* =========================================================
+   HERO REVEAL + FEATURED DEAL + TICKER
+   ========================================================= */
+requestAnimationFrame(()=>document.querySelectorAll(".hero-line").forEach((line,index)=>window.setTimeout(()=>line.classList.add("is-visible"),index*110)));
+function renderFeatured(product){
+  const name=document.querySelector("#featuredName"),image=document.querySelector("#featuredImage"),fallback=document.querySelector("#featuredImageFallback");
+  if(!product){
+    name.textContent="No priced listings yet";
+    document.querySelector("#featuredCategory").textContent="ASUS OUTLET · INDIA";
+    document.querySelector("#featuredPrice").textContent="—";
+    document.querySelector("#featuredOldPrice").textContent="";
+    document.querySelector("#featuredSavings").textContent="The featured deal appears when a priced listing is available.";
+    document.querySelector("#featuredDiscount").textContent="—";
+    image.hidden=true;fallback.hidden=false;document.querySelector("#featuredLink").href="#catalogue";
+    document.querySelector("#featuredTrend").innerHTML="";
+    return;
+  }
+  const key=keyOf(product);
+  name.textContent=product.name||"ASUS refurbished product";
+  document.querySelector("#featuredCategory").textContent=(product.category||"other").toUpperCase()+" · "+(product.part_number||"ASUS INDIA");
+  document.querySelector("#featuredPrice").textContent=Number.isFinite(product.price_inr)?fmt(product.price_inr):"Price unavailable";
+  document.querySelector("#featuredOldPrice").textContent=Number.isFinite(product.original_price_inr)?fmt(product.original_price_inr):"";
+  document.querySelector("#featuredSavings").textContent=product.savings_inr>0?"Save "+fmt(product.savings_inr)+" against listed original price":"Featured from the current outlet catalogue";
+  document.querySelector("#featuredDiscount").textContent=discountOf(product)>0?"−"+discountOf(product)+"%":"FEATURED";
+  document.querySelector("#featuredLink").href=product.url||"#catalogue";
+  document.querySelector("#featuredLink").target=product.url?"_blank":"";
+  document.querySelector("#featuredLink").rel=product.url?"noopener":"";
+  image.hidden=!product.image_url;fallback.hidden=!!product.image_url;
+  if(product.image_url){image.src=product.image_url;image.alt=product.name||"ASUS product";image.onerror=()=>{image.hidden=true;fallback.hidden=false;};}
+  document.querySelector("#featuredTrend").innerHTML=svgSparkline(product.price_trend,"",160,42)||"";
+}
+let tickerSpring=null;
+function renderTicker(products){
+  const drops=products.map(p=>{
+    const values=(p.price_trend||[]).filter(v=>Number.isFinite(v));
+    if(values.length<2)return null;
+    const first=values[0],last=values[values.length-1],difference=first-last;
+    if(difference<=0)return null;
+    return {product:p,drop:difference,percent:first>0?Math.round(difference/first*100):0};
+  }).filter(Boolean).sort((a,b)=>b.drop-a.drop).slice(0,5);
+  const track=document.querySelector("#tickerTrack");
+  const segment=drops.length?drops.map(item=>'<span class="ticker-item"><strong>'+esc(item.product.name||"ASUS product")+'</strong><span class="ticker-separator"></span><span class="ticker-price">−'+fmt(item.drop)+' · '+item.percent+'%</span></span>').join(""):'<span class="ticker-item"><strong>No new price drops recorded</strong><span class="ticker-separator"></span><span>Showing only verified changes from observed history</span></span>';
+  track.innerHTML='<div class="ticker-segment">'+segment+'</div><div class="ticker-segment" aria-hidden="true">'+segment+'</div>';
+  if(tickerSpring){springNodes.delete(tickerSpring);}
+  tickerSpring=springValue(0,v=>{track.style.transform="translate3d("+v.toFixed(2)+"px,0,0)";},{stiffness:120,damping:30});
+  if(!reduceMotion){
+    tickerSpring.continuous=true;tickerSpring.speed=26;
+    tickerSpring.loopWidth=track.scrollWidth/2;
+    springNodes.add(tickerSpring);startSpringLoop();
+    document.querySelector("#tickerWindow").addEventListener("mouseenter",()=>{tickerSpring.paused=true;});
+    document.querySelector("#tickerWindow").addEventListener("mouseleave",()=>{tickerSpring.paused=false;startSpringLoop();});
+    document.addEventListener("visibilitychange",()=>{tickerSpring.paused=document.hidden; if(!document.hidden)startSpringLoop();});
+  }
 }
 
-</script></body></html>
+/* =========================================================
+   STATS — count-up values use the same spring engine
+   ========================================================= */
+function countTicker(element,target,formatter){
+  if(!element)return;
+  if(reduceMotion){element.textContent=formatter(target);return;}
+  const ticker=springValue(0,value=>{element.textContent=formatter(Math.max(0,value));},{stiffness:150,damping:29,mass:1});
+  ticker.to(target);
+}
+let statsObserver=null;
+function renderStats(data){
+  const prices=all.map(p=>p.price_inr).filter(Number.isFinite);
+  const priced=all.filter(p=>Number.isFinite(p.price_inr));
+  const discountRows=priced.filter(p=>p.original_price_inr>0);
+  const avg=discountRows.length?discountRows.reduce((sum,p)=>sum+discountOf(p),0)/discountRows.length:0;
+  const savings=priced.reduce((sum,p)=>sum+(Number.isFinite(p.savings_inr)?p.savings_inr:0),0);
+  const cheapest=prices.length?Math.min.apply(null,prices):0;
+  const targets=[
+    {id:"count",value:Number(data.available_priced_count??priced.length),format:v=>fmtNumber(Math.round(v))},
+    {id:"cheapest",value:cheapest,format:v=>fmt(Math.round(v))},
+    {id:"avgDiscount",value:avg,format:v=>Math.round(v)+"%"},
+    {id:"totalSavings",value:savings,format:v=>fmt(Math.round(v))}
+  ];
+  const section=document.querySelector(".stats-section");
+  const begin=()=>targets.forEach(item=>countTicker(document.querySelector("#"+item.id),item.value,item.format));
+  if(statsObserver)statsObserver.disconnect();
+  if(reduceMotion||!("IntersectionObserver" in window))begin();
+  else{
+    statsObserver=new IntersectionObserver(entries=>{
+      if(entries.some(entry=>entry.isIntersecting)){begin();statsObserver.disconnect();}
+    },{threshold:.22});
+    statsObserver.observe(section);
+  }
+}
+
+/* =========================================================
+   FILTERING + SORTING
+   ========================================================= */
+function getFilteredProducts(){
+  const archiveMode=viewMode==="archive",source=archiveMode?archived:all;
+  const q=document.querySelector("#search").value.trim().toLowerCase();
+  const sort=document.querySelector("#sort").value;
+  const min=document.querySelector("#minPrice").value,max=document.querySelector("#maxPrice").value;
+  const condition=document.querySelector("#condition").value,archiveStatus=document.querySelector("#archiveStatus").value;
+  const list=source.filter(p=>
+    (category==="all"||p.category===category)&&
+    (!q||q.split(/\s+/).every(token=>searchText(p).includes(token)))&&
+    (!min||(Number.isFinite(p.price_inr)&&p.price_inr>=Number(min)))&&
+    (!max||(Number.isFinite(p.price_inr)&&p.price_inr<=Number(max)))&&
+    (!condition||p.condition===condition)&&
+    (!archiveMode||!archiveStatus||p.archive_status===archiveStatus)
+  );
+  list.sort((a,b)=>{
+    const ap=Number.isFinite(a.price_inr)?a.price_inr:Infinity,bp=Number.isFinite(b.price_inr)?b.price_inr:Infinity;
+    if(ap===Infinity&&bp!==Infinity)return 1;
+    if(bp===Infinity&&ap!==Infinity)return -1;
+    if(sort==="price-desc")return bp-ap;
+    if(sort==="savings")return (b.savings_inr||0)-(a.savings_inr||0);
+    if(sort==="discount")return discountOf(b)-discountOf(a);
+    if(sort==="near-low")return ((a.above_recorded_low_inr??Infinity)-(b.above_recorded_low_inr??Infinity));
+    if(sort==="name")return String(a.name).localeCompare(String(b.name));
+    return ap-bp;
+  });
+  return list;
+}
+function renderActiveFilters(){
+  const host=document.querySelector("#activeFilters");
+  const filters=[];
+  const q=document.querySelector("#search").value.trim(),min=document.querySelector("#minPrice").value,max=document.querySelector("#maxPrice").value,condition=document.querySelector("#condition").value,archiveStatus=document.querySelector("#archiveStatus").value;
+  if(category!=="all")filters.push({key:"category",label:category.toUpperCase()});
+  if(q)filters.push({key:"search",label:"“"+q+"”"});
+  if(min)filters.push({key:"minPrice",label:"Min "+fmt(Number(min))});
+  if(max)filters.push({key:"maxPrice",label:"Max "+fmt(Number(max))});
+  if(condition)filters.push({key:"condition",label:condition});
+  if(viewMode==="archive"&&archiveStatus)filters.push({key:"archiveStatus",label:document.querySelector("#archiveStatus").selectedOptions[0].textContent});
+  host.innerHTML=filters.map(f=>'<span class="filter-pill">'+esc(f.label)+'<button type="button" data-remove-filter="'+esc(f.key)+'" aria-label="Remove '+esc(f.label)+' filter"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></span>').join("");
+}
+function updateCardCompareButtons(){
+  document.querySelectorAll("#products [data-compare]").forEach(button=>{
+    const on=selected.has(button.dataset.compare);
+    button.setAttribute("aria-label",on?"Remove from comparison":"Add to comparison");
+    button.setAttribute("aria-pressed",String(on));
+    button.innerHTML=on?'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>':'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  });
+}
+function emptyState(){
+  return '<div class="empty-state"><svg class="empty-art" viewBox="0 0 120 120" fill="none" aria-hidden="true"><circle cx="52" cy="52" r="31" stroke="currentColor" stroke-width="2"/><circle cx="52" cy="52" r="18" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/><path d="M74 74 99 99M52 35v17l12 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 15h18M15 26v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>No matching listings.</h3><p>Try a different search or loosen one of the filters to see more of the outlet.</p></div></div>';
+}
+
+/* =========================================================
+   PRODUCT CARD TEMPLATE + NON-DESTRUCTIVE KEYED RENDERING
+   ========================================================= */
+function productCardMarkup(p,index,featuredKey){
+  const key=keyOf(p),discount=discountOf(p),archive=viewMode==="archive",check=p.url_check||{};
+  const warning=check.status==="ghost_suspected"?"Product page returned HTTP "+(check.http_status||404)+" twice · listing may be stale":check.status==="not_found_once"?"Product page returned HTTP "+(check.http_status||404)+" once · awaiting confirmation":"";
+  const status=archive?'<span class="product-badge archive">'+esc(p.status_label||"Past listing")+'</span>':discount>0?'<span class="product-badge discount">−'+discount+'%</span>':'<span class="product-badge">OUTLET</span>';
+  const image=p.image_url?'<img class="product-image" src="'+esc(p.image_url)+'" alt="'+esc(p.name||"ASUS product")+'" loading="lazy" decoding="async" onerror="this.closest(\'.product-media\').classList.add(\'image-missing\')">':'';
+  const savings=p.savings_inr>0?'<span class="savings-pill">Save '+fmt(p.savings_inr)+'</span>':'';
+  const trend=svgSparkline(p.price_trend,"product-sparkline",180,36);
+  const archiveMeta=archive?'<div class="archive-meta">Last listed · '+(p.last_seen_at?dateLabel(p.last_seen_at):"date unavailable")+'</div>':warning?'<div class="archive-meta" style="color:var(--red)">'+esc(warning)+'</div>':'';
+  const atLow=p.at_recorded_low?'<div class="product-meta"><span>At tracker-recorded low</span><span>'+fmt(p.recorded_low_inr)+'</span></div>':'';
+  const meta='<div class="product-meta"><span>'+(Number(p.observations||0))+' observations</span><span>'+esc(p.condition||"Condition not recorded")+'</span></div>';
+  const action=p.url||"https://www.asus.com/in/deals/outlet/";
+  const primary=archive?"Open listing":"View on ASUS";
+  const featured=key===featuredKey&&index===0&&!archive;
+  return '<article class="product'+(featured?' featured-product':'')+'" data-key="'+esc(key)+'" data-featured="'+String(featured)+'"><div class="product-media"><div class="product-badges">'+status+'</div>'+image+'<span class="image-fallback">ASUS OUTLET</span></div><div class="product-content"><div class="product-kicker">'+esc((p.category||"other").toUpperCase())+'<span class="dot"></span>'+esc(p.part_number||"SKU unavailable")+'</div><h3 class="product-name">'+esc(p.name||"ASUS refurbished product")+'</h3><div class="product-price-row"><strong class="price">'+(Number.isFinite(p.price_inr)?fmt(p.price_inr):"Price not recorded")+'</strong>'+(p.original_price_inr&&Number.isFinite(p.price_inr)?'<del class="old-price">'+fmt(p.original_price_inr)+'</del>':'')+'</div>'+savings+trend+archiveMeta+meta+atLow+'<div class="product-actions"><a class="product-primary" href="'+esc(action)+'" target="_blank" rel="noopener">'+primary+' <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="icon-button" type="button" data-detail="'+esc(key)+'" aria-label="View price history and specifications"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg></button><button class="icon-button compare-button" type="button" data-compare="'+esc(key)+'" aria-label="Add to comparison" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>';
+}
+function animateReveal(card,index){
+  if(reduceMotion){card.style.setProperty("--reveal-y","0px");card.style.setProperty("--reveal-scale","1");card.classList.add("is-visible");return;}
+  const y=springValue(24,v=>setSpringVariable(card,"--reveal-y",v+"px"),{stiffness:150,damping:28});
+  const scale=springValue(.98,v=>setSpringVariable(card,"--reveal-scale",v),{stiffness:150,damping:28});
+  const delay=Math.min(index%6,5)*40;
+  window.setTimeout(()=>{card.classList.add("is-visible");y.to(0);scale.to(1);},delay);
+  card.dataset.revealed="1";
+}
+const cardMotions=new WeakMap();
+function setupProductMotion(card){
+  if(reduceMotion||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  if(cardMotions.has(card))return;
+  const rx=springValue(0,v=>setSpringVariable(card,"--rx",v+"deg"),{stiffness:200,damping:29});
+  const ry=springValue(0,v=>setSpringVariable(card,"--ry",v+"deg"),{stiffness:200,damping:29});
+  const mx=springValue(50,v=>setSpringVariable(card,"--mx",v+"%"),{stiffness:240,damping:30});
+  const my=springValue(30,v=>setSpringVariable(card,"--my",v+"%"),{stiffness:240,damping:30});
+  card.addEventListener("pointermove",event=>{
+    const rect=card.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width,y=(event.clientY-rect.top)/rect.height;
+    ry.to((x-.5)*12);rx.to((.5-y)*12);mx.to(x*100);my.to(y*100);
+  });
+  card.addEventListener("pointerleave",()=>{rx.to(0);ry.to(0);mx.to(50);my.to(30);});
+  cardMotions.set(card,{rx,ry,mx,my});
+}
+function renderProducts(list){
+  const root=document.querySelector("#products");
+  const oldNodes=Array.from(root.querySelectorAll(".product"));
+  const existing=new Map(oldNodes.map(node=>[node.dataset.key,node]));
+  const wanted=new Set(list.map(keyOf));
+  oldNodes.forEach(node=>{
+    if(!wanted.has(node.dataset.key)){
+      if(!node.dataset.exiting){
+        node.dataset.exiting="1";
+        if(reduceMotion){node.remove();return;}
+        const animation=node.animate([{opacity:1,filter:"blur(0)",transform:"translateY(0) scale(1)"},{opacity:0,filter:"blur(3px)",transform:"translateY(5px) scale(.95)"}],{duration:150,easing:"ease-out",fill:"forwards"});
+        animation.onfinish=()=>{if(!wanted.has(node.dataset.key))node.remove();else{delete node.dataset.exiting;node.getAnimations().forEach(a=>a.cancel());}};
+      }
+    }
+  });
+  const skeleton=root.querySelector("#skeletonGrid");
+  if(skeleton)skeleton.remove();
+  root.querySelector(".empty-state")?.remove();
+  if(!list.length){
+    if(!root.querySelector(".empty-state"))root.insertAdjacentHTML("beforeend",emptyState());
+    root.setAttribute("aria-busy","false");
+    return;
+  }
+  const featuredProduct=list[0],featuredKey=viewMode==="available"&&featuredProduct?keyOf(featuredProduct):"";
+  list.forEach((product,index)=>{
+    const key=keyOf(product);
+    let card=existing.get(key);
+    if(card){
+      card.getAnimations().forEach(animation=>animation.cancel());
+      delete card.dataset.exiting;
+    }else{
+      const template=document.createElement("template");
+      template.innerHTML=productCardMarkup(product,index,featuredKey).trim();
+      card=template.content.firstElementChild;
+      card.querySelector(".product-media").classList.toggle("image-missing",!product.image_url);
+      root.appendChild(card);
+      animateReveal(card,index);
+      setupProductMotion(card);
+    }
+    card.classList.toggle("featured-product",key===featuredKey);
+    card.dataset.featured=String(key===featuredKey);
+    root.appendChild(card);
+  });
+  updateCardCompareButtons();
+  root.setAttribute("aria-busy","false");
+}
+function render(){
+  const list=getFilteredProducts();
+  renderProducts(list);
+  document.querySelector("#resultCount").textContent=list.length+" "+(list.length===1?"result":"results");
+  renderActiveFilters();
+  if(syncTabs)syncTabs();
+  if(syncCategories)syncCategories();
+}
+document.querySelector("#products").addEventListener("click",event=>{
+  const compare=event.target.closest("button[data-compare]");
+  if(compare){
+    toggleCompare(compare.dataset.compare);
+    return;
+  }
+  const detail=event.target.closest("button[data-detail]");
+  if(detail)openDetails(detail.dataset.detail,detail);
+});
+
+/* =========================================================
+   DETAIL MODAL — SVG price chart, hover crosshair, focus trap
+   ========================================================= */
+let lastDialogTrigger=null;
+function focusableIn(dialog){
+  return Array.from(dialog.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(el=>!el.hidden);
+}
+function showDialog(dialog,trigger){
+  lastDialogTrigger=trigger||document.activeElement;
+  dialog.showModal();
+  const focusables=focusableIn(dialog);
+  if(focusables.length)focusables[0].focus();
+}
+function trapDialogFocus(dialog,event){
+  if(event.key!=="Tab")return;
+  const focusables=focusableIn(dialog);
+  if(!focusables.length){event.preventDefault();return;}
+  const first=focusables[0],last=focusables[focusables.length-1];
+  if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}
+}
+function closeDialog(dialog){
+  if(dialog.open)dialog.close();
+}
+function detailChart(points){
+  const valid=(points||[]).filter(point=>Number.isFinite(point.price_inr)&&point.checked_at).slice().sort((a,b)=>Date.parse(a.checked_at)-Date.parse(b.checked_at));
+  if(valid.length<2)return '<p class="history-note">Not enough dated observations to draw a price chart yet.</p>';
+  const w=720,h=250,pad=34,prices=valid.map(point=>point.price_inr),min=Math.min.apply(null,prices),max=Math.max.apply(null,prices),span=max-min||Math.max(1,max*.04);
+  const coords=prices.map((price,index)=>({x:pad+index*(w-pad*2)/(prices.length-1),y:h-pad-(price-min)*(h-pad*2)/span}));
+  const line=coords.map((point,index)=>(index?"L":"M")+point.x.toFixed(2)+" "+point.y.toFixed(2)).join(" ");
+  const area=line+" L "+coords[coords.length-1].x+" "+(h-pad)+" L "+coords[0].x+" "+(h-pad)+" Z";
+  const circles=coords.map((point,index)=>'<circle class="chart-point" cx="'+point.x.toFixed(2)+'" cy="'+point.y.toFixed(2)+'" r="3.5" data-index="'+index+'"/>').join("");
+  const grid=[.25,.5,.75].map(t=>'<line class="chart-grid" x1="'+pad+'" y1="'+(pad+t*(h-pad*2))+'" x2="'+(w-pad)+'" y2="'+(pad+t*(h-pad*2))+'"/>').join("");
+  return '<div class="chart-wrap"><svg class="price-chart" id="priceChart" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Recorded product prices across '+valid.length+' observations"><defs><linearGradient id="detailArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--accent)" stop-opacity=".28"/><stop offset="1" stop-color="var(--accent)" stop-opacity="0"/></linearGradient></defs>'+grid+'<path class="chart-area" d="'+area+'"/><path class="chart-line" d="'+line+'"/><line class="chart-crosshair" id="chartCrosshair" x1="'+pad+'" y1="'+pad+'" x2="'+pad+'" y2="'+(h-pad)+'"/>'+circles+'<text x="'+pad+'" y="19" fill="var(--muted)" font-size="11">'+fmt(max)+'</text><text x="'+pad+'" y="'+(h-7)+'" fill="var(--muted)" font-size="11">'+fmt(min)+'</text></svg><div class="chart-tooltip" id="chartTooltip"><small></small><strong></strong></div><p class="history-note">Move across the chart to inspect an individual observation. Prices are recorded by this tracker, not a complete ASUS price history.</p></div>';
+}
+function bindChart(points){
+  const svg=document.querySelector("#priceChart");
+  if(!svg)return;
+  const valid=points.filter(point=>Number.isFinite(point.price_inr)&&point.checked_at).slice().sort((a,b)=>Date.parse(a.checked_at)-Date.parse(b.checked_at));
+  const tooltip=document.querySelector("#chartTooltip"),crosshair=document.querySelector("#chartCrosshair");
+  function showPoint(index,event){
+    const point=valid[index],circle=svg.querySelector('[data-index="'+index+'"]');
+    if(!point||!circle)return;
+    const x=Number(circle.getAttribute("cx"));
+    crosshair.setAttribute("x1",x);crosshair.setAttribute("x2",x);crosshair.style.opacity="1";
+    tooltip.querySelector("small").textContent=dateLabel(point.checked_at);
+    tooltip.querySelector("strong").textContent=fmt(point.price_inr);
+    const rect=svg.getBoundingClientRect(),scale=rect.width/720;
+    const left=Math.max(8,Math.min(rect.width-175,x*scale));
+    tooltip.style.left=left+"px";tooltip.style.top="10px";tooltip.classList.add("visible");
+  }
+  svg.addEventListener("pointermove",event=>{
+    const rect=svg.getBoundingClientRect(),x=(event.clientX-rect.left)/rect.width*720,pad=34;
+    const index=Math.max(0,Math.min(valid.length-1,Math.round((x-pad)/(720-pad*2)*(valid.length-1))));
+    showPoint(index,event);
+  });
+  svg.addEventListener("pointerleave",()=>{tooltip.classList.remove("visible");crosshair.style.opacity="0";});
+  svg.querySelectorAll(".chart-point").forEach(circle=>{
+    circle.setAttribute("tabindex","0");
+    circle.addEventListener("focus",()=>showPoint(Number(circle.dataset.index)));
+    circle.addEventListener("blur",()=>{tooltip.classList.remove("visible");crosshair.style.opacity="0";});
+  });
+}
+function openDetails(key,trigger){
+  const product=all.concat(archived).find(item=>keyOf(item)===key);
+  if(!product)return;
+  document.querySelector("#detailTitle").textContent=product.name||"ASUS product";
+  const history=(product.price_history_points||[]).filter(point=>Number.isFinite(point.price_inr)).slice().sort((a,b)=>Date.parse(b.checked_at)-Date.parse(a.checked_at));
+  const recent=history.slice(0,12).map(point=>'<div class="history-row"><span>'+dateLabel(point.checked_at)+'</span><strong>'+fmt(point.price_inr)+'</strong></div>').join("");
+  const specEntries=Object.entries(product.specs||{});
+  const specHTML=specEntries.length?'<h3 class="detail-section-title">Key specifications</h3><div class="spec-grid">'+specEntries.map(([k,v])=>'<div class="spec-item"><small>'+esc(k.replace(/_/g," "))+'</small><strong>'+esc(v)+'</strong></div>').join("")+'</div>':'<p class="history-note">No verified specifications are recorded for this listing yet.</p>';
+  const chart=detailChart(product.price_history_points||[]);
+  const detailHTML='<div class="detail-overview"><div class="detail-tags">'+esc((product.category||"other").toUpperCase())+' · '+esc(product.part_number||"Part number unavailable")+'</div><span class="product-badge">'+esc(product.condition||"Condition not recorded")+'</span></div><div class="detail-stats"><div class="detail-stat"><small>'+(product.archive_status?"Last listed price":"Current listed price")+'</small><strong>'+(Number.isFinite(product.price_inr)?fmt(product.price_inr):"—")+'</strong></div><div class="detail-stat"><small>Tracker low</small><strong>'+(Number.isFinite(product.recorded_low_inr)?fmt(product.recorded_low_inr):"—")+'</strong></div><div class="detail-stat"><small>Highest recorded</small><strong>'+(Number.isFinite(product.highest_recorded_price_inr)?fmt(product.highest_recorded_price_inr):"—")+'</strong></div></div>'+specHTML+'<h3 class="detail-section-title">Recorded price history</h3>'+chart+'<h3 class="detail-section-title">Recent observations</h3><div class="history-list">'+(recent||'<p class="history-note">No dated observations are available yet.</p>')+'</div><p class="history-note">History begins when this tracker first observed the listing. It does not represent ASUS’s full historical pricing.</p><a class="modal-cta" href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">Open on ASUS <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>';
+  document.querySelector("#detailBody").innerHTML=detailHTML;
+  showDialog(document.querySelector("#detailModal"),trigger);
+  bindChart(product.price_history_points||[]);
+}
+document.querySelector("#closeModal").addEventListener("click",()=>closeDialog(document.querySelector("#detailModal")));
+document.querySelector("#detailModal").addEventListener("click",event=>{if(event.target===event.currentTarget)closeDialog(event.currentTarget);});
+document.querySelector("#detailModal").addEventListener("close",()=>{if(lastDialogTrigger&&lastDialogTrigger.isConnected)lastDialogTrigger.focus();});
+
+/* =========================================================
+   COMPARE — max 4, dock, sticky comparison labels
+   ========================================================= */
+let dockSpring=null;
+function updateDock(){
+  const dock=document.querySelector("#compareDock"),count=selected.size;
+  document.querySelector("#compareCount").textContent=count+" / 4 selected";
+  document.querySelector("#compareOpen").disabled=count<2;
+  document.querySelector("#compareThumbs").innerHTML=Array.from(selected).map(key=>{
+    const p=all.concat(archived).find(item=>keyOf(item)===key);
+    return p&&p.image_url?'<img class="compare-thumb" src="'+esc(p.image_url)+'" alt="" loading="lazy" decoding="async">':'<span class="compare-thumb compare-thumb-fallback">ASUS</span>';
+  }).join("");
+  if(!dockSpring)dockSpring=springValue(130,value=>setSpringVariable(dock,"--dock-y",value+"px"),{stiffness:220,damping:30});
+  if(count){
+    dock.hidden=false;
+    dockSpring.to(0);
+  }else{
+    dockSpring.whenRest(()=>{dock.hidden=true;});
+    dockSpring.to(130);
+  }
+}
+function toast(message){
+  const region=document.querySelector("#toastRegion"),item=document.createElement("div");
+  item.className="toast";
+  item.innerHTML='<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>'+esc(message)+'</span>';
+  region.appendChild(item);
+  requestAnimationFrame(()=>item.classList.add("visible"));
+  window.setTimeout(()=>{item.classList.remove("visible");window.setTimeout(()=>item.remove(),220);},2300);
+}
+function toggleCompare(key){
+  const product=all.concat(archived).find(item=>keyOf(item)===key);
+  if(!product)return;
+  if(selected.has(key)){selected.delete(key);toast("Removed from comparison — "+selected.size+"/4");}
+  else if(selected.size<4){selected.add(key);toast("Added to comparison — "+selected.size+"/4");}
+  else{toast("Comparison is limited to 4 products.");return;}
+  updateDock();updateCardCompareButtons();
+}
+document.querySelector("#compareClear").addEventListener("click",()=>{
+  selected.clear();updateDock();updateCardCompareButtons();toast("Comparison cleared.");
+});
+document.querySelector("#compareOpen").addEventListener("click",()=>{
+  const items=Array.from(selected).map(key=>all.concat(archived).find(item=>keyOf(item)===key)).filter(Boolean);
+  if(items.length<2)return;
+  const keys=Array.from(new Set(items.flatMap(item=>Object.keys(item.specs||{}))));
+  const rows=[
+    ["Listed price",...items.map(p=>Number.isFinite(p.price_inr)?fmt(p.price_inr):"—")],
+    ["Original price",...items.map(p=>Number.isFinite(p.original_price_inr)?fmt(p.original_price_inr):"—")],
+    ["Listed savings",...items.map(p=>Number.isFinite(p.savings_inr)?fmt(p.savings_inr):"—")],
+    ["Availability",...items.map(p=>p.status_label||(p.archive_status?"Past listing":"Available"))],
+    ["Condition",...items.map(p=>p.condition||"Unknown")],
+    ...keys.map(k=>[k.replace(/_/g," "),...items.map(p=>p.specs&&p.specs[k]||"Unknown")])
+  ];
+  const header='<thead><tr><th>Specification</th>'+items.map(p=>'<th><div class="compare-product">'+(p.image_url?'<img src="'+esc(p.image_url)+'" alt="" loading="lazy" decoding="async">':'')+'<span>'+esc(p.name)+'</span></div></th>').join("")+'</tr></thead>';
+  const body='<tbody>'+rows.map(([label,...values])=>'<tr><th>'+esc(label)+'</th>'+values.map(value=>'<td class="'+(new Set(values).size>1?"different":"")+'">'+esc(value)+'</td>').join("")+'</tr>').join("")+'<tr><th>ASUS listing</th>'+items.map(p=>'<td class="compare-actions-row"><a href="'+esc(p.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">Open listing ↗</a></td>').join("")+'</tr></tbody>';
+  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. “Unknown” means the tracker has no verified value for that field.</p>';
+  showDialog(document.querySelector("#compareModal"),document.querySelector("#compareOpen"));
+});
+document.querySelector("#compareClose").addEventListener("click",()=>closeDialog(document.querySelector("#compareModal")));
+document.querySelector("#compareModal").addEventListener("click",event=>{if(event.target===event.currentTarget)closeDialog(event.currentTarget);});
+document.querySelector("#compareModal").addEventListener("close",()=>{if(lastDialogTrigger&&lastDialogTrigger.isConnected)lastDialogTrigger.focus();});
+
+/* =========================================================
+   EVENTS — filter, tab, category, keyboard, scroll utilities
+   ========================================================= */
+document.querySelector("#catalogTabs").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-view]");
+  if(!button)return;
+  viewMode=button.dataset.view;
+  document.querySelectorAll(".catalog-tab").forEach(tab=>{const active=tab===button;tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));});
+  document.querySelector("#archiveStatus").hidden=viewMode!=="archive";
+  document.querySelector("#sort").value="price";
+  render();
+});
+document.querySelector("#categories").addEventListener("click",event=>{
+  const button=event.target.closest("button[data-cat]");
+  if(!button)return;
+  category=button.dataset.cat;
+  document.querySelectorAll(".chip[data-cat]").forEach(chip=>chip.classList.toggle("active",chip===button));
+  render();
+});
+["#search","#minPrice","#maxPrice","#condition","#archiveStatus","#sort"].forEach(selector=>{
+  const node=document.querySelector(selector);
+  node.addEventListener(selector==="#search"?"input":"change",render);
+});
+document.querySelector("#resetFilters").addEventListener("click",()=>{
+  ["#search","#minPrice","#maxPrice","#condition","#archiveStatus"].forEach(selector=>document.querySelector(selector).value="");
+  document.querySelector("#sort").value="price";
+  category="all";viewMode="available";
+  document.querySelectorAll(".chip[data-cat]").forEach(chip=>chip.classList.toggle("active",chip.dataset.cat==="all"));
+  document.querySelectorAll(".catalog-tab").forEach(tab=>{const active=tab.dataset.view==="available";tab.classList.toggle("active",active);tab.setAttribute("aria-selected",String(active));});
+  document.querySelector("#archiveStatus").hidden=true;
+  render();
+});
+document.querySelector("#activeFilters").addEventListener("click",event=>{
+  const button=event.target.closest("[data-remove-filter]");
+  if(!button)return;
+  const key=button.dataset.removeFilter;
+  if(key==="category"){category="all";document.querySelectorAll(".chip").forEach(chip=>chip.classList.toggle("active",chip.dataset.cat==="all"));}
+  else if(key==="search")document.querySelector("#search").value="";
+  else if(key==="minPrice"||key==="maxPrice"||key==="condition"||key==="archiveStatus")document.querySelector("#"+key).value="";
+  render();
+});
+document.addEventListener("keydown",event=>{
+  if(event.key==="/"&&!event.ctrlKey&&!event.metaKey&&!event.altKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){
+    event.preventDefault();document.querySelector("#search").focus();
+  }
+  if(event.key==="Escape"&&!statusPopover.hidden){statusPopover.hidden=true;statusToggle.setAttribute("aria-expanded","false");}
+  if(document.querySelector("#detailModal").open)trapDialogFocus(document.querySelector("#detailModal"),event);
+  if(document.querySelector("#compareModal").open)trapDialogFocus(document.querySelector("#compareModal"),event);
+});
+const progress=document.querySelector("#scrollProgress"),backTop=document.querySelector("#backTop");
+let scrollPending=false;
+function updateScrollUI(){
+  const max=document.documentElement.scrollHeight-window.innerHeight;
+  const ratio=max>0?window.scrollY/max:0;
+  progress.style.transform="scaleX("+ratio+")";
+  backTop.classList.toggle("visible",window.scrollY>600);
+  scrollPending=false;
+}
+window.addEventListener("scroll",()=>{if(!scrollPending){scrollPending=true;requestAnimationFrame(updateScrollUI);}},{passive:true});
+backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduceMotion?"auto":"smooth"}));
+
+/* =========================================================
+   LOAD — same endpoint, same JSON fields, no data mutation
+   ========================================================= */
+async function load(){
+  try{
+    const response=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw Error("HTTP "+response.status);
+    const data=await response.json();
+    all=Array.isArray(data.products)?data.products:[];
+    archived=Array.isArray(data.archive_products)?data.archive_products:[];
+    dataGeneratedAt=data.generated_at||null;
+    const conditions=document.querySelector("#condition");
+    conditions.innerHTML='<option value="">All conditions</option>';
+    Array.from(new Set(all.concat(archived).map(p=>p.condition).filter(Boolean))).sort().forEach(condition=>{
+      const option=document.createElement("option");option.value=condition;option.textContent=condition;conditions.appendChild(option);
+    });
+    document.querySelector("#availableTabCount").textContent="("+all.length+")";
+    document.querySelector("#archiveTabCount").textContent="("+archived.length+")";
+    document.querySelector("#lows").textContent=data.at_or_below_recorded_low_count??"—";
+    const priced=all.filter(p=>Number.isFinite(p.price_inr));
+    const featured=priced.slice().sort((a,b)=>(b.savings_inr||0)-(a.savings_inr||0))[0]||null;
+    renderFeatured(featured);
+    renderTicker(all);
+    renderStats(data);
+    document.querySelector("#updated").textContent="Updated "+relativeTime(dataGeneratedAt);
+    render();
+  }catch(error){
+    document.querySelector("#products").innerHTML=emptyState();
+    document.querySelector("#products").setAttribute("aria-busy","false");
+    document.querySelector("#resultCount").textContent="Catalogue unavailable";
+    document.querySelector("#featuredName").textContent="The catalogue is temporarily unavailable";
+    document.querySelector("#featuredSavings").textContent="The last successful snapshot will return when the data feed is available.";
+    document.querySelector("#updated").textContent="Feed unavailable";
+  }
+  loadStatus();
+}
+load();
+window.setInterval(()=>{
+  if(dataGeneratedAt)document.querySelector("#updated").textContent="Updated "+relativeTime(dataGeneratedAt);
+  if(systemStatus)document.querySelector("#statusUpdated").textContent="Updated "+relativeTime(systemStatus.generated_at||(systemStatus.scraper||{}).last_successful_at);
+},60000);
+</script>
+</body>
+</html>
