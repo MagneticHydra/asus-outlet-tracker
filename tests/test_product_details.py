@@ -264,5 +264,30 @@ class ModelNumberAndCopyParsingTests(unittest.TestCase):
         )
 
 
+    def test_where_to_buy_fallback_requires_exact_model_and_part_pair(self):
+        from product_details import parse_asus_where_to_buy_specs
+
+        html = """<html><body><table><tr>
+            <td>X1504VAP-IN006WS (90NB17T1-M00080)</td>
+            <td>Operating System: Windows 11 Home</td>
+            <td>Processor: Intel Core 3 Processor 100U (6 cores, 8 Threads)</td>
+            <td>Graphics: Intel Graphics</td>
+            <td>Display: 15.6-inch FHD, 60Hz, anti-glare</td>
+        </tr><tr>
+            <td>X1504VAP-IN009WS (90NB17T1-M000B0)</td>
+            <td>Processor: Intel Core 5 Processor 120U</td>
+        </tr></table></body></html>"""
+        specs = parse_asus_where_to_buy_specs(
+            html, "X1504VAP-IN006WS", "90NB17T1-M00080-RF"
+        )
+        self.assertIn("Core 3 Processor 100U", specs["cpu"])
+        self.assertEqual(specs["gpu"], "Intel Graphics")
+        self.assertIn("60Hz", specs["display"])
+        with self.assertRaisesRegex(ValueError, "exact model and refurbished part-number pair"):
+            parse_asus_where_to_buy_specs(
+                html, "X1504VAP-IN006WS", "90NB17T1-WRONG-RF"
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
