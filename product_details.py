@@ -897,7 +897,13 @@ def main() -> None:
         elif public_specs:
             spec_level = "verified_model_fallback"
             spec_url = existing.get("public_source_url")
-            spec_label = "ASUS outlet exact part/model match + ASUS model-family Tech Specs"
+            if existing.get("public_where_to_buy_verified"):
+                spec_label = (
+                    "ASUS outlet exact part/model match + exact ASUS Where to Buy SKU row "
+                    "+ ASUS model-family Tech Specs"
+                )
+            else:
+                spec_label = "ASUS outlet exact part/model match + ASUS model-family Tech Specs"
         elif specs:
             spec_level = "outlet_copy_only"
             spec_url = product.get("url")
@@ -913,6 +919,13 @@ def main() -> None:
             "url": spec_url,
             "model_number": model_number,
             "part_number": part_number,
+            "urls": list(dict.fromkeys(
+                url for url in (
+                    spec_url,
+                    existing.get("public_techspec_source_url"),
+                )
+                if url
+            )),
         }
         product["specs"] = specs
         product["condition"] = "ASUS refurbished"
