@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-01T02:55:55.993962+00:00",
+  "generated_at": "2027-01-01T10:31:34.639858+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
-  "available_priced_count": 24,
+  "available_priced_count": 23,
   "products": [
     {
       "part_number": "90NB0ZR1-M07NA0-RF",
@@ -85,7 +85,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -179,7 +190,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -260,11 +282,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -356,7 +393,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -444,18 +495,29 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
         "wifi": "Wi-Fi 6E",
-        "weight": "1.88kg"
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
@@ -548,7 +610,17 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "Backpack, * Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
       "condition": "ASUS refurbished"
     },
@@ -636,11 +708,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Cool Silver;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -728,11 +815,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -820,17 +922,28 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
+        "wifi": "Wi-Fi 6E",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Qualcomm® Adreno™ GPU",
-        "ram": "16GB LPDDR5X RAM",
-        "storage": "512GB PCIe SSD",
-        "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
-        "wifi": "Wi-Fi 6E"
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.49 kg (3.28 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
@@ -919,12 +1032,24 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T22:21:17.727740+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -1018,7 +1143,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504fa_mxd_blck_nfnrgrprnt_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unlock a superior user experience with the Refurbished ASUS Vivobook Go 15, meticulously crafted with thoughtful design features. Its innovative 180° lay-flat hinge facilitates easy collaboration, while the integrated physical webcam shield ensures your digital privacy. Enjoy stunning visuals on its gorgeous display, making every task and entertainment session vibrant and engaging on this versatile refurbished laptop.",
       "condition": "ASUS refurbished"
@@ -1064,56 +1200,25 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__5.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X processor",
-        "display": "16:10 2.5K IPS display and immersive sound for better video calls and streaming"
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "display": "35.56cm (14), 2.5K (2560 x 1600, WQXGA) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, sRGB: 100%, Anti-glare display",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "70WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.35 kg (2.98 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.59 ~ 1.79 cm (12.41\" x 8.80\" x 0.63\" ~ 0.70\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "Cool Silver"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless AI with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this ASUS Copilot+ PC helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, while the Snapdragon® X processor and long battery life1 ensure all-day productivity. Enjoy stunning visuals on the vibrant 16:10 2.5K IPS display and immersive sound for better video calls and streaming. Built for a balanced lifestyle, the refurbished ASUS Vivobook S14 does more for you",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB16P1-M00250-RF",
-      "name": "ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 60792.0,
-      "original_price_inr": 93990.0,
-      "savings_inr": 33198.0,
-      "recorded_low_inr": 60792.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 3,
-      "price_trend": [
-        60792.0,
-        60792.0,
-        60792.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-29T19:05:31.682236+00:00",
-          "price_inr": 60792.0
-        },
-        {
-          "checked_at": "2026-12-30T21:29:44.059379+00:00",
-          "price_inr": 60792.0
-        },
-        {
-          "checked_at": "2026-12-31T22:21:17.727740+00:00",
-          "price_inr": 60792.0
-        }
-      ],
-      "highest_recorded_price_inr": 60792.0,
-      "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_mt_gry_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "AMD Ryzen™ AI 5 330 processor"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, to ensure all-day productivity.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1196,7 +1301,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__2_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -1288,7 +1407,10 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "ram": "8GB DDR5 SO-DIMM",
+        "color": "White"
+      },
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
       "condition": "ASUS refurbished"
     },
@@ -1328,12 +1450,27 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ 7 260 processor"
+        "cpu": "AMD Ryzen™ 7 260 processor",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "AMD Radeon™ 780M Graphics",
+        "npu": "AMD XDNA™ NPU up to 16TOPS",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
+        "ram": "16GB DDR5 on board",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "70WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.40 kg (3.09 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.59 ~ 1.79 cm (12.41\" x 8.80\" x 0.63\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ 7 260 processor and up to 16 TOPS NPU to ensure all-day productivity.",
       "condition": "ASUS refurbished"
@@ -1426,7 +1563,12 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "gpu": "Intel® Graphics",
+        "ram": "8GB DDR5 SO-DIMM",
+        "weight": "05.46 kg (12.04 lbs), Normal stand",
+        "dimensions": "54.1 x 41.6 x 1.7 ~ 24.4 cm (21.30\" x 16.38\" x 0.67\" ~ 9.61\")"
+      },
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V440 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V440 AiO delivers immersive sound and an exceptional entertainment experience.",
       "condition": "ASUS refurbished"
     },
@@ -1514,16 +1656,13 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_zbrsk_bgg_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Snapdragon X Series processor",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, LED Backlit, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, Glossy display, 70% less harmful blue light, TÜV ",
         "weight": "At under 1 kg"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unleash ultra-light performance with the Refurbished Zenbook A14—designed for professionals who demand power and portability. At under 1 kg, this AI-powered laptop is equipped with a Snapdragon X Series processor that enhances Copilot+ AI features, maximizing productivity and efficiency. Enjoy extended multi-working-day battery life, a premium minimalist aesthetic, and a durable chassis made from Ceraluminum™—an advanced material that’s scratch-resistant, smudge-free, and built to last. Whether you''re working remotely or traveling, the Refurbished Zenbook A14 keeps you ahead with next-gen ",
@@ -1618,11 +1757,23 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/m/um3406ga_jb_blck_rf_mian.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ AI 5 430 Processor",
-        "gpu": "AMD Radeon™ graphics",
+        "cpu": "AMD Ryzen™ AI 5 430 Processor 2.0GHz (12MB Cache, up to 4.5GHz, 4 cores, 8 Threads); AMD XDNA™ NPU up to 50TOPS",
+        "gpu": "AMD Radeon™ 840M Graphics",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "npu": "AMD XDNA™ NPU up to 50TOPS",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)87%, With stylus support",
         "ram": "16GB LPDDR5X on board",
         "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS "
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.4mm Key-travel, Precision touchpad, support NumberPad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "75WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.28 kg (2.82 lbs)",
+        "dimensions": "31.24 x 22.01 x 1.49 ~ 1.49 cm (12.30\" x 8.67\" x 0.59\" ~ 0.59\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "Jade Black"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your everyday with the sleek and sophisticated refurbished Zenbook 14 ultraportable. Its thin-and-light design packs the latest AI-enabled AMD Ryzen™ AI 5 430 Processor to accelerate AI tools, paired with AMD Radeon™ graphics for smooth visuals. Enjoy all-day battery life and a full range of I/O ports for flexible connectivity, plus a 180° hinge for effortless sharing. Immerse yourself in rich colour on the ASUS Lumina OLED display and powerful super-linear speakers, all wrapped in an environmentally conscious design that reflects modern eco-elegance.",
       "condition": "ASUS refurbished"
@@ -1693,7 +1844,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux5406sa_zma_gry_1a__1_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Intel® Core™ Ultra processor"
+        "cpu": "Intel® Core™ Ultra processor",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 500, 1.07 billion colors, PANTONE Validated, Glossy display, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)90%, With stylus support",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.1mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "72WHrs, 2S2P, 4-cell Li-ion",
+        "weight": "1.20 kg (2.65 lbs)",
+        "dimensions": "31.03 x 21.47 x 1.19 ~ 1.29 cm (12.22\" x 8.45\" x 0.47\" ~ 0.51\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience the world-changing power of AI with the refurbished ASUS Zenbook S14, a new-era ASUS Copilot+ PC that combines an exceptional 1.1 cm-slim design with cutting-edge technology. Its all-metal body and nature-inspired colors — houses next-level AI capabilities, driven by the latest Intel® Core™ Ultra processor (Series 2) with ambient cooling to minimize noise.",
       "condition": "ASUS refurbished"
@@ -1787,9 +1949,19 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-vm670_wht_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ AI 7 350 processor",
+        "cpu": "AMD Ryzen™AI 7 350 Processor 2.0GHz (16MB Cache, up to 5.0 GHz, 8 cores, 16 Threads); AMD XDNA™ NPU up to 50 TOPS",
         "ram": "16 GB DDR5 memory",
-        "wifi": "Wi-Fi 7"
+        "wifi": "Wi-Fi 7",
+        "gpu": "AMD Radeon™ 860M",
+        "npu": "AMD Ryzen™ AI NPU 50 TOPS",
+        "display": "Touch screen*, 27.0-inch, FHD (1920 x 1080) 16:9, Wide view, Anti-glare display, LED Backlit, sRGB: 100%",
+        "camera": "5M camera with IR function to support Windows Hello",
+        "network": "Wi-Fi 7(802.11be) (Triple band) 2*2 + Bluetooth® 5.4 Wireless Card",
+        "power": "ø4.5, 120W AC Adapter, Output: 20V DC, 6.0A, 120W, Input: 100~240V AC 50/60Hz universal",
+        "weight": "09.00 kg (19.84 lbs)",
+        "dimensions": "61.3 x 44.7 x 1.7 ~ 21.0 cm (24.13\" x 17.60\" x 0.67\" ~ 8.27\")",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "White"
       },
       "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The Refurbished ASUS V670 AiO is sleek, minimalist all-in-one PC that’s packed with power. The slim-bezel NanoEdge achieves a remarkable 93% screen-to-body ratio, amplifying your visual experience with 100% sRGB color accuracy and 178° wide-view technology. Powered by an AMD Ryzen™ AI 7 350 processor, and 16 GB DDR5 memory, ASUS V670 AiO handles even the most demanding applications and multitasking — smoothly and efficiently. Connectivity is advanced, with the latest, ultrafast WiFi 7. Even audio is next level, with Dolby® Atmos and two-way AI-powered noise-canceling technology — ensuring ",
       "condition": "ASUS refurbished"
@@ -1860,8 +2032,21 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
+        "cpu": "Intel® Core™ Ultra processor",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Intel® Graphics",
-        "cpu": "Intel® Core™ Ultra processor"
+        "npu": "Intel® AI Boost NPU up to 13TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.4mm Key-travel, Precision touchpad, support NumberPad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "75WHrs, 2S2P, 4-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.28 kg (2.82 lbs)",
+        "dimensions": "31.24 x 22.01 x 1.49 ~ 1.49 cm (12.30\" x 8.67\" x 0.59\" ~ 0.59\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "security": "Trusted Platform Module (Firmware TPM), IR webcam with Windows Hello support"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Amplify your efficiency and stay seamlessly connected with the refurbished ASUS Zenbook 14. This cutting-edge ultraportable boasts all the essential ports for versatile connectivity, ensuring you''re always ready for any task. Powered by the Intel® Core™ Ultra processor (Series 2) and an enhanced extended-life battery, the Zenbook 14 is your go-to productivity laptop for an uninterrupted workflow, wherever you are.",
       "condition": "ASUS refurbished"
@@ -1955,12 +2140,20 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux5406aa_antrm_gry_rf_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "Intel® Graphics",
-        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, 70% less harmful blue light, ",
         "cpu": "Intel® Core™ Ultra 7 processor",
         "ram": "16GB RAM",
         "storage": "512GB SSD",
-        "weight": "1.2kg"
+        "weight": "1.20 kg (2.65 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)90%, With stylus support",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.1mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "77WHrs, 4S1P, 4-cell Li-ion",
+        "dimensions": "31.03 x 21.47 x 1.19 ~ 1.29 cm (12.22\" x 8.45\" x 0.47\" ~ 0.51\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Unleash next-gen AI efficiency with this Refurbished ASUS Zenbook S14 Copilot+ PC. Crafted with an ultra-thin 1.1cm Ceraluminum body, it combines an Intel® Core™ Ultra 7 processor, 16GB RAM, 512GB SSD, and a brilliant 3K 120Hz OLED touchscreen into an ultra-portable 1.2kg frame—delivering like-new premium performance at incredible value.",
       "condition": "ASUS refurbished"
@@ -2054,11 +2247,24 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux8407aa_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "cpu": "Intel® Core™ Ultra 7 Processor 355 2.3 GHz (12MB Cache, up to 4.7 GHz, 8 cores, 8 Threads); Intel® NPU up to 49TOPS",
         "gpu": "Intel® Graphics",
+        "npu": "Intel® NPU up to 50TOPS",
+        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touch screen, - (Screen-to-body ratio)93%, With stylus support",
         "ram": "32GB LPDDR5X on board",
         "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "display": "35.56cm (14), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Anti-reflection(AR) display, 70% less harmful blue light, Touc"
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Soft Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "99WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 100W AC Adapter, Output 20V DC, 5A, 100W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.65 kg (3.64 lbs)",
+        "dimensions": "31.01 x 20.86 x 1.96 ~ 2.34 cm (12.21\" x 8.21\" x 0.77\" ~ 0.92\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "Moher Gray"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The Refurbished Zenbook DUO is the world''s most compact dual-screen laptop, offering a revolutionary multitasking experience for mobile professionals and creators. Featuring dual 3K 144Hz ASUS Lumina Pro OLED touchscreens, it provides a sprawling workspace and exceptional visual clarity, all in a highly portable form factor.",
       "condition": "ASUS refurbished"
@@ -2146,7 +2352,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -2240,7 +2457,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -2321,11 +2549,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -2417,7 +2660,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -2505,18 +2762,29 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
         "wifi": "Wi-Fi 6E",
-        "weight": "1.88kg"
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
@@ -2609,7 +2877,17 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "Backpack, * Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
       "condition": "ASUS refurbished"
     },
@@ -2697,11 +2975,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Cool Silver;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -2789,11 +3082,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -2881,17 +3189,28 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
+        "wifi": "Wi-Fi 6E",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Qualcomm® Adreno™ GPU",
-        "ram": "16GB LPDDR5X RAM",
-        "storage": "512GB PCIe SSD",
-        "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
-        "wifi": "Wi-Fi 6E"
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.49 kg (3.28 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
@@ -2980,12 +3299,24 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T22:21:17.727740+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -3073,7 +3404,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ea_cl_slvr_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -3167,7 +3509,18 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/m/a/main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
@@ -3248,11 +3601,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -3344,7 +3712,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_kbd_1a__3_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -3432,18 +3814,29 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "display": "16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart G",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
         "wifi": "Wi-Fi 6E",
-        "weight": "1.88kg"
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
@@ -3536,7 +3929,17 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1504ma_trr_ctt_fngrprnt_main_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "Backpack, * Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with the refurbished ASUS Vivobook 15, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished ASUS Vivobook 15!",
       "condition": "ASUS refurbished"
     },
@@ -3624,11 +4027,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Cool Silver;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -3716,11 +4134,26 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504za_qt_blu_bcklt_fngrprnt_1a__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 5 Processor 120U 1.4 GHz (12MB Cache, up to 5.0 GHz, 10 cores, 12 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Quiet Blue;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -3808,17 +4241,28 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T16:49:34.577030+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
+        "wifi": "Wi-Fi 6E",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Qualcomm® Adreno™ GPU",
-        "ram": "16GB LPDDR5X RAM",
-        "storage": "512GB PCIe SSD",
-        "display": "16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals an",
-        "wifi": "Wi-Fi 6E"
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.49 kg (3.28 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
@@ -3907,24 +4351,124 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2026-12-31T22:21:17.727740+00:00",
-        "hard_not_found_checks": 0
+        "checked_at": "2027-01-01T10:31:34.639858+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-e1504ga_cl_slvr_nonfngrprnt_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%",
+        "expansion_slots": "1x M.2 2280 PCIe 3.0x2",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.63 kg (3.59 lbs)",
+        "dimensions": "36.03 x 23.25 x 1.79 ~ 1.79 cm (14.19\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "subscription_offers": "3-Month Google AI Plus Subscription",
+        "office": "1-month trial for new Microsoft 365 customers. Credit card required., Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     }
   ],
-  "at_or_below_recorded_low_count": 24,
-  "archive_count": 32,
+  "at_or_below_recorded_low_count": 23,
+  "archive_count": 33,
   "archive_status_counts": {
-    "notify_me": 16,
+    "notify_me": 17,
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB1832-M003R0-RF",
+      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-01T10:31:34.639858+00:00",
+      "price_inr": 53193.0,
+      "last_seen_price_inr": 53193.0,
+      "original_price_inr": 116990.0,
+      "recorded_low_inr": 53193.0,
+      "highest_recorded_price_inr": 53193.0,
+      "observations": 8,
+      "price_trend": [
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-26T22:23:48.641592+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-27T23:00:26.865829+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-29T03:39:20.409066+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-30T07:13:36.801057+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-31T08:46:36.951201+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2027-01-01T10:31:34.639858+00:00",
+          "price_inr": 53193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-27T23:00:26.865829+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Integrated AMD Radeon™ Graphics",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.4mm Key-travel, Precision touchpad",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.88 kg (4.14 lbs)",
+        "dimensions": "35.87 x 24.95 x 1.99 ~ 1.99 cm (14.12\" x 9.82\" x 0.78\" ~ 0.78\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB17H6-M00C20-RF",
       "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
@@ -3989,7 +4533,24 @@
       "url": "https://in.store.asus.com/asus-zenbook-s16-um5606ga-sr248ws-thin-light-weight-touchscreen-ai-laptop-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-um5606ga_atrm_gry_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "cpu": "AMD Ryzen™ AI 9 465 Processor 2.0GHz (34MB Cache, up to 5.0GHz, 10 cores, 20 Threads); AMD XDNA™ NPU up to 50TOPS",
+        "gpu": "AMD Radeon™ 880M Graphics",
+        "npu": "AMD XDNA™ NPU up to 50TOPS",
+        "display": "40.64 cms (16), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Glossy display, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)90%, With stylus support",
+        "ram": "32GB LPDDR5X on board",
+        "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.1mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "83WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details., Fast-charge capable with 100W USB-C power delivery adapter",
+        "weight": "1.50 kg (3.31 lbs)",
+        "dimensions": "35.36 x 24.30 x 1.19 ~ 1.29 cm (13.92\" x 9.57\" x 0.47\" ~ 0.51\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi",
       "condition": "ASUS refurbished"
     },
@@ -4088,11 +4649,22 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series processor",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, - (Screen-to-body ratio)90%",
         "ram": "16GB LPDDR5X on board",
         "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye "
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "70WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Ultra Mini Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, TYPE-C Cable: 240W, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "0.98 kg (2.16 lbs)",
+        "dimensions": "31.07 x 21.39 x 1.34 ~ 1.59 cm (12.23\" x 8.42\" x 0.53\" ~ 0.63\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
       "condition": "ASUS refurbished"
@@ -4192,12 +4764,22 @@
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Snapdragon® X Series CPU",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "display": "16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device off",
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
         "ram": "16GB LPDDR5X RAM",
         "storage": "512GB PCIe SSD",
-        "weight": "1.88kg"
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
       "condition": "ASUS refurbished"
@@ -4276,7 +4858,17 @@
       "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -4345,12 +4937,74 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/t/p/tp3407sa_rf_main.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
+        "cpu": "Intel® Core™ Ultra processor",
+        "display": "35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "gpu": "Intel® Graphics",
         "ram": "16GB LPDDR5X Memory on Package",
-        "cpu": "Intel® Core™ Ultra processor",
-        "display": "35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen"
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "70WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.57 kg (3.46 lbs)",
+        "dimensions": "31.26 x 22.09 x 1.69 ~ 1.71 cm (12.31\" x 8.70\" x 0.67\" ~ 0.67\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "Matte Gray"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB16P1-M00250-RF",
+      "name": "Hot Pick",
+      "category": "other",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2026-12-31T22:21:17.727740+00:00",
+      "price_inr": 60792.0,
+      "last_seen_price_inr": 60792.0,
+      "original_price_inr": 93990.0,
+      "recorded_low_inr": 60792.0,
+      "highest_recorded_price_inr": 60792.0,
+      "observations": 3,
+      "price_trend": [
+        60792.0,
+        60792.0,
+        60792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-29T19:05:31.682236+00:00",
+          "price_inr": 60792.0
+        },
+        {
+          "checked_at": "2026-12-30T21:29:44.059379+00:00",
+          "price_inr": 60792.0
+        },
+        {
+          "checked_at": "2026-12-31T22:21:17.727740+00:00",
+          "price_inr": 60792.0
+        }
+      ],
+      "url": "https://www.asus.com/in/deals/clearance/",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-31T16:49:34.577030+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://www.asus.com/media/Odin/images/header/ROG_normal.svg",
+      "specs": {
+        "cpu": "AMD Ryzen™ AI 5 330 processor"
+      },
+      "description": "Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop) Part Number: 90NB16P1-M00250-RF ₹ 60,792.00 ₹ 93,990.00 SAVE ₹ 33,198.00 Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, to ensure all-day productivity. Buy ASUS Vivobook S14 M3407HA-LY751WS",
       "condition": "ASUS refurbished"
     },
     {
@@ -4496,7 +5150,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__6.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ 3 Processor 100U 1.2 GHz (10MB Cache, up to 4.7 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Cool Silver;"
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refurbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -4565,7 +5233,20 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1502naq_clr_slvr_fngrprnt_rf_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ 5 Processor"
+        "cpu": "AMD Ryzen™ 5 Processor",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Integrated AMD Radeon™ Graphics",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, - (Screen-to-body ratio)82%",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.4mm Key-travel, Precision touchpad",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.99 ~ 1.99 cm (14.16\" x 9.15\" x 0.78\" ~ 0.78\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Stamp your style on the world with the refurbished Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful AMD Ryzen™ 5 Processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!",
       "condition": "ASUS refurbished"
@@ -4634,7 +5315,21 @@
       "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1541ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1__1.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)83%",
+        "keyboard": "Backlit Chiclet Keyboard, 1.4mm Key-travel, Precision touchpad",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.40 kg (3.09 lbs)",
+        "dimensions": "32.49 x 21.39 x 1.79 ~ 1.79 cm (12.79\" x 8.42\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with Vivobook 14!",
       "condition": "ASUS refurbished"
     },
@@ -4708,7 +5403,21 @@
         "hard_not_found_checks": 0
       },
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1404va_cl_slvr_fngrprnt_1_.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Intel® Graphics",
+        "display": "35.56cm (14), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)83%",
+        "keyboard": "Backlit Chiclet Keyboard, 1.4mm Key-travel, Precision touchpad",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.40 kg (3.09 lbs)",
+        "dimensions": "32.49 x 21.39 x 1.79 ~ 1.79 cm (12.79\" x 8.42\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Turn everyday tasks into something special with refurbished Vivobook 14, your essential tool for getting things done easier, anywhere. It’s completely user-friendly too, with its 180° lay-flat hinge and physical webcam shield. Make all your days more enjoyable with the refurbished Vivobook 14!",
       "condition": "ASUS refurbished"
     },
@@ -4752,8 +5461,20 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fa608pp_jgr_gry_1zn_rgb_kbd_1a__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "NVIDIA® GeForce RTX™ 5050 GPU",
-        "display": "40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming"
+        "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU, Up to 115W (100W+15W), 8GB GDDR7,",
+        "display": "40.64cm (16), WUXGA (1920 x 1200) 16 : 10 aspect ratio, IPS-level, Anti-glare display, sRGB:100.00%, NTSC:72.00%, Adobe:75.35%, Refresh Rate:144Hz, G-Sync, MUX Switch + NVIDIA® Advanced Optimus",
+        "os": "Windows 11 Home, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "cpu": "Intel® Core™ i5 Processor 14450HX 2.4 GHz (20MB Cache, up to 4.8 GHz, 10 cores, 16 Threads)",
+        "ram": "16GB DDR5-5600 SO-DIMM, the memory speed of the systems vary by CPU SPEC, Support dual channel memory",
+        "storage": "512GB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+        "keyboard": "Backlit Chiclet Keyboard 1-Zone RGB",
+        "camera": "1080P FHD Camera",
+        "battery": "70WHrs, 4S1P, 4-cell Li-ion",
+        "power": "Rectangle Conn, 200W AC Adapter, Output: 20V DC, 10A, 200W, Input: 100-240V AC, 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "2.20 Kg (4.85 lbs)",
+        "dimensions": "35.4 x 26.9 x 1.79 ~ 2.73 cm (13.94\" x 10.59\" x 0.70\" ~ 1.07\")",
+        "subscription_offers": "3-Month Google AI Pro Subscription, 6-Month Dropbox 500GB Subscription, 1-Year ASUS Secure Auto-Backup 200GB Subscription, *Available in eligible markets only. Eligibility varies by region, device, and time. Terms and conditions apply. See promotion pages for details.",
+        "display_source_conflict": "ASUS outlet listing copy says 165Hz; ASUS model-family Tech Specs says 144Hz. The values conflict, so verify the exact sub-SKU."
       },
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The ASUS TUF Gaming F16 is equipped with an Intel 14th Gen processor, NVIDIA® GeForce RTX™ 5050 GPU, and a 40.64 cm (16) FHD+ 165Hz display with Adaptive-Sync for ultra-smooth gaming. It also features a durable MIL-STD-810H build, advanced cooling with Arc Flow Fans™, and Dolby Atmos® audio for an immersive experience.",
       "condition": "ASUS refurbished"
@@ -4798,10 +5519,18 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__4.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "NVIDIA RTX 3050 GPU",
-        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+        "cpu": "Intel Core 5 210H processor",
+        "gpu": "NVIDIA® GeForce RTX™ 3050 Laptop GPU, 2195Mhz at 65W (2145MHz Boost Clock+50MHz OC, 50W+15W Dynamic Boost)",
+        "os": "Windows 11 Home, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
         "display": "40.64cm (16), WUXGA (1920 x 1200) 16 : 10 aspect ratio, IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
-        "cpu": "Intel Core 5 210H processor"
+        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
+        "keyboard": "Backlit Chiclet Keyboard 1-Zone RGB, Copilot key, Touchpad",
+        "camera": "720P HD camera",
+        "battery": "56WHrs, 4S1P, 4-cell Li-ion",
+        "power": "ø4.5, 150W AC Adapter, Output: 20V DC, 7.5A, 150W, Input: 100~240V AC, 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "2.20 Kg (4.85 lbs)",
+        "dimensions": "35.4 x 25.1 x 2.21 ~ 2.67 cm (13.94\" x 9.88\" x 0.87\" ~ 1.05\")",
+        "subscription_offers": "3-Month Google AI Pro Subscription, 6-Month Dropbox 500GB Subscription, 1-Year ASUS Secure Auto-Backup 200GB Subscription, *Available in eligible markets only. Eligibility varies by region, device, and time. Terms and conditions apply. See promotion pages for details."
       },
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 FX607VJB-RL215WS, it has the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
       "condition": "ASUS refurbished"
@@ -4880,7 +5609,17 @@
       "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -4958,7 +5697,17 @@
       "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
@@ -5036,77 +5785,18 @@
       "url": "https://in.store.asus.com/light-weight-asus-vivobook-15-x1504va-bq321ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1832-M003R0-RF",
-      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2026-12-31T08:46:36.951201+00:00",
-      "price_inr": 53193.0,
-      "last_seen_price_inr": 53193.0,
-      "original_price_inr": 116990.0,
-      "recorded_low_inr": 53193.0,
-      "highest_recorded_price_inr": 53193.0,
-      "observations": 7,
-      "price_trend": [
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T16:39:12.574410+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-25T20:57:10.586910+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-26T22:23:48.641592+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-27T23:00:26.865829+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-29T03:39:20.409066+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-30T07:13:36.801057+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-31T08:46:36.951201+00:00",
-          "price_inr": 53193.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-27T23:00:26.865829+00:00",
-        "hard_not_found_checks": 0
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
       },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {},
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
       "condition": "ASUS refurbished"
     },
     {
@@ -5117,7 +5807,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -5160,7 +5850,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -5206,7 +5896,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -5239,9 +5929,7 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-g614ju_sclps_gry_4_zone_rgb_kbd_1a__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "AMD Ryzen™ 9 8940HX processor",
-        "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU",
-        "ram": "16GB DDR5-5200",
-        "display": "40.64cm (16) WUXGA (1920 x 1200) 16 : 10 aspect ratio IPS-level glossy display Anti-glare display sRGB: 100%"
+        "gpu": "NVIDIA® GeForce RTX™ 5050 Laptop GPU"
       },
       "description": "Product Description ROG Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Reach the next level of gaming performance with the refurbished ROG Strix G16, engineered for gamers who demand power, speed, and immersive visuals. Powered by the AMD Ryzen™ 9 8940HX processor and the NVIDIA® GeForce RTX™ 5050 Laptop GPU, it delivers exceptional performance to handle the latest AAA titles and intensive gaming workloads with ease.",
       "condition": "ASUS refurbished"
@@ -5254,7 +5942,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -5297,7 +5985,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -5329,8 +6017,8 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/u/x/ux3405ca_non_oled_main_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "Intel Arc™ graphics",
-        "cpu": "Intel® Core™ Ultra processor"
+        "cpu": "Intel® Core™ Ultra processor",
+        "gpu": "Intel Arc™ graphics"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Go the extra mile with the Refurbished ASUS Zenbook 14, the ultimate ultraportable laptop engineered for premium performance on the move. Featuring the Intel® Core™ Ultra processor (Series 2) and Intel Arc™ graphics, this sleek Refurbished notebook delivers exceptional power for demanding tasks. Its extended-life battery ensures all-day productivity, making it the perfect companion for professionals seeking a high-performance, lightweight device.",
       "condition": "ASUS refurbished"
@@ -5343,7 +6031,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -5375,9 +6063,7 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ AI 5 330 processor",
-        "ram": "16GB DDR5 on board",
-        "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+        "cpu": "AMD Ryzen™ AI 5 330 processor"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long battery life to ensure all-day productivity.",
       "condition": "ASUS refurbished"
@@ -5390,7 +6076,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -5422,9 +6108,7 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m3607ga_cl_slvr_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "AMD Ryzen™ AI 5 330 processor",
-        "ram": "16GB DDR5 on board",
-        "display": "40.64 cms (16), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, 300nits, 1,000,000:1, 70% less harmful blue light, TÜV Rheinland-certified"
+        "cpu": "AMD Ryzen™ AI 5 330 processor"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S16, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, along with long lasting battery life1 to ensure all-day productivity.",
       "condition": "ASUS refurbished"
@@ -5437,7 +6121,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -5469,8 +6153,6 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-s3407ca_cl_slvr_1__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "Intel® Graphics",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
         "cpu": "Intel® Core™ Ultra"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra Series 2 Processor. It delivers reliable power for all-day productivity.",
@@ -5484,7 +6166,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -5516,8 +6198,6 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/v/i/vivobook_15_x1504maf_product_photo_1c_terra_cotta_05_3__1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "Intel® Graphics",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, TÜV Rheinland-certified",
         "cpu": "Intel® Core™ Ultra 5 Processor 225H"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless performance with the Refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this sleek and stylish laptop helps you power through any task with ease. Equipped with an Intel® Core™ Ultra 5 Processor 225H and up to ample amount of battery life1, it delivers reliable power for all-day productivity. Its metallic design is both modern and practical, while the vibrant FHD+ IPS display and immersive audio enhance video calls and streaming. Built for a seamless experience, the Refurbished ASUS Vivobook S14 does more for you, gi",
@@ -5531,7 +6211,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -5563,10 +6243,6 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tn3402vab_qt_blu_1.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "cpu": "Intel® Core™ i5-13420H Processor 2.1 GHz (12MB Cache, up to 4.6 GHz, 8 cores, 12 Threads)",
-        "gpu": "Intel® UHD Graphics",
-        "ram": "8GB DDR4 on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
         "display": "35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Embark on new adventures with the refurbished Vivobook S 14 Flip, a versatile convertible laptop featuring a 360° hinge for ultimate flexibility. Powered by the latest Intel® Core™ processors and fast SSD storage, it boasts a vivid 35.56 cms (14) WUXGA NanoEdge touchscreen for smooth work and play. With plenty of ports, this refurbished laptop makes connecting easy, perfect for daily tasks or relaxing in style.",
@@ -5580,7 +6256,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -5611,9 +6287,7 @@
       "url": "https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/e/1/e1504fa-bq2490ws_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%"
-      },
+      "specs": {},
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop It’s light. It’s compact. It’s the Refurbished ASUS Vivobook Go 15, and it’s designed to make you productive and keep you entertained wherever you go! With its 180° lay-flat hinge, physical webcam shield and loads of thoughtful design features — including a gorgeous display —Refurbished Vivobook Go 15 is the laptop that sets you free!",
       "condition": "ASUS refurbished"
     },
@@ -5625,7 +6299,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -5658,8 +6332,6 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "Intel® Core™ Ultra 5 (Series 2) processor",
-        "ram": "16GB DDR5 on board",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
         "storage": "1 TB SSD"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 is the perfect sidekick for your daily adventures. With a speedy Intel® Core™ Ultra 5 (Series 2) processor, 16 GB of RAM, and a spacious 1 TB SSD, you’ll breeze through tasks like a pro. The sleek modern design features a comfy and quiet ASUS ErgoSense keyboard, a roomy touchpad with intuitive gesture support, and a flexible 180° hinge, making your workdays and playdays more efficient and enjoyable. Plus, with top-notch security features and military-grade durability, you can relax knowing your refurbished laptop is as tough as it is smart.",
@@ -5673,7 +6345,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -5706,8 +6378,6 @@
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1407ka_cl_slvr_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
         "cpu": "AMD Ryzen™ processors",
-        "ram": "16GB DDR5 on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
         "display": "35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durabili"
       },
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished ASUS Vivobook 14 (M1407) combines sleek portability with reliable performance at an affordable price. Powered by AMD Ryzen™ processors, it features a vibrant 35.56 cm (14) FHD display, ergonomic ErgoSense keyboard, fast‑charging battery, and military‑grade durability. With enhanced security, AI‑powered noise reduction, and ample SSD storage, this refurbished Vivobook 14 delivers premium features and dependable value for everyday productivity.",
@@ -5721,7 +6391,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -5753,8 +6423,6 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-tp3407sa_mtt_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "Intel® Graphics",
-        "ram": "16GB LPDDR5X Memory on Package",
         "cpu": "Intel® Core™ Ultra processor",
         "display": "35.56 cms (14) FHD display"
       },
@@ -5769,7 +6437,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -5801,10 +6469,8 @@
       "url_check": null,
       "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-fx677vu_mch_gry_1zone_rgb_1a__3.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
       "specs": {
-        "gpu": "NVIDIA RTX 3050 GPU",
-        "storage": "1TB PCIe® 4.0 NVMe™ M.2 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year",
-        "display": "40.64cm (16), FHD+ 16:10 (1920 x 1200, WUXGA), IPS-level, Anti-glare display, NTSC:45%, Refresh Rate:144Hz, Response Time:3ms",
-        "cpu": "Intel Core 5 210H processor"
+        "cpu": "Intel Core 5 210H processor",
+        "gpu": "NVIDIA RTX 3050 GPU"
       },
       "description": "Product Description TUF Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Power through intense gaming and multitasking with the refurbished ASUS TUF Gaming F16 paired with the Intel Core 5 210H processor, featuring 8 cores for blazing-fast performance. Paired with the NVIDIA RTX 3050 GPU, experience smooth gameplay, lifelike ray-traced visuals, and AI-enhanced graphics.",
       "condition": "ASUS refurbished"
@@ -5817,7 +6483,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 43,
+      "missing_checks": 44,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,

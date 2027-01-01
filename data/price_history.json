@@ -2168,15 +2168,19 @@
         {
           "checked_at": "2026-12-31T08:46:36.951201+00:00",
           "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2027-01-01T10:31:34.639858+00:00",
+          "price_inr": 53193.0
         }
       ],
       "lowest_price_inr": 53193.0,
       "highest_price_inr": 53193.0,
-      "last_recorded_at": "2026-12-31T08:46:36.951201+00:00"
+      "last_recorded_at": "2027-01-01T10:31:34.639858+00:00"
     },
     "90NB16P1-M00250-RF": {
       "part_number": "90NB16P1-M00250-RF",
-      "name": "ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop)",
+      "name": "Hot Pick",
       "observations": [
         {
           "checked_at": "2026-12-29T19:05:31.682236+00:00",
