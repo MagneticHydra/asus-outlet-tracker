@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
-const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/i);
-assert.ok(scriptMatch, "dashboard script should exist");
-const script = scriptMatch[1];
+const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
+assert.ok(scripts.length, "dashboard scripts should exist");
+const script = scripts.find(source => source.includes("const dateLabel="));
+assert.ok(script, "dashboard status script should exist");
 const start = script.indexOf("const dateLabel=");
 const end = script.indexOf("\nfunction render(){", start);
 assert.ok(start >= 0 && end > start, "status rendering block should exist");
