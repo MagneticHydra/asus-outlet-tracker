@@ -3,9 +3,28 @@ from unittest.mock import Mock, patch
 
 from scraper import (
     check_product_url, compact_product, detect_events, update_price_history,
-    validate_product_count, verify_product_urls,
+    validate_product_count, verify_product_urls, parse_status, normalize_availability,
 )
 
+
+
+class AvailabilityParsingTests(unittest.TestCase):
+    def test_notify_me_wins_over_buy_word_in_product_copy(self):
+        self.assertEqual(
+            parse_status("Buy the ASUS laptop later. Notify me when this product is in stock."),
+            "sold_out_or_notify",
+        )
+
+    def test_out_of_stock_product_page_state_is_unavailable(self):
+        self.assertEqual(parse_status("Special Price ₹97,993. Out of stock"), "sold_out_or_notify")
+
+    def test_buy_cta_is_available(self):
+        self.assertEqual(parse_status("Special Price ₹97,993. Buy"), "available")
+
+    def test_schema_availability_values_are_normalized(self):
+        self.assertEqual(normalize_availability("https://schema.org/InStock"), "available")
+        self.assertEqual(normalize_availability("https://schema.org/OutOfStock"), "sold_out_or_notify")
+        self.assertEqual(normalize_availability("unknown"), "unknown")
 
 
 class CompactProductTests(unittest.TestCase):
@@ -215,6 +234,12 @@ class DetectEventsTests(unittest.TestCase):
         old = dict(self.product, availability="sold_out_or_notify", missing_from_outlet=True)
         events = detect_events({"p1": old}, {"p1": self.product}, self.now)
         self.assertEqual([event["type"] for event in events], ["restock"])
+
+    def test_unknown_to_sold_out_is_reported_once_as_unavailable(self):
+        old = dict(self.product, availability="unknown")
+        new = dict(self.product, availability="sold_out_or_notify")
+        events = detect_events({"p1": old}, {"p1": new}, self.now)
+        self.assertEqual([event["type"] for event in events], ["became_unavailable_or_notify"])
 
     def test_became_unavailable_or_notify(self):
         new = dict(self.product, availability="sold_out_or_notify")
