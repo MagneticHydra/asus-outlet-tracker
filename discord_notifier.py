@@ -386,6 +386,22 @@ def make_product_embed(
         price_text += f"  •  List price {money(original)}"
     add_field(embed["fields"], "💰 Price", price_text)
 
+    last_price_event = state.get("last_price_event")
+    if isinstance(last_price_event, dict):
+        event_age = elapsed_seconds(last_price_event.get("checked_at"), checked_at)
+        if event_age is not None and event_age < 7 * 86400:
+            old_price = last_price_event.get("old_price_inr")
+            new_price = last_price_event.get("new_price_inr")
+            if isinstance(old_price, (int, float)) and isinstance(new_price, (int, float)):
+                direction = "Down" if new_price < old_price else "Up"
+                difference = abs(old_price - new_price)
+                label = "📉 Price change" if new_price < old_price else "📈 Price change"
+                add_field(
+                    embed["fields"],
+                    label,
+                    f"{money(old_price)} → {money(new_price)}  ·  {direction} {money(difference)}",
+                )
+
     if product.get("missing_from_outlet"):
         missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
         availability_text = (
