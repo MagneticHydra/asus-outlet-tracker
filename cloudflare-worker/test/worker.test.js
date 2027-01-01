@@ -214,7 +214,10 @@ test("watch, watchlist and unwatch are private and scoped by Discord user", asyn
     let response = await source.default.fetch(
       await discordInteractionRequest({
         ...base,
-        data: { name: "watch", options: [{ name: "model", type: 3, value: "Vivobook S 16" }] },
+        data: { name: "watch", options: [
+          { name: "category", type: 3, value: "tuf" },
+          { name: "model", type: 3, value: "TUF Gaming F16" },
+        ] },
       }),
       env,
       ctx,
@@ -231,8 +234,10 @@ test("watch, watchlist and unwatch are private and scoped by Discord user", asyn
     );
     assert.equal(response.status, 200);
     await ctx.pending;
-    assert.match(followups.at(-1).content, /Vivobook S 16/);
-    assert.deepEqual((await kv.get("watchlist:user-1", "json")).items.map((item) => item.query), ["Vivobook S 16"]);
+    assert.match(followups.at(-1).content, /TUF Gaming F16/);
+    const savedItems = (await kv.get("watchlist:user-1", "json")).items;
+    assert.deepEqual(savedItems.map((item) => item.query), ["TUF Gaming F16"]);
+    assert.equal(savedItems[0].category, "tuf");
 
     const otherUser = { ...base, member: { permissions: "0", user: { id: "user-2" } } };
     response = await source.default.fetch(
@@ -246,7 +251,10 @@ test("watch, watchlist and unwatch are private and scoped by Discord user", asyn
     response = await source.default.fetch(
       await discordInteractionRequest({
         ...base,
-        data: { name: "unwatch", options: [{ name: "model", type: 3, value: "vivobook s 16" }] },
+        data: { name: "unwatch", options: [
+          { name: "category", type: 3, value: "tuf" },
+          { name: "model", type: 3, value: "tuf gaming f16" },
+        ] },
       }),
       env,
       ctx,
@@ -336,6 +344,14 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
         price_inr: 97993,
         description: "Refurbished TUF gaming laptop",
       },
+      {
+        name: "ASUS Zenbook 14 UX3405",
+        part_number: "90NB-ZENBOOK-RF",
+        category: "zenbook",
+        availability: "available",
+        price_inr: 89993,
+        description: "Refurbished Zenbook laptop",
+      },
     ],
   }));
   const env = {
@@ -356,7 +372,10 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
         member: { user: { id: "user-1" } },
         data: {
           name: "watch",
-          options: [{ name: "model", type: 3, value: "TUF", focused: true }],
+          options: [
+            { name: "category", type: 3, value: "tuf" },
+            { name: "model", type: 3, value: "TUF", focused: true },
+          ],
         },
       }),
       env,
@@ -366,11 +385,15 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
     const body = await response.json();
     assert.equal(body.type, 8);
     assert.ok(body.data.choices.some((choice) => choice.value === "90NR0NA1-M00790-RF"));
+    assert.ok(!body.data.choices.some((choice) => choice.value === "90NB-ZENBOOK-RF"));
     assert.ok(body.data.choices.some((choice) => choice.name.startsWith("Use custom text: TUF")));
     assert.ok(body.data.choices.length <= 25);
 
     await kv.put("watchlist:user-1", JSON.stringify({
-      items: [{ query: "Old ASUS model code" }],
+      items: [
+        { query: "90NR0NA1-M00790-RF" },
+        { query: "Saved Zenbook", category: "zenbook" },
+      ],
     }));
     const unwatchResponse = await source.default.fetch(
       await discordInteractionRequest({
@@ -379,7 +402,10 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
         member: { user: { id: "user-1" } },
         data: {
           name: "unwatch",
-          options: [{ name: "model", type: 3, value: "old", focused: true }],
+          options: [
+            { name: "category", type: 3, value: "tuf" },
+            { name: "model", type: 3, value: "90NR", focused: true },
+          ],
         },
       }),
       env,
@@ -388,7 +414,29 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
     const unwatchBody = await unwatchResponse.json();
     assert.equal(unwatchBody.type, 8);
     assert.deepEqual(unwatchBody.data.choices, [
-      { name: "Saved: Old ASUS model code", value: "Old ASUS model code" },
+      { name: "Saved: 90NR0NA1-M00790-RF", value: "90NR0NA1-M00790-RF" },
+    ]);
+
+    const zenbookUnwatchResponse = await source.default.fetch(
+      await discordInteractionRequest({
+        type: 4,
+        guild_id: "guild-1",
+        member: { user: { id: "user-1" } },
+        data: {
+          name: "unwatch",
+          options: [
+            { name: "category", type: 3, value: "zenbook" },
+            { name: "model", type: 3, value: "saved", focused: true },
+          ],
+        },
+      }),
+      env,
+      {},
+    );
+    const zenbookUnwatchBody = await zenbookUnwatchResponse.json();
+    assert.equal(zenbookUnwatchBody.type, 8);
+    assert.deepEqual(zenbookUnwatchBody.data.choices, [
+      { name: "Saved: Saved Zenbook", value: "Saved Zenbook" },
     ]);
 
     const unsavedUnwatchResponse = await source.default.fetch(
@@ -398,7 +446,10 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
         member: { user: { id: "user-1" } },
         data: {
           name: "unwatch",
-          options: [{ name: "model", type: 3, value: "tuf", focused: true }],
+          options: [
+            { name: "category", type: 3, value: "tuf" },
+            { name: "model", type: 3, value: "not-saved", focused: true },
+          ],
         },
       }),
       env,
