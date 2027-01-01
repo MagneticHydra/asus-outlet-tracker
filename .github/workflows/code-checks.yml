@@ -59,5 +59,8 @@ jobs:
       - name: Test dashboard status rendering
         run: node --test tests/dashboard_status.test.mjs
 
+      - name: Test dashboard history and specification helpers
+        run: node --test tests/dashboard_history.test.mjs
+
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
