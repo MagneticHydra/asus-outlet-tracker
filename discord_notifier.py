@@ -537,9 +537,17 @@ def make_product_embed(
     source_label = source.get("label") or (
         "Spec source metadata was not recorded by the enrichment job."
     )
-    source_url = safe_asus_url(source.get("url"))
-    if source_url:
-        source_label += f"\n{source_url}"
+    source_urls = []
+    for candidate in source.get("urls", []) if isinstance(source.get("urls"), list) else []:
+        verified_url = safe_asus_url(candidate)
+        if verified_url and verified_url not in source_urls:
+            source_urls.append(verified_url)
+    if not source_urls:
+        source_url = safe_asus_url(source.get("url"))
+        if source_url:
+            source_urls.append(source_url)
+    if source_urls:
+        source_label += "\n" + "\n".join(source_urls)
     add_field(embed["fields"], "🔎 Spec verification", source_label)
 
     if product.get("missing_from_outlet"):
