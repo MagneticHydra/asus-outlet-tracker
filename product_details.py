@@ -185,10 +185,10 @@ def display_attributes_from_text(display_text: str | None) -> dict[str, str]:
     text = str(display_text or "")
     attributes: dict[str, str] = {}
     gamut_patterns = (
-        ("sRGB", r"\bsRGB\s*[:=]\s*(\d+(?:\\.\d+)?)\s*(%)?"),
-        ("DCI-P3", r"\bDCI[- ]?P3\s*[:=]\s*(\d+(?:\\.\d+)?)\s*(%)?"),
-        ("NTSC", r"\bNTSC\s*[:=]\s*(\d+(?:\\.\d+)?)\s*(%)?"),
-        ("Adobe RGB", r"\bAdobe(?:\s*RGB)?\s*[:=]\s*(\d+(?:\\.\d+)?)\s*(%)?"),
+        ("sRGB", r"\bsRGB\s*[:=]\s*(\d+(?:\.\d+)?)\s*(%)?"),
+        ("DCI-P3", r"\bDCI[- ]?P3\s*[:=]\s*(\d+(?:\.\d+)?)\s*(%)?"),
+        ("NTSC", r"\bNTSC\s*[:=]\s*(\d+(?:\.\d+)?)\s*(%)?"),
+        ("Adobe RGB", r"\bAdobe(?:\s*RGB)?\s*[:=]\s*(\d+(?:\.\d+)?)\s*(%)?"),
     )
     gamut_values = []
     for label, pattern in gamut_patterns:
@@ -200,7 +200,7 @@ def display_attributes_from_text(display_text: str | None) -> dict[str, str]:
         attributes["color_gamut"] = "; ".join(gamut_values)
 
     refresh = re.search(
-        r"(?:refresh\s*rate\s*[:=]?\s*)?(\d{2,3}(?:\\.\d+)?)\s*Hz\\b",
+        r"(?:refresh\s*rate\s*[:=]?\s*)?(\d{2,3}(?:\.\d+)?)\s*Hz\b",
         text,
         re.I,
     )
