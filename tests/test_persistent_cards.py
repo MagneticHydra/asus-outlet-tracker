@@ -849,5 +849,40 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(status["#unavailable"]["role"], "not configured")
 
 
+    def test_every_product_card_has_the_same_core_spec_sections(self):
+        product = dict(self.product, specs={"gpu": "NVIDIA GeForce RTX 5050 GPU"})
+        embed = make_product_embed(product, {"availability": "available"}, self.now)
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        for name in (
+            "⚙️ CPU", "🎮 GPU", "⚡ GPU TGP / VRAM", "💾 RAM", "💽 Storage",
+            "🖥️ Display", "🎨 Display gamut / brightness / HDR", "🪟 OS & 🧠 NPU / AI",
+            "📡 Network & wireless", "🔋 Battery & power", "🔌 Ports & expansion",
+            "📷 Camera & 🔊 audio", "⌨️ Keyboard & touchpad", "📐 Build & dimensions",
+            "🛡️ Software & security", "🔎 Spec verification",
+        ):
+            self.assertIn(name, fields)
+        self.assertIn("Not reported", fields["⚙️ CPU"])
+        self.assertLessEqual(len(embed["fields"]), 25)
+        for field in embed["fields"]:
+            self.assertLessEqual(len(field["name"]), 256)
+            self.assertLessEqual(len(field["value"]), 1024)
+
+    def test_gpu_tgp_and_vram_are_split_out_of_the_full_gpu_string(self):
+        product = dict(
+            self.product,
+            specs={
+                "cpu": "Intel Core i7-14650HX",
+                "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU, Up to 115W (100W+15W), 8GB GDDR7",
+                "ram": "16GB DDR5-5600",
+                "storage": "1TB PCIe 4.0 NVMe SSD",
+                "display": "16-inch WUXGA 165Hz IPS-level display",
+            },
+        )
+        embed = make_product_embed(product, {"availability": "available"}, self.now)
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertIn("Up to 115W", fields["⚡ GPU TGP / VRAM"])
+        self.assertIn("8GB GDDR7", fields["⚡ GPU TGP / VRAM"])
+
+
 if __name__ == "__main__":
     unittest.main()
