@@ -43,6 +43,10 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "TP3407SA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-flip-tp3407/techspec/",
     "FX607VJB": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/techspec/",
     "UX8407AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-duo-ux8407/techspec/",
+    "X1504VAP": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
+    "X1504VA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
+    "X1504MA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
+    "FX608JHR": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
 }
 
 ASUS_PUBLIC_ROG_PAGES = {
@@ -128,6 +132,28 @@ LABEL_ALIASES = {
     "weight": "weight",
     "operating system": "os",
     "neural processor": "npu",
+    "graphics card": "gpu",
+    "expansion slots (includes used)": "expansion_slots",
+    "i/o ports": "ports",
+    "keyboard & touchpad": "keyboard",
+    "keyboard and touchpad": "keyboard",
+    "camera": "camera",
+    "audio": "audio",
+    "network and communication": "network",
+    "battery": "battery",
+    "power supply": "power",
+    "dimensions (w x d x h)": "dimensions",
+    "built-in apps": "built_in_apps",
+    "myasus features": "myasus_features",
+    "exclusive subscription offers": "subscription_offers",
+    "microsoft office": "office",
+    "security": "security",
+    "military grade": "military_grade",
+    "ecolabels & compliances": "compliance",
+    "additional features": "additional_features",
+    "top case-material": "chassis_material",
+    "color": "color",
+    "bluetooth": "bluetooth",
 }
 
 
@@ -301,15 +327,40 @@ def parse_official_product_page(
 
 
 
-PUBLIC_SPEC_LABELS = {
-    "operating system", "processor", "graphics", "neural processor", "display",
-    "memory", "storage", "expansion slots (includes used)", "i/o ports",
-    "keyboard & touchpad", "keyboard and touchpad", "camera", "audio",
-    "network and communication", "battery", "power supply", "weight",
-    "dimensions (w x d x h)", "built-in apps", "myasus features",
-    "exclusive subscription offers", "microsoft office", "military grade",
-    "ecolabels & compliances", "security", "disclaimer", "included in the box",
+PUBLIC_SPEC_KEYS = {
+    "operating system": "os",
+    "processor": "cpu",
+    "graphics": "gpu",
+    "neural processor": "npu",
+    "display": "display",
+    "memory": "ram",
+    "storage": "storage",
+    "expansion slots (includes used)": "expansion_slots",
+    "i/o ports": "ports",
+    "keyboard & touchpad": "keyboard",
+    "keyboard and touchpad": "keyboard",
+    "camera": "camera",
+    "audio": "audio",
+    "network and communication": "network",
+    "battery": "battery",
+    "power supply": "power",
+    "weight": "weight",
+    "dimensions (w x d x h)": "dimensions",
+    "built-in apps": "built_in_apps",
+    "myasus features": "myasus_features",
+    "exclusive subscription offers": "subscription_offers",
+    "microsoft office": "office",
+    "military grade": "military_grade",
+    "ecolabels & compliances": "compliance",
+    "security": "security",
+    "included in the box": "in_the_box",
+    "additional features": "additional_features",
+    "top case-material": "chassis_material",
+    "color": "color",
+    "touchpad": "touchpad",
+    "bluetooth": "bluetooth",
 }
+PUBLIC_SPEC_LABELS = set(PUBLIC_SPEC_KEYS) | {"disclaimer"}
 
 
 def model_family(model_number: str | None) -> str | None:
@@ -351,6 +402,8 @@ def select_variant_value(values: list[str], variants: list[str], variant_index: 
         return None
     if len(cleaned) == len(variants):
         return cleaned[variant_index]
+    if len(variants) == 1:
+        return " ".join(dict.fromkeys(cleaned))
     unique = list(dict.fromkeys(cleaned))
     if len(unique) == 1:
         return unique[0]
@@ -382,17 +435,13 @@ def parse_asus_public_spec_page(html: str, expected_model_number: str) -> dict[s
 
     variant_index = variants.index(expected_family)
     specs: dict[str, str] = {}
-    for field, label in (
-        ("cpu", "Processor"),
-        ("gpu", "Graphics"),
-        ("ram", "Memory"),
-        ("storage", "Storage"),
-        ("display", "Display"),
-    ):
+    for label, key in PUBLIC_SPEC_KEYS.items():
         values = values_for_public_field(lines, label, model_header)
         value = select_variant_value(values, variants, variant_index)
         if value:
-            specs[field] = value[:300]
+            # Keep the actual ASUS field wording and useful detail; the Discord
+            # formatter groups these fields into readable sections later.
+            specs[key] = value[:900]
     if not specs:
         raise ValueError("ASUS Tech Specs page contained no unambiguous fields for this model.")
     return specs
@@ -425,13 +474,22 @@ def parse_rog_public_spec_page(html: str, expected_model_number: str) -> dict[st
 
 
 
-def verified_public_specs(cached: dict, model_number: str | None) -> dict[str, str]:
-    """Return cached public specs only for the exact model previously verified."""
+def verified_public_specs(
+    cached: dict,
+    model_number: str | None,
+    part_number: str | None = None,
+) -> dict[str, str]:
+    """Return public specs only after the exact model and refurbished part were paired."""
     specs = cached.get("public_specs")
     if (
         not model_number
         or cached.get("public_verified_model") != model_number
         or not isinstance(specs, dict)
+    ):
+        return {}
+    if part_number is not None and (
+        cached.get("public_verified_part_number") != str(part_number).strip()
+        or cached.get("public_sku_identity_verified") is not True
     ):
         return {}
     return specs
@@ -453,10 +511,19 @@ def verified_official_specs(
     return specs
 
 
-def should_fetch_public_page(cached: dict, expected_model_number: str, now: datetime) -> bool:
+def should_fetch_public_page(
+    cached: dict,
+    expected_model_number: str,
+    now: datetime,
+    expected_part_number: str | None = None,
+) -> bool:
     same_model = cached.get("public_verified_model") == expected_model_number
+    same_part = (
+        expected_part_number is None
+        or cached.get("public_verified_part_number") == expected_part_number
+    )
     fetched_at = parse_time(cached.get("public_fetched_at"))
-    if same_model and fetched_at:
+    if same_model and same_part and fetched_at:
         return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
     attempted_at = parse_time(cached.get("public_last_attempt_at"))
     if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
@@ -476,6 +543,63 @@ def public_spec_url(product: dict, expected_model_number: str) -> str | None:
     return ASUS_PUBLIC_SPEC_PAGES.get(family)
 
 
+ASUS_OUTLET_INDEX_URL = "https://www.asus.com/in/deals/outlet/"
+
+
+def verify_outlet_sku_identity(
+    product: dict,
+    model_number: str,
+    session: requests.Session,
+    page_cache: dict[str, tuple[str | None, str | None]],
+) -> bool:
+    """Require ASUS's own outlet catalogue to pair this exact model and refurb part."""
+    part_number = str(product.get("part_number") or "").strip().upper()
+    expected_model = str(model_number or "").strip().upper()
+    if not part_number or not expected_model:
+        return False
+
+    if ASUS_OUTLET_INDEX_URL not in page_cache:
+        try:
+            response = session.get(
+                ASUS_OUTLET_INDEX_URL,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "text/html,application/xhtml+xml",
+                    "Accept-Language": "en-IN,en;q=0.9",
+                },
+                timeout=25,
+            )
+            response.raise_for_status()
+            if urlparse(response.url).hostname not in ALLOWED_PUBLIC_HOSTS:
+                raise ValueError("ASUS outlet catalogue redirected outside approved ASUS domains.")
+            page_cache[ASUS_OUTLET_INDEX_URL] = (response.text, None)
+        except (requests.RequestException, ValueError) as exc:
+            page_cache[ASUS_OUTLET_INDEX_URL] = (None, str(exc)[:300])
+        finally:
+            time.sleep(REQUEST_PAUSE_SECONDS)
+
+    html, error = page_cache[ASUS_OUTLET_INDEX_URL]
+    if error or not html:
+        return False
+
+    soup = BeautifulSoup(html, "html.parser")
+    # The outlet card title contains the full model suffix, while its card body
+    # carries the refurbished part number. Check both inside the same card.
+    for anchor in soup.find_all("a", href=True):
+        anchor_text = " ".join(anchor.get_text(" ", strip=True).upper().split())
+        if expected_model not in anchor_text:
+            continue
+        for parent in anchor.parents:
+            if not getattr(parent, "get_text", None):
+                continue
+            block = " ".join(parent.get_text(" ", strip=True).upper().split())
+            if part_number in block and expected_model in block:
+                return True
+            if len(block) > 3500:
+                break
+    return False
+
+
 def fetch_public_specs(
     product: dict,
     cached: dict,
@@ -487,9 +611,13 @@ def fetch_public_specs(
     """Use an official ASUS public family page when exact-model mapping is possible."""
     page_url = public_spec_url(product, model_number)
     if not page_url:
+        cached["public_last_error"] = "No ASUS public Tech Specs mapping exists for this model family."
         return cached
     cached["public_last_attempt_at"] = now.isoformat()
     try:
+        if not verify_outlet_sku_identity(product, model_number, session, page_cache):
+            raise ValueError("ASUS outlet catalogue did not verify this exact model and refurbished part-number pair.")
+
         if page_url not in page_cache:
             response = session.get(
                 page_url,
@@ -518,6 +646,8 @@ def fetch_public_specs(
         cached.update({
             "public_source_url": page_url,
             "public_verified_model": model_number,
+            "public_verified_part_number": str(product.get("part_number") or "").strip(),
+            "public_sku_identity_verified": True,
             "public_fetched_at": now.isoformat(),
             "public_last_error": None,
             "public_specs": page_specs,
@@ -651,11 +781,11 @@ def main() -> None:
         if model_number:
             current_specs = {
                 **base_specs,
-                **verified_public_specs(existing, model_number),
+                **verified_public_specs(existing, model_number, part_number),
                 **verified_official_specs(existing, part_number, model_number),
             }
             if any(field not in current_specs for field in ("cpu", "gpu", "ram")):
-                if should_fetch_public_page(existing, model_number, now):
+                if should_fetch_public_page(existing, model_number, now, part_number):
                     previous_attempt = existing.get("public_last_attempt_at")
                     existing = fetch_public_specs(
                         product, existing, model_number, now, session, public_page_cache
@@ -664,11 +794,44 @@ def main() -> None:
                         public_pages += 1
 
         official_specs = verified_official_specs(existing, part_number, model_number)
-        public_specs = verified_public_specs(existing, model_number)
-        # Exact outlet copy and exact refurbished SKU pages outrank the ASUS
-        # public model page. Cached fields from a different model/SKU are ignored.
+        public_specs = verified_public_specs(existing, model_number, part_number)
+        # Exact refurbished product-page data outranks the ASUS public model
+        # fallback; explicit outlet copy fills only fields the page does not show.
         specs = {**public_specs, **base_specs, **official_specs}
+        if base_specs.get("display") and public_specs.get("display"):
+            base_hz = re.search(r"(\d{2,3})\s*Hz", base_specs["display"], re.I)
+            public_hz = re.search(r"(\d{2,3})\s*Hz", public_specs["display"], re.I)
+            if base_hz and public_hz and base_hz.group(1) != public_hz.group(1):
+                specs["display_source_conflict"] = (
+                    f"ASUS outlet listing copy says {base_hz.group(1)}Hz; "
+                    f"ASUS model-family Tech Specs says {public_hz.group(1)}Hz. "
+                    "The values conflict, so verify the exact sub-SKU."
+                )
 
+        if existing.get("verified_part_number") == part_number and existing.get("verified_model_number") == model_number:
+            spec_level = "exact_sku_page"
+            spec_url = existing.get("source_url")
+            spec_label = "Exact refurbished ASUS product page (part + model verified)"
+        elif public_specs:
+            spec_level = "verified_model_fallback"
+            spec_url = existing.get("public_source_url")
+            spec_label = "ASUS outlet exact part/model match + ASUS model-family Tech Specs"
+        elif specs:
+            spec_level = "outlet_copy_only"
+            spec_url = product.get("url")
+            spec_label = "Only explicit details from ASUS outlet listing copy were available"
+        else:
+            spec_level = "unverified"
+            spec_url = None
+            spec_label = "No verified hardware spec page was available"
+
+        product["spec_source"] = {
+            "level": spec_level,
+            "label": spec_label,
+            "url": spec_url,
+            "model_number": model_number,
+            "part_number": part_number,
+        }
         product["specs"] = specs
         product["condition"] = "ASUS refurbished"
         if description:
@@ -678,8 +841,12 @@ def main() -> None:
         else:
             product.pop("included_benefit", None)
 
+        required_core_specs = ("cpu", "gpu", "ram", "storage", "display")
+        core_complete = all(str(specs.get(key) or "").strip() for key in required_core_specs)
         existing.update({
-            "status": "ok" if specs else "partial",
+            "status": "ok" if core_complete else "partial",
+            "missing_core_specs": [key for key in required_core_specs if not specs.get(key)],
+            "spec_source": product["spec_source"],
             "specs": specs,
             "description": description[:700] or None,
             "image_url": product.get("image_url"),
