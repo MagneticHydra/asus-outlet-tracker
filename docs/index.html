@@ -550,6 +550,7 @@ function enhanceProductCards(){
     });
   }else cards.forEach(card=>card.classList.add("is-visible"));
   addMagneticMotion();
+  addCardSpotlights();
 }
 document.querySelectorAll("[data-quick-cat]").forEach(link=>{
   link.addEventListener("click",()=>{
