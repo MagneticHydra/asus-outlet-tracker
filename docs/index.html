@@ -211,9 +211,9 @@ svg{display:block}
 .stats-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}
 .stats-heading h2,.catalog-heading h2{margin:5px 0 0;font:600 25px/1.15 var(--display);letter-spacing:-.05em}
 .stats-note{color:var(--subtle);font-size:10px}
-.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .stat{position:relative;min-width:0;min-height:133px;overflow:hidden;padding:19px;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:var(--shadow-1)}
-.stat:first-child{grid-row:span 1;display:flex;flex-direction:column;justify-content:space-between}
+.stat:first-child{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between}
 .stat-label{color:var(--muted);font-size:10px;font-weight:600}
 .stat-value{display:block;margin-top:11px;font-size:clamp(20px,2.4vw,29px);font-weight:600;letter-spacing:-.06em}
 .stat:first-child .stat-value{font-size:36px}
@@ -262,7 +262,7 @@ svg{display:block}
 .chip.active{color:var(--text)}
 .categories .sliding-indicator{top:3px;bottom:13px;border-radius:8px;background:var(--surface-3);box-shadow:none}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:stretch}
-.product{--rx:0deg;--ry:0deg;--reveal-y:24px;--reveal-scale:.98;--mx:50%;--my:30%;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--reveal-y)) scale(var(--reveal-scale));transform-style:preserve-3d;opacity:0;filter:blur(8px);content-visibility:auto;contain-intrinsic-size:440px}
+.product{--rx:0deg;--ry:0deg;--reveal-y:24px;--reveal-scale:.98;--mx:50%;--my:30%;position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow-1);transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--reveal-y)) scale(var(--reveal-scale));transform-style:preserve-3d;opacity:0;filter:blur(8px);transition:opacity var(--reveal) var(--ease-out),filter var(--reveal) var(--ease-out),border-color var(--hover),box-shadow var(--hover);content-visibility:auto;contain-intrinsic-size:440px}
 .product.is-visible{opacity:1;filter:blur(0)}
 .product:before{content:"";position:absolute;inset:-1px;z-index:5;pointer-events:none;border:1px solid transparent;border-radius:inherit;background:radial-gradient(240px circle at var(--mx) var(--my),oklch(82% .13 205 / .36),transparent 68%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity var(--hover) var(--ease-out)}
 .product:hover:before{opacity:1}
@@ -282,7 +282,7 @@ svg{display:block}
 .product-kicker .dot{width:3px;height:3px;border-radius:50%;background:var(--subtle)}
 .product-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:42px;margin:8px 0 12px;color:var(--text);font:600 15px/1.38 var(--display);letter-spacing:-.035em}
 .product-price-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.price{font-size:22px;font-weight:600;letter-spacing:-.055em;color:var(--text)}
+.price{font-size:24px;font-weight:600;letter-spacing:-.055em;color:var(--text)}
 .old-price{color:var(--subtle);font:10px var(--mono);text-decoration:line-through}
 .savings-pill{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin-top:9px;padding:5px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font:600 9px var(--mono)}
 .product-sparkline{display:block;width:100%;height:36px;margin:10px 0 0;overflow:visible}
@@ -321,9 +321,9 @@ svg{display:block}
 /* =========================================================
    MODALS — the third and final glass surface
    ========================================================= */
-.modal{width:min(820px,calc(100% - 28px));max-width:none;max-height:min(88vh,900px);overflow:auto;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:color-mix(in oklch,var(--surface) 91%,transparent);color:var(--text);box-shadow:0 25px 90px oklch(0% 0 0 / .28);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
+.modal{--modal-y:0px;--modal-scale:1;transform:translateY(var(--modal-y)) scale(var(--modal-scale));opacity:0;filter:blur(4px);transition:opacity var(--modal) var(--ease-out),filter var(--modal) var(--ease-out);width:min(820px,calc(100% - 28px));max-width:none;max-height:min(88vh,900px);overflow:auto;padding:0;border:1px solid var(--line-strong);border-radius:var(--radius-xl);background:color-mix(in oklch,var(--surface) 91%,transparent);color:var(--text);box-shadow:0 25px 90px oklch(0% 0 0 / .28);backdrop-filter:blur(24px) saturate(145%);-webkit-backdrop-filter:blur(24px) saturate(145%)}
 .modal::backdrop{background:oklch(8% .01 250 / .58)}
-.modal[open]{animation:modal-in var(--modal) var(--ease-out) both}
+.modal[open]{opacity:1;filter:blur(0)}
 .modal-head{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;border-bottom:1px solid var(--line);background:var(--surface)}
 .modal-head h2{margin:4px 0 0;font:600 21px var(--display);letter-spacing:-.04em}
 .modal-kicker{color:var(--muted);font-size:9px;font-weight:750;letter-spacing:.14em;text-transform:uppercase}
@@ -395,7 +395,7 @@ svg{display:block}
 @keyframes live-pulse{0%{transform:scale(.65);opacity:.6}80%,100%{transform:scale(1.7);opacity:0}}
 @keyframes border-beam{to{--beam-angle:360deg}}
 @keyframes shimmer{to{transform:translateX(100%)}}
-@keyframes modal-in{from{opacity:0;filter:blur(4px);transform:translateY(12px) scale(.95)}to{opacity:1;filter:blur(0);transform:translateY(0) scale(1)}}
+
 @property --beam-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 
 /* =========================================================
@@ -404,7 +404,7 @@ svg{display:block}
 @media(max-width:1100px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(330px,.9fr);gap:34px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(5,minmax(0,1fr))}
   .product.featured-product{grid-column:span 2}
 }
 @media(max-width:760px){
@@ -428,7 +428,7 @@ svg{display:block}
   .ticker-label{font-size:8px}
   .stats-section{padding:34px 0 46px}
   .stats-heading h2{font-size:22px}
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))} .stat:first-child{grid-column:span 2}
   .stat{min-height:116px;padding:15px}
   .stat:first-child .stat-value{font-size:29px}
   .catalog-heading h2{font-size:27px}
@@ -895,7 +895,7 @@ function statusSummary(scraper,catalogue,workflow){
   const last=scraper.last_successful_at?Date.parse(scraper.last_successful_at):NaN;
   const age=Number.isFinite(last)?Math.max(0,(Date.now()-last)/60000):Infinity;
   let label="No recent scrape",state="warn";
-  if(workflow.scrape_outcome==="failure"){label="Scrape failed";state="bad";}
+  if(workflow.scrape_outcome==="failure"){label="Latest scrape failed";state="bad";}
   else if(workflow.outcome==="failure"){label="Needs attention";state="warn";}
   else if(age<=45){label="Fresh";state="good";}
   else if(age<=180){label="Delayed";state="warn";}
@@ -995,6 +995,15 @@ window.addEventListener("resize",()=>{if(syncTabs)syncTabs();if(syncCategories)s
 /* =========================================================
    MAGNETIC CTA — 0.3 strength, 120px falloff
    ========================================================= */
+function setupFeaturedSpotlight(){
+  const card=document.querySelector("#featuredDeal");
+  if(!card||reduceMotion||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  const sx=springValue(80,v=>setSpringVariable(card,"--fx",v+"%"),{stiffness:180,damping:28});
+  const sy=springValue(25,v=>setSpringVariable(card,"--fy",v+"%"),{stiffness:180,damping:28});
+  card.addEventListener("pointermove",event=>{const rect=card.getBoundingClientRect();sx.to((event.clientX-rect.left)/rect.width*100);sy.to((event.clientY-rect.top)/rect.height*100);});
+  card.addEventListener("pointerleave",()=>{sx.to(80);sy.to(25);});
+}
+setupFeaturedSpotlight();
 function setupMagnetic(){
   const wrap=document.querySelector(".magnetic-wrap"),button=document.querySelector("#heroCta");
   if(!wrap||!button||reduceMotion||!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
@@ -1059,8 +1068,8 @@ function renderTicker(products){
     tickerSpring.loopWidth=track.scrollWidth/2;
     springNodes.add(tickerSpring);startSpringLoop();
     document.querySelector("#tickerWindow").addEventListener("mouseenter",()=>{tickerSpring.paused=true;});
-    document.querySelector("#tickerWindow").addEventListener("mouseleave",()=>{tickerSpring.paused=false;startSpringLoop();});
-    document.addEventListener("visibilitychange",()=>{tickerSpring.paused=document.hidden; if(!document.hidden)startSpringLoop();});
+    document.querySelector("#tickerWindow").addEventListener("mouseleave",()=>{tickerSpring.paused=false;springNodes.add(tickerSpring);startSpringLoop();});
+    document.addEventListener("visibilitychange",()=>{tickerSpring.paused=document.hidden; if(!document.hidden){springNodes.add(tickerSpring);startSpringLoop();}});
   }
 }
 
@@ -1168,7 +1177,7 @@ function productCardMarkup(p,index,featuredKey){
   const meta='<div class="product-meta"><span>'+(Number(p.observations||0))+' observations</span><span>'+esc(p.condition||"Condition not recorded")+'</span></div>';
   const action=p.url||"https://www.asus.com/in/deals/outlet/";
   const primary=archive?"Open listing":"View on ASUS";
-  const featured=key===featuredKey&&index===0&&!archive;
+  const featured=key===featuredKey&&!archive;
   return '<article class="product'+(featured?' featured-product':'')+'" data-key="'+esc(key)+'" data-featured="'+String(featured)+'"><div class="product-media"><div class="product-badges">'+status+'</div>'+image+'<span class="image-fallback">ASUS OUTLET</span></div><div class="product-content"><div class="product-kicker">'+esc((p.category||"other").toUpperCase())+'<span class="dot"></span>'+esc(p.part_number||"SKU unavailable")+'</div><h3 class="product-name">'+esc(p.name||"ASUS refurbished product")+'</h3><div class="product-price-row"><strong class="price">'+(Number.isFinite(p.price_inr)?fmt(p.price_inr):"Price not recorded")+'</strong>'+(p.original_price_inr&&Number.isFinite(p.price_inr)?'<del class="old-price">'+fmt(p.original_price_inr)+'</del>':'')+'</div>'+savings+trend+archiveMeta+meta+atLow+'<div class="product-actions"><a class="product-primary" href="'+esc(action)+'" target="_blank" rel="noopener">'+primary+' <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><button class="icon-button" type="button" data-detail="'+esc(key)+'" aria-label="View price history and specifications"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/></svg></button><button class="icon-button compare-button" type="button" data-compare="'+esc(key)+'" aria-label="Add to comparison" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div></article>';
 }
 function animateReveal(card,index){
@@ -1217,7 +1226,7 @@ function renderProducts(list){
     root.setAttribute("aria-busy","false");
     return;
   }
-  const featuredProduct=list[0],featuredKey=viewMode==="available"&&featuredProduct?keyOf(featuredProduct):"";
+  const featuredProduct=all.slice().sort((a,b)=>(b.savings_inr||0)-(a.savings_inr||0))[0],featuredKey=viewMode==="available"&&featuredProduct?keyOf(featuredProduct):"";
   list.forEach((product,index)=>{
     const key=keyOf(product);
     let card=existing.get(key);
@@ -1267,7 +1276,16 @@ function focusableIn(dialog){
 }
 function showDialog(dialog,trigger){
   lastDialogTrigger=trigger||document.activeElement;
+  dialog.style.setProperty("--modal-y","12px");
+  dialog.style.setProperty("--modal-scale",".95");
   dialog.showModal();
+  dialog.style.opacity="0";dialog.style.filter="blur(4px)";
+  requestAnimationFrame(()=>{
+    dialog.style.opacity="1";dialog.style.filter="blur(0)";
+    const y=springValue(12,value=>setSpringVariable(dialog,"--modal-y",value+"px"),{stiffness:200,damping:29});
+    const scale=springValue(.95,value=>setSpringVariable(dialog,"--modal-scale",value),{stiffness:200,damping:29});
+    y.to(0);scale.to(1);
+  });
   const focusables=focusableIn(dialog);
   if(focusables.length)focusables[0].focus();
 }
@@ -1356,8 +1374,8 @@ function updateDock(){
     dock.hidden=false;
     dockSpring.to(0);
   }else{
-    dockSpring.whenRest(()=>{dock.hidden=true;});
     dockSpring.to(130);
+    if(reduceMotion)dock.hidden=true;else dockSpring.whenRest(()=>{dock.hidden=true;});
   }
 }
 function toast(message){
