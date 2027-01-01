@@ -784,7 +784,7 @@ def main() -> None:
                 **verified_public_specs(existing, model_number, part_number),
                 **verified_official_specs(existing, part_number, model_number),
             }
-            if any(field not in current_specs for field in ("cpu", "gpu", "ram")):
+            if any(field not in current_specs for field in ("cpu", "gpu", "ram", "storage", "display")):
                 if should_fetch_public_page(existing, model_number, now, part_number):
                     previous_attempt = existing.get("public_last_attempt_at")
                     existing = fetch_public_specs(
