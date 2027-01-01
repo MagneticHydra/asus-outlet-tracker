@@ -2,6 +2,12 @@ name: Register Discord slash commands
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/register-discord-commands.yml"
+      - "cloudflare-worker/register-commands.mjs"
 
 permissions:
   contents: read
