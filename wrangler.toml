@@ -10,4 +10,4 @@ crons = ["* * * * *"]
 # Then replace the placeholder below with the returned namespace ID.
 [[kv_namespaces]]
 binding = "WATCHLISTS"
-id = "REPLACE_WITH_WATCHLISTS_KV_NAMESPACE_ID"
+id = "13796370382144398c590dd4f6ce2279"
