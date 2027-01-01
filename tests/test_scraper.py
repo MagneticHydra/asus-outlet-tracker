@@ -62,8 +62,26 @@ class ProductUrlVerificationTests(unittest.TestCase):
         response = Mock()
         response.status_code = status
         response.url = url or self.url
+        response.text = ""
         response.close.return_value = None
         return response
+
+    def test_product_page_out_of_stock_is_parsed_as_unavailable(self):
+        response = self.fake_response(200)
+        response.text = "<html><body><button>Notify me when this product is in stock</button><p>Out of stock</p></body></html>"
+        result = check_product_url(
+            self.url, None, self.now, request_get=Mock(return_value=response)
+        )
+        self.assertEqual(result["status"], "reachable")
+        self.assertEqual(result["availability"], "sold_out_or_notify")
+
+    def test_product_page_buy_cta_is_parsed_as_available(self):
+        response = self.fake_response(200)
+        response.text = "<html><body><button>Buy</button></body></html>"
+        result = check_product_url(
+            self.url, None, self.now, request_get=Mock(return_value=response)
+        )
+        self.assertEqual(result["availability"], "available")
 
     def test_single_404_is_only_a_first_warning(self):
         response = self.fake_response(404)
@@ -111,6 +129,25 @@ class ProductUrlVerificationTests(unittest.TestCase):
         result = check_product_url("https://example.com/item", None, self.now, request_get=getter)
         self.assertEqual(result["status"], "unknown")
         getter.assert_not_called()
+
+    def test_unknown_availability_pages_are_checked_before_known_available_pages(self):
+        products = {
+            "KNOWN": {
+                "part_number": "KNOWN",
+                "url": "https://www.asus.com/in/product/known",
+                "availability": "available",
+            },
+            "UNKNOWN": {
+                "part_number": "UNKNOWN",
+                "url": "https://www.asus.com/in/product/unknown",
+                "availability": "unknown",
+            },
+        }
+        getter = Mock(return_value=self.fake_response(200))
+        with patch("scraper.time.sleep"):
+            verify_product_urls(products, {}, self.now, limit=1, request_get=getter)
+        self.assertIn("url_check", products["UNKNOWN"])
+        self.assertNotIn("url_check", products["KNOWN"])
 
     def test_checks_are_rotated_and_limited_per_run(self):
         products = {
