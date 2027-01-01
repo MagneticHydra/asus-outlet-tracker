@@ -409,7 +409,11 @@ def make_product_embed(
         value = specs.get(key)
         if value is None or not str(value).strip():
             return None
-        return " ".join(str(value).split())
+        return "\n".join(
+            " ".join(line.split())
+            for line in str(value).splitlines()
+            if line.strip()
+        )
 
     def spec_group(items: tuple[tuple[str, str], ...]) -> str:
         lines = [
