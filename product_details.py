@@ -797,7 +797,7 @@ def main() -> None:
         public_specs = verified_public_specs(existing, model_number, part_number)
         # Exact refurbished product-page data outranks the ASUS public model
         # fallback; explicit outlet copy fills only fields the page does not show.
-        specs = {**public_specs, **base_specs, **official_specs}
+        specs = {**base_specs, **public_specs, **official_specs}
         if base_specs.get("display") and public_specs.get("display"):
             base_hz = re.search(r"(\d{2,3})\s*Hz", base_specs["display"], re.I)
             public_hz = re.search(r"(\d{2,3})\s*Hz", public_specs["display"], re.I)
@@ -854,7 +854,7 @@ def main() -> None:
         })
         cache[key] = existing
 
-        if specs:
+        if core_complete:
             enriched += 1
         else:
             partial += 1
@@ -870,8 +870,8 @@ def main() -> None:
         json.dumps(snapshot, indent=2, ensure_ascii=False),
         encoding="utf-8",
     )
-    print(f"Products with at least one explicit spec: {enriched}")
-    print(f"Products with no verified specs: {partial}")
+    print(f"Products with all five core specs: {enriched}")
+    print(f"Products with incomplete core specs: {partial}")
     print(f"Official exact-SKU pages refreshed: {official_pages}")
     print(f"ASUS public model pages checked: {public_pages}")
     print(f"Products with a previously verified ASUS page: {verified_pages}")
