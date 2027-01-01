@@ -72,7 +72,7 @@ def check_product_url(
     checked_at: str,
     request_get=None,
 ) -> dict:
-    """Check one ASUS page conservatively; access-denied responses are never a 404."""
+    """Check an ASUS product page and extract an explicit stock CTA when present."""
     if not is_safe_asus_product_url(url):
         return {
             "status": "unknown",
@@ -80,24 +80,28 @@ def check_product_url(
             "http_status": None,
             "checked_at": checked_at,
             "hard_not_found_checks": 0,
+            "availability": "unknown",
         }
 
     getter = request_get or requests.get
     response = None
+    response_text = ""
     try:
         response = getter(
             url,
             headers={
                 "User-Agent": USER_AGENT,
                 "Accept": "text/html,application/xhtml+xml",
-                "Range": "bytes=0-0",
+                "Accept-Language": "en-IN,en;q=0.9",
+                "Cache-Control": "no-cache",
             },
             timeout=PRODUCT_URL_CHECK_TIMEOUT,
             allow_redirects=True,
-            stream=True,
         )
         status_code = int(response.status_code)
         final_url = getattr(response, "url", None) or url
+        body = getattr(response, "text", "")
+        response_text = body if isinstance(body, str) else ""
     except requests.RequestException:
         return {
             "status": "unknown",
@@ -105,6 +109,7 @@ def check_product_url(
             "http_status": None,
             "checked_at": checked_at,
             "hard_not_found_checks": 0,
+            "availability": "unknown",
         }
     finally:
         if response is not None:
@@ -117,6 +122,7 @@ def check_product_url(
             "http_status": status_code,
             "checked_at": checked_at,
             "hard_not_found_checks": 0,
+            "availability": "unknown",
         }
 
     previous = previous_check if isinstance(previous_check, dict) else {}
@@ -131,15 +137,19 @@ def check_product_url(
             "http_status": status_code,
             "checked_at": checked_at,
             "hard_not_found_checks": streak,
+            "availability": "unknown",
         }
 
     if 200 <= status_code < 400:
+        page_text = BeautifulSoup(response_text, "html.parser").get_text(" ", strip=True)
+        page_availability = parse_status(page_text) if page_text else "unknown"
         return {
             "status": "reachable",
             "result": f"http_{status_code}",
             "http_status": status_code,
             "checked_at": checked_at,
             "hard_not_found_checks": 0,
+            "availability": page_availability,
         }
 
     # 403, 429, 5xx and other inconclusive responses are not evidence of a dead page.
@@ -149,9 +159,8 @@ def check_product_url(
         "http_status": status_code,
         "checked_at": checked_at,
         "hard_not_found_checks": 0,
+        "availability": "unknown",
     }
-
-
 def verify_product_urls(
     products: dict,
     previous_products: dict | None,
@@ -171,11 +180,12 @@ def verify_product_urls(
     candidates = [
         (key, product)
         for key, product in products.items()
-        if product.get("availability") == "available"
+        if product.get("availability") in {"available", "unknown"}
         and not product.get("missing_from_outlet")
         and is_safe_asus_product_url(product.get("url"))
     ]
     candidates.sort(key=lambda item: (
+        0 if item[1].get("availability") == "unknown" else 1,
         (item[1].get("url_check") or {}).get("checked_at", ""),
         item[0],
     ))
@@ -191,6 +201,9 @@ def verify_product_urls(
         product["url_check"] = check_product_url(
             product["url"], product.get("url_check"), checked_at, request_get=request_get
         )
+        page_availability = product["url_check"].get("availability")
+        if page_availability in {"available", "sold_out_or_notify"}:
+            product["availability"] = page_availability
         stats["checked"] += 1
         status = product["url_check"]["status"]
         stats[status] = stats.get(status, 0) + 1
@@ -598,8 +611,12 @@ def scrape(url: str, debug: bool = False) -> dict:
     )
     for product in products:
         key = product_key(product)
-        if key in current_compact and isinstance(current_compact[key].get("url_check"), dict):
-            product["url_check"] = current_compact[key]["url_check"]
+        if key in current_compact:
+            if isinstance(current_compact[key].get("url_check"), dict):
+                product["url_check"] = current_compact[key]["url_check"]
+            product["availability"] = current_compact[key].get(
+                "availability", product.get("availability", "unknown")
+            )
 
     # Keep products that disappear from the outlet page in the tracked snapshot.
     # If they return later, their existing product key can be recognised as a restock.
