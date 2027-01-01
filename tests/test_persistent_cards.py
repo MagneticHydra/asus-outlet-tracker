@@ -220,7 +220,7 @@ class PersistentCardTests(unittest.TestCase):
         embed = make_product_embed(product, {"availability": "available"}, self.now)
         availability = next(
             field["value"] for field in embed["fields"]
-            if field["name"] == "⏱️ Availability"
+            if field["name"] == "📦 Availability"
         )
         self.assertIn("Recently removed", availability)
         self.assertIn("may return", availability)
@@ -236,7 +236,7 @@ class PersistentCardTests(unittest.TestCase):
         embed = make_product_embed(product, {"availability": "available"}, self.now)
         availability = next(
             field["value"] for field in embed["fields"]
-            if field["name"] == "⏱️ Availability"
+            if field["name"] == "📦 Availability"
         )
         self.assertIn("stock unconfirmed", availability)
         self.assertNotIn("unavailable", availability.lower())
@@ -397,7 +397,7 @@ class PersistentCardTests(unittest.TestCase):
         embed = make_product_embed(self.product, state, self.now, archive)
         history = next(
             field["value"] for field in embed["fields"]
-            if field["name"] == "📉 Price History"
+            if field["name"] == "📉 Price history"
         )
         self.assertIn("₹45,000", history)
         self.assertIn("₹5,000 above", history)
@@ -421,14 +421,14 @@ class PersistentCardTests(unittest.TestCase):
             ],
         }}}
         embed = make_product_embed(self.product, state, self.now, archive)
-        history = next(field['value'] for field in embed['fields'] if field['name'] == '📉 Price History')
+        history = next(field['value'] for field in embed['fields'] if field['name'] == '📉 Price history')
         self.assertIn('Trend (old → new)', history)
         self.assertIn('At the lowest price recorded', history)
 
     def test_embed_omits_price_history_when_no_archive_exists(self):
         state = {"availability": "available", "first_seen_at": self.now}
         embed = make_product_embed(self.product, state, self.now)
-        self.assertNotIn("📉 Price History", [field["name"] for field in embed["fields"]])
+        self.assertNotIn("📉 Price history", [field["name"] for field in embed["fields"]])
 
     def test_product_embed_has_only_precise_specs_and_included_code_with_real_newlines(self):
         product = dict(
@@ -459,7 +459,7 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(fields["⚙️ CPU"], "Intel Core Ultra 7 155H")
         self.assertEqual(fields["🎮 GPU"], "Intel Arc Graphics")
         self.assertNotIn("🏷️ Offers / Coupons", fields)
-        history = fields["📉 Price History"]
+        history = fields["📉 Price history"]
         self.assertIn("\n", history)
         self.assertNotIn("\\n", history)
 
@@ -849,25 +849,20 @@ class PersistentCardTests(unittest.TestCase):
         self.assertEqual(status["#unavailable"]["role"], "not configured")
 
 
-    def test_every_product_card_has_the_same_core_spec_sections(self):
+    def test_product_embed_only_shows_verified_specs_without_empty_placeholders(self):
         product = dict(self.product, specs={"gpu": "NVIDIA GeForce RTX 5050 GPU"})
         embed = make_product_embed(product, {"availability": "available"}, self.now)
         fields = {field["name"]: field["value"] for field in embed["fields"]}
-        for name in (
-            "⚙️ CPU", "🎮 GPU", "⚡ GPU TGP / VRAM", "💾 RAM", "💽 Storage",
-            "🖥️ Display", "🎨 Display gamut / brightness / HDR", "🪟 OS & 🧠 NPU / AI",
-            "📡 Network & wireless", "🔋 Battery & power", "🔌 Ports & expansion",
-            "📷 Camera & 🔊 audio", "⌨️ Keyboard & touchpad", "📐 Build & dimensions",
-            "🛡️ Software & security", "🔎 Spec verification",
-        ):
-            self.assertIn(name, fields)
-        self.assertIn("Not reported", fields["⚙️ CPU"])
-        self.assertLessEqual(len(embed["fields"]), 25)
+        self.assertIn("🎮 GPU", fields)
+        for name in ("⚙️ CPU", "💾 RAM", "💽 Storage", "🖥️ Display"):
+            self.assertNotIn(name, fields)
+        self.assertNotIn("Not reported", str(embed))
+        self.assertLessEqual(len(embed["fields"]), 12)
         for field in embed["fields"]:
             self.assertLessEqual(len(field["name"]), 256)
             self.assertLessEqual(len(field["value"]), 1024)
 
-    def test_gpu_tgp_and_vram_are_split_out_of_the_full_gpu_string(self):
+    def test_gpu_tgp_and_vram_are_included_with_the_gpu_spec(self):
         product = dict(
             self.product,
             specs={
@@ -880,8 +875,8 @@ class PersistentCardTests(unittest.TestCase):
         )
         embed = make_product_embed(product, {"availability": "available"}, self.now)
         fields = {field["name"]: field["value"] for field in embed["fields"]}
-        self.assertIn("Up to 115W", fields["⚡ GPU TGP / VRAM"])
-        self.assertIn("8GB GDDR7", fields["⚡ GPU TGP / VRAM"])
+        self.assertIn("Up to 115W", fields["🎮 GPU"])
+        self.assertIn("8GB GDDR7", fields["🎮 GPU"])
 
 
 if __name__ == "__main__":
