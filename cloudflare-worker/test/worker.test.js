@@ -387,7 +387,26 @@ test("Discord watch autocomplete reads the warm catalogue cache and keeps custom
     );
     const unwatchBody = await unwatchResponse.json();
     assert.equal(unwatchBody.type, 8);
-    assert.equal(unwatchBody.data.choices[0].value, "Old ASUS model code");
+    assert.deepEqual(unwatchBody.data.choices, [
+      { name: "Saved: Old ASUS model code", value: "Old ASUS model code" },
+    ]);
+
+    const unsavedUnwatchResponse = await source.default.fetch(
+      await discordInteractionRequest({
+        type: 4,
+        guild_id: "guild-1",
+        member: { user: { id: "user-1" } },
+        data: {
+          name: "unwatch",
+          options: [{ name: "model", type: 3, value: "tuf", focused: true }],
+        },
+      }),
+      env,
+      {},
+    );
+    const unsavedUnwatchBody = await unsavedUnwatchResponse.json();
+    assert.equal(unsavedUnwatchBody.type, 8);
+    assert.deepEqual(unsavedUnwatchBody.data.choices, []);
   } finally {
     globalThis.fetch = originalFetch;
   }
