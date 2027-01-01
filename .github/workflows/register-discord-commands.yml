@@ -1,0 +1,34 @@
+name: Register Discord slash commands
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Register Discord application commands
+        env:
+          DISCORD_APPLICATION_ID: ${{ secrets.DISCORD_APPLICATION_ID }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: |
+          if [ -z "$DISCORD_APPLICATION_ID" ]; then
+            echo "::error::Missing DISCORD_APPLICATION_ID repository secret."
+            exit 1
+          fi
+          if [ -z "$DISCORD_BOT_TOKEN" ]; then
+            echo "::error::Missing DISCORD_BOT_TOKEN repository secret."
+            exit 1
+          fi
+          node cloudflare-worker/register-commands.mjs
