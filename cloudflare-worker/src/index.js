@@ -271,6 +271,141 @@ function interactionOption(interaction, name) {
   return (interaction.data?.options || []).find((option) => option.name === name)?.value;
 }
 
+const OUTLET_CATALOGUE_CACHE_KEY = "catalogue:asus-outlet:v1";
+const OUTLET_CATALOGUE_CACHE_MS = 2 * 60 * 1000;
+
+function autocompleteProductName(product) {
+  let name = String(product?.name || "").trim();
+  if (!name || name.toLowerCase() === "hot pick") {
+    const match = String(product?.description || "").match(/Refurbished Devices\\s+([^;]+)/i);
+    if (match) name = match[1].trim();
+  }
+  return name
+    .replace(/;\\s*Copilot\\+ PC.*$/i, "")
+    .replace(/\\s*\\(Refurbished[^)]*\\)\\s*$/i, "")
+    .trim() || "ASUS refurbished product";
+}
+
+async function readOutletCatalogue(env) {
+  const cached = await env.WATCHLISTS.get(OUTLET_CATALOGUE_CACHE_KEY, "json");
+  if (cached && Array.isArray(cached.products) &&
+      Date.now() - Number(cached.cached_at || 0) < OUTLET_CATALOGUE_CACHE_MS) {
+    return cached.products;
+  }
+
+  try {
+    const response = await fetch(
+      API + "/repos/" + OWNER + "/" + REPOSITORY + "/contents/data/history.json?ref=" + BRANCH,
+      { headers: githubHeaders(env), cache: "no-store" },
+    );
+    if (!response.ok) {
+      throw new Error("GitHub catalogue lookup failed (HTTP " + response.status + ")");
+    }
+    const file = await response.json();
+    if (typeof file.content !== "string" || file.encoding !== "base64") {
+      throw new Error("GitHub returned an unsupported catalogue format.");
+    }
+    const binary = atob(file.content.replace(/\\s/g, ""));
+    const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+    const history = JSON.parse(new TextDecoder().decode(bytes));
+    const sourceProducts = history && history.products && typeof history.products === "object"
+      ? Object.values(history.products)
+      : [];
+    const products = sourceProducts
+      .filter((product) => product && !product.missing_from_outlet && (product.part_number || product.name))
+      .map((product) => ({
+        name: autocompleteProductName(product),
+        part_number: String(product.part_number || "").trim(),
+        category: String(product.category || ""),
+        description: String(product.description || ""),
+        availability: String(product.availability || "unknown"),
+        price_inr: typeof product.price_inr === "number" ? product.price_inr : null,
+      }));
+    await env.WATCHLISTS.put(
+      OUTLET_CATALOGUE_CACHE_KEY,
+      JSON.stringify({ products, cached_at: Date.now() }),
+      { expirationTtl: 600 },
+    );
+    return products;
+  } catch (error) {
+    if (cached && Array.isArray(cached.products)) {
+      console.warn("Using cached ASUS catalogue for autocomplete:", String(error.message || error));
+      return cached.products;
+    }
+    console.warn("Could not load ASUS catalogue for autocomplete:", String(error.message || error));
+    return [];
+  }
+}
+
+function modelAutocompleteChoices(products, query, savedItems = []) {
+  const normalizedQuery = normalizeWatchQuery(query);
+  const terms = normalizedQuery.split(" ").filter(Boolean);
+  const matches = (value) => {
+    if (!terms.length) return true;
+    const haystack = normalizeWatchQuery(value);
+    return terms.every((term) => haystack.includes(term));
+  };
+  const choices = [];
+  const seen = new Set();
+  const addChoice = (label, value) => {
+    const cleanValue = String(value || "").trim().slice(0, 100);
+    if (!cleanValue) return;
+    const key = normalizeWatchQuery(cleanValue);
+    if (seen.has(key)) return;
+    seen.add(key);
+    choices.push({ name: String(label || cleanValue).slice(0, 100), value: cleanValue });
+  };
+
+  for (const item of savedItems) {
+    const saved = String(item?.query || "").trim();
+    if (saved && matches(saved)) addChoice("Saved: " + saved, saved);
+  }
+
+  for (const product of products) {
+    const partNumber = String(product.part_number || "").trim();
+    const value = partNumber || product.name;
+    const searchText = [product.name, partNumber, product.category, product.description].join(" ");
+    if (!value || !matches(searchText)) continue;
+
+    const status = product.availability === "available" ? "In stock" :
+      product.availability === "sold_out_or_notify" ? "Notify me" : "Status unknown";
+    const price = typeof product.price_inr === "number"
+      ? " • ₹" + product.price_inr.toLocaleString("en-IN")
+      : "";
+    const suffix = (partNumber ? " • " + partNumber : "") + price + " • " + status;
+    const label = String(product.name || "ASUS refurbished product").slice(0, Math.max(1, 100 - suffix.length)) + suffix;
+    addChoice(label, value);
+    if (choices.length >= 25) break;
+  }
+
+  const custom = String(query || "").trim().replace(/\\s+/g, " ");
+  if (custom.length >= 2 && choices.length < 25) {
+    const alreadyPresent = seen.has(normalizeWatchQuery(custom));
+    if (!alreadyPresent) addChoice("Use custom text: " + custom, custom);
+  }
+
+  return choices.slice(0, 25);
+}
+
+async function autocompleteWatchModel(interaction, env) {
+  const command = interaction.data?.name;
+  if (command !== "watch" && command !== "unwatch") return [];
+  const focused = (interaction.data?.options || []).find(
+    (option) => option.name === "model" && option.focused,
+  );
+  const query = String(focused?.value || "");
+  const products = await readOutletCatalogue(env);
+  let savedItems = [];
+  if (command === "unwatch") {
+    const userId = interaction.member?.user?.id || interaction.user?.id;
+    if (userId) {
+      const watchlist = await readWatchlist(env, userId);
+      savedItems = watchlist.items;
+    }
+  }
+  return modelAutocompleteChoices(products, query, savedItems);
+}
+
 async function runWatchCommand(command, interaction, env) {
   const userId = interaction.member?.user?.id || interaction.user?.id;
   if (!interaction.guild_id || !userId) {
@@ -512,6 +647,15 @@ async function handleWatchEventsRequest(request, env) {
 
 async function handleInteraction(interaction, env, ctx) {
   if (interaction.type === 1) return json({ type: 1 });
+  if (interaction.type === 4) {
+    try {
+      const choices = await autocompleteWatchModel(interaction, env);
+      return json({ type: 8, data: { choices } });
+    } catch (error) {
+      console.warn("Discord model autocomplete failed:", String(error.message || error));
+      return json({ type: 8, data: { choices: [] } });
+    }
+  }
   if (interaction.type !== 2) {
     return json({ type: 4, data: { content: "Unsupported interaction." } });
   }
