@@ -300,3 +300,87 @@ test("watch event endpoint sends a matching DM once and rejects bad tokens", asy
     globalThis.fetch = originalFetch;
   }
 });
+
+
+test("Discord watch autocomplete suggests current outlet models and custom text", async () => {
+  const kv = new MemoryKV();
+  const env = {
+    WATCHLISTS: kv,
+    GITHUB_TOKEN: "private-github-token",
+    DISCORD_PUBLIC_KEY: publicKeyHex,
+  };
+  const history = {
+    products: {
+      "90NR0NA1-M00790-RF": {
+        name: "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
+        part_number: "90NR0NA1-M00790-RF",
+        category: "tuf",
+        availability: "available",
+        price_inr: 97993,
+        missing_from_outlet: false,
+        description: "Refurbished TUF gaming laptop",
+      },
+      "90NB-OLD-RF": {
+        name: "Old ASUS Vivobook",
+        part_number: "90NB-OLD-RF",
+        category: "vivobook",
+        availability: "sold_out_or_notify",
+        price_inr: 40000,
+        missing_from_outlet: true,
+      },
+    },
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    assert.match(String(url), /contents\/data\/history\.json\?ref=main/);
+    return new Response(JSON.stringify({
+      encoding: "base64",
+      content: Buffer.from(JSON.stringify(history)).toString("base64"),
+    }), { status: 200 });
+  };
+
+  try {
+    const response = await source.default.fetch(
+      await discordInteractionRequest({
+        type: 4,
+        guild_id: "guild-1",
+        member: { user: { id: "user-1" } },
+        data: {
+          name: "watch",
+          options: [{ name: "model", type: 3, value: "TUF", focused: true }],
+        },
+      }),
+      env,
+      {},
+    );
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.type, 8);
+    assert.ok(body.data.choices.some((choice) => choice.value === "90NR0NA1-M00790-RF"));
+    assert.ok(body.data.choices.some((choice) => choice.name.startsWith("Use custom text: TUF")));
+    assert.equal(body.data.choices.some((choice) => choice.value === "90NB-OLD-RF"), false);
+    assert.ok(body.data.choices.length <= 25);
+
+    await kv.put("watchlist:user-1", JSON.stringify({
+      items: [{ query: "Old ASUS model code" }],
+    }));
+    const unwatchResponse = await source.default.fetch(
+      await discordInteractionRequest({
+        type: 4,
+        guild_id: "guild-1",
+        member: { user: { id: "user-1" } },
+        data: {
+          name: "unwatch",
+          options: [{ name: "model", type: 3, value: "old", focused: true }],
+        },
+      }),
+      env,
+      {},
+    );
+    const unwatchBody = await unwatchResponse.json();
+    assert.equal(unwatchBody.type, 8);
+    assert.equal(unwatchBody.data.choices[0].value, "Old ASUS model code");
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
