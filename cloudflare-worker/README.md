@@ -1,6 +1,6 @@
 # Cloudflare Worker: free scheduler + personal Discord watchlists
 
-This Worker provides the optional free hosting and Discord HTTP interactions layer. GitHub Actions still runs the Python scraper. The Worker schedules checks, handles slash commands, stores each person's watchlist in Cloudflare KV and sends private watch alerts by Discord DM.
+This Worker is the source-change monitor and Discord interactions layer. It checks the visible ASUS India refurbished-outlet catalogue once per minute, stores the last observed catalogue fingerprint in Cloudflare KV, and dispatches the full GitHub Actions scraper only when that visible content changes (or for the initial sync). It also handles slash commands, stores each person's watchlist in Cloudflare KV and sends private watch alerts by Discord DM. This is event-triggered scraping driven by near-real-time polling, not a true ASUS webhook: ASUS does not expose a public stock/price webhook on the outlet pages we inspected, so detection can lag by up to about one poll interval plus workflow startup.
 
 ## Cloudflare setup
 
@@ -62,11 +62,17 @@ Discord must allow the bot to DM the member. A member may need to share the serv
 
 The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user. The event matcher scans up to 500 saved user lists per run; empty lists are deleted when a user removes their final entry.
 
-## Existing scheduler behavior
+## Change-monitor behavior
 
-- /check: dispatches a scrape unless another workflow run is already queued or running.
+- The Cloudflare Cron Trigger runs once per minute (`* * * * *`) and fetches the ASUS outlet catalogue page with cache bypass headers.
+- The Worker strips scripts/styles/markup, fingerprints the visible catalogue text (including product codes, prices and Buy/Notify Me labels), and compares it with the last successful observation in KV.
+- An unchanged page causes **no GitHub Actions run**. A changed page queues a full tracker run; if a workflow is already queued/running, the change stays pending and is dispatched when that run finishes.
+- The first successful poll performs one full sync to align the current Discord cards.
+- This cannot detect a change before ASUS exposes it publicly, and it cannot guarantee millisecond delivery. The practical target is detection within one minute plus GitHub workflow startup and Discord delivery time.
+- During migration, leave the existing GitHub Actions `schedule` enabled until the Worker is deployed and its `/health` endpoint plus a real change-triggered dispatch have been verified. After that, remove the `schedule` block from `.github/workflows/test-scraper.yml`; keep `workflow_dispatch` for manual/admin checks.
+- /check: manually dispatches a scrape unless another workflow run is already queued or running.
 - /trackerstatus: reports the latest workflow run.
 - Both scheduler controls are restricted to server administrators.
 - This is a Discord HTTP interactions app, not a Gateway-connected bot. It has slash commands and private follow-up messages, but no online presence and no arbitrary message listener.
 - Existing product cards and public event notifications continue using the configured Discord webhooks inside GitHub Actions.
-- Keep the GitHub Actions schedule enabled until Cloudflare Cron has been deployed and a scheduled dispatch has been verified. Free hosting has no uptime SLA.
+- Keep the GitHub Actions schedule enabled only during migration. Once the Cloudflare one-minute source-change monitor is deployed and a change-triggered dispatch is verified, remove the GitHub Actions `schedule` trigger so the full scraper no longer runs on a fixed interval. Cloudflare Free hosting has no uptime SLA.
