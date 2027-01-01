@@ -287,6 +287,13 @@ function autocompleteProductName(product) {
 }
 
 async function readOutletCatalogue(env) {
+  if (!env.WATCHLISTS) return [];
+  const cached = await env.WATCHLISTS.get(OUTLET_CATALOGUE_CACHE_KEY, "json");
+  return cached && Array.isArray(cached.products) ? cached.products : [];
+}
+
+async function refreshOutletCatalogue(env) {
+  if (!env.WATCHLISTS) return [];
   const cached = await env.WATCHLISTS.get(OUTLET_CATALOGUE_CACHE_KEY, "json");
   if (cached && Array.isArray(cached.products) &&
       Date.now() - Number(cached.cached_at || 0) < OUTLET_CATALOGUE_CACHE_MS) {
@@ -328,12 +335,8 @@ async function readOutletCatalogue(env) {
     );
     return products;
   } catch (error) {
-    if (cached && Array.isArray(cached.products)) {
-      console.warn("Using cached ASUS catalogue for autocomplete:", String(error.message || error));
-      return cached.products;
-    }
-    console.warn("Could not load ASUS catalogue for autocomplete:", String(error.message || error));
-    return [];
+    console.warn("Could not refresh ASUS catalogue for autocomplete:", String(error.message || error));
+    return cached && Array.isArray(cached.products) ? cached.products : [];
   }
 }
 
@@ -736,6 +739,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
+        features: { model_autocomplete: "catalogue-cache-v1" },
         checks,
       });
     }
@@ -769,6 +773,12 @@ export default {
 
   async scheduled(controller, env, ctx) {
     ctx.waitUntil((async () => {
+      try {
+        const products = await refreshOutletCatalogue(env);
+        console.log("ASUS autocomplete catalogue refreshed:", products.length, "models");
+      } catch (error) {
+        console.warn("ASUS autocomplete catalogue refresh failed:", String(error.message || error));
+      }
       try {
         const result = await monitorOutletChanges(env);
         console.log("ASUS outlet monitor:", JSON.stringify(result));
