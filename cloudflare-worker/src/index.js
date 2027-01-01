@@ -102,6 +102,110 @@ async function dispatchIfIdle(env) {
   return { dispatched: true };
 }
 
+
+const OUTLET_URL = "https://www.asus.com/in/deals/outlet/";
+const OUTLET_MONITOR_STATE_KEY = "monitor:asus-outlet:v1";
+const MAX_OUTLET_HTML_CHARS = 4_000_000;
+
+function normalizeOutletText(html) {
+  return String(html || "")
+    .replace(/<(script|style|noscript|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, " ")
+    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;|&#160;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&#(\\d+);/g, (_, value) => String.fromCodePoint(Number(value)))
+    .replace(/\\s+/g, " ")
+    .trim();
+}
+
+async function fetchOutletFingerprint() {
+  const response = await fetch(OUTLET_URL, {
+    method: "GET",
+    headers: {
+      "User-Agent": "ASUSOutletTracker/1.0 (+https://github.com/MagneticHydra/asus-outlet-tracker)",
+      "Accept": "text/html,application/xhtml+xml",
+      "Accept-Language": "en-IN,en;q=0.9",
+      "Cache-Control": "no-cache",
+      "Pragma": "no-cache",
+    },
+    redirect: "follow",
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    throw new Error("ASUS outlet fetch failed (HTTP " + response.status + ")");
+  }
+  const finalUrl = new URL(response.url || OUTLET_URL);
+  if (finalUrl.protocol !== "https:" ||
+      !(finalUrl.hostname === "asus.com" || finalUrl.hostname.endsWith(".asus.com"))) {
+    throw new Error("ASUS outlet redirected outside an ASUS-owned HTTPS host.");
+  }
+
+  const html = await response.text();
+  if (html.length < 1000 || html.length > MAX_OUTLET_HTML_CHARS) {
+    throw new Error("ASUS outlet response size was outside the expected range.");
+  }
+  const visibleText = normalizeOutletText(html);
+  if (!visibleText.includes("Refurbished Devices") || !/Part Number\\s*:/i.test(visibleText)) {
+    throw new Error("ASUS outlet response did not contain the expected catalogue markers.");
+  }
+  return sha256Hex(visibleText);
+}
+
+async function monitorOutletChanges(env) {
+  if (!env.WATCHLISTS) throw new Error("WATCHLISTS KV binding is not configured.");
+
+  const fingerprint = await fetchOutletFingerprint();
+  const stored = await env.WATCHLISTS.get(OUTLET_MONITOR_STATE_KEY, "json");
+  const state = stored && typeof stored === "object"
+    ? { ...stored }
+    : { last_seen_fingerprint: null, pending_change: false };
+
+  const changed = state.last_seen_fingerprint !== fingerprint;
+  if (changed) {
+    state.last_seen_fingerprint = fingerprint;
+    state.pending_change = true;
+    state.change_detected_at = new Date().toISOString();
+    await env.WATCHLISTS.put(OUTLET_MONITOR_STATE_KEY, JSON.stringify(state));
+  }
+
+  if (!state.pending_change) {
+    return { changed: false, dispatched: false, pending: false };
+  }
+
+  const dispatch = await dispatchIfIdle(env);
+  if (!dispatch.dispatched) {
+    console.log(
+      "ASUS outlet change is queued until the active tracker run finishes.",
+    );
+    return {
+      changed,
+      dispatched: false,
+      pending: true,
+      active_run_id: dispatch.active?.id || null,
+    };
+  }
+
+  // Only clear the pending flag if no newer poll has stored a different page
+  // fingerprint while this dispatch was in flight.
+  const latest = await env.WATCHLISTS.get(OUTLET_MONITOR_STATE_KEY, "json");
+  const committed = latest && typeof latest === "object" ? { ...latest } : state;
+  if (committed.last_seen_fingerprint === fingerprint) {
+    committed.pending_change = false;
+    committed.last_dispatched_fingerprint = fingerprint;
+    committed.last_dispatched_at = new Date().toISOString();
+    delete committed.change_detected_at;
+    await env.WATCHLISTS.put(OUTLET_MONITOR_STATE_KEY, JSON.stringify(committed));
+  }
+
+  console.log(changed
+    ? "ASUS outlet content changed; tracker workflow dispatched."
+    : "A previously detected ASUS outlet change was dispatched.");
+  return { changed, dispatched: true, pending: false };
+}
+
 async function sendInteractionFollowup(applicationId, token, content) {
   const response = await fetch(
     "https://discord.com/api/v10/webhooks/" + applicationId + "/" + token,
@@ -479,6 +583,7 @@ export default {
     if (request.method === "GET" && url.pathname === "/health") {
       const checks = {
         github_scheduler: Boolean(env.GITHUB_TOKEN),
+        outlet_change_monitor: Boolean(env.WATCHLISTS),
         discord_interactions: Boolean(env.DISCORD_PUBLIC_KEY && env.DISCORD_APPLICATION_ID),
         watchlist_storage: Boolean(env.WATCHLISTS),
         watch_dm: Boolean(env.DISCORD_BOT_TOKEN),
@@ -522,17 +627,10 @@ export default {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil((async () => {
       try {
-        const result = await dispatchIfIdle(env);
-        if (result.dispatched) {
-          console.log("Scheduled ASUS outlet workflow dispatch succeeded.");
-        } else {
-          console.log(
-            "Skipped scheduled dispatch; workflow run " +
-              result.active.id + " is already active.",
-          );
-        }
+        const result = await monitorOutletChanges(env);
+        console.log("ASUS outlet monitor:", JSON.stringify(result));
       } catch (error) {
-        console.error("Scheduled workflow dispatch failed:", error);
+        console.error("ASUS outlet change monitor failed:", error);
         throw error;
       }
     })());
