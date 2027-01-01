@@ -603,7 +603,7 @@ def parse_asus_where_to_buy_specs(
     # Prefer the smallest shared row/card so a neighbour's configuration can
     # never bleed into this SKU's parsed fields.
     node = min(candidates, key=lambda item: item[0])[1]
-    row_text = node.get_text("\\n", strip=True)
+    row_text = node.get_text("\n", strip=True)
     specs = parse_labeled_specs(row_text)
     if not specs:
         raise ValueError("Exact ASUS Where to Buy row contained no labelled specifications.")
