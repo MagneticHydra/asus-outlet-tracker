@@ -725,6 +725,16 @@ const keyOf=product=>String(product.part_number||product.name||"");
 const searchText=product=>[product.name,product.part_number,product.category,product.condition,product.archive_status,product.status_label,...Object.entries(product.specs||{}).flatMap(([key,value])=>[key,value])].filter(value=>value!=null).join(" ").toLowerCase();
 const discountOf=product=>product.original_price_inr>0&&Number.isFinite(product.price_inr)?Math.max(0,Math.round((1-product.price_inr/product.original_price_inr)*100)):0;
 const dateLabel=value=>{const date=value?new Date(value):null;return date&&!Number.isNaN(date.getTime())?date.toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"}):"Time unavailable";};
+/* =========================================================
+   STATUS FEED — health details stay inside the header popover
+   ========================================================= */
+function healthValue(id,value,state){
+  const node=document.querySelector("#"+id);
+  if(!node)return;
+  node.textContent=value;
+  node.classList.remove("health-good","health-warn","health-bad");
+  node.classList.add(state||"health-warn");
+}
 function relativeTime(value){
   const stamp=value?Date.parse(value):NaN;
   if(!Number.isFinite(stamp))return "time unavailable";
@@ -736,16 +746,6 @@ function relativeTime(value){
   return Math.floor(hours/24)+"d ago";
 }
 
-/* =========================================================
-   STATUS FEED — health details stay inside the header popover
-   ========================================================= */
-function healthValue(id,value,state){
-  const node=document.querySelector("#"+id);
-  if(!node)return;
-  node.textContent=value;
-  node.classList.remove("health-good","health-warn","health-bad");
-  node.classList.add(state||"health-warn");
-}
 function statusSummary(scraper,catalogue,workflow){
   const last=scraper.last_successful_at?Date.parse(scraper.last_successful_at):NaN;
   const age=Number.isFinite(last)?Math.max(0,(Date.now()-last)/60000):Infinity;
