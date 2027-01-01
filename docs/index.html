@@ -126,7 +126,7 @@ svg{display:block}
 .updated-label{color:var(--subtle);font-size:10px;white-space:nowrap}
 .theme-toggle{position:relative;isolation:isolate;overflow:hidden;width:38px;height:38px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--text);cursor:pointer}
 .theme-toggle:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--accent-soft);clip-path:circle(0 at 50% 50%);transition:clip-path 420ms var(--ease-out)}
-.theme-toggle:hover:before{clip-path:circle(72% at 50% 50%)}
+.theme-toggle:hover:before,.theme-toggle.is-flipping:before{clip-path:circle(72% at 50% 50%)}
 .theme-toggle .sun,.theme-toggle .moon{position:absolute;transition:opacity 180ms,transform 220ms var(--ease-out)}
 :root:not([data-theme="dark"]) .theme-toggle .sun{opacity:1;transform:rotate(0) scale(1)}
 :root:not([data-theme="dark"]) .theme-toggle .moon{opacity:0;transform:rotate(-35deg) scale(.6)}
@@ -286,7 +286,7 @@ svg{display:block}
 .old-price{color:var(--subtle);font:10px var(--mono);text-decoration:line-through}
 .savings-pill{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;margin-top:9px;padding:5px 7px;border-radius:6px;background:var(--accent-soft);color:var(--accent-strong);font:600 9px var(--mono)}
 .product-sparkline{display:block;width:100%;height:36px;margin:10px 0 0;overflow:visible}
-.product-sparkline path.area{fill:url(#sparkArea)}
+.product-sparkline path.area{opacity:.85}
 .product-sparkline path.line{fill:none;stroke:var(--accent-strong);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .product-sparkline circle{fill:var(--accent-strong);stroke:var(--surface);stroke-width:2}
 .product-meta{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:7px;color:var(--subtle);font-size:9px}
@@ -839,6 +839,7 @@ function setSpringVariable(el,name,value){
 /* =========================================================
    SHARED SVG SPARKLINES
    ========================================================= */
+let sparklineId = 0;
 function svgSparkline(values, className, width, height){
   const data=(values||[]).filter(v=>typeof v==="number"&&Number.isFinite(v));
   if(data.length<2 || new Set(data).size<2)return "";
@@ -846,8 +847,8 @@ function svgSparkline(values, className, width, height){
   const pts=data.map((v,i)=>({x:pad+i*(w-pad*2)/(data.length-1),y:h-pad-(v-lo)*(h-pad*2)/span}));
   const line=pts.map((p,i)=>(i?"L":"M")+p.x.toFixed(2)+" "+p.y.toFixed(2)).join(" ");
   const area=line+" L "+pts[pts.length-1].x.toFixed(2)+" "+(h-pad)+" L "+pts[0].x.toFixed(2)+" "+(h-pad)+" Z";
-  const last=pts[pts.length-1];
-  return '<svg class="'+(className||"product-sparkline")+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sparkArea" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="area" d="'+area+'"/><path class="line" d="'+line+'"/><circle cx="'+last.x.toFixed(2)+'" cy="'+last.y.toFixed(2)+'" r="2.7"/></svg>';
+  const last=pts[pts.length-1],gradientId="sparkArea"+(++sparklineId);
+  return '<svg class="'+(className||"product-sparkline")+'" viewBox="0 0 '+w+' '+h+'" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="'+gradientId+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".2"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs><path class="area" style="fill:url(#'+gradientId+')" d="'+area+'"/><path class="line" d="'+line+'"/><circle cx="'+last.x.toFixed(2)+'" cy="'+last.y.toFixed(2)+'" r="2.7"/></svg>';
 }
 
 /* =========================================================
@@ -1047,7 +1048,10 @@ function renderFeatured(product){
   document.querySelector("#featuredLink").rel=product.url?"noopener":"";
   image.hidden=!product.image_url;fallback.hidden=!!product.image_url;
   if(product.image_url){image.src=product.image_url;image.alt=product.name||"ASUS product";image.onerror=()=>{image.hidden=true;fallback.hidden=false;};}
-  document.querySelector("#featuredTrend").innerHTML=svgSparkline(product.price_trend,"",160,42)||"";
+  const trend=svgSparkline(product.price_trend,"featured-trend",160,42);
+  const trendNode=document.querySelector("#featuredTrend");
+  if(trend)trendNode.outerHTML=trend.replace('<svg class="featured-trend"','<svg class="featured-trend" id="featuredTrend"');
+  else trendNode.innerHTML="";
 }
 let tickerSpring=null;
 function renderTicker(products){
