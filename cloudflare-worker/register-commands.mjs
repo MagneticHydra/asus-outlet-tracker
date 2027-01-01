@@ -1,8 +1,12 @@
 const token = process.env.DISCORD_BOT_TOKEN;
 const applicationId = process.env.DISCORD_APPLICATION_ID;
+const guildId = process.env.DISCORD_GUILD_ID;
 
 if (!token || !applicationId) {
   throw new Error("Set DISCORD_BOT_TOKEN and DISCORD_APPLICATION_ID before running.");
+}
+if (guildId && !/^\d{17,20}$/.test(guildId)) {
+  throw new Error("DISCORD_GUILD_ID must be a valid Discord server ID.");
 }
 
 const commands = [
@@ -47,21 +51,23 @@ const commands = [
   },
 ];
 
-const response = await fetch(
-  `https://discord.com/api/v10/applications/${applicationId}/commands`,
-  {
-    method: "PUT",
-    headers: {
-      Authorization: `Bot ${token}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(commands),
+const endpoint = guildId
+  ? `https://discord.com/api/v10/applications/${applicationId}/guilds/${guildId}/commands`
+  : `https://discord.com/api/v10/applications/${applicationId}/commands`;
+
+const response = await fetch(endpoint, {
+  method: "PUT",
+  headers: {
+    Authorization: `Bot ${token}`,
+    "Content-Type": "application/json",
   },
-);
+  body: JSON.stringify(commands),
+});
 
 if (!response.ok) {
   const detail = await response.text();
   throw new Error(`Discord command registration failed (${response.status}): ${detail}`);
 }
 
-console.log("Registered commands:", (await response.json()).map((command) => command.name).join(", "));
+const registered = await response.json();
+console.log(`Registered ${registered.length} ${guildId ? "guild-specific" : "global"} commands:`, registered.map((command) => command.name).join(", "));
