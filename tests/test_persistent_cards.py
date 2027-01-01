@@ -377,6 +377,24 @@ class PersistentCardTests(unittest.TestCase):
             "ghost_suspected",
         )
 
+    def test_compact_event_embed_shows_previous_and_new_price(self):
+        state = {
+            "availability": "available",
+            "last_price_event": {
+                "type": "price_drop",
+                "old_price_inr": 60000,
+                "new_price_inr": 55000,
+                "difference_inr": 5000,
+                "checked_at": self.now,
+            },
+        }
+        embed = make_product_embed(self.product, state, self.now)
+        fields = {field["name"]: field["value"] for field in embed["fields"]}
+        self.assertEqual(
+            fields["📉 Price change"],
+            "₹60,000 → ₹55,000  ·  Down ₹5,000",
+        )
+
     def test_embed_shows_lowest_recorded_price_and_observation_count(self):
         state = {
             "availability": "available",
