@@ -340,7 +340,7 @@ async function refreshOutletCatalogue(env) {
   }
 }
 
-function modelAutocompleteChoices(products, query, savedItems = []) {
+function modelAutocompleteChoices(products, query, savedItems = [], savedOnly = false) {
   const normalizedQuery = normalizeWatchQuery(query);
   const terms = normalizedQuery.split(" ").filter(Boolean);
   const matches = (value) => {
@@ -363,6 +363,8 @@ function modelAutocompleteChoices(products, query, savedItems = []) {
     const saved = String(item?.query || "").trim();
     if (saved && matches(saved)) addChoice("Saved: " + saved, saved);
   }
+
+  if (savedOnly) return choices.slice(0, 25);
 
   const custom = String(query || "").trim().replace(/\s+/g, " ");
   const productChoiceLimit = custom.length >= 2 ? 24 : 25;
@@ -397,16 +399,18 @@ async function autocompleteWatchModel(interaction, env) {
     (option) => option.name === "model" && option.focused,
   );
   const query = String(focused?.value || "");
-  const products = await readOutletCatalogue(env);
-  let savedItems = [];
   if (command === "unwatch") {
     const userId = interaction.member?.user?.id || interaction.user?.id;
+    let savedItems = [];
     if (userId) {
       const watchlist = await readWatchlist(env, userId);
       savedItems = watchlist.items;
     }
+    return modelAutocompleteChoices([], query, savedItems, true);
   }
-  return modelAutocompleteChoices(products, query, savedItems);
+
+  const products = await readOutletCatalogue(env);
+  return modelAutocompleteChoices(products, query);
 }
 
 async function runWatchCommand(command, interaction, env) {
