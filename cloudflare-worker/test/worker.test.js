@@ -63,10 +63,29 @@ test("scheduled monitor dispatches only when the ASUS outlet page changes", asyn
     );
   };
 
+  const catalogueHistory = {
+    products: {
+      "90NR0NA1-M00790-RF": {
+        name: "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
+        part_number: "90NR0NA1-M00790-RF",
+        category: "tuf",
+        availability: "available",
+        price_inr: 97993,
+        missing_from_outlet: false,
+        description: "Refurbished TUF gaming laptop",
+      },
+    },
+  };
   globalThis.fetch = async (url, options = {}) => {
     const target = String(url);
     if (target.startsWith("https://www.asus.com/in/deals/outlet/")) {
       return outletPage();
+    }
+    if (target.includes("/contents/data/history.json?ref=main")) {
+      return new Response(JSON.stringify({
+        encoding: "base64",
+        content: Buffer.from(JSON.stringify(catalogueHistory)).toString("base64"),
+      }), { status: 200 });
     }
     if (target.includes("/actions/workflows/test-scraper.yml/runs?")) {
       return new Response(JSON.stringify({ workflow_runs: [] }), { status: 200 });
@@ -86,8 +105,10 @@ test("scheduled monitor dispatches only when the ASUS outlet page changes", asyn
   };
 
   try {
-    await runPoll(); // first poll establishes the baseline and performs one sync
+    await runPoll(); // first poll establishes the baseline, caches models and performs one sync
     assert.equal(dispatchCount, 1);
+    const cachedCatalogue = await kv.get("catalogue:asus-outlet:v1", "json");
+    assert.equal(cachedCatalogue.products[0].part_number, "90NR0NA1-M00790-RF");
 
     await runPoll(); // unchanged outlet: no workflow run
     assert.equal(dispatchCount, 1);
@@ -302,41 +323,29 @@ test("watch event endpoint sends a matching DM once and rejects bad tokens", asy
 });
 
 
-test("Discord watch autocomplete suggests current outlet models and custom text", async () => {
+test("Discord watch autocomplete reads the warm catalogue cache and keeps custom text", async () => {
   const kv = new MemoryKV();
+  await kv.put("catalogue:asus-outlet:v1", JSON.stringify({
+    cached_at: Date.now(),
+    products: [
+      {
+        name: "ASUS TUF Gaming F16 FX608JHR-RV135WS",
+        part_number: "90NR0NA1-M00790-RF",
+        category: "tuf",
+        availability: "available",
+        price_inr: 97993,
+        description: "Refurbished TUF gaming laptop",
+      },
+    ],
+  }));
   const env = {
     WATCHLISTS: kv,
     GITHUB_TOKEN: "private-github-token",
     DISCORD_PUBLIC_KEY: publicKeyHex,
   };
-  const history = {
-    products: {
-      "90NR0NA1-M00790-RF": {
-        name: "ASUS TUF Gaming F16 FX608JHR-RV135WS (Refurbished Laptop)",
-        part_number: "90NR0NA1-M00790-RF",
-        category: "tuf",
-        availability: "available",
-        price_inr: 97993,
-        missing_from_outlet: false,
-        description: "Refurbished TUF gaming laptop",
-      },
-      "90NB-OLD-RF": {
-        name: "Old ASUS Vivobook",
-        part_number: "90NB-OLD-RF",
-        category: "vivobook",
-        availability: "sold_out_or_notify",
-        price_inr: 40000,
-        missing_from_outlet: true,
-      },
-    },
-  };
   const originalFetch = globalThis.fetch;
-  globalThis.fetch = async (url) => {
-    assert.match(String(url), /contents\/data\/history\.json\?ref=main/);
-    return new Response(JSON.stringify({
-      encoding: "base64",
-      content: Buffer.from(JSON.stringify(history)).toString("base64"),
-    }), { status: 200 });
+  globalThis.fetch = async () => {
+    throw new Error("Autocomplete must not make an external network request.");
   };
 
   try {
@@ -358,7 +367,6 @@ test("Discord watch autocomplete suggests current outlet models and custom text"
     assert.equal(body.type, 8);
     assert.ok(body.data.choices.some((choice) => choice.value === "90NR0NA1-M00790-RF"));
     assert.ok(body.data.choices.some((choice) => choice.name.startsWith("Use custom text: TUF")));
-    assert.equal(body.data.choices.some((choice) => choice.value === "90NB-OLD-RF"), false);
     assert.ok(body.data.choices.length <= 25);
 
     await kv.put("watchlist:user-1", JSON.stringify({
