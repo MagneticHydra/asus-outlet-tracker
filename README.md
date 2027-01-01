@@ -1,7 +1,7 @@
 # ASUS India Outlet Tracker — scraper prototype
 
 ## Current tracker features
-- Checks the official ASUS India refurbished outlet on a 15-minute GitHub Actions schedule (best effort).
+- Target runtime after Cloudflare deployment: poll the public ASUS outlet catalogue once per minute and dispatch the full tracker only when visible product data changes. This is near-real-time event-triggered scraping, not a true ASUS webhook.
 - Tracks product name, product code, category, current/original price, listing description, product image and availability.
 - Extracts CPU, GPU, RAM, storage, display, Wi-Fi and weight from explicit outlet copy first, then fills gaps from official ASUS model-spec pages when the listing model can be matched safely.
 - Detects new listings, price drops, price increases, restocks and unavailable/removal changes.
@@ -44,8 +44,7 @@ lifecycle timestamps are stored in `data/discord_messages.json`, allowing future
 the same messages. Existing alert messages created before the persistent message index was
 saved cannot be edited by the tracker.
 
-Category channels hold the persistent product cards. `#new-listings-restocks` receives only new-listing, restock and listing-return event notices. The dedicated price-drop, price-hike, and unavailable channels receive short event notifications with the configured role mentions. The scheduled check is every 15 minutes, subject to GitHub Actions
-schedule delays or missed runs during periods of high load.
+Category channels hold the persistent product cards. `#new-listings-restocks` receives only new-listing, restock and listing-return event notices. The dedicated price-drop, price-hike, and unavailable channels receive short event notifications with the configured role mentions. During migration, GitHub Actions still has its 15-minute fallback schedule. Once the Cloudflare one-minute source-change monitor is deployed and verified, that fixed schedule should be removed so full tracker runs happen only after detected ASUS page changes (or manual dispatch).
 
 ## Discord notifications
 
