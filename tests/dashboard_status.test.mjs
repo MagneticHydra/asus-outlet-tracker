@@ -4,14 +4,17 @@ import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const html = readFileSync(new URL("../docs/index.html", import.meta.url), "utf8");
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
+const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
 assert.ok(scripts.length, "dashboard scripts should exist");
-const script = scripts.find(source => source.includes("const dateLabel="));
+const script = scripts.find(source => source.includes("async function loadStatus()"));
 assert.ok(script, "dashboard status script should exist");
-const start = script.indexOf("const dateLabel=");
-const end = script.indexOf("\nfunction render(){", start);
+const start = script.indexOf("function healthValue(");
+const end = script.indexOf("\\nconst statusToggle", start);
 assert.ok(start >= 0 && end > start, "status rendering block should exist");
-const statusProgram = script.slice(start, end) + "\nthis.runStatus = loadStatus;";
+const statusProgram = `
+const dateLabel = value => value ? new Date(value).toISOString() : "Time unavailable";
+let systemStatus = null;
+` + script.slice(start, end) + "\\nthis.runStatus = loadStatus;";
 
 function makeDashboard(status) {
   const elements = new Map();
@@ -22,6 +25,7 @@ function makeDashboard(status) {
           textContent: "",
           href: "",
           hidden: true,
+          dataset: {},
           classes: new Set(),
           classList: {
             remove(...names) {
@@ -39,6 +43,9 @@ function makeDashboard(status) {
   const sandbox = {
     document,
     Date,
+    Number,
+    String,
+    Math,
     STATUS_URL: "./data/system_status.json",
     fetch: async () => ({
       ok: true,
