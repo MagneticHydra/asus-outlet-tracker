@@ -340,7 +340,37 @@ async function refreshOutletCatalogue(env) {
   }
 }
 
-function modelAutocompleteChoices(products, query, savedItems = [], savedOnly = false) {
+const MODEL_CATEGORIES = [
+  { name: "Vivobook", value: "vivobook" },
+  { name: "Zenbook", value: "zenbook" },
+  { name: "TUF", value: "tuf" },
+  { name: "ROG", value: "rog" },
+  { name: "All-in-One (AIO)", value: "aio" },
+  { name: "Other", value: "other" },
+];
+const MODEL_CATEGORY_VALUES = new Set(MODEL_CATEGORIES.map((category) => category.value));
+
+function savedItemCategory(item, products) {
+  const storedCategory = normalizeWatchQuery(item?.category);
+  if (MODEL_CATEGORY_VALUES.has(storedCategory)) return storedCategory;
+
+  const savedQuery = normalizeWatchQuery(item?.query);
+  if (!savedQuery) return "other";
+
+  const matchedProduct = products.find((product) =>
+    normalizeWatchQuery(product.part_number) === savedQuery ||
+    normalizeWatchQuery(product.name) === savedQuery
+  );
+  if (matchedProduct) {
+    const category = normalizeWatchQuery(matchedProduct.category);
+    return MODEL_CATEGORY_VALUES.has(category) ? category : "other";
+  }
+
+  if (MODEL_CATEGORY_VALUES.has(savedQuery)) return savedQuery;
+  return "other";
+}
+
+function modelAutocompleteChoices(products, query, selectedCategory, savedItems = [], savedOnly = false) {
   const normalizedQuery = normalizeWatchQuery(query);
   const terms = normalizedQuery.split(" ").filter(Boolean);
   const matches = (value) => {
@@ -348,6 +378,9 @@ function modelAutocompleteChoices(products, query, savedItems = [], savedOnly = 
     const haystack = normalizeWatchQuery(value);
     return terms.every((term) => haystack.includes(term));
   };
+  const category = normalizeWatchQuery(selectedCategory);
+  if (!MODEL_CATEGORY_VALUES.has(category)) return [];
+
   const choices = [];
   const seen = new Set();
   const addChoice = (label, value) => {
@@ -359,16 +392,20 @@ function modelAutocompleteChoices(products, query, savedItems = [], savedOnly = 
     choices.push({ name: String(label || cleanValue).slice(0, 100), value: cleanValue });
   };
 
-  for (const item of savedItems) {
-    const saved = String(item?.query || "").trim();
-    if (saved && matches(saved)) addChoice("Saved: " + saved, saved);
+  if (savedOnly) {
+    for (const item of savedItems) {
+      const saved = String(item?.query || "").trim();
+      if (saved && savedItemCategory(item, products) === category && matches(saved)) {
+        addChoice("Saved: " + saved, saved);
+      }
+    }
+    return choices.slice(0, 25);
   }
-
-  if (savedOnly) return choices.slice(0, 25);
 
   const custom = String(query || "").trim().replace(/\s+/g, " ");
   const productChoiceLimit = custom.length >= 2 ? 24 : 25;
   for (const product of products) {
+    if (normalizeWatchQuery(product.category || "other") !== category) continue;
     const partNumber = String(product.part_number || "").trim();
     const value = partNumber || product.name;
     const searchText = [product.name, partNumber, product.category, product.description].join(" ");
@@ -395,10 +432,12 @@ function modelAutocompleteChoices(products, query, savedItems = [], savedOnly = 
 async function autocompleteWatchModel(interaction, env) {
   const command = interaction.data?.name;
   if (command !== "watch" && command !== "unwatch") return [];
-  const focused = (interaction.data?.options || []).find(
-    (option) => option.name === "model" && option.focused,
-  );
+  const options = interaction.data?.options || [];
+  const focused = options.find((option) => option.name === "model" && option.focused);
   const query = String(focused?.value || "");
+  const selectedCategory = String(options.find((option) => option.name === "category")?.value || "");
+  if (!MODEL_CATEGORY_VALUES.has(normalizeWatchQuery(selectedCategory))) return [];
+
   if (command === "unwatch") {
     const userId = interaction.member?.user?.id || interaction.user?.id;
     let savedItems = [];
@@ -406,11 +445,12 @@ async function autocompleteWatchModel(interaction, env) {
       const watchlist = await readWatchlist(env, userId);
       savedItems = watchlist.items;
     }
-    return modelAutocompleteChoices([], query, savedItems, true);
+    const products = await readOutletCatalogue(env);
+    return modelAutocompleteChoices(products, query, selectedCategory, savedItems, true);
   }
 
   const products = await readOutletCatalogue(env);
-  return modelAutocompleteChoices(products, query);
+  return modelAutocompleteChoices(products, query, selectedCategory);
 }
 
 async function runWatchCommand(command, interaction, env) {
@@ -431,7 +471,11 @@ async function runWatchCommand(command, interaction, env) {
   }
 
   const rawQuery = interactionOption(interaction, "model");
+  const selectedCategory = normalizeWatchQuery(interactionOption(interaction, "category"));
   const normalized = normalizeWatchQuery(rawQuery);
+  if (!MODEL_CATEGORY_VALUES.has(selectedCategory)) {
+    return "Choose a model category first: Vivobook, Zenbook, TUF, ROG, AIO or Other.";
+  }
   if (!rawQuery || String(rawQuery).trim().length < 2 || String(rawQuery).length > MAX_WATCH_QUERY_LENGTH || normalized.length < 2) {
     return "Enter a model name or ASUS product code between 2 and " + MAX_WATCH_QUERY_LENGTH + " characters.";
   }
@@ -444,6 +488,7 @@ async function runWatchCommand(command, interaction, env) {
     }
     watchlist.items.push({
       query: String(rawQuery).trim().replace(/\s+/g, " "),
+      category: selectedCategory,
       added_at: new Date().toISOString(),
     });
     watchlist.updated_at = new Date().toISOString();
@@ -743,7 +788,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1" },
         checks,
       });
     }
