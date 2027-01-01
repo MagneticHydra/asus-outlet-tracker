@@ -46,6 +46,19 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "X1504VAP": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
     "X1504VA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
     "X1504MA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/",
+    "X1404VAP": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1404/techspec/",
+    "X1404VA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1404/techspec/",
+    "M1502NAQ": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-15-m1502/techspec/",
+    "M1605NAQ": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-m1605/techspec/",
+    "M3407KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/",
+    "M3407HA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-m3407/techspec/",
+    "S3407QA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407q/techspec/",
+    "UX5406SA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-14-ux5406/techspec/",
+    "UM5606GA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-s-16-um5606/techspec/",
+    "FA608PP": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-a16-2025/techspec/",
+    "V440VA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v440va/techspec/",
+    "V470VA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/",
+    "VM670KA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v600-aio-vm670/techspec/",
     "FX608JHR": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
 }
 
@@ -239,7 +252,7 @@ def parse_labeled_specs(page_text: str) -> dict[str, str]:
             fields[LABEL_ALIASES[label]] = value[:300]
 
     specs: dict[str, str] = {}
-    for key in ("cpu", "gpu", "ram", "storage", "display", "wifi", "os", "npu"):
+    for key in dict.fromkeys(LABEL_ALIASES.values()):
         value = fields.get(key)
         if value:
             specs[key] = value
@@ -249,7 +262,7 @@ def parse_labeled_specs(page_text: str) -> dict[str, str]:
 
     if fields.get("weight"):
         weight = fields["weight"]
-        specs["weight"] = weight if re.search(r"\bkg\b", weight, re.I) else f"{weight} kg"
+        specs["weight"] = weight if re.search(r"\\bkg\\b", weight, re.I) else f"{weight} kg"
 
     return specs
 
