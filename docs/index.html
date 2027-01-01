@@ -1392,21 +1392,41 @@ document.querySelector("#compareClear").addEventListener("click",()=>{
 document.querySelector("#compareOpen").addEventListener("click",()=>{
   const products=Array.from(selected).map(key=>all.concat(archived).find(item=>keyOf(item)===key)).filter(Boolean);
   if(products.length<2)return;
-  const keys=Array.from(new Set(products.flatMap(product=>Object.keys(product.specs||{}))));
+  const keys=Array.from(new Set([
+    ...CORE_SPEC_KEYS,
+    ...products.flatMap(product=>Object.keys(product.specs||{}))
+  ]));
   const rows=[
-    ["Listed price",...products.map(p=>Number.isFinite(p.price_inr)?fmt(p.price_inr):"—")],
-    ["Original price",...products.map(p=>Number.isFinite(p.original_price_inr)?fmt(p.original_price_inr):"—")],
-    ["Listed savings",...products.map(p=>Number.isFinite(p.savings_inr)?fmt(p.savings_inr):"—")],
+    ["Listed price",...products.map(p=>Number.isFinite(p.price_inr)?fmt(p.price_inr):"Not recorded")],
+    ["Original price",...products.map(p=>Number.isFinite(p.original_price_inr)?fmt(p.original_price_inr):"Not recorded")],
+    ["Listed savings",...products.map(p=>Number.isFinite(p.savings_inr)?fmt(p.savings_inr):"Not recorded")],
     ["Availability",...products.map(p=>p.status_label||(p.archive_status?"Past listing":"Available"))],
     ["Condition",...products.map(p=>p.condition||"Unknown")],
-    ...keys.map(key=>[key.replace(/_/g," "),...products.map(p=>p.specs&&p.specs[key]||"Unknown")])
+    ...keys.map(key=>[
+      specLabel(key),
+      ...products.map(product=>{
+        const value=product.specs&&product.specs[key];
+        return String(value??"").trim()||(CORE_SPEC_KEYS.includes(key)?"Not reported by ASUS":"Unknown");
+      })
+    ]),
+    ["Specification completeness",...products.map(specCompletenessLabel)],
+    ["Specification source",...products.map(specSourceLabel)]
   ];
   const header='<thead><tr><th>Specification</th>'+products.map(product=>{
-    const image=product.image_url?'<span class="compare-thumb-frame"><img src="'+esc(product.image_url)+'" alt="" loading="lazy" decoding="async" width="184" height="184"></span>':"";
+    const image=product.image_url
+      ?'<span class="compare-thumb-frame"><img src="'+esc(product.image_url)+'" alt="" loading="lazy" decoding="async" width="184" height="184"></span>'
+      :"";
     return '<th><div class="compare-product">'+image+'<span>'+esc(product.name)+'</span></div></th>';
   }).join("")+'</tr></thead>';
-  const body='<tbody>'+rows.map(([label,...values])=>'<tr><th>'+esc(label)+'</th>'+values.map(value=>'<td class="'+(new Set(values).size>1?"different":"")+'">'+esc(value)+'</td>').join("")+'</tr>').join("")+'<tr><th>ASUS listing</th>'+products.map(product=>'<td class="compare-actions-row"><a href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">View on ASUS ↗</a></td>').join("")+'</tr></tbody>';
-  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. “Unknown” means the tracker has no verified value for that field.</p>';
+  const body='<tbody>'+rows.map(([label,...values])=>
+    '<tr><th>'+esc(label)+'</th>'+values.map(value=>
+      '<td class="'+(new Set(values).size>1?"different":"")+'">'+esc(value)+'</td>'
+    ).join("")+'</tr>'
+  ).join("")+
+  '<tr><th>ASUS listing</th>'+products.map(product=>
+    '<td class="compare-actions-row"><a href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener noreferrer">View on ASUS ↗</a></td>'
+  ).join("")+'</tr></tbody>';
+  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. Missing core fields are labelled “Not reported by ASUS”; other absent fields are “Unknown”. Scroll inside this comparison to inspect all fields.</p>';
   showDialog(document.querySelector("#compareModal"),document.querySelector("#compareOpen"));
 });
 document.querySelector("#compareClose").addEventListener("click",()=>document.querySelector("#compareModal").close());
