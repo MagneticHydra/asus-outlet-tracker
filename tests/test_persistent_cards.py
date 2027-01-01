@@ -519,6 +519,51 @@ class PersistentCardTests(unittest.TestCase):
         self.assertNotIn('Unavailable ASUS', [item['name'] for item in data['products']])
         self.assertIn('Unavailable ASUS', [item['name'] for item in data['archive_products']])
 
+    def test_public_feed_keeps_spec_provenance_and_missing_fields_for_both_views(self):
+        archived = dict(
+            self.product,
+            part_number="ARCHIVED-TEST-RF",
+            name="Archived ASUS test",
+            availability="unknown",
+            price_inr=None,
+        )
+        details = {
+            self.product["part_number"]: {
+                "status": "partial",
+                "missing_core_specs": ["gpu", "ram", "storage"],
+                "spec_source": {
+                    "level": "verified_model_fallback",
+                    "label": "Exact ASUS outlet part/model match + model-family Tech Specs",
+                    "url": "https://www.asus.com/in/laptops/example/techspec/",
+                },
+                "specs": {"cpu": "Intel Core 5", "display": "FHD 60Hz"},
+            },
+            "ARCHIVED-TEST-RF": {
+                "status": "ok",
+                "missing_core_specs": [],
+                "spec_source": {
+                    "level": "exact_sku_page",
+                    "label": "Exact refurbished ASUS product page",
+                    "url": "https://in.store.asus.com/example.html",
+                },
+                "specs": {"cpu": "AMD Ryzen 7", "gpu": "Radeon", "ram": "16GB", "storage": "1TB", "display": "WQXGA"},
+            },
+        }
+        data = build_price_leaderboard_data(
+            [self.product, archived],
+            {"products": {}},
+            self.now,
+            product_details=details,
+        )
+        available = data["products"][0]
+        past = data["archive_products"][0]
+        self.assertEqual(available["spec_status"], "partial")
+        self.assertEqual(available["missing_core_specs"], ["gpu", "ram", "storage"])
+        self.assertEqual(available["spec_source"]["level"], "verified_model_fallback")
+        self.assertEqual(past["spec_status"], "ok")
+        self.assertEqual(past["missing_core_specs"], [])
+        self.assertEqual(past["spec_source"]["level"], "exact_sku_page")
+
     def test_historical_catalogue_separates_removed_from_notify_me(self):
         notify = dict(
             self.product,
