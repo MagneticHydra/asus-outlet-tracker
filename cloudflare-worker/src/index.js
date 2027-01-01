@@ -743,7 +743,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1" },
         checks,
       });
     }
