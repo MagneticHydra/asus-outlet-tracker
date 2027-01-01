@@ -402,8 +402,6 @@ def select_variant_value(values: list[str], variants: list[str], variant_index: 
         return None
     if len(cleaned) == len(variants):
         return cleaned[variant_index]
-    if len(variants) == 1:
-        return " ".join(dict.fromkeys(cleaned))
     unique = list(dict.fromkeys(cleaned))
     if len(unique) == 1:
         return unique[0]
