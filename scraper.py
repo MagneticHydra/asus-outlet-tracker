@@ -218,14 +218,33 @@ def get_card_for_anchor(anchor):
 
 
 def parse_status(card_text: str) -> str:
-    has_buy = bool(re.search(r"\bBuy\b", card_text, re.I))
-    has_notify = bool(re.search(r"\bNotify\s*me\b", card_text, re.I))
-    if has_buy and not has_notify:
-        return "available"
-    if has_notify and not has_buy:
+    """Prefer an unavailable CTA when both labels occur in hidden/marketing copy."""
+    # Some ASUS card containers include both a hidden Buy label and the visible
+    # Notify Me state, or contain the word "buy" in the product description.
+    # Notify Me / Out of stock is the stronger inventory signal.
+    if re.search(
+        r"\b(?:notify\s*me|out\s+of\s+stock|sold\s+out|currently\s+unavailable)\b",
+        card_text,
+        re.I,
+    ):
         return "sold_out_or_notify"
+    if re.search(
+        r"\b(?:buy(?:\s+now)?|add\s+to\s+cart|add\s+to\s+bag)\b",
+        card_text,
+        re.I,
+    ):
+        return "available"
     return "unknown"
 
+
+def normalize_availability(value: str | None) -> str:
+    """Normalize Schema.org availability URLs/text into tracker states."""
+    token = str(value or "").rsplit("/", 1)[-1].strip().lower()
+    if token in {"instock", "limitedavailability", "onlineonly"}:
+        return "available"
+    if token in {"outofstock", "soldout", "discontinued", "presale"}:
+        return "sold_out_or_notify"
+    return "unknown"
 
 def classify_category(name: str) -> str:
     value = name.lower()
@@ -300,9 +319,9 @@ def parse_json_ld(soup: BeautifulSoup) -> list[dict]:
                     "url": obj.get("url"),
                     "price_inr": float(price) if price not in (None, "") else None,
                     "original_price_inr": None,
-                    "availability": str(
-                        offers.get("availability", "unknown")
-                    ).split("/")[-1].lower() if isinstance(offers, dict) else "unknown",
+                    "availability": normalize_availability(
+                        offers.get("availability") if isinstance(offers, dict) else None
+                    ),
                     "description": (obj.get("description") or "")[:700],
                     "category": classify_category(name),
                 })
@@ -514,7 +533,7 @@ def detect_events(previous: dict, current: dict, checked_at: str) -> list[dict]:
                 "product": now,
                 "checked_at": checked_at,
             })
-        elif old_status == "available" and new_status == "sold_out_or_notify":
+        elif old_status in {"available", "unknown"} and new_status == "sold_out_or_notify":
             events.append({
                 "type": "became_unavailable_or_notify",
                 "product_key": key,
