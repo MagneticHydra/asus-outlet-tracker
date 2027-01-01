@@ -109,18 +109,17 @@ const MAX_OUTLET_HTML_CHARS = 4_000_000;
 
 function normalizeOutletText(html) {
   return String(html || "")
-    .replace(/<(script|style|noscript|svg)\\b[^>]*>[\\s\\S]*?<\\/\\1\\s*>/gi, " ")
-    .replace(/<!--[\\s\\S]*?-->/g, " ")
+    .replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;|&#160;/gi, " ")
     .replace(/&amp;/gi, "&")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;|&apos;/gi, "'")
-    .replace(/&#(\\d+);/g, (_, value) => String.fromCodePoint(Number(value)))
-    .replace(/\\s+/g, " ")
+    .replace(/&#(\d+);/g, (_, value) => String.fromCodePoint(Number(value)))
+    .replace(/\s+/g, " ")
     .trim();
 }
-
 async function fetchOutletFingerprint() {
   const response = await fetch(OUTLET_URL, {
     method: "GET",
@@ -148,7 +147,7 @@ async function fetchOutletFingerprint() {
     throw new Error("ASUS outlet response size was outside the expected range.");
   }
   const visibleText = normalizeOutletText(html);
-  if (!visibleText.includes("Refurbished Devices") || !/Part Number\\s*:/i.test(visibleText)) {
+  if (!visibleText.includes("Refurbished Devices") || !/Part Number\s*:/i.test(visibleText)) {
     throw new Error("ASUS outlet response did not contain the expected catalogue markers.");
   }
   return sha256Hex(visibleText);
