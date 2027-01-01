@@ -170,8 +170,43 @@ LABEL_ALIASES = {
     "additional features": "additional_features",
     "top case-material": "chassis_material",
     "color": "color",
+    "color gamut": "color_gamut",
+    "refresh rate": "refresh_rate",
     "bluetooth": "bluetooth",
 }
+
+
+def display_attributes_from_text(display_text: str | None) -> dict[str, str]:
+    """Extract only display details explicitly present in an ASUS display string.
+
+    The original display value is never rewritten. Derived fields are added only
+    when the source string contains the corresponding label and numeric value.
+    """
+    text = str(display_text or "")
+    attributes: dict[str, str] = {}
+    gamut_patterns = (
+        ("sRGB", r"\\bsRGB\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)\\s*(%)?"),
+        ("DCI-P3", r"\\bDCI[- ]?P3\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)\\s*(%)?"),
+        ("NTSC", r"\\bNTSC\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)\\s*(%)?"),
+        ("Adobe RGB", r"\\bAdobe(?:\\s*RGB)?\\s*[:=]\\s*(\\d+(?:\\.\\d+)?)\\s*(%)?"),
+    )
+    gamut_values = []
+    for label, pattern in gamut_patterns:
+        match = re.search(pattern, text, re.I)
+        if match:
+            suffix = "%" if match.group(2) else ""
+            gamut_values.append(f"{label}: {match.group(1)}{suffix}")
+    if gamut_values:
+        attributes["color_gamut"] = "; ".join(gamut_values)
+
+    refresh = re.search(
+        r"(?:refresh\\s*rate\\s*[:=]?\\s*)?(\\d{2,3}(?:\\.\\d+)?)\\s*Hz\\b",
+        text,
+        re.I,
+    )
+    if refresh:
+        attributes["refresh_rate"] = f"{refresh.group(1)} Hz"
+    return attributes
 
 
 def first_match(text: str, patterns: tuple[re.Pattern, ...]) -> str | None:
@@ -374,6 +409,8 @@ PUBLIC_SPEC_KEYS = {
     "additional features": "additional_features",
     "top case-material": "chassis_material",
     "color": "color",
+    "color gamut": "color_gamut",
+    "refresh rate": "refresh_rate",
     "touchpad": "touchpad",
     "bluetooth": "bluetooth",
 }
@@ -459,6 +496,8 @@ def parse_asus_public_spec_page(html: str, expected_model_number: str) -> dict[s
             specs[key] = value[:900]
     if not specs:
         raise ValueError("ASUS Tech Specs page contained no unambiguous fields for this model.")
+    for key, value in display_attributes_from_text(specs.get("display")).items():
+        specs.setdefault(key, value)
     return specs
 
 
@@ -485,6 +524,8 @@ def parse_rog_public_spec_page(html: str, expected_model_number: str) -> dict[st
     }
     if not specs:
         raise ValueError("ROG Tech Specs page contained no readable specs for the exact model.")
+    for key, value in display_attributes_from_text(specs.get("display")).items():
+        specs.setdefault(key, value)
     return specs
 
 
@@ -896,6 +937,10 @@ def main() -> None:
         # Exact refurbished product-page data outranks the ASUS public model
         # fallback; explicit outlet copy fills only fields the page does not show.
         specs = {**base_specs, **public_specs, **official_specs}
+        # ASUS often publishes gamut and refresh rate inside the display field.
+        # Keep that full source text and expose only values explicitly present.
+        for key, value in display_attributes_from_text(specs.get("display")).items():
+            specs.setdefault(key, value)
         if base_specs.get("display") and public_specs.get("display"):
             base_hz = re.search(r"(\d{2,3})\s*Hz", base_specs["display"], re.I)
             public_hz = re.search(r"(\d{2,3})\s*Hz", public_specs["display"], re.I)
