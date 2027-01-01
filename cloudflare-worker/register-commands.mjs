@@ -51,16 +51,31 @@ const commands = [
   },
 ];
 
+const headers = {
+  Authorization: `Bot ${token}`,
+  "Content-Type": "application/json",
+};
+
+if (guildId) {
+  // Remove the earlier global copies so Discord does not show every command twice.
+  const clearGlobal = await fetch(
+    `https://discord.com/api/v10/applications/${applicationId}/commands`,
+    { method: "PUT", headers, body: JSON.stringify([]) },
+  );
+  if (!clearGlobal.ok) {
+    const detail = await clearGlobal.text();
+    throw new Error(`Could not clear duplicate global commands (${clearGlobal.status}): ${detail}`);
+  }
+  console.log("Cleared global command copies.");
+}
+
 const endpoint = guildId
   ? `https://discord.com/api/v10/applications/${applicationId}/guilds/${guildId}/commands`
   : `https://discord.com/api/v10/applications/${applicationId}/commands`;
 
 const response = await fetch(endpoint, {
   method: "PUT",
-  headers: {
-    Authorization: `Bot ${token}`,
-    "Content-Type": "application/json",
-  },
+  headers,
   body: JSON.stringify(commands),
 });
 
