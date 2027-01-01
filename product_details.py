@@ -62,6 +62,10 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "FX608JHR": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
 }
 
+ASUS_PUBLIC_WHERE_TO_BUY_PAGES = {
+    "X1504VAP": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+}
+
 ASUS_PUBLIC_ROG_PAGES = {
     "G614PH": "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
     "GA403WR": "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2025/spec/",
@@ -554,6 +558,42 @@ def public_spec_url(product: dict, expected_model_number: str) -> str | None:
     return ASUS_PUBLIC_SPEC_PAGES.get(family)
 
 
+def parse_asus_where_to_buy_specs(
+    html: str,
+    expected_model_number: str,
+    expected_part_number: str,
+) -> dict[str, str]:
+    """Read specs only from a single ASUS where-to-buy row with exact model + base part."""
+    expected_model = str(expected_model_number or "").strip().upper()
+    expected_part = re.sub(
+        r"-RF$",
+        "",
+        str(expected_part_number or "").strip().upper(),
+    )
+    if not expected_model or not expected_part:
+        raise ValueError("Exact model and refurbished part number are required.")
+
+    soup = BeautifulSoup(html, "html.parser")
+    candidates = []
+    for node in soup.find_all(("tr", "article", "li", "div", "section")):
+        text = " ".join(node.get_text(" ", strip=True).upper().split())
+        if expected_model in text and expected_part in text and len(text) <= 5000:
+            candidates.append((len(text), node))
+    if not candidates:
+        raise ValueError(
+            "ASUS Where to Buy page did not contain the exact model and refurbished part-number pair."
+        )
+
+    # Prefer the smallest shared row/card so a neighbour's configuration can
+    # never bleed into this SKU's parsed fields.
+    node = min(candidates, key=lambda item: item[0])[1]
+    row_text = node.get_text("\\n", strip=True)
+    specs = parse_labeled_specs(row_text)
+    if not specs:
+        raise ValueError("Exact ASUS Where to Buy row contained no labelled specifications.")
+    return specs
+
+
 ASUS_OUTLET_INDEX_URL = "https://www.asus.com/in/deals/outlet/"
 
 
@@ -629,6 +669,33 @@ def fetch_public_specs(
         if not verify_outlet_sku_identity(product, model_number, session, page_cache):
             raise ValueError("ASUS outlet catalogue did not verify this exact model and refurbished part-number pair.")
 
+        where_specs: dict[str, str] = {}
+        where_url = ASUS_PUBLIC_WHERE_TO_BUY_PAGES.get(model_family(model_number))
+        if where_url:
+            try:
+                if where_url not in page_cache:
+                    where_response = session.get(
+                        where_url,
+                        headers={
+                            "User-Agent": USER_AGENT,
+                            "Accept": "text/html,application/xhtml+xml",
+                            "Accept-Language": "en-IN,en;q=0.9",
+                        },
+                        timeout=20,
+                    )
+                    where_response.raise_for_status()
+                    if urlparse(where_response.url).hostname not in ALLOWED_PUBLIC_HOSTS:
+                        raise ValueError("ASUS Where to Buy page redirected outside approved ASUS domains.")
+                    page_cache[where_url] = (where_response.text, None)
+                where_html, where_error = page_cache[where_url]
+                if where_error or not where_html:
+                    raise ValueError(where_error or "ASUS Where to Buy page returned no HTML.")
+                where_specs = parse_asus_where_to_buy_specs(
+                    where_html, model_number, str(product.get("part_number") or "")
+                )
+            except (requests.RequestException, ValueError) as where_exc:
+                cached["public_where_to_buy_last_error"] = str(where_exc)[:300]
+
         if page_url not in page_cache:
             response = session.get(
                 page_url,
@@ -653,12 +720,16 @@ def fetch_public_specs(
             page_specs = parse_rog_public_spec_page(page_html, model_number)
         else:
             page_specs = parse_asus_public_spec_page(page_html, model_number)
+        # Exact Where-to-Buy SKU values override family-level values.
+        page_specs.update(where_specs)
 
         cached.update({
-            "public_source_url": page_url,
+            "public_source_url": where_url if where_specs and where_url else page_url,
+            "public_techspec_source_url": page_url,
             "public_verified_model": model_number,
             "public_verified_part_number": str(product.get("part_number") or "").strip(),
             "public_sku_identity_verified": True,
+            "public_where_to_buy_verified": bool(where_specs),
             "public_fetched_at": now.isoformat(),
             "public_last_error": None,
             "public_specs": page_specs,
