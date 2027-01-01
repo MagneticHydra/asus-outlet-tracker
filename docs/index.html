@@ -1,135 +1,234 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d16"><title>ASUS Outlet Radar</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c12" id="themeColor"><meta name="description" content="Browse ASUS India refurbished outlet listings, compare specifications and follow tracked prices."><title>ASUS Outlet Radar · Refurbished, reimagined</title><script>try{const saved=localStorage.getItem("outlet-theme");if(saved==="dark"||saved==="light")document.documentElement.dataset.theme=saved;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
 <style>
-:root{color-scheme:light;--nav:#131921;--nav2:#232f3e;--accent:#febd69;--accent2:#f3a847;--bg:#eaeded;--panel:#fff;--line:#d5d9d9;--text:#0f1111;--muted:#565959;--link:#007185;--green:#067d62;--warn:#b12704;--cyan:var(--link);--line-dark:#d5d9d9}
+:root{
+  color-scheme:light;
+  --bg:#f4f5f7;--bg-elevated:#fff;--surface:rgba(255,255,255,.76);--surface-strong:#fff;
+  --surface-soft:#edf0f4;--text:#101820;--muted:#68727e;--muted-2:#89939f;
+  --line:rgba(24,39,56,.11);--line-strong:rgba(24,39,56,.18);
+  --accent:#00a3d9;--accent-strong:#007da8;--accent-soft:rgba(0,163,217,.10);
+  --green:#078b69;--warn:#b56a12;--danger:#c34b46;
+  --shadow:0 18px 55px rgba(20,37,56,.08);--shadow-hover:0 26px 70px rgba(20,37,56,.14);
+  --glass:rgba(255,255,255,.72);--glass-border:rgba(255,255,255,.76);
+  --header:rgba(248,250,252,.78);--chip:rgba(255,255,255,.68);
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.22,1.15,.36,1);
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#080c12;--bg-elevated:#0d131c;--surface:rgba(18,27,39,.72);--surface-strong:#111b28;
+  --surface-soft:#131e2b;--text:#eef4fa;--muted:#9aa8b8;--muted-2:#718194;
+  --line:rgba(215,231,246,.10);--line-strong:rgba(215,231,246,.18);
+  --accent:#59d5ff;--accent-strong:#20b9ed;--accent-soft:rgba(89,213,255,.11);
+  --green:#64ddb0;--warn:#f3c17a;--danger:#ff918c;
+  --shadow:0 20px 60px rgba(0,0,0,.28);--shadow-hover:0 30px 90px rgba(0,0,0,.44);
+  --glass:rgba(15,24,35,.72);--glass-border:rgba(204,228,248,.13);
+  --header:rgba(8,13,20,.72);--chip:rgba(18,29,42,.72);
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Arial,Helvetica,sans-serif}
-a{color:var(--link);text-decoration:none}a:hover{color:#c45500;text-decoration:underline}
-.site-header{background:var(--nav);color:#fff}
-.nav-inner{max-width:1480px;margin:auto;padding:0 24px;min-height:62px;display:flex;align-items:center;gap:24px}
-.brand{font-size:20px;font-weight:800;letter-spacing:-.04em;color:#fff;white-space:nowrap}
+html{scroll-behavior:smooth;scroll-padding-top:105px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.012em;transition:background .35s ease,color .35s ease;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(80px);opacity:.18}
+body:before{width:440px;height:440px;right:-180px;top:120px;background:var(--accent)}
+body:after{width:380px;height:380px;left:-210px;top:52%;background:#6c8dff;opacity:.10}
+a{color:var(--accent-strong);text-decoration:none}
+a:hover{color:var(--accent);text-decoration:none}
+button,input,select{font:inherit}
+button{color:inherit}
+.topline{background:var(--surface-soft);border-bottom:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center;padding:6px 12px;letter-spacing:.055em;text-transform:uppercase}
+.site-header{position:sticky;top:0;z-index:20;background:var(--header);border-bottom:1px solid var(--line);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.nav-inner{max-width:1500px;min-height:68px;margin:auto;padding:0 34px;display:flex;align-items:center;gap:30px}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:850;letter-spacing:-.065em;color:var(--text);white-space:nowrap}
+.brand-mark{width:28px;height:28px;display:grid;place-items:center;border:1.5px solid var(--text);border-radius:8px;font-size:12px;letter-spacing:-.08em;font-weight:900}
 .brand span{color:var(--accent)}
-.nav-copy{color:#d5d9d9;font-size:13px;flex:1}
-.live{display:inline-flex;align-items:center;gap:7px;background:#1d2938;border:1px solid #465466;color:#d5f5e4;padding:7px 11px;border-radius:3px;font-size:12px;font-weight:700;white-space:nowrap}
-.category-bar{background:var(--nav2);color:#fff}
-.category-bar .nav-inner{min-height:36px;font-size:12px;color:#e6e6e6;gap:22px}
-.category-bar span{white-space:nowrap}
-.wrap{max-width:1480px;margin:auto;padding:22px 24px 54px}
-.hero{background:#fff;border:1px solid var(--line);border-radius:4px;padding:22px 26px;margin:0 0 18px}
-.eyebrow,.tag{font-size:11px;font-weight:700;letter-spacing:.06em;color:#565959}
-.eyebrow{color:#8a4b08;text-transform:uppercase}
-.hero h1{font-size:30px;line-height:1.15;letter-spacing:-.035em;margin:5px 0 7px;font-weight:700}
-.hero h1 span{color:#c45500!important}
-.hero p{margin:0;color:var(--muted);max-width:850px;font-size:14px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:#fff;border:1px solid var(--line);border-radius:4px;margin:0 0 18px}
-.stat{padding:15px 20px;border-right:1px solid var(--line);background:#fff}
-.stat:last-child{border-right:0}
-.stat small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}
-.stat strong{font-size:23px;font-weight:700;color:#0f1111}
-.status-panel{margin:0 0 20px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:4px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:20px 0 12px}
-.sectionhead h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em}
+.nav-copy{color:var(--muted);font-size:13px;flex:1}
+.nav-links{display:flex;align-items:center;gap:22px;font-size:13px;color:var(--muted)}
+.nav-links a{color:var(--muted);transition:color .2s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--green);padding:7px 11px;border-radius:99px;font-size:11px;font-weight:750;white-space:nowrap;backdrop-filter:blur(14px)}
+.live-dot{width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.theme-toggle{width:38px;height:38px;border:1px solid var(--line);background:var(--glass);color:var(--text);border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.22);backdrop-filter:blur(14px);transition:transform .35s var(--spring),background .25s,border-color .25s}
+.theme-toggle:hover{background:var(--accent-soft);border-color:var(--accent)}
+.category-bar{background:transparent;border-bottom:1px solid var(--line)}
+.category-bar .nav-inner{min-height:40px;font-size:12px;color:var(--muted);gap:24px}
+.category-bar a{color:var(--muted);transition:color .2s}
+.category-bar a:hover{color:var(--accent)}
+.wrap{max-width:1500px;margin:auto;padding:34px 34px 76px}
+.hero{position:relative;isolation:isolate;min-height:290px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);align-items:center;gap:40px;padding:38px 46px;margin:0 0 24px;border:1px solid var(--line);border-radius:28px;overflow:hidden;background:linear-gradient(120deg,rgba(4,25,42,.97),rgba(9,51,76,.91) 55%,rgba(9,100,132,.88));color:#f4f9fd;box-shadow:var(--shadow)}
+:root[data-theme="light"] .hero{background:linear-gradient(120deg,#071b2b,#0b3d5b 62%,#087aa0)}
+.hero:before{content:"";position:absolute;z-index:-1;width:440px;height:440px;right:13%;top:-265px;border:1px solid rgba(255,255,255,.15);border-radius:50%;box-shadow:0 0 0 38px rgba(255,255,255,.025),0 0 0 82px rgba(255,255,255,.02),0 0 0 130px rgba(255,255,255,.015)}
+.hero:after{content:"";position:absolute;z-index:-1;right:-100px;bottom:-240px;width:520px;height:400px;background:radial-gradient(ellipse,rgba(80,216,255,.25),transparent 66%);filter:blur(16px)}
+.eyebrow,.tag{font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.hero .eyebrow{color:#8de7ff}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.04;letter-spacing:-.065em;margin:13px 0 14px;font-weight:680;max-width:760px}
+.hero h1 span{display:block;color:#9beaff!important}
+.hero p{margin:0;color:rgba(239,247,252,.72);max-width:620px;font-size:15px;line-height:1.7}
+.hero-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;border-radius:99px;color:#071b28;background:#b4efff;font-weight:800;font-size:13px;box-shadow:0 8px 22px rgba(0,0,0,.16);transition:transform .35s var(--spring),box-shadow .3s,background .25s}
+.hero-cta:hover{color:#071b28;background:#d2f7ff;box-shadow:0 14px 32px rgba(0,0,0,.23)}
+.hero-note{font-size:12px;color:rgba(239,247,252,.62)}
+.hero-glass{justify-self:end;width:min(100%,360px);padding:22px;border-radius:22px;border:1px solid rgba(255,255,255,.23);background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.055));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 24px 60px rgba(0,0,0,.16);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);transform:perspective(900px) rotateY(-7deg) rotateX(2deg);transition:transform .65s var(--spring)}
+.hero-glass:hover{transform:perspective(900px) rotateY(0) rotateX(0) translateY(-4px)}
+.hero-glass-top{display:flex;justify-content:space-between;align-items:center;color:#c7f5ff;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-glass-symbol{width:42px;height:42px;border:1px solid rgba(255,255,255,.32);border-radius:13px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.10)}
+.hero-glass-title{font-size:27px;line-height:1.1;letter-spacing:-.04em;font-weight:700;margin:22px 0 7px}
+.hero-glass-copy{font-size:12px;color:rgba(239,247,252,.67)}
+.hero-glass-line{height:1px;background:rgba(255,255,255,.19);margin:18px 0}
+.hero-points{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hero-point strong{display:block;font-size:13px;color:#fff}
+.hero-point small{display:block;margin-top:3px;font-size:10px;color:rgba(239,247,252,.6)}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:27px 0 14px}
+.sectionhead h2{margin:0;font-size:23px;font-weight:670;letter-spacing:-.045em}
 .sectionhead small,.meta{color:var(--muted)}
+.status-panel{margin:0 0 22px;padding:17px 19px;background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;box-shadow:var(--shadow);backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%)}
+.status-panel .sectionhead{margin:0 0 13px}
+.status-panel .sectionhead h2{font-size:15px;letter-spacing:-.02em}
 .health-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.health-card{min-width:0;padding:11px 12px;background:#fafafa;border:1px solid var(--line);border-radius:3px}
-.health-card small{display:block;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.07em}
-.health-value{display:block;margin:5px 0 2px;font-size:16px;font-weight:700;overflow-wrap:anywhere}
-.health-good{color:var(--green)}.health-warn{color:#9a6700}.health-bad{color:var(--warn)}
-.health-meta{color:var(--muted);font-size:11px;line-height:1.45}
-.status-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:11px}
-.status-footer a{color:var(--link);font-weight:700}
-.catalog-tabs{display:flex;gap:0;border-bottom:1px solid #a6a6a6;margin:10px 0 0}
-.catalog-tab{border:1px solid var(--line);border-bottom:0;background:#f5f6f6;color:#333;border-radius:4px 4px 0 0;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
-.catalog-tab+.catalog-tab{margin-left:6px}
-.catalog-tab.active{background:#fff;color:#0f1111;border-color:#a6a6a6;position:relative}
-.catalog-tab.active:after{content:"";height:3px;background:#f3a847;position:absolute;left:0;right:0;bottom:-1px}
-.toolbar{background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 4px 4px;padding:13px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
-.toolbar input,.toolbar select{background:#fff;color:var(--text);border:1px solid #888c8c;border-radius:4px;padding:9px 10px;font:inherit;min-height:38px}
-.toolbar input:focus,.toolbar select:focus{outline:2px solid #007185;outline-offset:1px}
-.toolbar input[type=search]{flex:1;min-width:220px}
+.health-card{min-width:0;padding:12px 13px;background:var(--surface);border:1px solid var(--line);border-radius:13px}
+.health-card small{display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:.12em}
+.health-value{display:block;margin:5px 0 2px;font-size:16px;font-weight:750;overflow-wrap:anywhere}
+.health-good{color:var(--green)}.health-warn{color:var(--warn)}.health-bad{color:var(--danger)}
+.health-meta{color:var(--muted);font-size:10px;line-height:1.5}
+.status-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:10px}
+.status-footer a{color:var(--accent-strong);font-weight:750}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 24px}
+.stat{position:relative;overflow:hidden;padding:18px 20px;background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;box-shadow:0 8px 26px rgba(15,36,56,.045);backdrop-filter:blur(17px);transition:transform .45s var(--spring),box-shadow .35s,border-color .25s}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--line-strong)}
+.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.stat strong{font-size:26px;font-weight:740;letter-spacing:-.045em;color:var(--text)}
+.catalog-shell{margin-top:18px}
+.catalog-heading{margin-bottom:14px}
+.catalog-heading h2{font-size:27px}
+.catalog-tabs{display:flex;gap:8px;margin:0 0 12px}
+.catalog-tab{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:99px;padding:9px 16px;font:inherit;font-size:12px;font-weight:720;cursor:pointer;backdrop-filter:blur(14px);transition:transform .35s var(--spring),background .2s,border-color .2s,color .2s}
+.catalog-tab:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--text)}
+.catalog-tab.active{color:var(--text);background:var(--accent-soft);border-color:rgba(0,163,217,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.toolbar{position:sticky;top:68px;z-index:10;padding:12px;margin:0 0 12px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;border:1px solid var(--glass-border);border-radius:18px;background:var(--glass);box-shadow:0 10px 35px rgba(14,34,52,.07);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%)}
+.toolbar input,.toolbar select{background:var(--surface-strong);color:var(--text);border:1px solid var(--line-strong);border-radius:11px;padding:10px 12px;font:inherit;font-size:12px;min-height:40px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.toolbar input::placeholder{color:var(--muted-2)}
+.toolbar input[type=search]{flex:1;min-width:230px}
 .toolbar input[type=number]{width:105px;min-width:0}
-.toolbar select{max-width:210px}
-#resetFilters{border:1px solid #a6a6a6;background:#fff;color:#0f1111;border-radius:4px;padding:8px 12px;font-size:13px}
-#resetFilters:hover,.chip:hover,.catalog-tab:hover{border-color:#c45500;color:#c45500}
-.categories{display:flex;gap:7px;overflow:auto;padding:3px 0 13px}
-.chip{border:1px solid #a6a6a6;background:#fff;color:#0f1111;border-radius:3px;padding:7px 13px;white-space:nowrap;cursor:pointer;font-size:13px}
-.chip.active{border-color:#c45500;background:#fff7ed;color:#9a4b00;font-weight:700;box-shadow:inset 0 -2px #f3a847}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product{background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,box-shadow .15s}
-.product:hover{border-color:#c8a46a;box-shadow:0 2px 8px #00000012}
-.photo{height:190px;background:#fff;display:grid;place-items:center;padding:12px 15px 4px}
-.photo img{width:100%;height:100%;object-fit:contain}
-.photo span{font-size:12px;color:#777;font-weight:700;letter-spacing:.06em}
-.body{padding:12px 14px 14px;display:flex;flex-direction:column;flex:1}
-.name{font-size:14px;font-weight:600;line-height:1.4;margin:5px 0 10px;min-height:40px;color:var(--link);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.tag{font-size:10px;color:#565959;text-transform:uppercase;letter-spacing:.06em}
-.price{font-size:23px;line-height:1.2;font-weight:700;color:#0f1111}
-.old{color:#565959;text-decoration:line-through;font-size:12px;margin-left:6px}
-.meta{font-size:11px;margin-top:5px;line-height:1.45}
-.low{color:var(--green);font-size:11px;font-weight:700;margin-top:7px}
-.spark{font:13px/1.3 ui-monospace,monospace;letter-spacing:2px;color:#007185;margin-top:7px}
-.spark-label{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:0;margin-top:2px}
-.actions{margin-top:auto;padding-top:13px;display:grid;gap:7px}
-.view{display:block;text-align:center;background:#ffd814;border:1px solid #fcd200;color:#0f1111;font-weight:700;padding:8px 10px;border-radius:20px;font-size:13px;text-decoration:none}
-.view:hover{background:#f7ca00;color:#0f1111;text-decoration:none}
-.details{display:block;width:100%;background:#fff;border:1px solid #a6a6a6;color:var(--link);padding:7px 9px;border-radius:3px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
-.details:hover{background:#f7fafa;border-color:#007185}
-.compare-add{width:100%;cursor:pointer;color:#0f1111;background:#fff;border:1px solid #a6a6a6;border-radius:3px;padding:7px;font:inherit;font-size:12px}
-.compare-add:hover{background:#f7fafa;border-color:#007185}
-.state-pill{display:inline-flex;align-self:flex-start;border:1px solid #b7d5ca;background:#f0f8f5;color:#067d62;border-radius:3px;padding:3px 7px;font-size:10px;font-weight:700;margin:2px 0 7px}
-.page-warning{border-color:#e5b9a8;background:#fff4f0;color:#b12704}
-.archive-note{color:#8a4b08;font-size:11px;margin-top:4px}
-.empty{background:#fff;border:1px solid var(--line);border-radius:4px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
-.footer{color:#565959;font-size:11px;line-height:1.6;margin-top:28px;border-top:1px solid #c7cccc;padding-top:17px}
-.modal{width:min(760px,calc(100% - 24px));max-height:88vh;overflow:auto;background:#fff;color:#0f1111;border:1px solid #a6a6a6;border-radius:5px;padding:0;box-shadow:0 12px 50px #0005}
-.modal::backdrop{background:#0009}
-.modal-head{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;background:#f7fafa}
-.modal-head h2{font-size:20px}
-.modal-body{padding:20px}
-.close{background:#fff;border:1px solid #a6a6a6;color:#0f1111;border-radius:4px;padding:7px 12px;cursor:pointer}
-.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}
-.detail-stat{background:#fafafa;border:1px solid var(--line);border-radius:3px;padding:11px}
-.detail-stat small{display:block;color:var(--muted);font-size:10px;font-weight:700}
-.detail-stat strong{font-size:16px}
-.chart-wrap{background:#fafafa;border:1px solid var(--line);border-radius:4px;padding:12px;margin:16px 0}
+.toolbar select{max-width:205px}
+#resetFilters{border:1px solid var(--line-strong);background:var(--surface-strong);color:var(--text);border-radius:11px;padding:9px 13px;font-size:12px;cursor:pointer;transition:transform .35s var(--spring),border-color .2s,background .2s}
+#resetFilters:hover{border-color:var(--accent);background:var(--accent-soft)}
+.categories{display:flex;gap:8px;overflow:auto;padding:3px 1px 16px;scrollbar-width:thin}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--muted);border-radius:99px;padding:8px 15px;white-space:nowrap;cursor:pointer;font-size:12px;font-weight:650;backdrop-filter:blur(12px);transition:transform .35s var(--spring),background .2s,border-color .2s,color .2s}
+.chip:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--text)}
+.chip.active{border-color:rgba(0,163,217,.43);background:var(--accent-soft);color:var(--accent-strong);font-weight:780;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+:root[data-theme="dark"] .chip.active{color:#9ce8ff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+.product{position:relative;min-width:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:21px;background:var(--surface);box-shadow:0 10px 34px rgba(17,39,59,.045);backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));transition:transform .28s var(--spring),border-color .3s,box-shadow .35s,background .3s;will-change:transform}
+.product:hover{border-color:rgba(0,163,217,.34);box-shadow:var(--shadow-hover)}
+.product:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.16),transparent 28%,transparent 75%,rgba(255,255,255,.045));opacity:.5}
+.photo{height:218px;background:linear-gradient(145deg,var(--surface-soft),transparent 72%);display:grid;place-items:center;padding:19px 22px 10px;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:contain;transition:transform .75s var(--spring),filter .5s;filter:drop-shadow(0 15px 15px rgba(0,0,0,.07))}
+.product:hover .photo img{transform:scale(1.045) translateY(-3px)}
+.photo span{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.12em}
+.body{position:relative;z-index:1;padding:15px 17px 17px;display:flex;flex-direction:column;flex:1}
+.name{font-size:15px;font-weight:650;line-height:1.38;margin:8px 0 12px;min-height:42px;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;letter-spacing:-.025em}
+.tag{font-size:9px;color:var(--accent-strong);letter-spacing:.13em}
+.price{font-size:26px;line-height:1.15;font-weight:760;letter-spacing:-.055em;color:var(--text)}
+.old{color:var(--muted-2);text-decoration:line-through;font-size:12px;margin-left:7px}
+.meta{font-size:11px;margin-top:6px;line-height:1.45}
+.low{color:var(--green);font-size:11px;font-weight:750;margin-top:9px}
+.spark{font:13px/1.3 ui-monospace,monospace;letter-spacing:2px;color:var(--accent);margin-top:9px}
+.spark-label{font:10px system-ui,sans-serif;color:var(--muted);letter-spacing:0;margin-top:3px}
+.actions{margin-top:auto;padding-top:16px;display:grid;gap:8px}
+.view{display:block;text-align:center;background:linear-gradient(135deg,#a4edff,#66d5f3);border:1px solid rgba(74,205,239,.55);color:#062335;font-weight:800;padding:10px 13px;border-radius:99px;font-size:12px;text-decoration:none;box-shadow:0 5px 16px rgba(0,163,217,.16);transition:transform .35s var(--spring),box-shadow .3s,filter .2s}
+.view:hover{color:#062335;filter:saturate(1.13);box-shadow:0 10px 23px rgba(0,163,217,.23);text-decoration:none}
+.details{display:block;width:100%;background:transparent;border:1px solid var(--line-strong);color:var(--text);padding:9px 10px;border-radius:99px;font:inherit;font-size:11px;font-weight:680;cursor:pointer;transition:transform .35s var(--spring),background .2s,border-color .2s}
+.details:hover{background:var(--accent-soft);border-color:var(--accent)}
+.compare-add{width:100%;cursor:pointer;color:var(--muted);background:transparent;border:1px solid transparent;border-radius:99px;padding:7px;font:inherit;font-size:11px;transition:color .2s,background .2s}
+.compare-add:hover{color:var(--accent-strong);background:var(--accent-soft)}
+.state-pill{display:inline-flex;align-self:flex-start;border:1px solid rgba(7,139,105,.22);background:rgba(7,139,105,.08);color:var(--green);border-radius:99px;padding:4px 9px;font-size:10px;font-weight:760;margin:2px 0 8px}
+.page-warning{border-color:rgba(195,75,70,.3);background:rgba(195,75,70,.09);color:var(--danger)}
+.archive-note{color:var(--warn);font-size:11px;margin-top:6px}
+.empty{padding:38px 25px;text-align:center;color:var(--muted);grid-column:1/-1;border:1px dashed var(--line-strong);border-radius:20px;background:var(--surface)}
+.footer{color:var(--muted);font-size:11px;line-height:1.7;margin-top:35px;border-top:1px solid var(--line);padding-top:18px}
+.modal{width:min(780px,calc(100% - 24px));max-height:88vh;overflow:auto;background:var(--bg-elevated);color:var(--text);border:1px solid var(--line-strong);border-radius:24px;padding:0;box-shadow:0 28px 100px rgba(0,0,0,.3);backdrop-filter:blur(28px)}
+.modal::backdrop{background:rgba(3,10,18,.60);backdrop-filter:blur(7px)}
+.modal-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;background:var(--glass);backdrop-filter:blur(18px)}
+.modal-head h2{font-size:21px;letter-spacing:-.035em}
+.modal-body{padding:22px}
+.close{background:var(--surface);border:1px solid var(--line-strong);color:var(--text);border-radius:50%;width:36px;height:36px;cursor:pointer;transition:transform .35s var(--spring),background .2s}
+.close:hover{transform:rotate(90deg);background:var(--accent-soft)}
+.detail-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.detail-stat{background:var(--surface-soft);border:1px solid var(--line);border-radius:13px;padding:12px}
+.detail-stat small{display:block;color:var(--muted);font-size:10px;font-weight:760}
+.detail-stat strong{font-size:17px}
+.chart-wrap{background:var(--surface-soft);border:1px solid var(--line);border-radius:15px;padding:13px;margin:16px 0}
 .chart-wrap svg{width:100%;height:auto;display:block}
 .history-list{display:grid;gap:8px;margin-top:12px}
 .history-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
 .history-note{color:var(--muted);font-size:12px}
-.compare-dock{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(760px,94%);background:#232f3e;border:1px solid #465466;border-radius:5px;padding:11px;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:0 5px 24px #0003;color:#fff}
+.compare-dock{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);width:min(760px,94%);background:var(--glass);border:1px solid var(--glass-border);border-radius:19px;padding:12px;z-index:25;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow-hover);backdrop-filter:blur(24px) saturate(160%);color:var(--text)}
 .compare-dock[hidden]{display:none}
-.compare-dock button,.compare-add{cursor:pointer}
-.compare-dock button{color:#0f1111;background:#ffd814;border:1px solid #fcd200;border-radius:18px;padding:7px 12px;font:inherit;font-size:12px;font-weight:700}
+.compare-dock button{cursor:pointer;color:var(--text);background:var(--accent-soft);border:1px solid var(--line);border-radius:99px;padding:8px 13px;font:inherit;font-size:12px;font-weight:750}
 .compare-table{overflow:auto}
 .compare-table table{border-collapse:collapse;width:100%;font-size:13px}
 .compare-table th,.compare-table td{padding:10px;text-align:left;border:1px solid var(--line);min-width:125px}
-.compare-table .different{background:#fff7e6}
-@media(max-width:1120px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){.nav-inner{padding:0 14px;gap:12px}.nav-copy{display:none}.wrap{padding:15px 14px 42px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar input[type=search]{min-width:100%}.toolbar select{flex:1;max-width:none}.hero{padding:18px}.hero h1{font-size:25px}.photo{height:165px}.category-bar .nav-inner{overflow:auto}}
-@media(max-width:520px){.brand{font-size:17px}.live{font-size:10px;padding:6px 8px}.stats{grid-template-columns:1fr}.stat{border-right:0;border-bottom:1px solid var(--line);padding:11px 15px}.stat:last-child{border-bottom:0}.grid{grid-template-columns:1fr 1fr;gap:8px}.photo{height:135px;padding:8px}.body{padding:10px}.name{font-size:12px;min-height:50px}.price{font-size:19px}.old{font-size:10px;margin-left:3px}.actions{gap:5px}.view{font-size:12px;padding:7px}.details,.compare-add{font-size:11px;padding:6px 4px}.health-grid{grid-template-columns:1fr 1fr}.detail-stats{grid-template-columns:1fr 1fr}.wrap{padding-left:9px;padding-right:9px}.hero p{font-size:13px}}
+.compare-table .different{background:var(--accent-soft)}
+.reveal{opacity:0;transform:translateY(18px) scale(.99)}
+.reveal.is-visible{opacity:1;transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(0) scale(1)}
+.magnetic{--mag-x:0px;--mag-y:0px;transform:translate3d(var(--mag-x),var(--mag-y),0);transition:transform .38s var(--spring),box-shadow .3s,background .25s}
+.product.magnetic{transform:none}
+@media(max-width:1120px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.health-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links{gap:14px}}
+@media(max-width:780px){.nav-inner{padding:0 17px;gap:15px;min-height:62px}.nav-links{display:none}.nav-copy{display:none}.wrap{padding:21px 17px 54px}.hero{grid-template-columns:1fr;gap:26px;padding:29px 27px;min-height:0}.hero-glass{justify-self:start;width:min(100%,420px);transform:none}.hero h1{font-size:clamp(35px,7vw,52px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{top:62px}.toolbar input[type=search]{min-width:100%}.toolbar select{flex:1;max-width:none}.photo{height:180px}.category-bar .nav-inner{overflow:auto;gap:18px}.category-bar .nav-inner{padding:0 17px}}
+@media(max-width:540px){.topline{font-size:9px}.brand{font-size:17px}.brand-mark{width:25px;height:25px}.live{font-size:9px;padding:6px 9px}.nav-inner{gap:9px}.nav-actions{margin-left:auto}.wrap{padding:15px 11px 45px}.hero{padding:24px 20px;border-radius:21px}.hero h1{font-size:35px}.hero p{font-size:13px}.hero-glass{padding:17px;border-radius:17px}.hero-glass-title{font-size:23px}.stats{gap:7px}.stat{padding:12px;border-radius:13px}.stat strong{font-size:22px}.sectionhead h2{font-size:20px}.status-panel{padding:13px;border-radius:16px}.health-grid{grid-template-columns:1fr 1fr;gap:7px}.health-card{padding:9px}.health-value{font-size:14px}.health-meta{font-size:9px}.grid{gap:9px}.photo{height:135px;padding:10px}.product{border-radius:15px}.body{padding:10px}.name{font-size:12px;min-height:49px;margin:6px 0 9px}.price{font-size:19px}.old{font-size:10px;margin-left:3px}.meta{font-size:9px}.tag{font-size:8px}.actions{gap:5px;padding-top:12px}.view{font-size:10px;padding:8px 5px}.details,.compare-add{font-size:10px;padding:7px 4px}.detail-stats{grid-template-columns:1fr 1fr}.catalog-tab{padding:8px 11px;font-size:11px}.toolbar{padding:9px;border-radius:14px;gap:7px}.toolbar input[type=number]{flex:1;width:0}.toolbar select{min-width:42%;font-size:11px}.toolbar #sort{min-width:100%}.categories{padding-bottom:11px}.footer{font-size:10px}}
+@media(hover:none),(pointer:coarse){.product:hover{transform:none}.hero-glass:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style></head><!-- dashboard release: live catalogue feed + price trends -->
 <body>
+<div class="topline">Independent ASUS India refurbished outlet tracker &nbsp;·&nbsp; Prices reflect latest successful observation</div>
 <header class="site-header">
   <div class="nav-inner">
-    <div class="brand">ASUS <span>OUTLET</span></div>
-    <div class="nav-copy">Refurbished laptops & desktops · India</div>
-    <div class="live"><span aria-hidden="true">●</span> TRACKER FEED</div>
+    <a class="brand" href="#" aria-label="ASUS Outlet Radar home"><span class="brand-mark">A</span><span style="color:inherit">ASUS <span>OUTLET</span></span></a>
+    <div class="nav-copy">Refurbished, reimagined.</div>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#catalogue">Explore</a>
+      <a href="#system-status">System status</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <div class="live"><span class="live-dot" aria-hidden="true"></span> LIVE TRACKER</div>
+      <button class="theme-toggle magnetic" id="themeToggle" type="button" aria-label="Switch colour theme" title="Switch light or dark mode"><span id="themeIcon" aria-hidden="true">☾</span></button>
+    </div>
   </div>
 </header>
-<nav class="category-bar" aria-label="Store information">
+<nav class="category-bar" aria-label="Product families">
   <div class="nav-inner">
-    <span>ASUS India refurbished outlet</span>
-    <span>Price history & comparisons</span>
-    <span>Independent community tracker</span>
+    <a href="#catalogue">All products</a>
+    <a href="#catalogue" data-quick-cat="vivobook">Vivobook</a>
+    <a href="#catalogue" data-quick-cat="zenbook">Zenbook</a>
+    <a href="#catalogue" data-quick-cat="tuf">TUF Gaming</a>
+    <a href="#catalogue" data-quick-cat="rog">ROG</a>
+    <a href="#catalogue" data-quick-cat="aio">All-in-One</a>
   </div>
 </nav>
 <main class="wrap">
 <section class="hero">
-  <div class="eyebrow">ASUS REFURBISHED OUTLET · INDIA</div>
-  <h1>Find your next ASUS. <span>Compare before you buy.</span></h1>
-  <p>Browse available refurbished listings, compare specifications and follow price changes recorded by the tracker.</p>
+  <div class="hero-copy">
+    <div class="eyebrow">ASUS INDIA · REFURBISHED OUTLET</div>
+    <h1>Great tech.<br><span>A smarter second life.</span></h1>
+    <p>Explore certified-refurbished ASUS listings, compare the details that matter and track every price movement — all in one place.</p>
+    <div class="hero-actions">
+      <a class="hero-cta magnetic" href="#catalogue">Explore the catalogue <span aria-hidden="true">↗</span></a>
+      <span class="hero-note">Independent community project · Not affiliated with ASUS</span>
+    </div>
+  </div>
+  <aside class="hero-glass" aria-label="Tracker features">
+    <div class="hero-glass-top"><span>OUTLET RADAR / INDIA</span><span class="hero-glass-symbol" aria-hidden="true">✳</span></div>
+    <div class="hero-glass-title">Know the price.<br>Know the product.</div>
+    <div class="hero-glass-copy">Clear specs. Recorded prices. No guesswork.</div>
+    <div class="hero-glass-line"></div>
+    <div class="hero-points">
+      <div class="hero-point"><strong>Price history</strong><small>Track observed changes</small></div>
+      <div class="hero-point"><strong>Spec details</strong><small>Compare verified data</small></div>
+    </div>
+  </aside>
 </section>
-<section class="status-panel" aria-labelledby="statusTitle">
+<section class="status-panel" id="system-status" aria-labelledby="statusTitle">
 <div class="sectionhead"><h2 id="statusTitle">Tracker system status</h2><small id="statusUpdated">Loading health report…</small></div>
 <div class="health-grid">
 <div class="health-card"><small>SCRAPER</small><strong class="health-value health-warn" id="healthScraper">Checking…</strong><div class="health-meta" id="healthScraperMeta">Waiting for status data.</div></div>
@@ -140,16 +239,18 @@ a{color:var(--link);text-decoration:none}a:hover{color:#c45500;text-decoration:u
 <div class="status-footer"><span id="healthLastRun">Last workflow: awaiting status data.</span><a id="healthRunLink" href="#" target="_blank" rel="noopener" hidden>Open latest workflow run ↗</a></div>
 </section>
 <section class="stats"><div class="stat"><small>Available with confirmed price</small><strong id="count">—</strong></div><div class="stat"><small>Cheapest listed</small><strong id="cheapest">—</strong></div><div class="stat"><small>At recorded low</small><strong id="lows">—</strong></div></section>
-<div class="sectionhead"><h2>Catalogue</h2><small id="updated">Loading tracker data…</small></div>
+<section class="catalog-shell" id="catalogue">
+<div class="sectionhead catalog-heading"><div><div class="eyebrow">THE COLLECTION</div><h2>Explore refurbished ASUS</h2></div><small id="updated">Loading tracker data…</small></div>
 <div class="catalog-tabs" id="catalogTabs" role="tablist" aria-label="Catalogue views">
 <button class="catalog-tab active" data-view="available" role="tab" aria-selected="true">Available <span id="availableTabCount">—</span></button>
 <button class="catalog-tab" data-view="archive" role="tab" aria-selected="false">Sold out & past listings <span id="archiveTabCount">—</span></button>
 </div>
 <div class="toolbar"><input id="search" type="search" placeholder="Search model, SKU, CPU, GPU, RAM, SSD…"><input id="minPrice" type="number" min="0" placeholder="Min ₹" aria-label="Minimum price" style="width:105px"><input id="maxPrice" type="number" min="0" placeholder="Max ₹" aria-label="Maximum price" style="width:105px"><select id="condition" aria-label="Condition"><option value="">All conditions</option></select><select id="archiveStatus" aria-label="Archive status" hidden><option value="">All archive statuses</option><option value="notify_me">Notify Me / unavailable</option><option value="not_listed">Not listed · confirmed absent</option><option value="recently_removed">Recently removed</option><option value="availability_unconfirmed">Availability unconfirmed</option><option value="available_unpriced">Available · price not captured</option></select><button class="chip" id="resetFilters">Reset filters</button><select id="sort"><option value="price">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="savings">Biggest listed savings</option><option value="discount">Biggest discount %</option><option value="near-low">Closest to recorded low</option><option value="name">Name: A–Z</option></select></div>
-<nav class="categories" id="categories"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="vivobook">Vivobook</button><button class="chip" data-cat="zenbook">Zenbook</button><button class="chip" data-cat="tuf">TUF</button><button class="chip" data-cat="rog">ROG</button><button class="chip" data-cat="aio">AIO</button><button class="chip" data-cat="other">Others</button></nav>
+<nav class="categories" id="categories" aria-label="Filter by product family"><button class="chip active" data-cat="all">All</button><button class="chip" data-cat="vivobook">Vivobook</button><button class="chip" data-cat="zenbook">Zenbook</button><button class="chip" data-cat="tuf">TUF</button><button class="chip" data-cat="rog">ROG</button><button class="chip" data-cat="aio">AIO</button><button class="chip" data-cat="other">Others</button></nav>
 <div class="grid" id="products"><div class="empty">Fetching the latest ASUS outlet snapshot…</div></div>\n<dialog class="modal" id="detailModal"><div class="modal-head"><div><div class="eyebrow">PRODUCT PRICE INTELLIGENCE</div><h2 id="detailTitle" style="margin:6px 0 0;font-size:20px">Product details</h2></div><button class="close" id="closeModal" aria-label="Close details">✕</button></div><div class="modal-body" id="detailBody"></div></dialog>
 <div class="compare-dock" id="compareDock" hidden><strong id="compareCount"></strong><button id="compareOpen">Compare</button><button id="compareClear">Clear</button></div><dialog class="modal" id="compareModal"><div class="modal-head"><h2>Compare laptops</h2><button class="close" id="compareClose">✕</button></div><div class="modal-body compare-table" id="compareBody"></div></dialog>
-<footer class="footer">Data source: ASUS India refurbished outlet. Available prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. Archived prices are last-observed listing prices, not current offers. “Not listed” means absent from multiple successful catalogue checks; it does not prove an item is sold out. “Notify Me / unavailable” is shown only when ASUS explicitly reports that state. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. A product-page warning appears only after two consecutive ASUS 404/410 checks; it does not change Buy/Notify Me availability and may still need manual review. This is an independent community project and is not affiliated with ASUS.</footer>
+</section>
+<footer class="footer" id="about">Data source: ASUS India refurbished outlet. Available prices and availability reflect the latest successful tracker observation, not a live checkout guarantee. Archived prices are last-observed listing prices, not current offers. “Not listed” means absent from multiple successful catalogue checks; it does not prove an item is sold out. “Notify Me / unavailable” is shown only when ASUS explicitly reports that state. “Recorded low” means the lowest price observed since this tracker began collecting history; it is not ASUS’s full historical price record. A product-page warning appears only after two consecutive ASUS 404/410 checks; it does not change Buy/Notify Me availability and may still need manual review. This is an independent community project and is not affiliated with ASUS.</footer>
 </main><script>
 const DATA_URL="./data/price_leaderboard.json",STATUS_URL="./data/system_status.json";let all=[],archived=[],category="all",viewMode="available";const selected=new Set();
 const fmt=n=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
@@ -265,6 +366,7 @@ const lowMeta=p.at_recorded_low?'<div class="low">✓ at tracker-recorded low</d
 const observations='<div class="meta">'+(p.observations||0)+' price observations</div>';
 return '<article class="product"><div class="photo">'+(p.image_url?'<img loading="lazy" src="'+esc(p.image_url)+'" alt="">':'<span>ASUS REFURBISHED</span>')+'</div><div class="body"><div class="tag">'+esc((p.category||"other").toUpperCase())+(p.part_number?' · '+esc(p.part_number):'')+'</div><div class="name">'+esc(p.name||"ASUS refurbished product")+'</div>'+status+pageCheck+'<div><span class="price">'+priceText+'</span>'+(p.original_price_inr&&hasPrice?'<span class="old">'+fmt(p.original_price_inr)+'</span>':'')+'</div>'+priceCaption+archiveMeta+(!archiveMode&&p.savings_inr?'<div class="meta">Listed saving: '+fmt(p.savings_inr)+'</div>':'')+observations+priceHistory+lowMeta+'<div class="actions"><a class="view" href="'+esc(p.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener">'+(archiveMode?'Open ASUS page':'View on ASUS')+' ↗</a><button class="details" data-detail="'+esc(key)+'">View price history & specs</button><button class="compare-add" data-compare="'+esc(key)+'">'+(selected.has(key)?'Remove from compare':'Add to compare')+'</button></div></div></article>';
 }).join("");
+enhanceProductCards();
 }async function load(){
 try{
 const r=await fetch(DATA_URL+"?t="+Date.now(),{cache:"no-store"});
@@ -308,5 +410,82 @@ document.querySelector("#sort").value="price";
 render();
 });
 document.querySelector("#archiveStatus").addEventListener("change",render);
-updateDock();loadStatus();document.querySelector("#closeModal").addEventListener("click",()=>document.querySelector("#detailModal").close());document.querySelector("#detailModal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("#detailModal").close()});document.querySelector("#search").addEventListener("input",render);["#minPrice","#maxPrice","#condition"].forEach(id=>document.querySelector(id).addEventListener("input",render));document.querySelector("#resetFilters").addEventListener("click",()=>{["#search","#minPrice","#maxPrice","#condition","#archiveStatus"].forEach(id=>document.querySelector(id).value="");document.querySelector("#sort").value="price";category="all";document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x.dataset.cat==="all"));render()});document.querySelector("#sort").addEventListener("change",render);document.querySelector("#categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});load();
+updateDock();addMagneticMotion();loadStatus();document.querySelector("#closeModal").addEventListener("click",()=>document.querySelector("#detailModal").close());document.querySelector("#detailModal").addEventListener("click",e=>{if(e.target===e.currentTarget)e.currentTarget.close()});document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelector("#detailModal").close()});document.querySelector("#search").addEventListener("input",render);["#minPrice","#maxPrice","#condition"].forEach(id=>document.querySelector(id).addEventListener("input",render));document.querySelector("#resetFilters").addEventListener("click",()=>{["#search","#minPrice","#maxPrice","#condition","#archiveStatus"].forEach(id=>document.querySelector(id).value="");document.querySelector("#sort").value="price";category="all";document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x.dataset.cat==="all"));render()});document.querySelector("#sort").addEventListener("change",render);document.querySelector("#categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x===b));render()});load();
+
+function applyTheme(theme){
+  const next=theme==="dark"?"dark":"light";
+  document.documentElement.dataset.theme=next;
+  try{localStorage.setItem("outlet-theme",next)}catch(e){}
+  const icon=document.querySelector("#themeIcon");
+  if(icon)icon.textContent=next==="dark"?"☀":"☾";
+  const meta=document.querySelector("#themeColor");
+  if(meta)meta.content=next==="dark"?"#080c12":"#f4f5f7";
+}
+document.querySelector("#themeToggle").addEventListener("click",()=>{
+  const currentTheme=document.documentElement.dataset.theme||"light";
+  applyTheme(currentTheme==="dark"?"light":"dark");
+});
+applyTheme(document.documentElement.dataset.theme||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+
+function addMagneticMotion(){
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
+  if(reduce||coarse)return;
+  document.querySelectorAll(".magnetic:not([data-magnetic])").forEach(el=>{
+    el.dataset.magnetic="1";
+    el.addEventListener("pointermove",event=>{
+      const rect=el.getBoundingClientRect();
+      const dx=(event.clientX-(rect.left+rect.width/2))*0.10;
+      const dy=(event.clientY-(rect.top+rect.height/2))*0.10;
+      el.style.setProperty("--mag-x",Math.max(-5,Math.min(5,dx))+"px");
+      el.style.setProperty("--mag-y",Math.max(-5,Math.min(5,dy))+"px");
+    });
+    el.addEventListener("pointerleave",()=>{
+      el.style.setProperty("--mag-x","0px");
+      el.style.setProperty("--mag-y","0px");
+    });
+  });
+}
+function enhanceProductCards(){
+  const reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
+  const cards=document.querySelectorAll("#products .product");
+  if(!reduce&&!coarse){
+    cards.forEach(card=>{
+      card.addEventListener("pointermove",event=>{
+        const rect=card.getBoundingClientRect();
+        const x=(event.clientX-rect.left)/rect.width-.5;
+        const y=(event.clientY-rect.top)/rect.height-.5;
+        card.style.setProperty("--tilt-x",(x*2.1).toFixed(2)+"deg");
+        card.style.setProperty("--tilt-y",(-y*2.1).toFixed(2)+"deg");
+      });
+      card.addEventListener("pointerleave",()=>{
+        card.style.setProperty("--tilt-x","0deg");
+        card.style.setProperty("--tilt-y","0deg");
+      });
+    });
+  }
+  if("IntersectionObserver" in window && !reduce){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },{threshold:.07});
+    cards.forEach((card,index)=>{
+      card.style.transitionDelay=Math.min(index%6,5)*45+"ms";
+      observer.observe(card);
+    });
+  }else cards.forEach(card=>card.classList.add("is-visible"));
+  addMagneticMotion();
+}
+document.querySelectorAll("[data-quick-cat]").forEach(link=>{
+  link.addEventListener("click",()=>{
+    category=link.dataset.quickCat;
+    document.querySelectorAll(".chip[data-cat]").forEach(chip=>chip.classList.toggle("active",chip.dataset.cat===category));
+    render();
+  });
+});
 </script></body></html>
