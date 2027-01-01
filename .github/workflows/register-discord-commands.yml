@@ -22,7 +22,7 @@ jobs:
         env:
           DISCORD_APPLICATION_ID: ${{ secrets.DISCORD_APPLICATION_ID }}
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
-          DISCORD_GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+          DISCORD_GUILD_ID: "1583178209443446889"
         run: |
           if [ -z "$DISCORD_APPLICATION_ID" ]; then
             echo "::error::Missing DISCORD_APPLICATION_ID repository secret."
@@ -30,10 +30,6 @@ jobs:
           fi
           if [ -z "$DISCORD_BOT_TOKEN" ]; then
             echo "::error::Missing DISCORD_BOT_TOKEN repository secret."
-            exit 1
-          fi
-          if [ -z "$DISCORD_GUILD_ID" ]; then
-            echo "::error::Missing DISCORD_GUILD_ID repository secret."
             exit 1
           fi
           node cloudflare-worker/register-commands.mjs
