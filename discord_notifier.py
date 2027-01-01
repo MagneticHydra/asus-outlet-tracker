@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from collections import defaultdict
@@ -402,23 +403,140 @@ def make_product_embed(
     add_field(embed["fields"], "🎟️ Includes", product.get("included_benefit"))
 
     specs = product.get("specs") if isinstance(product.get("specs"), dict) else {}
-    # Show only details explicitly found in this exact SKU's copy or verified page.
-    add_field(embed["fields"], "⚙️ CPU", specs.get("cpu"), True)
-    add_field(embed["fields"], "🎮 GPU", specs.get("gpu"), True)
-    add_field(embed["fields"], "💾 RAM", specs.get("ram"), True)
-    add_field(embed["fields"], "💽 Storage", specs.get("storage"), True)
-    add_field(embed["fields"], "🖥️ Display", specs.get("display"))
-    other_specs = []
-    if specs.get("os"):
-        other_specs.append(f"OS: {specs['os']}")
-    if specs.get("wifi"):
-        other_specs.append(f"Wi-Fi: {specs['wifi']}")
-    if specs.get("weight"):
-        other_specs.append(f"Weight: {specs['weight']}")
-    if specs.get("npu"):
-        other_specs.append(f"NPU: {specs['npu']}")
-    if other_specs:
-        add_field(embed["fields"], "Additional Specs", "\n".join(other_specs))
+    missing_spec = "Not reported in the verified ASUS source for this model/part number."
+
+    def spec_value(key: str) -> str | None:
+        value = specs.get(key)
+        if value is None or not str(value).strip():
+            return None
+        return " ".join(str(value).split())
+
+    def spec_group(items: tuple[tuple[str, str], ...]) -> str:
+        lines = [
+            f"{label}: {spec_value(key)}"
+            for key, label in items
+            if spec_value(key)
+        ]
+        return "\n".join(lines) if lines else missing_spec
+
+    gpu_text = spec_value("gpu") or ""
+    tgp_value = spec_value("gpu_tgp")
+    if not tgp_value:
+        tgp_match = re.search(
+            r"(?:up to\\s*)?\\d{2,3}(?:\\.\\d+)?\\s*W"
+            r"(?:\\s*\\(\\s*\\d{2,3}\\s*W\\s*\\+\\s*\\d{1,2}\\s*W\\s*\\))?",
+            gpu_text,
+            re.I,
+        )
+        tgp_value = tgp_match.group(0) if tgp_match else None
+    vram_value = spec_value("gpu_vram") or spec_value("vram")
+    if not vram_value:
+        vram_match = re.search(
+            r"\\b\\d+(?:\\.\\d+)?\\s*GB\\s*GDDR\\dX?\\b",
+            gpu_text,
+            re.I,
+        )
+        vram_value = vram_match.group(0) if vram_match else None
+    gpu_power_memory = []
+    if tgp_value:
+        gpu_power_memory.append(f"TGP / graphics power: {tgp_value}")
+    if vram_value:
+        gpu_power_memory.append(f"Dedicated VRAM: {vram_value}")
+    add_field(embed["fields"], "⚙️ CPU", spec_value("cpu") or missing_spec, True)
+    add_field(embed["fields"], "🎮 GPU", gpu_text or missing_spec, True)
+    add_field(
+        embed["fields"],
+        "⚡ GPU TGP / VRAM",
+        "\n".join(gpu_power_memory) if gpu_power_memory else missing_spec,
+        True,
+    )
+    add_field(embed["fields"], "💾 RAM", spec_value("ram") or missing_spec, True)
+    add_field(embed["fields"], "💽 Storage", spec_value("storage") or missing_spec, True)
+
+    display_text = spec_value("display") or missing_spec
+    if spec_value("display_source_conflict"):
+        display_text += "\n⚠️ " + str(spec_value("display_source_conflict"))
+    add_field(embed["fields"], "🖥️ Display", display_text)
+    add_field(
+        embed["fields"],
+        "🎨 Display gamut / brightness / HDR",
+        spec_group((
+            ("additional_features", "ASUS additional display details"),
+            ("display_details", "Display details"),
+            ("display_brightness", "Brightness"),
+            ("display_gamut", "Colour gamut"),
+            ("hdr", "HDR support / peak brightness"),
+        )),
+    )
+    add_field(
+        embed["fields"],
+        "🪟 OS & 🧠 NPU / AI",
+        spec_group((
+            ("os", "Operating system"),
+            ("npu", "NPU"),
+            ("myasus_features", "AI / MyASUS features"),
+        )),
+    )
+    add_field(
+        embed["fields"],
+        "📡 Network & wireless",
+        spec_group((
+            ("network", "Network"),
+            ("wifi", "Wi-Fi"),
+            ("bluetooth", "Bluetooth"),
+        )),
+    )
+    add_field(
+        embed["fields"],
+        "🔋 Battery & power",
+        spec_group((("battery", "Battery"), ("power", "Power adapter"))),
+    )
+    add_field(
+        embed["fields"],
+        "🔌 Ports & expansion",
+        spec_group((("ports", "I/O ports"), ("expansion_slots", "Expansion slots"))),
+    )
+    add_field(
+        embed["fields"],
+        "📷 Camera & 🔊 audio",
+        spec_group((("camera", "Camera"), ("audio", "Audio / speakers"))),
+    )
+    add_field(
+        embed["fields"],
+        "⌨️ Keyboard & touchpad",
+        spec_group((("keyboard", "Keyboard / touchpad"), ("touchpad", "Touchpad"))),
+    )
+    add_field(
+        embed["fields"],
+        "📐 Build & dimensions",
+        spec_group((
+            ("weight", "Weight"),
+            ("dimensions", "Dimensions"),
+            ("chassis_material", "Chassis material"),
+            ("military_grade", "Durability"),
+            ("color", "Colour"),
+        )),
+    )
+    add_field(
+        embed["fields"],
+        "🛡️ Software & security",
+        spec_group((
+            ("built_in_apps", "Built-in apps"),
+            ("office", "Microsoft Office"),
+            ("security", "Security"),
+            ("compliance", "Compliance"),
+            ("in_the_box", "In the box"),
+        )),
+    )
+
+    source = product.get("spec_source") if isinstance(product.get("spec_source"), dict) else {}
+    source_label = source.get("label") or (
+        "Spec source metadata was not recorded by the enrichment job."
+    )
+    source_url = safe_asus_url(source.get("url"))
+    if source_url:
+        source_label += f"\n{source_url}"
+    add_field(embed["fields"], "🔎 Spec verification", source_label)
 
     if product.get("missing_from_outlet"):
         missing_age = elapsed_seconds(product.get("missing_since"), checked_at)
