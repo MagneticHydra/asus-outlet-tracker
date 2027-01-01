@@ -15,6 +15,7 @@ test("health endpoint returns service status", async () => {
   assert.equal(health.ready, false);
   assert.deepEqual(health.checks, {
     github_scheduler: false,
+    outlet_change_monitor: false,
     discord_interactions: false,
     watchlist_storage: false,
     watch_dm: false,
@@ -40,6 +41,66 @@ test("health endpoint reports configured components without exposing secret valu
   assert.equal(health.ready, true);
   assert.ok(Object.values(health.checks).every(Boolean));
   assert.equal(body.includes("private-"), false);
+});
+
+
+test("scheduled monitor dispatches only when the ASUS outlet page changes", async () => {
+  const kv = new MemoryKV();
+  const env = { WATCHLISTS: kv, GITHUB_TOKEN: "private-github-token" };
+  const originalFetch = globalThis.fetch;
+  let currentPrice = "₹97,993";
+  let dispatchCount = 0;
+
+  const outletPage = () => {
+    const filler = "Refurbished laptop product information ".repeat(45);
+    return new Response(
+      "<html><body><h1>Refurbished Devices</h1>" +
+      "<p>ASUS TUF Gaming F16 FX608JHR-RV135WS</p>" +
+      "<p>Part Number: 90NR0NA1-M00790-RF</p>" +
+      "<p>" + currentPrice + "</p><p>Notify me</p>" +
+      filler + "</body></html>",
+      { status: 200 },
+    );
+  };
+
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.startsWith("https://www.asus.com/in/deals/outlet/")) {
+      return outletPage();
+    }
+    if (target.includes("/actions/workflows/test-scraper.yml/runs?")) {
+      return new Response(JSON.stringify({ workflow_runs: [] }), { status: 200 });
+    }
+    if (target.endsWith("/actions/workflows/test-scraper.yml/dispatches")) {
+      dispatchCount += 1;
+      assert.equal(options.method, "POST");
+      return new Response(null, { status: 204 });
+    }
+    throw new Error("Unexpected fetch: " + target);
+  };
+
+  const runPoll = async () => {
+    const ctx = { waitUntil(promise) { this.pending = promise; } };
+    await source.default.scheduled({}, env, ctx);
+    await ctx.pending;
+  };
+
+  try {
+    await runPoll(); // first poll establishes the baseline and performs one sync
+    assert.equal(dispatchCount, 1);
+
+    await runPoll(); // unchanged outlet: no workflow run
+    assert.equal(dispatchCount, 1);
+
+    currentPrice = "₹92,993"; // real price change on the page
+    await runPoll();
+    assert.equal(dispatchCount, 2);
+
+    await runPoll(); // same changed page: still no duplicate run
+    assert.equal(dispatchCount, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
 });
 
 test("unknown routes return 404", async () => {
