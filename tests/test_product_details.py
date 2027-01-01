@@ -212,5 +212,57 @@ class ModelNumberAndCopyParsingTests(unittest.TestCase):
         self.assertIn("512GB", specs.get("storage", ""))
 
 
+    def test_exact_outlet_fallback_requires_model_and_refurb_part_number(self):
+        from product_details import verify_outlet_sku_identity
+
+        class FakeResponse:
+            url = "https://www.asus.com/in/deals/outlet/"
+            text = """<html><body><article>
+                <a href="https://in.store.asus.com/example.html">ASUS Vivobook 15 X1504VAP-IN006WS (Refurbished Laptop)</a>
+                <div>Part Number: 90NB17T1-M00080-RF</div>
+            </article></body></html>"""
+            def raise_for_status(self):
+                return None
+
+        class FakeSession:
+            def get(self, *args, **kwargs):
+                return FakeResponse()
+
+        cache = {}
+        product = {
+            "name": "ASUS Vivobook 15 X1504VAP-IN006WS (Refurbished Laptop)",
+            "part_number": "90NB17T1-M00080-RF",
+        }
+        self.assertTrue(
+            verify_outlet_sku_identity(
+                product, "X1504VAP-IN006WS", FakeSession(), cache
+            )
+        )
+        wrong_part = dict(product, part_number="90NB17T1-WRONG-RF")
+        self.assertFalse(
+            verify_outlet_sku_identity(
+                wrong_part, "X1504VAP-IN006WS", FakeSession(), cache
+            )
+        )
+
+    def test_public_specs_are_not_reused_without_the_matching_refurb_part(self):
+        from product_details import verified_public_specs
+
+        cached = {
+            "public_verified_model": "X1504VAP-IN006WS",
+            "public_verified_part_number": "90NB17T1-M00080-RF",
+            "public_sku_identity_verified": True,
+            "public_specs": {"cpu": "Intel Core 3 100U"},
+        }
+        self.assertEqual(
+            verified_public_specs(cached, "X1504VAP-IN006WS", "90NB17T1-M00080-RF"),
+            {"cpu": "Intel Core 3 100U"},
+        )
+        self.assertEqual(
+            verified_public_specs(cached, "X1504VAP-IN006WS", "WRONG-PART-RF"),
+            {},
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
