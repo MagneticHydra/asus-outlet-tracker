@@ -277,12 +277,12 @@ const OUTLET_CATALOGUE_CACHE_MS = 2 * 60 * 1000;
 function autocompleteProductName(product) {
   let name = String(product?.name || "").trim();
   if (!name || name.toLowerCase() === "hot pick") {
-    const match = String(product?.description || "").match(/Refurbished Devices\\s+([^;]+)/i);
+    const match = String(product?.description || "").match(/Refurbished Devices\s+([^;]+)/i);
     if (match) name = match[1].trim();
   }
   return name
-    .replace(/;\\s*Copilot\\+ PC.*$/i, "")
-    .replace(/\\s*\\(Refurbished[^)]*\\)\\s*$/i, "")
+    .replace(/;\s*Copilot\\+ PC.*$/i, "")
+    .replace(/\s*\\(Refurbished[^)]*\\)\s*$/i, "")
     .trim() || "ASUS refurbished product";
 }
 
@@ -312,7 +312,7 @@ async function refreshOutletCatalogue(env) {
     if (typeof file.content !== "string" || file.encoding !== "base64") {
       throw new Error("GitHub returned an unsupported catalogue format.");
     }
-    const binary = atob(file.content.replace(/\\s/g, ""));
+    const binary = atob(file.content.replace(/\s/g, ""));
     const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
     const history = JSON.parse(new TextDecoder().decode(bytes));
     const sourceProducts = history && history.products && typeof history.products === "object"
@@ -364,7 +364,7 @@ function modelAutocompleteChoices(products, query, savedItems = []) {
     if (saved && matches(saved)) addChoice("Saved: " + saved, saved);
   }
 
-  const custom = String(query || "").trim().replace(/\\s+/g, " ");
+  const custom = String(query || "").trim().replace(/\s+/g, " ");
   const productChoiceLimit = custom.length >= 2 ? 24 : 25;
   for (const product of products) {
     const partNumber = String(product.part_number || "").trim();
