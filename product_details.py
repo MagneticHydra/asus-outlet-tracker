@@ -577,7 +577,23 @@ def parse_asus_where_to_buy_specs(
     candidates = []
     for node in soup.find_all(("tr", "article", "li", "div", "section")):
         text = " ".join(node.get_text(" ", strip=True).upper().split())
-        if expected_model in text and expected_part in text and len(text) <= 5000:
+        has_spec_labels = any(
+            marker in text
+            for marker in (
+                "OPERATING SYSTEM:",
+                "PROCESSOR:",
+                "GRAPHICS:",
+                "DISPLAY:",
+                "MEMORY:",
+                "STORAGE:",
+            )
+        )
+        if (
+            expected_model in text
+            and expected_part in text
+            and has_spec_labels
+            and len(text) <= 5000
+        ):
             candidates.append((len(text), node))
     if not candidates:
         raise ValueError(
