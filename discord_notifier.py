@@ -400,6 +400,24 @@ def make_product_embed(
     else:
         availability_text = "Availability not confirmed by ASUS"
     add_field(embed["fields"], "📦 Availability", availability_text, True)
+
+    url_check = product.get("url_check") if isinstance(product.get("url_check"), dict) else {}
+    url_status = url_check.get("status")
+    if url_status == "ghost_suspected":
+        code = url_check.get("http_status") or 404
+        add_field(
+            embed["fields"],
+            "🔎 Outlet Page Check",
+            f"HTTP {code} on two consecutive checks. The product page may be stale; stock status is unchanged.",
+        )
+    elif url_status == "not_found_once":
+        code = url_check.get("http_status") or 404
+        add_field(
+            embed["fields"],
+            "🔎 Outlet Page Check",
+            f"HTTP {code} once. Waiting for another check; stock status is unchanged.",
+        )
+
     add_field(embed["fields"], "🔖 Product code", product.get("part_number"), True)
 
     condition = product.get("condition") or "ASUS refurbished"
@@ -473,7 +491,7 @@ def make_product_embed(
         if isinstance(observations, list):
             sparkline = price_sparkline(observations)
             if sparkline:
-                history_lines.append(f"Trend: {sparkline}")
+                history_lines.append(f"Trend (old → new): {sparkline}")
         add_field(embed["fields"], "📉 Price history", "\n".join(history_lines))
 
     links = []
