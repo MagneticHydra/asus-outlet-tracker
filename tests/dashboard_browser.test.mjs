@@ -544,6 +544,7 @@ try {
     }
     assert.ok(await page.locator("#detailBody .spec-provenance").count() === 1);
     await page.locator("#closeModal").click();
+    await page.locator('.catalog-tab[data-view="available"]').click();
 
     // Archived TUF F16: the conflicting 165Hz listing copy vs 144Hz ASUS model-family spec must be explicit.
     await page.locator('.catalog-tab[data-view="archive"]').click();
