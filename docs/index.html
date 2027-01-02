@@ -1146,15 +1146,15 @@ function bindChart(points){
 const CORE_SPEC_KEYS=["cpu","gpu","ram","storage","display"];
 const SPEC_LABELS={
   os:"OS",cpu:"CPU",gpu:"GPU",ram:"RAM",npu:"NPU",display:"Display",
-  storage:"Storage",expansion_slots:"Expansion slots",wifi:"Wi-Fi",
-  "i/o ports":"I/O ports",ports:"I/O ports",io_ports:"I/O ports",
-  color_gamut:"Color gamut",refresh_rate:"Refresh rate",
-  display_source_conflict:"Display source conflict",gpu_tgp:"GPU TGP",
-  gpu_vram:"GPU VRAM",vram:"VRAM",cpu_cores:"CPU cores",threads:"Threads",
+  storage:"Storage","expansion slots":"Expansion slots",wifi:"Wi-Fi",
+  "i/o ports":"I/O ports",ports:"I/O ports","io ports":"I/O ports",
+  "color gamut":"Color gamut","refresh rate":"Refresh rate",
+  "display source conflict":"Display source conflict","gpu tgp":"GPU TGP",
+  "gpu vram":"GPU VRAM",vram:"VRAM","cpu cores":"CPU cores",threads:"Threads",
   battery:"Battery",weight:"Weight",dimensions:"Dimensions",camera:"Camera",
   keyboard:"Keyboard",audio:"Audio",network:"Network",power:"Power",
   bluetooth:"Bluetooth",color:"Color",office:"Office",security:"Security",
-  chassis_material:"Chassis material",ports:"I/O ports"
+  "chassis material":"Chassis material"
 };
 function specLabel(key){
   const normalized=String(key??"")
