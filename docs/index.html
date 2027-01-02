@@ -428,6 +428,14 @@ main{padding-top:35px}
 .compare-table thead th:not(:first-child),.compare-table tbody td:not(:first-child){
   width:240px;min-width:240px;max-width:240px;box-sizing:border-box;overflow-wrap:anywhere;
 }
+@media(max-width:600px){
+  .compare-table th:first-child,.compare-table td:first-child{
+    width:136px;min-width:136px;max-width:136px;
+  }
+  .compare-table thead th:not(:first-child),.compare-table tbody td:not(:first-child){
+    width:210px;min-width:210px;max-width:210px;
+  }
+}
 .compare-table td.different{background:var(--accent-soft)}
 .compare-product{display:flex;align-items:center;gap:8px;max-width:180px}
 .compare-product .compare-thumb-frame{width:52px;height:44px;flex-basis:52px}
