@@ -507,6 +507,37 @@ async function discordInteractionRequest(interaction) {
   });
 }
 
+test("help command is available to non-admin members and replies privately", async () => {
+  const env = {
+    DISCORD_PUBLIC_KEY: publicKeyHex,
+    DISCORD_APPLICATION_ID: "app-id",
+  };
+  const interaction = {
+    type: 2,
+    guild_id: "guild-1",
+    member: { permissions: "0", user: { id: "user-1" } },
+    token: "interaction-token",
+    application_id: "app-id",
+    data: { name: "help" },
+  };
+  const response = await source.default.fetch(
+    await discordInteractionRequest(interaction),
+    env,
+    {},
+  );
+  assert.equal(response.status, 200);
+  const result = await response.json();
+  assert.equal(result.type, 4);
+  assert.equal(result.data.flags, 64);
+  assert.ok(result.data.content.includes("/watch"));
+  assert.ok(result.data.content.includes("/watchlist"));
+  assert.ok(result.data.content.includes("/unwatch"));
+  assert.ok(result.data.content.includes("/check"));
+  assert.ok(result.data.content.includes("/trackerstatus"));
+  assert.match(result.data.content, /up to 20 models/i);
+  assert.match(result.data.content, /admin commands/i);
+});
+
 test("watch, watchlist and unwatch are private and scoped by Discord user", async () => {
   const kv = new MemoryKV();
   const env = {
