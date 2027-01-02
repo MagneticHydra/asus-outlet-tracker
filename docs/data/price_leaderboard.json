@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T09:10:00.121646+00:00",
+  "generated_at": "2027-01-02T11:21:07.999863+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 23,
@@ -212,7 +212,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1221,7 +1221,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:42:10.971232+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1430,7 +1430,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1551,7 +1551,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1678,7 +1678,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1877,7 +1877,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2219,7 +2219,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2450,7 +2450,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2955,7 +2955,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3964,7 +3964,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:42:10.971232+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4214,7 +4214,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:06:37.862732+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -5223,7 +5223,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T08:42:10.971232+00:00",
+        "checked_at": "2027-01-02T11:21:07.999863+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -5271,6 +5271,115 @@
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB1832-M003R0-RF",
+      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T11:21:07.999863+00:00",
+      "price_inr": 53193.0,
+      "last_seen_price_inr": 53193.0,
+      "original_price_inr": 116990.0,
+      "recorded_low_inr": 53193.0,
+      "highest_recorded_price_inr": 53193.0,
+      "observations": 9,
+      "price_trend": [
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0,
+        53193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T16:39:12.574410+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-25T20:57:10.586910+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-26T22:23:48.641592+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-27T23:00:26.865829+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-29T03:39:20.409066+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-30T07:13:36.801057+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2026-12-31T08:46:36.951201+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2027-01-01T10:31:34.639858+00:00",
+          "price_inr": 53193.0
+        },
+        {
+          "checked_at": "2027-01-02T11:21:07.999863+00:00",
+          "price_inr": 53193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-27T23:00:26.865829+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "AMD Radeon Graphics",
+        "display": "16-inch FHD+ (1920 x 1200), 60Hz, 300 nits",
+        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.4mm Key-travel, Precision touchpad",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.88 kg (4.14 lbs)",
+        "dimensions": "35.87 x 24.95 x 1.99 ~ 1.99 cm (14.12\" x 9.82\" x 0.78\" ~ 0.78\")",
+        "built_in_apps": "MyASUS",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "refresh_rate": "60 Hz",
+        "cpu": "AMD Ryzen 5 150",
+        "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB"
+      },
+      "spec_source": {
+        "level": "exact_sku_reference",
+        "label": "Exact ASUS SKU reference (full model + part number matched)",
+        "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop.html",
+        "model_number": "M1605NAQ-MB095WS",
+        "part_number": "90NB1832-M003R0-RF",
+        "urls": [
+          "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop.html",
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-m1605/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB17H6-M00C20-RF",
       "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
@@ -6943,110 +7052,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB1832-M003R0-RF",
-      "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T10:31:34.639858+00:00",
-      "price_inr": 53193.0,
-      "last_seen_price_inr": 53193.0,
-      "original_price_inr": 116990.0,
-      "recorded_low_inr": 53193.0,
-      "highest_recorded_price_inr": 53193.0,
-      "observations": 8,
-      "price_trend": [
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0,
-        53193.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T16:39:12.574410+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-25T20:57:10.586910+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-26T22:23:48.641592+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-27T23:00:26.865829+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-29T03:39:20.409066+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-30T07:13:36.801057+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2026-12-31T08:46:36.951201+00:00",
-          "price_inr": 53193.0
-        },
-        {
-          "checked_at": "2027-01-01T10:31:34.639858+00:00",
-          "price_inr": 53193.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-27T23:00:26.865829+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-m1605naq_clr_slvr_fngrprnt_1_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "AMD Radeon Graphics",
-        "display": "16-inch FHD+ (1920 x 1200), 60Hz, 300 nits",
-        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
-        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.4mm Key-travel, Precision touchpad",
-        "camera": "720p HD camera, With privacy shutter",
-        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.88 kg (4.14 lbs)",
-        "dimensions": "35.87 x 24.95 x 1.99 ~ 1.99 cm (14.12\" x 9.82\" x 0.78\" ~ 0.78\")",
-        "built_in_apps": "MyASUS",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "refresh_rate": "60 Hz",
-        "cpu": "AMD Ryzen 5 150",
-        "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB"
-      },
-      "spec_source": {
-        "level": "exact_sku_reference",
-        "label": "Exact ASUS SKU reference (full model + part number matched)",
-        "url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop.html",
-        "model_number": "M1605NAQ-MB095WS",
-        "part_number": "90NB1832-M003R0-RF",
-        "urls": [
-          "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop.html",
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-m1605/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Everything is smoother with the refurbished ASUS Vivobook 16, the feature-packed laptop with a brilliant FHD+ (1920 by 1200) display1 for students and everyday use. And everything’s easier too, thanks to user-friendly features including a 180° lay-flat hinge, a physical webcam shield and dedicated function keys to turn your mic on or off. Enjoy the smooth power of ASUS Vivobook 16!",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NR0M53-M00680-RF",
       "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
       "category": "rog",
@@ -7054,7 +7059,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -7116,7 +7121,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -7178,7 +7183,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -7240,7 +7245,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -7301,7 +7306,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -7363,7 +7368,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -7425,7 +7430,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -7487,7 +7492,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7549,7 +7554,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7611,7 +7616,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -7673,7 +7678,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -7735,7 +7740,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -7797,7 +7802,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -7859,7 +7864,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -7921,7 +7926,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -7983,7 +7988,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 51,
+      "missing_checks": 52,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,
