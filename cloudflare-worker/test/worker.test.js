@@ -164,11 +164,13 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
         },
         {
           id: "300000000000000004",
-          webhook_id: "123456789012345678",
+          webhook_id: "888888888888888888",
           timestamp: new Date().toISOString(),
           embeds: [{
             title: "🟢 Product Available",
+            description: "**ASUS Vivobook test**",
             fields: [{ name: "🔖 Product code", value: "90NB-TEST-RF" }],
+            footer: { text: "ASUS India • Refurbished Outlet Tracker" },
           }],
         },
         {
@@ -180,6 +182,16 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
             fields: [{ name: "🔖 Product code", value: "90NB-OTHER-RF" }],
           }],
         },
+        {
+          id: "300000000000000006",
+          webhook_id: "777777777777777777",
+          timestamp: new Date().toISOString(),
+          embeds: [{
+            title: "🟢 Product Available",
+            description: "**ASUS Vivobook test**\\nProduct code: 90NB-TEST-RF",
+            footer: { text: "ASUS India • Refurbished Outlet Tracker" },
+          }],
+        },
       ]), { status: 200 });
     }
     if (target.endsWith("/channels/234567890123456789/messages/bulk-delete")) {
@@ -188,6 +200,7 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
       assert.deepEqual(ids.sort(), [
         "300000000000000001",
         "300000000000000004",
+        "300000000000000006",
       ]);
       deleted.push(...ids.map((id) =>
         "https://discord.com/api/v10/channels/234567890123456789/messages/" + id
@@ -196,7 +209,8 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     }
     if (
       target.endsWith("/channels/234567890123456789/messages/300000000000000001") ||
-      target.endsWith("/channels/234567890123456789/messages/300000000000000004")
+      target.endsWith("/channels/234567890123456789/messages/300000000000000004") ||
+      target.endsWith("/channels/234567890123456789/messages/300000000000000006")
     ) {
       assert.equal(options.method, "DELETE");
       deleted.push(target);
@@ -232,13 +246,14 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     assert.equal(response.status, 200);
     const result = await response.json();
     assert.equal(result.complete, true);
-    assert.equal(result.deleted, 2);
-    assert.equal(result.duplicate_cards_deleted, 1);
-    assert.equal(result.total_duplicate_cards_deleted, 1);
-    assert.equal(result.scanned, 5);
-    assert.equal(deleted.length, 2);
+    assert.equal(result.deleted, 3);
+    assert.equal(result.duplicate_cards_deleted, 2);
+    assert.equal(result.total_duplicate_cards_deleted, 2);
+    assert.equal(result.scanned, 6);
+    assert.equal(deleted.length, 3);
     assert.ok(deleted.some((url) => url.endsWith("/300000000000000001")));
     assert.ok(deleted.some((url) => url.endsWith("/300000000000000004")));
+    assert.ok(deleted.some((url) => url.endsWith("/300000000000000006")));
     assert.ok(!deleted.some((url) => url.endsWith("/300000000000000002")));
     assert.equal(historyFetches, 1);
 
@@ -256,7 +271,7 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     );
     const secondResult = await secondResponse.json();
     assert.equal(secondResult.already_complete, true);
-    assert.equal(deleted.length, 2);
+    assert.equal(deleted.length, 3);
     assert.equal(historyFetches, 1);
   } finally {
     globalThis.fetch = originalFetch;
@@ -295,7 +310,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v2", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v3", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;

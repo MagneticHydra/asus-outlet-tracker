@@ -65,7 +65,7 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v2";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v3";
 const LEGACY_EVENT_EMBED_TITLES = new Set([
   "🆕 Product Added",
   "🟢 Product Back in Stock",
@@ -142,8 +142,20 @@ function productCodeFromMessage(message) {
         .match(/\b[A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+\b/);
       if (match) return match[0];
     }
+
+    // Older tracker versions placed "Product code: ..." in the description.
+    const descriptionMatch = String(embed?.description || "").toUpperCase()
+      .match(/(?:PRODUCT\s+CODE|PART\s+(?:NUMBER|NO\.?))\s*[:：]\s*([A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+)/);
+    if (descriptionMatch) return descriptionMatch[1];
   }
   return null;
+}
+
+function hasTrackerProductCardSignature(message) {
+  const embeds = Array.isArray(message?.embeds) ? message.embeds : [];
+  return embeds.some((embed) =>
+    String(embed?.footer?.text || "").trim() === "ASUS India • Refurbished Outlet Tracker"
+  );
 }
 
 function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) {
@@ -154,7 +166,11 @@ function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) {
 }
 
 function isDuplicateTrackerProductCard(message, webhookIds, canonicalProductCards) {
-  if (!message || !webhookIds.has(String(message.webhook_id || ""))) return false;
+  if (!message) return false;
+  const knownTrackerWebhook = webhookIds.has(String(message.webhook_id || ""));
+  // Retired webhooks can leave old tracker cards behind. The exact historical
+  // footer is an alternate ownership marker, but still requires a known SKU.
+  if (!knownTrackerWebhook && !hasTrackerProductCardSignature(message)) return false;
   const productCode = productCodeFromMessage(message);
   if (!productCode) return false;
   const canonicalMessageId = canonicalProductCards?.[productCode];
@@ -1107,7 +1123,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-duplicate-card-scan-v2" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-duplicate-card-scan-v3" },
         checks,
       });
     }
