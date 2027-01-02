@@ -164,11 +164,13 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
         },
         {
           id: "300000000000000004",
-          webhook_id: "123456789012345678",
+          webhook_id: "888888888888888888",
           timestamp: new Date().toISOString(),
           embeds: [{
             title: "🟢 Product Available",
+            description: "**ASUS Vivobook test**",
             fields: [{ name: "🔖 Product code", value: "90NB-TEST-RF" }],
+            footer: { text: "ASUS India • Refurbished Outlet Tracker" },
           }],
         },
         {
@@ -295,7 +297,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v2", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v3", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
