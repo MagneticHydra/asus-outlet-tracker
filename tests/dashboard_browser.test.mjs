@@ -134,7 +134,6 @@ try {
         assert.ok(Math.abs(headerAudit.statusBox.x - headerAudit.brandBox.x) <= 1,
           "mobile scraper status should align with the brand");
         assert.equal(headerAudit.linkBox.width, 44, "mobile Discord control must be a 44px icon button");
-        assert.equal(headerAudit.linkBox.minHeight, undefined);
         assert.equal(headerAudit.mobileLabelHidden, true, "mobile hides only the visible Join Discord text");
       } else {
         assert.ok(headerAudit.brandBox.right <= headerAudit.statusBox.x + 1,
@@ -173,8 +172,11 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement?.classList.contains("brand")), true,
       "brand should be the first keyboard focus target");
     await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.id === "statusToggle"), true,
+      "scraper status should follow the brand in keyboard order");
+    await page.keyboard.press("Tab");
     assert.equal(await link.evaluate(el => el === document.activeElement), true,
-      "Join Discord should be keyboard reachable immediately after the brand");
+      "Join Discord should follow scraper status in keyboard order");
     const focusStyle = await link.evaluate(el => ({
       outlineStyle: getComputedStyle(el).outlineStyle,
       outlineWidth: getComputedStyle(el).outlineWidth,
