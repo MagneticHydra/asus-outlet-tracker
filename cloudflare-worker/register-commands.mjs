@@ -11,6 +11,13 @@ if (guildId && !/^\d{17,20}$/.test(guildId)) {
 
 const commands = [
   {
+    name: "help",
+    description: "Show Nakime's commands and how to use the tracker",
+    type: 1,
+    integration_types: [0],
+    contexts: [0],
+  },
+  {
     name: "check",
     description: "Run an ASUS outlet check now",
     type: 1,
