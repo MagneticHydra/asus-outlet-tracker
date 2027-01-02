@@ -884,24 +884,42 @@ async function autocompleteWatchModel(interaction, env) {
   return modelAutocompleteChoices(products, query, selectedCategory);
 }
 
-function helpCommandMessage() {
-  return [
-    "**Nakime — ASUS India Outlet Tracker**",
-    "",
-    "**Personal watchlist commands** *(private replies)*",
-    "`/watch` — Choose a category, then select a model. Nakime will DM you when that model gets a tracked update, such as a new listing, restock, price change or availability change. You can watch up to 20 models.",
-    "`/watchlist` — View the models on your personal watchlist.",
-    "`/unwatch` — Choose the category and saved model you want to remove.",
-    "",
-    "**Admin commands**",
-    "`/check` — Run an ASUS outlet check now. Available to server administrators.",
-    "`/trackerstatus` — Show the latest tracker workflow status. Available to server administrators.",
-    "",
-    "**Where to find current products**",
-    "The category channels (`#vivobook`, `#zenbook`, `#tuf`, `#rog`, `#aio` and `#other`) contain the live product cards. Nakime's tracker edits each model's existing card when its price or availability changes; the old public event feeds are retired.",
-    "",
-    "Watchlist replies are private, and personal updates are sent by DM. Updates reflect the latest successful tracker observations, not a guaranteed live stock reservation.",
-  ].join("\n");
+function helpCommandEmbed() {
+  return {
+    title: "Nakime • Help Centre",
+    description: "Your guide to the ASUS India refurbished outlet tracker. Pick a command below to get started.",
+    color: 0x5865f2,
+    fields: [
+      {
+        name: "PERSONAL WATCHLIST",
+        value: [
+          "`/watch` — Add a model and get private DM updates.",
+          "`/watchlist` — View your saved models.",
+          "`/unwatch` — Remove a model from your list.",
+          "",
+          "You can save up to **20 models**.",
+        ].join("\n"),
+      },
+      {
+        name: "TRACKER CONTROLS • ADMIN ONLY",
+        value: [
+          "`/check` — Run an ASUS outlet check now.",
+          "`/trackerstatus` — View the latest tracker run.",
+        ].join("\n"),
+      },
+      {
+        name: "LIVE PRODUCT CARDS",
+        value: "Browse `#vivobook`, `#zenbook`, `#tuf`, `#rog`, `#aio` and `#other`. Each model has one live card that Nakime edits when its price or availability changes.",
+      },
+      {
+        name: "NOTIFICATIONS",
+        value: "Watchlist replies are private, and matching updates arrive by DM. Status reflects the latest successful tracker observation.",
+      },
+    ],
+    footer: {
+      text: "ASUS India Outlet Tracker • Nakime",
+    },
+  };
 }
 
 async function runWatchCommand(command, interaction, env) {
@@ -1165,7 +1183,7 @@ async function handleInteraction(interaction, env, ctx) {
 
   const command = interaction.data?.name;
   if (command === "help") {
-    return json({ type: 4, data: { content: helpCommandMessage(), flags: 64 } });
+    return json({ type: 4, data: { embeds: [helpCommandEmbed()], flags: 64 } });
   }
   if (command === "watch" || command === "unwatch" || command === "watchlist") {
     ctx.waitUntil((async () => {
