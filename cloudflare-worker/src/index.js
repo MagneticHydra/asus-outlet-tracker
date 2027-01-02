@@ -65,7 +65,7 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-event-embeds:v1";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v2";
 const LEGACY_EVENT_EMBED_TITLES = new Set([
   "🆕 Product Added",
   "🟢 Product Back in Stock",
@@ -128,10 +128,37 @@ async function discordBotApi(path, env, options = {}) {
   return body;
 }
 
-function isLegacyTrackerEventMessage(message, webhookIds) {
+function productCodeFromMessage(message) {
+  const embeds = Array.isArray(message?.embeds) ? message.embeds : [];
+  for (const embed of embeds) {
+    const fields = Array.isArray(embed?.fields) ? embed.fields : [];
+    for (const field of fields) {
+      const label = String(field?.name || "")
+        .replace(/[^A-Za-z0-9]+/g, " ")
+        .trim()
+        .toLowerCase();
+      if (!["product code", "part number", "part no"].includes(label)) continue;
+      const match = String(field?.value || "").toUpperCase()
+        .match(/\b[A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+\b/);
+      if (match) return match[0];
+    }
+  }
+  return null;
+}
+
+function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) {
   if (!message || !webhookIds.has(String(message.webhook_id || ""))) return false;
+  if (canonicalMessageIds.has(String(message.id || ""))) return false;
   const embeds = Array.isArray(message.embeds) ? message.embeds : [];
   return embeds.some((embed) => LEGACY_EVENT_EMBED_TITLES.has(String(embed?.title || "")));
+}
+
+function isDuplicateTrackerProductCard(message, webhookIds, canonicalProductCards) {
+  if (!message || !webhookIds.has(String(message.webhook_id || ""))) return false;
+  const productCode = productCodeFromMessage(message);
+  if (!productCode) return false;
+  const canonicalMessageId = canonicalProductCards?.[productCode];
+  return Boolean(canonicalMessageId && String(message.id || "") !== String(canonicalMessageId));
 }
 
 async function handleLegacyEventCleanupRequest(request, env) {
@@ -165,18 +192,30 @@ async function handleLegacyEventCleanupRequest(request, env) {
   if (!webhookEntries.length || webhookEntries.length > 16) {
     return json({ error: "Supply between 1 and 16 configured ASUS Discord webhook URLs." }, 400);
   }
+  const suppliedCanonicalCards = payload && typeof payload.canonical_product_cards === "object" &&
+    !Array.isArray(payload.canonical_product_cards) ? payload.canonical_product_cards : {};
+  const canonicalProductCards = {};
+  for (const [partNumber, messageId] of Object.entries(suppliedCanonicalCards)) {
+    const code = String(partNumber || "").trim().toUpperCase();
+    const id = String(messageId || "").trim();
+    if (/^[A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+$/.test(code) && /^\d{5,30}$/.test(id)) {
+      canonicalProductCards[code] = id;
+    }
+  }
 
   try {
     const stored = await env.WATCHLISTS.get(LEGACY_EVENT_CLEANUP_KEY, "json");
     const state = stored && typeof stored === "object"
       ? { ...stored, channels: { ...(stored.channels || {}) } }
-      : { completed: false, channels: {}, scanned: 0, deleted: 0 };
+      : { completed: false, channels: {}, scanned: 0, deleted: 0, duplicate_cards_deleted: 0 };
     if (state.completed) {
       return json({
         complete: true,
         already_complete: true,
         scanned: Number(state.scanned || 0),
         deleted: Number(state.deleted || 0),
+        duplicate_cards_deleted: 0,
+        total_duplicate_cards_deleted: Number(state.duplicate_cards_deleted || 0),
       });
     }
 
@@ -201,17 +240,25 @@ async function handleLegacyEventCleanupRequest(request, env) {
         ? state.channels[channelId]
         : { before: null, done: false, scanned: 0, deleted: 0, webhook_ids: [] };
       current.webhook_ids = [...new Set([...(current.webhook_ids || []), ...ids])];
+      current.canonical_product_cards = {
+        ...(current.canonical_product_cards || {}),
+        ...canonicalProductCards,
+      };
       state.channels[channelId] = current;
     }
 
     let pagesThisRequest = 0;
     let scannedThisRequest = 0;
     let deletedThisRequest = 0;
+    let duplicateCardsDeletedThisRequest = 0;
     let individualDeletesThisRequest = 0;
 
     for (const [channelId, channelState] of Object.entries(state.channels)) {
       if (channelState.done || pagesThisRequest >= LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST) continue;
       const webhookIds = new Set((channelState.webhook_ids || []).map(String));
+      const canonicalMessageIds = new Set(
+        Object.values(channelState.canonical_product_cards || {}).map(String),
+      );
 
       while (!channelState.done && pagesThisRequest < LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST) {
         let path = "/channels/" + encodeURIComponent(channelId) + "/messages?limit=100";
@@ -226,7 +273,17 @@ async function handleLegacyEventCleanupRequest(request, env) {
           break;
         }
 
-        const targets = messages.filter((message) => isLegacyTrackerEventMessage(message, webhookIds));
+        const duplicateTargetIds = new Set(
+          messages
+            .filter((message) => isDuplicateTrackerProductCard(
+              message, webhookIds, channelState.canonical_product_cards,
+            ))
+            .map((message) => String(message.id)),
+        );
+        const targets = messages.filter((message) =>
+          isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) ||
+          duplicateTargetIds.has(String(message.id)),
+        );
         const recent = [];
         const older = [];
         const bulkCutoff = Date.now() - DISCORD_BULK_DELETE_MAX_AGE_MS;
@@ -272,6 +329,13 @@ async function handleLegacyEventCleanupRequest(request, env) {
         channelState.scanned = Number(channelState.scanned || 0) + messages.length;
         state.scanned = Number(state.scanned || 0) + messages.length;
         state.deleted = Number(state.deleted || 0) + (recent.length + olderToDelete.length);
+        const duplicateDeletedOnPage = [...recent, ...olderToDelete]
+          .filter((message) => duplicateTargetIds.has(String(message.id))).length;
+        duplicateCardsDeletedThisRequest += duplicateDeletedOnPage;
+        channelState.duplicate_cards_deleted =
+          Number(channelState.duplicate_cards_deleted || 0) + duplicateDeletedOnPage;
+        state.duplicate_cards_deleted =
+          Number(state.duplicate_cards_deleted || 0) + duplicateDeletedOnPage;
 
         // If a page contains more old messages than this invocation can safely
         // delete, keep its cursor unchanged. Already-deleted entries disappear
@@ -282,8 +346,10 @@ async function handleLegacyEventCleanupRequest(request, env) {
             complete: false,
             scanned: scannedThisRequest,
             deleted: deletedThisRequest,
+            duplicate_cards_deleted: duplicateCardsDeletedThisRequest,
             total_scanned: state.scanned,
             total_deleted: state.deleted,
+            total_duplicate_cards_deleted: Number(state.duplicate_cards_deleted || 0),
             pending: true,
           });
         }
@@ -302,8 +368,10 @@ async function handleLegacyEventCleanupRequest(request, env) {
       complete: Boolean(state.completed),
       scanned: scannedThisRequest,
       deleted: deletedThisRequest,
+      duplicate_cards_deleted: duplicateCardsDeletedThisRequest,
       total_scanned: Number(state.scanned || 0),
       total_deleted: Number(state.deleted || 0),
+      total_duplicate_cards_deleted: Number(state.duplicate_cards_deleted || 0),
       channels_complete: Object.values(state.channels).filter((channel) => channel.done).length,
       channels_total: Object.values(state.channels).length,
       pending: !state.completed,
@@ -1039,7 +1107,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_event_cleanup: "one-time-history-scan-v1" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-duplicate-card-scan-v2" },
         checks,
       });
     }
