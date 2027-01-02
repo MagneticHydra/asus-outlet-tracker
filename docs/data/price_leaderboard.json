@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02T15:33:07.420336+00:00",
+  "generated_at": "2027-01-02T16:34:03.053209+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
-  "available_priced_count": 22,
+  "available_priced_count": 21,
   "products": [
     {
       "part_number": "90NB0ZR1-M07NA0-RF",
@@ -212,7 +212,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -459,7 +459,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -586,7 +586,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1093,7 +1093,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1460,124 +1460,6 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refurbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90PT03W1-M00FP0-RF",
-      "name": "ASUS AiO V470 V470VA-KWPE005WS (Refurbished All-In-One)",
-      "category": "aio",
-      "price_inr": 66392.0,
-      "original_price_inr": 82990.0,
-      "savings_inr": 16598.0,
-      "recorded_low_inr": 66392.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 14,
-      "price_trend": [
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 66392.0
-        }
-      ],
-      "highest_recorded_price_inr": 66392.0,
-      "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
-        "color": "White",
-        "cpu": "Intel Core i5-13420H",
-        "gpu": "Intel UHD Graphics",
-        "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
-        "display": "27-inch FHD (1920 x 1080), 100Hz, 300 nits",
-        "refresh_rate": "100 Hz"
-      },
-      "spec_source": {
-        "level": "exact_sku_reference",
-        "label": "Exact ASUS SKU reference (full model + part number matched)",
-        "url": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
-        "model_number": "V470VA-KWPE005WS",
-        "part_number": "90PT03W1-M00FP0-RF",
-        "urls": [
-          "https://in.store.asus.com/rog/catalog/product/view/id/10822",
-          "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1985,7 +1867,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2091,7 +1973,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2217,7 +2099,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2577,7 +2459,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2827,7 +2709,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3074,7 +2956,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3201,7 +3083,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3708,7 +3590,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4086,7 +3968,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4333,7 +4215,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4460,7 +4342,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4967,7 +4849,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T14:33:05.373761+00:00",
+        "checked_at": "2027-01-02T16:34:03.053209+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -5136,10 +5018,10 @@
       "condition": "ASUS refurbished"
     }
   ],
-  "at_or_below_recorded_low_count": 22,
-  "archive_count": 34,
+  "at_or_below_recorded_low_count": 21,
+  "archive_count": 35,
   "archive_status_counts": {
-    "notify_me": 18,
+    "notify_me": 19,
     "not_listed": 16
   },
   "archive_products": [
@@ -5967,6 +5849,130 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90PT03W1-M00FP0-RF",
+      "name": "ASUS AiO V470 V470VA-KWPE005WS (Refurbished All-In-One)",
+      "category": "aio",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 66392.0,
+      "last_seen_price_inr": 66392.0,
+      "original_price_inr": 82990.0,
+      "recorded_low_inr": 66392.0,
+      "highest_recorded_price_inr": 66392.0,
+      "observations": 14,
+      "price_trend": [
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 66392.0
+        }
+      ],
+      "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
+        "color": "White",
+        "cpu": "Intel Core i5-13420H",
+        "gpu": "Intel UHD Graphics",
+        "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+        "display": "27-inch FHD (1920 x 1080), 100Hz, 300 nits",
+        "refresh_rate": "100 Hz"
+      },
+      "spec_source": {
+        "level": "exact_sku_reference",
+        "label": "Exact ASUS SKU reference (full model + part number matched)",
+        "url": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+        "model_number": "V470VA-KWPE005WS",
+        "part_number": "90PT03W1-M00FP0-RF",
+        "urls": [
+          "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+          "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
       "condition": "ASUS refurbished"
     },
     {
@@ -7065,7 +7071,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -7127,7 +7133,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -7189,7 +7195,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -7251,7 +7257,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -7312,7 +7318,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -7374,7 +7380,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -7436,7 +7442,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -7498,7 +7504,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7560,7 +7566,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7622,7 +7628,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -7684,7 +7690,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -7746,7 +7752,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -7808,7 +7814,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -7870,7 +7876,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -7932,7 +7938,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -7994,7 +8000,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 65,
+      "missing_checks": 66,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,

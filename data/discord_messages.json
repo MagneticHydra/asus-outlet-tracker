@@ -72,7 +72,7 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387731143168083",
-          "embed_hash": "7f718d4e62f3fa084241391187be79aec2d471a45be4c86af2ba7277d84aa2b4"
+          "embed_hash": "acff5dccca2d42e79e1ed274dcb5aa6dee8018dadd17f029f50b86bf1189fba6"
         }
       },
       "state": {
@@ -289,18 +289,18 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "5bbcbaae91a1f3846cc7252f75785c7a1fedce671923f68e7e28fa5e178829d3"
+          "embed_hash": "e72b1f2a0bba502f430990d49e0ddeac1d1e4283a4236e69c4e4f5083a7cd093"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "available",
-        "status_changed_at": "2027-01-02T15:33:07.420336+00:00",
-        "available_since": "2027-01-02T15:33:07.420336+00:00",
-        "unavailable_since": null,
-        "last_transition": "restock",
-        "last_transition_at": "2027-01-02T15:33:07.420336+00:00",
-        "listed_for_seconds": 3642,
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2027-01-02T16:34:03.053209+00:00",
+        "available_since": null,
+        "unavailable_since": "2027-01-02T16:34:03.053209+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2027-01-02T16:34:03.053209+00:00",
+        "listed_for_seconds": 3655,
         "restocked_after_seconds": 3602
       }
     },
