@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T16:52:52.518963+00:00",
+  "generated_at": "2027-01-02T17:56:06.628696+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 21,
@@ -212,7 +212,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -966,7 +966,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1093,7 +1093,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1302,7 +1302,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1423,7 +1423,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1631,7 +1631,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1973,7 +1973,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2204,7 +2204,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2709,7 +2709,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3463,7 +3463,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3590,7 +3590,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3968,7 +3968,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4722,7 +4722,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:43:57.377034+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4849,7 +4849,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T16:47:08.786480+00:00",
+        "checked_at": "2027-01-02T17:56:06.628696+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -5025,6 +5025,359 @@
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB10J2-M021Z0-RF",
+      "name": "ASUS Vivobook 15 X1504VA-NJ546WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T17:56:06.628696+00:00",
+      "price_inr": 42392.0,
+      "last_seen_price_inr": 42392.0,
+      "original_price_inr": 68990.0,
+      "recorded_low_inr": 42392.0,
+      "highest_recorded_price_inr": 42392.0,
+      "observations": 12,
+      "price_trend": [
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0,
+        42392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2027-01-01T17:23:11.737726+00:00",
+          "price_inr": 42392.0
+        },
+        {
+          "checked_at": "2027-01-02T17:56:06.628696+00:00",
+          "price_inr": 42392.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel Core i5-1335U",
+        "gpu": "Intel Iris Xe Graphics",
+        "ram": "16GB DDR4 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+        "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "exact_sku_reference",
+        "label": "Exact ASUS SKU reference (full model + part number matched)",
+        "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws.html",
+        "model_number": "X1504VA-NJ546WS",
+        "part_number": "90NB10J2-M021Z0-RF",
+        "urls": [
+          "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws.html",
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14G2-M00010-RF",
+      "name": "ASUS Vivobook 15 X1504VA-NJ320WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T17:56:06.628696+00:00",
+      "price_inr": 31192.0,
+      "last_seen_price_inr": 31192.0,
+      "original_price_inr": 57990.0,
+      "recorded_low_inr": 31192.0,
+      "highest_recorded_price_inr": 31192.0,
+      "observations": 12,
+      "price_trend": [
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0,
+        31192.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2027-01-01T17:23:11.737726+00:00",
+          "price_inr": 31192.0
+        },
+        {
+          "checked_at": "2027-01-02T17:56:06.628696+00:00",
+          "price_inr": 31192.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel Core i3-1315U",
+        "gpu": "Intel UHD Graphics",
+        "ram": "8GB DDR4 onboard, expandable to 24GB",
+        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+        "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "exact_sku_reference",
+        "label": "Exact ASUS SKU reference (full model + part number matched)",
+        "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-010.html",
+        "model_number": "X1504VA-NJ320WS",
+        "part_number": "90NB14G2-M00010-RF",
+        "urls": [
+          "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-010.html",
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB10J2-M03CX0-RF",
+      "name": "ASUS Vivobook 15 X1504VA-BQ321WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T17:56:06.628696+00:00",
+      "price_inr": 31992.0,
+      "last_seen_price_inr": 31992.0,
+      "original_price_inr": 50990.0,
+      "recorded_low_inr": 31992.0,
+      "highest_recorded_price_inr": 31992.0,
+      "observations": 12,
+      "price_trend": [
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0,
+        31992.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T16:59:00.054704+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-22T18:14:52.785893+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-23T22:09:41.208311+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-25T01:45:38.486100+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-26T06:49:21.067583+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-27T07:53:02.514243+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-28T10:29:04.976656+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-29T11:37:23.433300+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-30T15:21:55.673523+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2026-12-31T16:49:34.577030+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2027-01-01T17:23:11.737726+00:00",
+          "price_inr": 31992.0
+        },
+        {
+          "checked_at": "2027-01-02T17:56:06.628696+00:00",
+          "price_inr": 31992.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-asus-vivobook-15-x1504va-bq321ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
+        "cpu": "Intel® Core™ i3-1315U Processor 1.2 GHz (10MB Cache, up to 4.5 GHz, 6 cores, 8 Threads);",
+        "gpu": "Intel® UHD Graphics;",
+        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
+        "color": "Cool Silver;",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "verified_model_fallback",
+        "label": "ASUS outlet exact part/model match + exact ASUS Where to Buy SKU row + ASUS model-family Tech Specs",
+        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+        "model_number": "X1504VA-BQ321WS",
+        "part_number": "90NB10J2-M03CX0-RF",
+        "urls": [
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+        ]
+      },
+      "spec_status": "partial",
+      "missing_core_specs": [
+        "ram",
+        "storage"
+      ],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB1832-M003R0-RF",
       "name": "ASUS Vivobook 16 M1605NAQ-MB095WS (Refurbished Laptop)",
@@ -6726,344 +7079,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB10J2-M021Z0-RF",
-      "name": "ASUS Vivobook 15 X1504VA-NJ546WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T17:23:11.737726+00:00",
-      "price_inr": 42392.0,
-      "last_seen_price_inr": 42392.0,
-      "original_price_inr": 68990.0,
-      "recorded_low_inr": 42392.0,
-      "highest_recorded_price_inr": 42392.0,
-      "observations": 11,
-      "price_trend": [
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0,
-        42392.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 42392.0
-        },
-        {
-          "checked_at": "2027-01-01T17:23:11.737726+00:00",
-          "price_inr": 42392.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__9.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "camera": "720p HD camera, With privacy shutter",
-        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
-        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.70 kg (3.75 lbs)",
-        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
-        "built_in_apps": "MyASUS",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
-        "cpu": "Intel Core i5-1335U",
-        "gpu": "Intel Iris Xe Graphics",
-        "ram": "16GB DDR4 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
-        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
-        "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "exact_sku_reference",
-        "label": "Exact ASUS SKU reference (full model + part number matched)",
-        "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws.html",
-        "model_number": "X1504VA-NJ546WS",
-        "part_number": "90NB10J2-M021Z0-RF",
-        "urls": [
-          "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws.html",
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB14G2-M00010-RF",
-      "name": "ASUS Vivobook 15 X1504VA-NJ320WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T17:23:11.737726+00:00",
-      "price_inr": 31192.0,
-      "last_seen_price_inr": 31192.0,
-      "original_price_inr": 57990.0,
-      "recorded_low_inr": 31192.0,
-      "highest_recorded_price_inr": 31192.0,
-      "observations": 11,
-      "price_trend": [
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0,
-        31192.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 31192.0
-        },
-        {
-          "checked_at": "2027-01-01T17:23:11.737726+00:00",
-          "price_inr": 31192.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__8.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "camera": "720p HD camera, With privacy shutter",
-        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
-        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.70 kg (3.75 lbs)",
-        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
-        "built_in_apps": "MyASUS",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
-        "cpu": "Intel Core i3-1315U",
-        "gpu": "Intel UHD Graphics",
-        "ram": "8GB DDR4 onboard, expandable to 24GB",
-        "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
-        "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "exact_sku_reference",
-        "label": "Exact ASUS SKU reference (full model + part number matched)",
-        "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-010.html",
-        "model_number": "X1504VA-NJ320WS",
-        "part_number": "90NB14G2-M00010-RF",
-        "urls": [
-          "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-010.html",
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB10J2-M03CX0-RF",
-      "name": "ASUS Vivobook 15 X1504VA-BQ321WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T17:23:11.737726+00:00",
-      "price_inr": 31992.0,
-      "last_seen_price_inr": 31992.0,
-      "original_price_inr": 50990.0,
-      "recorded_low_inr": 31992.0,
-      "highest_recorded_price_inr": 31992.0,
-      "observations": 11,
-      "price_trend": [
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0,
-        31992.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-21T16:59:00.054704+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-22T18:14:52.785893+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-23T22:09:41.208311+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-25T01:45:38.486100+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-26T06:49:21.067583+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-27T07:53:02.514243+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-28T10:29:04.976656+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-29T11:37:23.433300+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-30T15:21:55.673523+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2026-12-31T16:49:34.577030+00:00",
-          "price_inr": 31992.0
-        },
-        {
-          "checked_at": "2027-01-01T17:23:11.737726+00:00",
-          "price_inr": 31992.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-asus-vivobook-15-x1504va-bq321ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504va_cl_slvr_bcklt_kbd_1a__7.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business|*Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf;",
-        "camera": "720p HD camera, With privacy shutter",
-        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
-        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.70 kg (3.75 lbs)",
-        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
-        "built_in_apps": "MyASUS",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details.",
-        "cpu": "Intel® Core™ i3-1315U Processor 1.2 GHz (10MB Cache, up to 4.5 GHz, 6 cores, 8 Threads);",
-        "gpu": "Intel® UHD Graphics;",
-        "display": "39.62cm (15.6), FHD (1920 x 1080) 16:9 aspect ratio, Refresh Rate:60Hz refresh rate, Anti-glare display, TÜV Rheinland-certified, - (Screen-to-body ratio)84%;",
-        "color": "Cool Silver;",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "verified_model_fallback",
-        "label": "ASUS outlet exact part/model match + exact ASUS Where to Buy SKU row + ASUS model-family Tech Specs",
-        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
-        "model_number": "X1504VA-BQ321WS",
-        "part_number": "90NB10J2-M03CX0-RF",
-        "urls": [
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
-        ]
-      },
-      "spec_status": "partial",
-      "missing_core_specs": [
-        "ram",
-        "storage"
-      ],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NR0M53-M00680-RF",
       "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
       "category": "rog",
@@ -7071,7 +7086,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -7133,7 +7148,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -7195,7 +7210,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -7257,7 +7272,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -7318,7 +7333,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -7380,7 +7395,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -7442,7 +7457,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -7504,7 +7519,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7566,7 +7581,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7628,7 +7643,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -7690,7 +7705,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -7752,7 +7767,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -7814,7 +7829,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -7876,7 +7891,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -7938,7 +7953,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -8000,7 +8015,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 69,
+      "missing_checks": 70,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,
