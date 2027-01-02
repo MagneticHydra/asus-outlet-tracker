@@ -189,10 +189,46 @@ try {
     assert.equal(dockMaterial.position, "fixed");
     assert.equal(dockMaterial.opacity, "1");
     assert.ok(!dockMaterial.background.endsWith(", 0)"), "dock background should be opaque");
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("#compareThumbs img"))
+      .every(img => img.complete && img.naturalWidth > 0), null, { timeout: 10000 });
+    const dockThumbStats = await page.locator("#compareThumbs .compare-thumb-frame").evaluateAll(frames => frames.map(frame => {
+      const img = frame.querySelector("img");
+      const frameRect = frame.getBoundingClientRect();
+      const imageRect = img?.getBoundingClientRect();
+      return {
+        loaded: Boolean(img && img.complete && img.naturalWidth > 0),
+        fit: img ? getComputedStyle(img).objectFit : null,
+        contained: Boolean(imageRect && imageRect.left >= frameRect.left - 1 &&
+          imageRect.top >= frameRect.top - 1 && imageRect.right <= frameRect.right + 1 &&
+          imageRect.bottom <= frameRect.bottom + 1),
+      };
+    }));
+    assert.equal(dockThumbStats.length, 4, "dock should show all four selected product thumbnails");
+    assert.ok(dockThumbStats.every(item => item.loaded && item.fit === "contain" && item.contained),
+      "dock thumbnails must load and remain contained: " + JSON.stringify(dockThumbStats));
+
     await page.locator("#compareOpen").click();
     const dialog = page.locator("#compareModal");
     await dialog.waitFor({ state: "visible" });
     await checkCloseButton(page, viewport.name, "compareModal");
+    await page.waitForFunction(() => Array.from(document.querySelectorAll("#compareBody .compare-product img"))
+      .every(img => img.complete && img.naturalWidth > 0), null, { timeout: 10000 });
+    const compareThumbStats = await page.locator("#compareBody .compare-product .compare-thumb-frame").evaluateAll(frames => frames.map(frame => {
+      const img = frame.querySelector("img");
+      const frameRect = frame.getBoundingClientRect();
+      const imageRect = img?.getBoundingClientRect();
+      return {
+        loaded: Boolean(img && img.complete && img.naturalWidth > 0),
+        fit: img ? getComputedStyle(img).objectFit : null,
+        contained: Boolean(imageRect && imageRect.left >= frameRect.left - 1 &&
+          imageRect.top >= frameRect.top - 1 && imageRect.right <= frameRect.right + 1 &&
+          imageRect.bottom <= frameRect.bottom + 1),
+      };
+    }));
+    assert.equal(compareThumbStats.length, 4, "comparison table should show all four product thumbnails");
+    assert.ok(compareThumbStats.every(item => item.loaded && item.fit === "contain" && item.contained),
+      "comparison thumbnails must load and remain contained: " + JSON.stringify(compareThumbStats));
+
     const body = page.locator("#compareBody");
     const dimensions = await body.evaluate(el => ({
       scrollHeight: el.scrollHeight,
@@ -238,6 +274,8 @@ try {
       dockAfter,
       dockMaterial,
       bodyDimensions: dimensions,
+      dockThumbs: dockThumbStats,
+      comparisonThumbs: compareThumbStats,
       result: "passed",
     });
     await context.close();
@@ -270,7 +308,21 @@ try {
     }
     assert.ok(await page.locator("#detailBody .spec-provenance").count() === 1);
     await page.locator("#closeModal").click();
-    report.interactions.push({ check: "detail close size, shared labels, sRGB, partial-spec labels and provenance", viewport: viewport.name, result: "passed" });
+
+    // Archived TUF F16: the conflicting 165Hz listing copy vs 144Hz ASUS model-family spec must be explicit.
+    await page.locator('.catalog-tab[data-view="archive"]').click();
+    await openProduct(page, "90NR0NA1-M00790-RF");
+    const conflict = page.locator("#detailBody .spec-warning");
+    assert.equal(await conflict.count(), 1, "known ASUS display-source conflict must be disclosed");
+    const conflictText = await conflict.innerText();
+    assert.match(conflictText, /ASUS source conflict/);
+    assert.match(conflictText, /165Hz/);
+    assert.match(conflictText, /144Hz/);
+    assert.ok(await page.locator("#detailBody .spec-source-links a").count() > 0,
+      "conflict warning should retain the ASUS source link");
+    await page.screenshot({ path: outputDir + "/details-source-conflict-" + viewport.name + ".png", fullPage: true });
+    await page.locator("#closeModal").click();
+    report.interactions.push({ check: "detail close size, shared labels, sRGB, missing specs, provenance and ASUS source-conflict warning", viewport: viewport.name, conflictText, result: "passed" });
 
     // Repeated-price history: all four controls must use real date windows and remain unchanged.
     await openProduct(page, "90NB15Z1-M003H0-RF");
@@ -288,6 +340,41 @@ try {
     await page.screenshot({ path: outputDir + "/history-" + viewport.name + ".png", fullPage: true });
     await page.locator("#closeModal").click();
     report.interactions.push({ check: "1M/3M/1Y/Overall and unchanged/genuine-change states", viewport: viewport.name, result: "passed" });
+    await context.close();
+  }
+
+
+  // Icon-only controls: every visible icon button must provide a circular 44×44 target.
+  for (const viewport of [viewports[2], viewports[4]]) {
+    const { context, page } = await newPage(viewport, "light");
+    await page.locator("#search").fill("TUF");
+    await page.locator("#filtersToggle").click();
+    const filterClose = page.locator("#closeFilters");
+    await filterClose.waitFor({ state: "visible" });
+    const controls = await page.locator('button[aria-label]').evaluateAll(nodes => nodes
+      .filter(button => button.children.length === 1 && button.querySelector(":scope > svg.icon"))
+      .map(button => ({ id: button.id, label: button.getAttribute("aria-label") })));
+    for (const control of controls) {
+      const button = control.id ? page.locator("#" + control.id) :
+        page.locator('button[aria-label="' + control.label.replace(/"/g, '\\"') + '"]').filter({ has: page.locator(":scope > svg.icon") }).first();
+      const rect = await button.boundingBox();
+      const radius = await button.evaluate(el => getComputedStyle(el).borderRadius);
+      assert.ok(rect && rect.width >= 44 && rect.height >= 44,
+        "icon control must be at least 44×44: " + JSON.stringify({ control, rect }));
+      assert.equal(radius, "50%", "icon control must be circular: " + JSON.stringify(control));
+    }
+    const filterRemove = page.locator("#activeFilters .filter-pill button").first();
+    const filterRemoveBox = await filterRemove.boundingBox();
+    assert.ok(filterRemoveBox && filterRemoveBox.width >= 44 && filterRemoveBox.height >= 44,
+      "active-filter remove icon must have a 44×44 target");
+    await page.locator("#closeFilters").click();
+    report.interactions.push({
+      check: "all visible icon-only controls are circular 44×44 minimum including active-filter removal",
+      viewport: viewport.name,
+      iconControls: controls.length,
+      filterRemove: filterRemoveBox,
+      result: "passed",
+    });
     await context.close();
   }
 
