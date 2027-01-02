@@ -40,6 +40,7 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "TP3402VAO": "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-s-14-flip-tp3402/techspec/",
     "M1407KA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-m1407/techspec/",
     "S3407CA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+    "S3407VA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
     "TP3407SA": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-flip-tp3407/techspec/",
     "FX607VJB": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2024/techspec/",
     "UX8407AA": "https://www.asus.com/in/laptops/for-home/zenbook/asus-zenbook-duo-ux8407/techspec/",
@@ -60,6 +61,7 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "V470VA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/",
     "VM670KA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v600-aio-vm670/techspec/",
     "FX608JHR": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
+    "FX608PP": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
 }
 
 ASUS_PUBLIC_WHERE_TO_BUY_PAGES = {
@@ -69,6 +71,7 @@ ASUS_PUBLIC_WHERE_TO_BUY_PAGES = {
 ASUS_PUBLIC_ROG_PAGES = {
     "G614PH": "https://rog.asus.com/in/laptops/rog-strix/rog-strix-g16-2025-g614/spec/",
     "GA403WR": "https://rog.asus.com/laptops/rog-zephyrus/rog-zephyrus-g14-2025/spec/",
+    "G635LX": "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/spec/",
 }
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
@@ -363,10 +366,23 @@ def normalize_part_number(value: str | None) -> str:
     return re.sub(r"-RF$", "", str(value or "").strip().upper())
 
 
-def official_product_page_candidates(product_url: str | None) -> list[str]:
-    """Try the exact refurbished URL plus its matching standard ASUS Store SKU URL."""
+ASUS_EXACT_STORE_SPEC_URLS = {
+    # ASUS's catalog-indexed Store page for this exact refurbished SKU.
+    "90NB0VR1-M00170-RF": "https://in.store.asus.com/rog/catalog/product/view/id/11488",
+}
+
+
+def official_product_page_candidates(
+    product_url: str | None,
+    part_number: str | None = None,
+) -> list[str]:
+    """Try exact ASUS SKU pages plus the matching standard Store SKU URL."""
+    candidates = []
+    exact_url = ASUS_EXACT_STORE_SPEC_URLS.get(str(part_number or "").strip().upper())
+    if exact_url and trusted_product_url(exact_url):
+        candidates.append(exact_url)
     if not trusted_product_url(product_url):
-        return []
+        return candidates
     parsed = urlparse(str(product_url))
     paths = [parsed.path]
     retail_path = re.sub(
@@ -378,7 +394,6 @@ def official_product_page_candidates(product_url: str | None) -> list[str]:
     if retail_path != parsed.path:
         paths.append(retail_path)
 
-    candidates = []
     for path in paths:
         for candidate_path in (path, path if path.startswith("/rog/") else f"/rog{path}"):
             url = f"https://{parsed.netloc}{candidate_path}"
@@ -765,7 +780,22 @@ def public_where_to_buy_url(model_number: str) -> str | None:
     techspec = ASUS_PUBLIC_SPEC_PAGES.get(family or "")
     if techspec:
         return techspec.replace("/techspec/", "/where-to-buy/")
+    rog_spec = ASUS_PUBLIC_ROG_PAGES.get(family or "")
+    if rog_spec:
+        return rog_spec.replace("/spec/", "/wtb/")
     return None
+
+
+def has_exact_rog_part_config(
+    product: dict,
+    model_number: str,
+    page_url: str | None,
+) -> bool:
+    """A ROG page URL may prove the exact SKU only when its config is the base part."""
+    if model_family(model_number) not in ASUS_PUBLIC_ROG_PAGES or not page_url:
+        return False
+    expected = normalize_part_number(str(product.get("part_number") or ""))
+    return bool(expected and urlparse(page_url).query == f"config={expected}")
 
 
 def fetch_public_specs(
@@ -778,14 +808,14 @@ def fetch_public_specs(
 ) -> dict:
     """Use exact ASUS SKU rows first, then the matching public model-family Tech Specs."""
     page_url = public_spec_url(product, model_number)
-    if not page_url:
-        cached["public_last_error"] = "No ASUS public Tech Specs mapping exists for this model family."
+    where_url = public_where_to_buy_url(model_number)
+    if not page_url and not where_url:
+        cached["public_last_error"] = "No ASUS public Tech Specs or Where to Buy mapping exists for this model family."
         return cached
     cached["public_last_attempt_at"] = now.isoformat()
     cached["public_parser_version"] = PUBLIC_PARSER_VERSION
 
     where_specs: dict[str, str] = {}
-    where_url = public_where_to_buy_url(model_number)
     where_verified = False
     if where_url:
         try:
@@ -818,7 +848,8 @@ def fetch_public_specs(
 
     # A Where-to-Buy row is itself an exact model + base part-number proof.
     # Only fall back to the outlet index when ASUS has no matching exact row.
-    if not where_verified and not verify_outlet_sku_identity(
+    rog_config_verified = has_exact_rog_part_config(product, model_number, page_url)
+    if not where_verified and not rog_config_verified and not verify_outlet_sku_identity(
         product, model_number, session, page_cache
     ):
         raise ValueError(
@@ -828,7 +859,7 @@ def fetch_public_specs(
     page_specs: dict[str, str] = {}
     techspec_error = None
     try:
-        if page_url not in page_cache:
+        if page_url and page_url not in page_cache:
             response = session.get(
                 page_url,
                 headers={
@@ -844,18 +875,19 @@ def fetch_public_specs(
                 raise ValueError("ASUS public spec page redirected outside approved ASUS domains.")
             page_cache[page_url] = (response.text, None)
 
-        page_html, page_error = page_cache[page_url]
-        if page_error or not page_html:
-            raise ValueError(page_error or "ASUS public spec page returned no HTML.")
-        if model_family(model_number) in ASUS_PUBLIC_ROG_PAGES:
-            page_specs = parse_rog_public_spec_page(page_html, model_number)
-        else:
-            page_specs = parse_asus_public_spec_page(page_html, model_number)
+        if page_url:
+            page_html, page_error = page_cache[page_url]
+            if page_error or not page_html:
+                raise ValueError(page_error or "ASUS public spec page returned no HTML.")
+            if model_family(model_number) in ASUS_PUBLIC_ROG_PAGES:
+                page_specs = parse_rog_public_spec_page(page_html, model_number)
+            else:
+                page_specs = parse_asus_public_spec_page(page_html, model_number)
     except (requests.RequestException, ValueError) as tech_exc:
         techspec_error = str(tech_exc)[:300]
         # Exact SKU row data remains valid even when ASUS has a stale or
         # differently named family Tech Specs page (for example QA vs RA).
-        if not where_verified:
+        if not where_verified and not rog_config_verified:
             raise
 
     # Exact Where-to-Buy SKU values override model-family options.
@@ -900,7 +932,7 @@ def should_fetch_page(
     if cached.get("official_parser_version") != OFFICIAL_PARSER_VERSION:
         return True
 
-    same_source = cached.get("source_url") in official_product_page_candidates(product_url)
+    same_source = cached.get("source_url") in official_product_page_candidates(product_url, part_number)
     same_part = cached.get("verified_part_number") == part_number
     same_model = cached.get("verified_model_number") == model_number
     fetched_at = parse_time(cached.get("fetched_at"))
@@ -939,7 +971,7 @@ def fetch_official_specs(
     cached["last_attempt_at"] = now.isoformat()
     cached["official_parser_version"] = OFFICIAL_PARSER_VERSION
     errors = []
-    for candidate_url in official_product_page_candidates(product_url):
+    for candidate_url in official_product_page_candidates(product_url, part_number):
         try:
             response = session.get(
                 candidate_url,
