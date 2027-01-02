@@ -888,7 +888,7 @@ def should_fetch_page(
     if cached.get("official_parser_version") != OFFICIAL_PARSER_VERSION:
         return True
 
-    same_source = cached.get("source_url") == product_url
+    same_source = cached.get("source_url") in official_product_page_candidates(product_url)
     same_part = cached.get("verified_part_number") == part_number
     same_model = cached.get("verified_model_number") == model_number
     fetched_at = parse_time(cached.get("fetched_at"))
