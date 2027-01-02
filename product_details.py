@@ -877,9 +877,8 @@ def should_fetch_public_page(
     now: datetime,
     expected_part_number: str | None = None,
 ) -> bool:
-    if cached.get("public_parser_version") != PUBLIC_PARSER_VERSION:
-        return True
-
+    # Incomplete data must respect the six-hour failure cooldown even when
+    # the parser version changes. A complete, recent record needs no retry.
     same_model = cached.get("public_verified_model") == expected_model_number
     same_part = (
         expected_part_number is None
