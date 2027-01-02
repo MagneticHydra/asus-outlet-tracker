@@ -126,15 +126,18 @@ try {
       assert.equal(headerAudit.externalIconAssets, false, "Discord logo must not depend on an external image");
       if (viewport.width <= 700) {
         assert.ok(headerAudit.statusBox.y >= headerAudit.brandBox.bottom - 1,
-          "mobile scraper status must sit below the brand row");
-        assert.ok(headerAudit.linkBox.y >= headerAudit.themeBox.bottom - 1,
-          "mobile Discord icon must sit below the theme toggle");
-        assert.ok(Math.abs(headerAudit.linkBox.right - headerAudit.themeBox.right) <= 1,
-          "mobile Discord icon should align with the theme toggle edge");
+          "mobile scraper status must sit below the brand/action row");
+        assert.ok(Math.abs(headerAudit.linkBox.y - headerAudit.themeBox.y) <= 1,
+          "mobile expanded Discord button must sit beside the theme toggle");
+        assert.ok(headerAudit.linkBox.right <= headerAudit.themeBox.x - 8,
+          "mobile Join Discord button must sit immediately before the theme toggle");
+        assert.ok(headerAudit.brandBox.right <= headerAudit.linkBox.x - 8,
+          "mobile brand must remain separated from the Discord button");
         assert.ok(Math.abs(headerAudit.statusBox.x - headerAudit.brandBox.x) <= 1,
           "mobile scraper status should align with the brand");
-        assert.equal(headerAudit.linkBox.width, 44, "mobile Discord control must be a 44px icon button");
-        assert.equal(headerAudit.mobileLabelHidden, true, "mobile hides only the visible Join Discord text");
+        assert.ok(headerAudit.linkBox.width > 100,
+          "mobile Discord control must remain expanded with its label");
+        assert.equal(headerAudit.mobileLabelHidden, false, "mobile Join Discord label must remain visible");
       } else {
         assert.ok(headerAudit.brandBox.right <= headerAudit.statusBox.x + 1,
           "desktop scraper control must follow the brand");
