@@ -219,7 +219,7 @@ try {
     assert.equal(await page.evaluate(() => document.activeElement?.id), "compareOpen",
       "focus should return to comparison opener after Escape");
     await page.locator("#compareClear").click();
-    await page.locator("#compareDock[hidden]").waitFor();
+    await page.waitForFunction(() => document.querySelector("#compareDock")?.hidden === true);
     await compareButtons.nth(0).click();
     await compareButtons.nth(1).click();
     await page.locator("#compareOpen").click();
