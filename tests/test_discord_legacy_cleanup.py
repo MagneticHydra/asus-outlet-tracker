@@ -30,7 +30,7 @@ class LegacyDiscordCleanupConfigTests(unittest.TestCase):
         response.json.return_value = {
             "ok": True,
             "features": {
-                "legacy_card_cleanup": "one-time-event-alert-and-duplicate-card-scan-v5"
+                "legacy_card_cleanup": "one-time-global-product-card-reconciliation-v6"
             },
         }
         get.return_value = response
