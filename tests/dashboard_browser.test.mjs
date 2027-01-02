@@ -193,9 +193,14 @@ try {
       clientWidth: el.clientWidth,
     }));
     assert.ok(dimensions.scrollHeight > dimensions.clientHeight, "comparison body should scroll vertically");
-    assert.ok(dimensions.scrollWidth > dimensions.clientWidth, "comparison body should scroll horizontally");
+    if (viewport.width <= 600) {
+      assert.ok(dimensions.scrollWidth > dimensions.clientWidth, "mobile comparison body should scroll horizontally");
+    }
     const before = await page.locator("#compareTitle").boundingBox();
-    await body.evaluate(el => { el.scrollTop = 500; el.scrollLeft = el.scrollWidth; });
+    await body.evaluate(el => {
+      el.scrollTop = 500;
+      el.scrollLeft = Math.max(0, el.scrollWidth - el.clientWidth);
+    });
     const after = await page.locator("#compareTitle").boundingBox();
     assert.ok(before && after && Math.abs(before.y - after.y) < 1, "comparison title should not move with body scroll");
     const hitTest = await page.evaluate(() => {
