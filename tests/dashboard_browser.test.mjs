@@ -527,13 +527,19 @@ try {
     await page.waitForFunction(() => document.querySelector("#detailModal")?.open === false);
     assert.equal(await trigger.evaluate(el => el === document.activeElement), true, "detail focus should return to opener");
 
-    await openProduct(page, "90NB0ZR1-M07NA0-RF");
+    await openProduct(page, "90NB17T2-M00070-RF");
     const missingText = await page.locator("#detailBody").innerText();
     assert.match(missingText, /Not captured yet/);
-    for (const label of ["CPU", "GPU", "RAM", "Storage"]) {
+    for (const label of ["RAM", "Storage"]) {
       const row = page.locator("#detailBody .spec-item").filter({ has: page.locator("small", { hasText: label }) });
       assert.ok(await row.count() > 0, "missing core specification row should be visible: " + label);
       assert.match(await row.first().innerText(), /Not captured yet/);
+    }
+    for (const label of ["CPU", "GPU"]) {
+      const row = page.locator("#detailBody .spec-item").filter({ has: page.locator("small", { hasText: label }) });
+      assert.ok(await row.count() > 0, "captured core specification row should be visible: " + label);
+      assert.doesNotMatch(await row.first().innerText(), /Not captured yet/,
+        "captured " + label + " value should not be downgraded to missing");
     }
     assert.ok(await page.locator("#detailBody .spec-provenance").count() === 1);
     await page.locator("#closeModal").click();
