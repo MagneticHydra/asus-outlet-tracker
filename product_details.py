@@ -75,7 +75,7 @@ ASUS_PUBLIC_ROG_PAGES = {
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
 OFFICIAL_PARSER_VERSION = 3
-PUBLIC_PARSER_VERSION = 3
+PUBLIC_PARSER_VERSION = 4
 CORE_SPEC_KEYS = ("cpu", "gpu", "ram", "storage", "display")
 REQUEST_PAUSE_SECONDS = 0.25
 
@@ -251,9 +251,13 @@ def extract_specs_from_text(description: str, name: str = "") -> dict[str, str]:
     return specs
 
 
-def extract_model_number(name: str, product_url: str | None = None) -> str | None:
-    """Find the hardware model code in the listing title or ASUS product URL."""
-    source = " ".join((str(name or ""), str(product_url or "")))
+def extract_model_number(
+    name: str,
+    product_url: str | None = None,
+    description: str | None = None,
+) -> str | None:
+    """Find the hardware model code in the title, URL, or exact ASUS listing copy."""
+    source = " ".join((str(name or ""), str(product_url or ""), str(description or "")))
     matches = re.findall(r"\b[A-Z0-9]{5,10}-[A-Z0-9]{3,15}\b", source, re.I)
     for match in matches:
         candidate = match.upper()
@@ -366,8 +370,242 @@ def normalize_part_number(value: str | None) -> str:
 
 
 ASUS_EXACT_STORE_SPEC_URLS = {
-    # ASUS's catalog-indexed Store page for this exact refurbished SKU.
+    # Catalog-indexed ASUS Store pages; each page is checked against the
+    # exact base part number and full model before any specs are accepted.
     "90NB0VR1-M00170-RF": "https://in.store.asus.com/rog/catalog/product/view/id/11488",
+    "90NB0ZR1-M04J40-RF": "https://in.store.asus.com/rog/catalog/product/view/id/12223",
+    "90NB0ZR2-M04J50-RF": "https://in.store.asus.com/rog/catalog/product/view/id/12232",
+    "90NB1681-M00650-RF": "https://in.store.asus.com/rog/catalog/product/view/id/11431",
+    "90PT03W1-M00FP0-RF": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+    "90NB16E2-M009P0-RF": "https://in.store.asus.com/rog/catalog/product/view/id/12450",
+    "90PT0455-M00CW0-RF": "https://in.store.asus.com/rog/catalog/product/view/id/11953",
+    "90NB14W3-M02E60-RF": "https://in.store.asus.com/rog/catalog/product/view/id/12865",
+}
+
+# Exact SKU specifications taken from the matching ASUS product pages. These
+# are used only when both the full model number and refurbished part number
+# match. They make the fallback deterministic when ASUS blocks page requests.
+ASUS_VERIFIED_SKU_SPECS = {
+    "90NB0VR1-M00170-RF": {
+        "model_number": "UX582ZM-H901WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/11488",
+        "specs": {
+            "cpu": "Intel Core i9-12900H",
+            "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU 6GB",
+            "ram": "32GB LPDDR5 onboard",
+            "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch 4K OLED touchscreen, up to 550 nits",
+        },
+    },
+    "90NB0ZR1-M07NA0-RF": {
+        "model_number": "E1504FA-BQ5489WS",
+        "source_url": "https://in.store.asus.com/rog/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop.html",
+        "specs": {
+            "cpu": "AMD Ryzen 3 30 Processor",
+            "gpu": "AMD Radeon Graphics",
+            "ram": "8GB LPDDR5 onboard",
+            "storage": "256GB M.2 NVMe PCIe SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB0ZR3-M05810-RF": {
+        "model_number": "E1504FA-BQ2117WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq2117ws-amd-ryzen-student-laptop.html",
+        "specs": {
+            "cpu": "AMD Ryzen 3 30 Processor",
+            "gpu": "AMD Radeon Graphics",
+            "ram": "8GB LPDDR5 onboard",
+            "storage": "512GB M.2 NVMe PCIe 3.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB13Y1-M01R00-RF": {
+        "model_number": "X1504VAP-BQ1322WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-bq1322ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 3 Processor 100U",
+            "gpu": "Intel Graphics",
+            "ram": "8GB DDR5 onboard, upgradeable to 24GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB17T1-M00080-RF": {
+        "model_number": "X1504VAP-IN006WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in006ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 3 Processor 100U",
+            "gpu": "Intel UHD Graphics",
+            "ram": "8GB DDR5 onboard, upgradeable to 24GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB17I3-M00RU0-RF": {
+        "model_number": "X1504MA-BQ424WS",
+        "source_url": "https://in.store.asus.com/rog/asus-vivobook-15-x1504ma-bq424ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 3 Processor 304",
+            "gpu": "Intel Graphics",
+            "ram": "8GB DDR5 SO-DIMM",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB17T2-M000D0-RF": {
+        "model_number": "X1504VAP-IN011WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in011ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 5 Processor 120U",
+            "gpu": "Intel Graphics",
+            "ram": "8GB DDR5 onboard, upgradeable to 24GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB17T1-M000E0-RF": {
+        "model_number": "X1504VAP-IN012WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in012ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 5 Processor 120U",
+            "gpu": "Intel Graphics",
+            "ram": "8GB DDR5 onboard, upgradeable to 24GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB0ZR1-M04J40-RF": {
+        "model_number": "E1504FA-BQ2113WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/12223",
+        "specs": {
+            "cpu": "AMD Ryzen 5 40 Processor",
+            "gpu": "AMD Radeon Graphics",
+            "ram": "16GB LPDDR5 onboard",
+            "storage": "512GB M.2 NVMe PCIe 3.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB0ZR2-M04J50-RF": {
+        "model_number": "E1504FA-BQ2116WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/12232",
+        "specs": {
+            "cpu": "AMD Ryzen 5 40 Processor",
+            "gpu": "AMD Radeon Graphics",
+            "ram": "16GB LPDDR5 onboard",
+            "storage": "512GB M.2 NVMe PCIe 3.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90NB17T1-M000B0-RF": {
+        "model_number": "X1504VAP-IN009WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-15-x1504vap-in009ws-intel-core-student-laptop.html",
+        "specs": {
+            "cpu": "Intel Core 5 Processor 120U",
+            "gpu": "Intel Graphics",
+            "ram": "16GB DDR5 SO-DIMM, upgradeable to 32GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits",
+        },
+    },
+    "90PT03W1-M00FP0-RF": {
+        "model_number": "V470VA-KWPE005WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+        "specs": {
+            "cpu": "Intel Core i5-13420H",
+            "gpu": "Intel UHD Graphics",
+            "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
+            "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+            "display": "27-inch FHD (1920 x 1080), 100Hz, 300 nits",
+        },
+    },
+    "90NB16E2-M009P0-RF": {
+        "model_number": "M3407HA-LY751WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/12450",
+        "specs": {
+            "cpu": "AMD Ryzen 7 260 Processor",
+            "gpu": "AMD Radeon Graphics",
+            "ram": "16GB DDR5 onboard, expandable to 32GB",
+            "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch FHD+ (1920 x 1200), 60Hz, 300 nits",
+        },
+    },
+    "90PT03X1-M05KV0-RF": {
+        "model_number": "V440VA-TWPD017WS",
+        "source_url": "https://in.store.asus.com/all-in-one-asus-aio-v440va-twpd017ws-refurbished-all-in-one.html",
+        "specs": {
+            "cpu": "Intel Core i5-13420H",
+            "gpu": "Intel UHD Graphics",
+            "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "23.8-inch FHD (1920 x 1080) touchscreen, 75Hz, 250 nits",
+        },
+    },
+    "90NB16G1-M004W0-RF": {
+        "model_number": "UX3407RA-QD054WS",
+        "source_url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407ra-qd054ws-refurbished-laptop.html",
+        "specs": {
+            "cpu": "Snapdragon X Elite X1E 78 100",
+            "gpu": "Qualcomm Adreno GPU",
+            "ram": "16GB LPDDR5X onboard",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch WUXGA OLED (1920 x 1200), 60Hz, 400 nits, 600 nits HDR peak",
+        },
+    },
+    "90NB14F3-M013L0-RF": {
+        "model_number": "UX5406SA-PZ658WS",
+        "source_url": "https://in.store.asus.com/asus-zenbook-s-14-ux5406sa-pz658ws-oled-touchscreen-copilot-pc.html",
+        "specs": {
+            "cpu": "Intel Core Ultra 5 226V",
+            "gpu": "Intel Arc Graphics",
+            "ram": "16GB LPDDR5X memory on package",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch 3K OLED touchscreen (2880 x 1800), 120Hz, 400 nits, 500 nits HDR peak, 100% DCI-P3",
+        },
+    },
+    "90PT0455-M00CW0-RF": {
+        "model_number": "VM670KA-WPF004WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/11953",
+        "specs": {
+            "cpu": "AMD Ryzen AI 7 350 Processor",
+            "gpu": "AMD Radeon 860M",
+            "ram": "16GB DDR5 SO-DIMM, expandable to 64GB",
+            "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+            "display": "27-inch FHD (1920 x 1080) touchscreen, 75Hz, 300 nits, 100% sRGB",
+        },
+    },
+    "90NB14W3-M02E60-RF": {
+        "model_number": "UX3405CA-QL1691WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/12865",
+        "specs": {
+            "cpu": "Intel Core Ultra 9 285H",
+            "gpu": "Intel Arc Graphics",
+            "ram": "16GB LPDDR5X onboard",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch FHD+ OLED touchscreen (1920 x 1200), 60Hz, 400 nits, 500 nits HDR peak",
+        },
+    },
+    "90NB1681-M00650-RF": {
+        "model_number": "S3407VA-LY075WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/11431",
+        "specs": {
+            "cpu": "Intel Core 5 210H",
+            "gpu": "Intel UHD Graphics",
+            "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch WUXGA (1920 x 1200), 60Hz, 300 nits",
+        },
+    },
+    "90NB14Y1-M004N0-RF": {
+        "model_number": "TP3407SA-QL025WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-14-flip-oled-tp3407sa-ql025ws-copilot-pc.html",
+        "specs": {
+            "cpu": "Intel Core Ultra 7 256V",
+            "gpu": "Intel Arc Graphics",
+            "ram": "16GB LPDDR5X memory on package",
+            "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+            "display": "14-inch WUXGA OLED touchscreen (1920 x 1200), 60Hz, 400 nits, 500 nits HDR peak",
+        },
+    },
 }
 
 
@@ -597,6 +835,24 @@ def verified_public_specs(
     ):
         return {}
     return specs
+
+
+def exact_sku_reference(
+    product: dict,
+    model_number: str | None,
+) -> dict | None:
+    """Return an ASUS exact-SKU reference only for the matching part + full model."""
+    part_number = str(product.get("part_number") or "").strip().upper()
+    record = ASUS_VERIFIED_SKU_SPECS.get(part_number)
+    if not record or not model_number or record.get("model_number") != model_number:
+        return None
+    return record
+
+
+def verified_exact_sku_specs(product: dict, model_number: str | None) -> dict[str, str]:
+    record = exact_sku_reference(product, model_number)
+    specs = record.get("specs") if isinstance(record, dict) else None
+    return dict(specs) if isinstance(specs, dict) else {}
 
 
 def verified_official_specs(
@@ -1041,7 +1297,9 @@ def main() -> None:
         if not isinstance(existing, dict):
             existing = {}
 
-        model_number = extract_model_number(str(product.get("name") or ""), product.get("url"))
+        model_number = extract_model_number(
+            str(product.get("name") or ""), product.get("url"), description
+        )
         part_number = str(product.get("part_number") or "").strip()
         if should_fetch_page(existing, product.get("url"), part_number, model_number, now):
             existing = fetch_official_specs(product, existing, now, session)
@@ -1052,22 +1310,33 @@ def main() -> None:
             current_specs = {
                 **base_specs,
                 **verified_public_specs(existing, model_number, part_number),
+                **verified_exact_sku_specs(product, model_number),
                 **verified_official_specs(existing, part_number, model_number),
             }
             if any(field not in current_specs for field in ("cpu", "gpu", "ram", "storage", "display")):
                 if should_fetch_public_page(existing, model_number, now, part_number):
                     previous_attempt = existing.get("public_last_attempt_at")
-                    existing = fetch_public_specs(
-                        product, existing, model_number, now, session, public_page_cache
-                    )
+                    try:
+                        existing = fetch_public_specs(
+                            product, existing, model_number, now, session, public_page_cache
+                        )
+                    except (requests.RequestException, ValueError) as exc:
+                        # Product-specific ASUS page gaps are expected (403s,
+                        # stale family routes, or an unavailable exact SKU row).
+                        # Persist this failure and continue with the next product.
+                        existing["public_last_attempt_at"] = now.isoformat()
+                        existing["public_parser_version"] = PUBLIC_PARSER_VERSION
+                        existing["public_last_error"] = str(exc)[:300]
                     if existing.get("public_last_attempt_at") != previous_attempt:
                         public_pages += 1
 
         official_specs = verified_official_specs(existing, part_number, model_number)
         public_specs = verified_public_specs(existing, model_number, part_number)
-        # Exact refurbished product-page data outranks the ASUS public model
-        # fallback; explicit outlet copy fills only fields the page does not show.
-        specs = {**base_specs, **public_specs, **official_specs}
+        exact_reference = exact_sku_reference(product, model_number)
+        exact_reference_specs = verified_exact_sku_specs(product, model_number)
+        # Exact ASUS SKU data outranks family-level options; a live exact Store
+        # page, when captured, remains the highest-priority source.
+        specs = {**base_specs, **public_specs, **exact_reference_specs, **official_specs}
         # ASUS often publishes gamut and refresh rate inside the display field.
         # Keep that full source text and expose only values explicitly present.
         for key, value in display_attributes_from_text(specs.get("display")).items():
@@ -1086,6 +1355,10 @@ def main() -> None:
             spec_level = "exact_sku_page"
             spec_url = existing.get("source_url")
             spec_label = "Exact ASUS Store SKU page (base part + model verified)"
+        elif exact_reference:
+            spec_level = "exact_sku_reference"
+            spec_url = exact_reference.get("source_url")
+            spec_label = "Exact ASUS SKU reference (full model + part number matched)"
         elif public_specs:
             spec_level = "verified_model_fallback"
             spec_url = existing.get("public_source_url")
@@ -1114,6 +1387,7 @@ def main() -> None:
             "urls": list(dict.fromkeys(
                 url for url in (
                     spec_url,
+                    exact_reference.get("source_url") if exact_reference else None,
                     existing.get("public_where_to_buy_source_url"),
                     existing.get("public_techspec_source_url"),
                 )
