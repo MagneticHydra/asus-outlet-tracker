@@ -1328,7 +1328,7 @@ function openDetails(key,trigger){
   const urls=trustedSpecUrls(source);
   const sourceHTML='<div class="spec-provenance"><strong>Specification provenance · '+esc(product.spec_status||"not recorded")+'</strong>'+
     '<p>'+esc(specSourceLabel(product))+'</p>'+
-    (missing.length?'<p>Not reported by ASUS: '+esc(missing.map(specLabel).join(", "))+'.</p>':"")+
+    (missing.length?'<p>Not captured in this feed yet: '+esc(missing.map(specLabel).join(", "))+'.</p>':"")+
     (urls.length?'<div class="spec-source-links">'+urls.map((url,index)=>
       '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(index===0?"ASUS specification source":"Additional ASUS source")+' ↗</a>'
     ).join("")+'</div>':"")+
@@ -1452,7 +1452,7 @@ document.querySelector("#compareOpen").addEventListener("click",()=>{
   '<tr><th>ASUS listing</th>'+products.map(product=>
     '<td class="compare-actions-row"><a href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener noreferrer">View on ASUS ↗</a></td>'
   ).join("")+'</tr></tbody>';
-  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. Missing core fields are labelled “Not reported by ASUS”; other absent fields are “Unknown”. Scroll inside this comparison to inspect all fields.</p>';
+  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. Missing core fields are labelled “Not captured yet”; other absent fields are marked “Needs verification”. Scroll inside this comparison to inspect all fields.</p>';
   showDialog(document.querySelector("#compareModal"),document.querySelector("#compareOpen"));
 });
 document.querySelector("#compareClose").addEventListener("click",()=>document.querySelector("#compareModal").close());
