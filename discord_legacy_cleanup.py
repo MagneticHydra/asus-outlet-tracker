@@ -6,10 +6,13 @@ from __future__ import annotations
 import json
 import os
 import sys
+from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
+
+MESSAGES_FILE = Path("data/discord_messages.json")
 
 EVENT_WEBHOOK_ENV = {
     "new_listings_restocks": "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS",
@@ -68,6 +71,44 @@ def webhook_payload(environ: dict[str, str]) -> dict[str, str]:
     return payload
 
 
+def canonical_product_cards_payload(store: dict) -> dict[str, str]:
+    """Return one saved category-card message ID per unambiguous product."""
+    products = store.get("products", {}) if isinstance(store, dict) else {}
+    if not isinstance(products, dict):
+        return {}
+
+    canonical: dict[str, str] = {}
+    for part_number, record in products.items():
+        if not isinstance(part_number, str) or not part_number.strip():
+            continue
+        messages = record.get("messages", {}) if isinstance(record, dict) else {}
+        if not isinstance(messages, dict):
+            continue
+        category_cards = [
+            value for key, value in messages.items()
+            if key.startswith("category_")
+            and isinstance(value, dict)
+            and str(value.get("message_id", "")).strip().isdigit()
+        ]
+        # If the index itself has multiple category cards for a SKU, do not guess.
+        if len(category_cards) == 1:
+            canonical[part_number.strip().upper()] = str(category_cards[0]["message_id"]).strip()
+    return canonical
+
+
+def load_canonical_product_cards() -> dict[str, str]:
+    if not MESSAGES_FILE.exists():
+        raise ValueError("data/discord_messages.json is missing; cannot identify canonical product cards.")
+    try:
+        store = json.loads(MESSAGES_FILE.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError("Could not read the canonical Discord message index: " + str(exc)) from exc
+    canonical = canonical_product_cards_payload(store)
+    if not canonical:
+        raise ValueError("No unambiguous canonical product-card IDs were found; refusing duplicate cleanup.")
+    return canonical
+
+
 def run_cleanup(environ: dict[str, str] | None = None) -> dict:
     env = environ if environ is not None else os.environ
     endpoint_value = env.get("WATCH_EVENTS_URL", "").strip()
@@ -77,13 +118,17 @@ def run_cleanup(environ: dict[str, str] | None = None) -> dict:
 
     endpoint = cleanup_endpoint(endpoint_value)
     webhooks = webhook_payload(env)
+    canonical_product_cards = load_canonical_product_cards()
     response = requests.post(
         endpoint,
         headers={
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json",
         },
-        json={"webhooks": webhooks},
+        json={
+            "webhooks": webhooks,
+            "canonical_product_cards": canonical_product_cards,
+        },
         timeout=45,
     )
     try:
@@ -109,12 +154,13 @@ def main() -> None:
 
     print(
         "Legacy Discord cleanup progress: "
-        f"{int(result.get('deleted', 0) or 0)} deleted in this run; "
-        f"{int(result.get('total_deleted', 0) or 0)} deleted overall; "
+        f"{int(result.get('deleted', 0) or 0)} tracker messages deleted in this run; "
+        f"{int(result.get('duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted in this run; "
+        f"{int(result.get('total_duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted overall; "
         f"{int(result.get('total_scanned', 0) or 0)} messages scanned overall."
     )
     if result.get("complete"):
-        print("Legacy Discord event cleanup is complete; future runs will skip the migration.")
+        print("Legacy Discord cleanup is complete; one canonical editable card remains for each indexed product.")
     elif result.get("already_complete"):
         print("Legacy Discord event cleanup was already completed; no messages were changed.")
     else:
