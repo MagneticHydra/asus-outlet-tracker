@@ -1172,9 +1172,18 @@ def sync_product_cards(
                     old_webhook = webhook_for(old_category, env)
                 except ValueError:
                     old_webhook = None
-                if old_webhook and delete_card(old_webhook, str(old_message_id)):
-                    messages.pop(stale_key, None)
-                    write_store(store)
+                if old_webhook:
+                    try:
+                        deleted = delete_card(old_webhook, str(old_message_id))
+                    except requests.RequestException as exc:
+                        print(
+                            f"Could not remove stale {stale_key} card for {key}; will retry later: {exc}",
+                            file=sys.stderr,
+                        )
+                        deleted = False
+                    if deleted:
+                        messages.pop(stale_key, None)
+                        write_store(store)
 
         # Persist state even when no webhook is configured yet.
         write_store(store)
