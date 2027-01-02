@@ -416,12 +416,18 @@ main{padding-top:35px}
 .dock-button{min-width:76px;min-height:44px;padding:0 13px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:14px;font-weight:550}
 .dock-button.primary{border-color:var(--accent);background:var(--accent);color:#fff}
 .dock-button:disabled{opacity:.45;cursor:not-allowed}
-.compare-table{isolation:isolate;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
-.compare-table table{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
-.compare-table th,.compare-table td{min-width:120px;padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.compare-table{isolation:isolate;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:0}
+.compare-table table{width:max-content;min-width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px}
+.compare-table th,.compare-table td{min-width:120px;padding:12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .compare-table thead th{position:sticky;top:0;z-index:2;background:var(--surface-secondary);font-weight:650}
-.compare-table th:first-child{position:sticky;left:0;z-index:1;min-width:130px;background:var(--surface-secondary);color:var(--muted)}
+.compare-table th:first-child,.compare-table td:first-child{
+  position:sticky;left:0;z-index:1;width:168px;min-width:168px;max-width:168px;
+  box-sizing:border-box;background:var(--surface-secondary);color:var(--muted);overflow-wrap:anywhere;
+}
 .compare-table thead th:first-child{z-index:3}
+.compare-table thead th:not(:first-child),.compare-table tbody td:not(:first-child){
+  width:240px;min-width:240px;max-width:240px;box-sizing:border-box;overflow-wrap:anywhere;
+}
 .compare-table td.different{background:var(--accent-soft)}
 .compare-product{display:flex;align-items:center;gap:8px;max-width:180px}
 .compare-product .compare-thumb-frame{width:52px;height:44px;flex-basis:52px}
