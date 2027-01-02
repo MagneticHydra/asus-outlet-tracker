@@ -1022,6 +1022,16 @@ def build_price_leaderboard_data(
             specs = {}
         description = detail.get("description") if isinstance(detail.get("description"), str) else product.get("description")
         condition = detail.get("condition") if isinstance(detail.get("condition"), str) else "ASUS refurbished"
+        spec_source = detail.get("spec_source") if isinstance(detail.get("spec_source"), dict) else {}
+        missing_core_specs = detail.get("missing_core_specs")
+        if not isinstance(missing_core_specs, list):
+            missing_core_specs = [
+                key for key in ("cpu", "gpu", "ram", "storage", "display")
+                if not str(specs.get(key) or "").strip()
+            ]
+        spec_status = detail.get("status") if detail.get("status") in {"ok", "partial"} else (
+            "partial" if missing_core_specs else "unverified"
+        )
 
         if not product.get("missing_from_outlet") and product.get("availability") == "available" and valid_price:
             trend = history_trend[-11:]
@@ -1045,6 +1055,9 @@ def build_price_leaderboard_data(
                 "url_check": product.get("url_check") if isinstance(product.get("url_check"), dict) else None,
                 "image_url": product.get("image_url"),
                 "specs": specs,
+                "spec_source": spec_source,
+                "spec_status": spec_status,
+                "missing_core_specs": missing_core_specs,
                 "description": description,
                 "condition": condition,
             })
@@ -1118,6 +1131,9 @@ def build_price_leaderboard_data(
             "url_check": product.get("url_check") if isinstance(product.get("url_check"), dict) else None,
             "image_url": product.get("image_url"),
             "specs": specs,
+            "spec_source": spec_source,
+            "spec_status": spec_status,
+            "missing_core_specs": missing_core_specs,
             "description": description,
             "condition": condition,
         })
