@@ -126,7 +126,7 @@ test("scheduled monitor dispatches only when the ASUS outlet page changes", asyn
 });
 
 
-test("legacy Discord cleanup is authenticated and deletes only matching ASUS event embeds", async () => {
+test("legacy Discord cleanup preserves canonical product cards and deletes prior copies", async () => {
   const kv = new MemoryKV();
   const env = {
     WATCHLISTS: kv,
@@ -162,9 +162,30 @@ test("legacy Discord cleanup is authenticated and deletes only matching ASUS eve
           timestamp: new Date().toISOString(),
           embeds: [{ title: "📉 Price Drop" }],
         },
+        {
+          id: "300000000000000004",
+          webhook_id: "123456789012345678",
+          timestamp: new Date().toISOString(),
+          embeds: [{
+            title: "🟢 Product Available",
+            fields: [{ name: "🔖 Product code", value: "90NB-TEST-RF" }],
+          }],
+        },
+        {
+          id: "300000000000000005",
+          webhook_id: "123456789012345678",
+          timestamp: new Date().toISOString(),
+          embeds: [{
+            title: "🟢 Product Available",
+            fields: [{ name: "🔖 Product code", value: "90NB-OTHER-RF" }],
+          }],
+        },
       ]), { status: 200 });
     }
-    if (target.endsWith("/channels/234567890123456789/messages/300000000000000001")) {
+    if (
+      target.endsWith("/channels/234567890123456789/messages/300000000000000001") ||
+      target.endsWith("/channels/234567890123456789/messages/300000000000000004")
+    ) {
       assert.equal(options.method, "DELETE");
       deleted.push(target);
       return new Response(null, { status: 204 });
@@ -188,7 +209,10 @@ test("legacy Discord cleanup is authenticated and deletes only matching ASUS eve
       new Request("https://example.workers.dev/cleanup-legacy-events", {
         method: "POST",
         headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
-        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+        body: JSON.stringify({
+          webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" },
+          canonical_product_cards: { "90NB-TEST-RF": "300000000000000002" },
+        }),
       }),
       env,
       {},
@@ -196,16 +220,24 @@ test("legacy Discord cleanup is authenticated and deletes only matching ASUS eve
     assert.equal(response.status, 200);
     const result = await response.json();
     assert.equal(result.complete, true);
-    assert.equal(result.deleted, 1);
-    assert.equal(result.scanned, 3);
-    assert.equal(deleted.length, 1);
+    assert.equal(result.deleted, 2);
+    assert.equal(result.duplicate_cards_deleted, 1);
+    assert.equal(result.total_duplicate_cards_deleted, 1);
+    assert.equal(result.scanned, 5);
+    assert.equal(deleted.length, 2);
+    assert.ok(deleted.some((url) => url.endsWith("/300000000000000001")));
+    assert.ok(deleted.some((url) => url.endsWith("/300000000000000004")));
+    assert.ok(!deleted.some((url) => url.endsWith("/300000000000000002")));
     assert.equal(historyFetches, 1);
 
     const secondResponse = await source.default.fetch(
       new Request("https://example.workers.dev/cleanup-legacy-events", {
         method: "POST",
         headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
-        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+        body: JSON.stringify({
+          webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" },
+          canonical_product_cards: { "90NB-TEST-RF": "300000000000000002" },
+        }),
       }),
       env,
       {},
@@ -251,7 +283,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-event-embeds:v1", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v2", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
