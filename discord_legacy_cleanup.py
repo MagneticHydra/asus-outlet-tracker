@@ -238,8 +238,9 @@ def print_progress(result: dict, request_number: int | None = None, max_requests
             name = str(channel.get("channel_name") or channel.get("channel_id") or "unknown")
             webhook_names = ", ".join(str(value) for value in channel.get("webhook_names", []))
             titles = " | ".join(str(value) for value in channel.get("legacy_event_titles_seen", []))
+            channel_id = str(channel.get("channel_id") or "unknown")
             print(
-                f"Legacy event channel #{name}: webhooks={webhook_names}; "
+                f"Legacy event channel #{name} (ID {channel_id}): webhooks={webhook_names}; "
                 f"scanned={int(channel.get('scanned', 0) or 0)}; "
                 f"matching alerts={int(channel.get('legacy_event_messages_matched', 0) or 0)}; "
                 f"deleted={int(channel.get('deleted', 0) or 0)}; "
