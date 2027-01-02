@@ -61,7 +61,6 @@ ASUS_PUBLIC_SPEC_PAGES = {
     "V470VA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/",
     "VM670KA": "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v600-aio-vm670/techspec/",
     "FX608JHR": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
-    "FX608PP": "https://www.asus.com/in/laptops/for-gaming/tuf-gaming/asus-tuf-gaming-f16-2025/techspec/",
 }
 
 ASUS_PUBLIC_WHERE_TO_BUY_PAGES = {
