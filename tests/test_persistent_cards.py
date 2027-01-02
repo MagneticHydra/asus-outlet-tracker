@@ -275,8 +275,10 @@ class PersistentCardTests(unittest.TestCase):
             cards_created=1,
             cards_edited=20,
         )
-        self.assertEqual(status["public_events"]["deliveries"], 3)
-        self.assertEqual(status["public_events"]["destinations_configured"], 7)
+        self.assertEqual(status["public_events"]["status"], "disabled")
+        self.assertEqual(status["public_events"]["deliveries"], 0)
+        self.assertEqual(status["public_events"]["destinations_configured"], 0)
+        self.assertEqual(status["public_events"]["mode"], "single_editable_product_card")
         self.assertEqual(status["personal_watchlists"]["dm_deliveries"], 2)
         self.assertEqual(status["product_cards"]["edited"], 20)
         self.assertNotIn("token", str(status).lower())
@@ -696,121 +698,79 @@ class PersistentCardTests(unittest.TestCase):
         self.assertNotEqual(embed_hash, "old-hash")
 
     @patch("discord_notifier.write_store")
-    @patch("discord_notifier.send_notice")
-    def test_event_outbox_does_not_send_same_event_twice(self, mock_send, _mock_write):
-        from discord_notifier import send_events
-
-        event = {
-            "type": "price_drop",
-            "product_key": "90NB-TEST-RF",
-            "checked_at": self.now,
-            "old_price_inr": 55000,
-            "new_price_inr": 50000,
-            "product": dict(self.product),
-        }
-        env = {
-            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
-            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/222/def",
-            "DISCORD_ROLE_VIVOBOOK": "1111",
-            "DISCORD_ROLE_PRICE_DROPS": "2222",
-        }
-        store = {"products": {}}
-        first = send_events([event], env, store)
-        second = send_events([event], env, store)
-        self.assertEqual(first, 2)
-        self.assertEqual(second, 0)
-        self.assertEqual(mock_send.call_count, 2)
-        calls = [call.args for call in mock_send.call_args_list]
-        self.assertTrue(any(
-            args[0] == env["DISCORD_WEBHOOK_VIVOBOOK"]
-            and args[2] == env["DISCORD_ROLE_VIVOBOOK"]
-            and args[1].startswith("<@&1111>")
-            for args in calls
-        ))
-        self.assertTrue(any(
-            args[0] == env["DISCORD_WEBHOOK_PRICE_DROPS"]
-            and args[2] == env["DISCORD_ROLE_PRICE_DROPS"]
-            and args[1].startswith("<@&2222>")
-            for args in calls
-        ))
-
-    @patch("discord_notifier.write_store")
+    @patch("discord_notifier.delete_card", return_value=True)
+    @patch("discord_notifier.create_card", return_value="new-vivobook-id")
+    @patch("discord_notifier.card_targets", return_value=[
+        ("category_vivobook", "https://discord.com/api/webhooks/111/vivobook")
+    ])
     @patch("discord_notifier.read_json")
-    @patch("discord_notifier.send_notice")
-    def test_event_alert_sends_full_embed_from_enriched_latest_product(
-        self, mock_send, mock_read_json, _mock_write
+    def test_category_move_creates_new_card_then_deletes_old_category_copy(
+        self, mock_read, _mock_targets, mock_create, mock_delete, _mock_write
     ):
-        from discord_notifier import LATEST_FILE, PRICE_HISTORY_FILE, send_events
-
-        event_product = {key: value for key, value in self.product.items() if key != "specs"}
-        enriched_product = dict(
-            self.product,
-            included_benefit="BEATTHEHIKE10 (-₹12,000)",
-            specs={
-                "cpu": "AMD Ryzen 5 5625U",
-                "gpu": "AMD Radeon Graphics",
-                "ram": "16GB DDR4-3200MHz",
-                "storage": "512GB SSD",
-                "display": "15.6-inch FHD IPS",
-            },
-        )
-        mock_read_json.side_effect = lambda path, default: (
-            {"products": [enriched_product]}
-            if path == LATEST_FILE
-            else {"products": {}}
-            if path == PRICE_HISTORY_FILE
-            else default
-        )
-        event = {
-            "type": "new_listing",
-            "product_key": self.product["part_number"],
-            "checked_at": self.now,
-            "product": event_product,
+        store = {
+            "products": {
+                "90NB-TEST-RF": {
+                    "state": {},
+                    "messages": {
+                        "category_other": {"message_id": "old-other-id", "embed_hash": "old"},
+                    },
+                }
+            }
         }
+        mock_read.return_value = store
         env = {
-            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
-            "DISCORD_ROLE_VIVOBOOK": "1111",
+            "DISCORD_WEBHOOK_OTHER": "https://discord.com/api/webhooks/222/other",
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/vivobook",
         }
 
-        self.assertEqual(send_events([event], env, {"products": {}}), 1)
-        self.assertEqual(mock_send.call_count, 1)
-        embed = mock_send.call_args.kwargs["embed"]
-        fields = {field["name"]: field["value"] for field in embed["fields"]}
-        self.assertEqual(embed["title"], "🆕 Product Added")
-        self.assertEqual(fields["⚙️ CPU"], "AMD Ryzen 5 5625U")
-        self.assertEqual(fields["🎮 GPU"], "AMD Radeon Graphics")
-        self.assertEqual(fields["💾 RAM"], "16GB DDR4-3200MHz")
-        self.assertEqual(fields["💽 Storage"], "512GB SSD")
-        self.assertEqual(fields["🖥️ Display"], "15.6-inch FHD IPS")
-        self.assertEqual(fields["🎟️ Includes"], "BEATTHEHIKE10 (-₹12,000)")
-        self.assertIn("₹50,000", fields["💰 Price"])
+        created, edited = sync_product_cards([self.product], [], self.now, environ=env)
+
+        self.assertEqual((created, edited), (1, 0))
+        mock_create.assert_called_once()
+        mock_delete.assert_called_once_with(env["DISCORD_WEBHOOK_OTHER"], "old-other-id")
+        messages = store["products"]["90NB-TEST-RF"]["messages"]
+        self.assertEqual(set(messages), {"category_vivobook"})
+        self.assertEqual(messages["category_vivobook"]["message_id"], "new-vivobook-id")
 
     @patch("discord_notifier.write_store")
     @patch("discord_notifier.send_notice")
-    def test_event_outbox_retries_only_failed_destination(self, mock_send, _mock_write):
+    def test_public_event_embeds_are_disabled_and_pending_outbox_is_discarded(
+        self, mock_send, mock_write
+    ):
         from discord_notifier import send_events
 
         event = {
-            "type": "price_drop",
+            "type": "became_unavailable_or_notify",
             "product_key": "90NB-TEST-RF",
             "checked_at": self.now,
-            "old_price_inr": 55000,
-            "new_price_inr": 50000,
-            "product": dict(self.product),
+            "product": dict(self.product, availability="sold_out_or_notify"),
         }
-        env = {
+        store = {
+            "products": {},
+            "event_outbox": {"old-event": {"event": event, "delivered_targets": []}},
+        }
+
+        sent = send_events([event], {
             "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/111/abc",
-            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/222/def",
+            "DISCORD_WEBHOOK_UNAVAILABLE": "https://discord.com/api/webhooks/222/def",
+        }, store)
+
+        self.assertEqual(sent, 0)
+        mock_send.assert_not_called()
+        self.assertNotIn("event_outbox", store)
+        mock_write.assert_called_once_with(store)
+
+    def test_event_channels_are_reported_as_disabled_even_when_old_secrets_exist(self):
+        env = {
+            "DISCORD_WEBHOOK_VIVOBOOK": "https://discord.com/api/webhooks/123/token",
+            "DISCORD_WEBHOOK_PRICE_DROPS": "https://discord.com/api/webhooks/456/token",
+            "DISCORD_ROLE_PRICE_DROPS": "222222222",
         }
-        store = {"products": {}}
-        mock_send.side_effect = [None, RuntimeError("temporary Discord failure"), None]
-        with self.assertRaises(RuntimeError):
-            send_events([event], env, store)
-        self.assertEqual(send_events([event], env, store), 1)
-        self.assertEqual(mock_send.call_count, 3)
-        record = next(iter(store["event_outbox"].values()))
-        self.assertEqual(len(record["delivered_targets"]), 2)
-        self.assertIn("completed_at", record)
+        status = {item["destination"]: item for item in discord_configuration_status(env)}
+        self.assertEqual(status["#vivobook"]["webhook"], "valid")
+        self.assertEqual(status["#price-drops"]["webhook"], "disabled")
+        self.assertEqual(status["#price-drops"]["role"], "not used")
+        self.assertEqual(status["#new-listings-restocks"]["webhook"], "disabled")
 
     @patch("discord_notifier.time.sleep")
     @patch("discord_notifier.requests.patch")
@@ -905,11 +865,12 @@ class PersistentCardTests(unittest.TestCase):
         }
         self.assertEqual(status["#vivobook"]["webhook"], "valid")
         self.assertEqual(status["#vivobook"]["role"], "numeric ID configured")
-        self.assertEqual(status["#price-drops"]["webhook"], "valid")
-        self.assertEqual(status["#price-drops"]["role"], "numeric ID configured")
-        self.assertEqual(status["#price-hikes"]["webhook"], "invalid")
-        self.assertEqual(status["#price-hikes"]["role"], "not configured")
-        self.assertEqual(status["#unavailable"]["role"], "not configured")
+        self.assertEqual(status["#price-drops"]["webhook"], "disabled")
+        self.assertEqual(status["#price-drops"]["role"], "not used")
+        self.assertEqual(status["#price-hikes"]["webhook"], "disabled")
+        self.assertEqual(status["#price-hikes"]["role"], "not used")
+        self.assertEqual(status["#unavailable"]["webhook"], "disabled")
+        self.assertEqual(status["#unavailable"]["role"], "not used")
 
 
     def test_product_embed_only_shows_verified_specs_without_empty_placeholders(self):
