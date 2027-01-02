@@ -278,6 +278,100 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
   }
 });
 
+test("legacy event-channel cleanup removes app-authored alerts but preserves category cards", async () => {
+  const kv = new MemoryKV();
+  const env = {
+    WATCHLISTS: kv,
+    WATCH_EVENTS_TOKEN: "migration-secret",
+    DISCORD_BOT_TOKEN: "private-bot-token",
+  };
+  const originalFetch = globalThis.fetch;
+  const deleted = [];
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/webhooks/111111111111111111/price-drop-hook")) {
+      return new Response(JSON.stringify({ id: "111111111111111111", channel_id: "222222222222222222" }), { status: 200 });
+    }
+    if (target.includes("/webhooks/333333333333333333/tuf-hook")) {
+      return new Response(JSON.stringify({ id: "333333333333333333", channel_id: "444444444444444444" }), { status: 200 });
+    }
+    if (target.includes("/channels/222222222222222222/messages?limit=100")) {
+      return new Response(JSON.stringify([
+        {
+          id: "555555555555555551",
+          timestamp: new Date().toISOString(),
+          author: { username: "Nakime", bot: true },
+          embeds: [{ title: "📉 Price Drop" }],
+        },
+        {
+          id: "555555555555555552",
+          timestamp: new Date().toISOString(),
+          author: { username: "Another App", bot: true },
+          embeds: [{ title: "Server Notice" }],
+        },
+      ]), { status: 200 });
+    }
+    if (target.includes("/channels/444444444444444444/messages?limit=100")) {
+      return new Response(JSON.stringify([
+        {
+          id: "666666666666666661",
+          timestamp: new Date().toISOString(),
+          author: { username: "Nakime", bot: true },
+          embeds: [{ title: "📉 Price Drop" }],
+        },
+        {
+          id: "666666666666666662",
+          timestamp: new Date().toISOString(),
+          webhook_id: "333333333333333333",
+          embeds: [{
+            title: "❌ Product Temporarily Unavailable",
+            fields: [{ name: "🔖 Product code", value: "90NR-LIVE-RF" }],
+            footer: { text: "ASUS India • Refurbished Outlet Tracker" },
+          }],
+        },
+      ]), { status: 200 });
+    }
+    if (target.endsWith("/channels/222222222222222222/messages/555555555555555551")) {
+      assert.equal(options.method, "DELETE");
+      deleted.push(target);
+      return new Response(null, { status: 204 });
+    }
+    throw new Error("Unexpected fetch: " + target);
+  };
+
+  try {
+    const response = await source.default.fetch(
+      new Request("https://example.workers.dev/cleanup-legacy-events", {
+        method: "POST",
+        headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
+        body: JSON.stringify({
+          webhooks: {
+            price_drops: "https://discord.com/api/webhooks/111111111111111111/price-drop-hook",
+            tuf: "https://discord.com/api/webhooks/333333333333333333/tuf-hook",
+          },
+          canonical_product_cards: { "90NR-LIVE-RF": "666666666666666662" },
+        }),
+      }),
+      env,
+      {},
+    );
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.complete, true);
+    assert.equal(result.deleted, 1);
+    assert.equal(result.scanned, 4);
+    assert.deepEqual(deleted, [
+      "https://discord.com/api/v10/channels/222222222222222222/messages/555555555555555551",
+    ]);
+    const saved = await kv.get("migration:legacy-discord-cards:v4", "json");
+    assert.equal(saved?.completed, true);
+    assert.equal(saved?.channels?.["222222222222222222"]?.legacy_event_channel, true);
+    assert.equal(saved?.channels?.["444444444444444444"]?.legacy_event_channel, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test("legacy Discord cleanup remains pending when the bot cannot read or manage channel messages", async () => {
   const kv = new MemoryKV();
   const env = {
@@ -310,7 +404,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v3", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v4", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
