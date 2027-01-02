@@ -523,7 +523,7 @@ ASUS_VERIFIED_SKU_SPECS = {
         "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/12450",
         "specs": {
             "cpu": "AMD Ryzen 7 260 Processor",
-            "gpu": "AMD Radeon Graphics",
+            "gpu": "AMD Radeon 780M Graphics",
             "ram": "16GB DDR5 onboard, expandable to 32GB",
             "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
             "display": "14-inch FHD+ (1920 x 1200), 60Hz, 300 nits",
