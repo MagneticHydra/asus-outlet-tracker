@@ -272,6 +272,7 @@ class CachedSpecGuardTests(unittest.TestCase):
         now = datetime.fromisoformat("2026-12-23T18:00:00+00:00")
         cached = {
             "source_url": "https://in.store.asus.com/example.html",
+            "official_parser_version": 3,
             "verified_part_number": "90NB17T2-M000D0-RF",
             "verified_model_number": "X1504VAP-IN011WS",
             "fetched_at": "2026-12-23T17:59:00+00:00",
