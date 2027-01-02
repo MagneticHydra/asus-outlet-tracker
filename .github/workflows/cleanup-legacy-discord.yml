@@ -2,13 +2,8 @@ name: One-time Discord cleanup
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/cleanup-legacy-discord.yml"
-      - "discord_legacy_cleanup.py"
   workflow_run:
-    workflows: ["Deploy ASUS tracker Worker"]
+    workflows: ["ASUS outlet tracker"]
     types: [completed]
 
 permissions:
