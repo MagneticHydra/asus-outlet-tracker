@@ -239,6 +239,17 @@ try {
     assert.ok(dimensions.scrollHeight > dimensions.clientHeight, "comparison body should scroll vertically");
     assert.ok(dimensions.scrollWidth > dimensions.clientWidth,
       "four-product comparison should support horizontal scrolling at every tested width: " + JSON.stringify(dimensions));
+    let mobileColumnWidths = null;
+    if (viewport.width <= 600) {
+      mobileColumnWidths = await body.evaluate(el => ({
+        label: el.querySelector("thead th:first-child").getBoundingClientRect().width,
+        product: el.querySelector("thead th:nth-child(2)").getBoundingClientRect().width,
+      }));
+      assert.ok(Math.abs(mobileColumnWidths.label - 136) <= 1,
+        "mobile specification column should use its compact fixed width: " + JSON.stringify(mobileColumnWidths));
+      assert.ok(Math.abs(mobileColumnWidths.product - 210) <= 1,
+        "mobile product columns should retain a readable fixed width: " + JSON.stringify(mobileColumnWidths));
+    }
 
     const edgeBeforeScroll = await body.evaluate(el => {
       const box = el.getBoundingClientRect();
@@ -305,13 +316,43 @@ try {
     await page.locator("#compareClose").click();
     await page.waitForFunction(() => document.querySelector("#compareModal")?.open === false);
     await page.locator("#compareClear").click();
+
+    // Three products must overflow horizontally on desktop as well as mobile.
+    for (let i = 0; i < 3; i++) await compareButtons.nth(i).click();
+    await page.locator("#compareOpen").click();
+    const threeBody = page.locator("#compareBody");
+    const threeProductCount = await page.locator("#compareBody .compare-product").count();
+    assert.equal(threeProductCount, 3, "three-product comparison should render exactly three product columns");
+    const threeMetrics = await threeBody.evaluate(el => ({ scrollWidth: el.scrollWidth, clientWidth: el.clientWidth }));
+    assert.ok(threeMetrics.scrollWidth > threeMetrics.clientWidth,
+      "three-product comparison should allow horizontal scrolling: " + JSON.stringify(threeMetrics));
+    await threeBody.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+    await page.waitForTimeout(80);
+    const threeSticky = await threeBody.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const label = el.querySelector("tbody tr:first-child th:first-child").getBoundingClientRect();
+      const last = el.querySelector("thead th:last-child").getBoundingClientRect();
+      return { bodyLeft: box.left, labelLeft: label.left, lastRight: last.right, bodyRight: box.right };
+    });
+    assert.ok(Math.abs(threeSticky.labelLeft - threeSticky.bodyLeft) <= 1,
+      "three-product row labels must stay pinned to the far-left edge: " + JSON.stringify(threeSticky));
+    assert.ok(threeSticky.lastRight > threeSticky.bodyLeft && threeSticky.lastRight <= threeSticky.bodyRight + 1,
+      "third product must be reachable by horizontal scrolling: " + JSON.stringify(threeSticky));
+    await page.screenshot({ path: outputDir + "/compare-three-products-" + viewport.name + ".png", fullPage: true });
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector("#compareModal")?.open === false);
+    await page.locator("#compareClear").click();
+
     report.interactions.push({
-      check: "compare selection, four-item cap, vertical/horizontal scroll, header stacking, fixed dock, Escape/focus return, clear/reselect",
+      check: "compare selection, four-item cap, three/four-product horizontal scroll, flush-left sticky labels, fixed dock, Escape/focus return, clear/reselect",
       viewport: viewport.name,
       dockBefore,
       dockAfter,
       dockMaterial,
       bodyDimensions: dimensions,
+      mobileColumnWidths,
+      threeProductMetrics: threeMetrics,
+      threeSticky,
       dockThumbs: dockThumbStats,
       comparisonThumbs: compareThumbStats,
       result: "passed",
