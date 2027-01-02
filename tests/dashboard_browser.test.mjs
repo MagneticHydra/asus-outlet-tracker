@@ -320,10 +320,24 @@ try {
     assert.match(conflictText, /144Hz/);
     assert.ok(await page.locator("#detailBody .spec-source-links a").count() > 0,
       "conflict warning should retain the ASUS source link");
-    await page.screenshot({ path: outputDir + "/details-source-conflict-" + viewport.name + ".png", fullPage: true });
+    await conflict.scrollIntoViewIfNeeded();
+    const conflictVisibility = await conflict.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      const body = el.closest(".modal-body").getBoundingClientRect();
+      return {
+        visibleInsideDialog: rect.height > 0 && rect.top >= body.top - 1 && rect.bottom <= body.bottom + 1,
+        warningTop: rect.top,
+        warningBottom: rect.bottom,
+        bodyTop: body.top,
+        bodyBottom: body.bottom,
+      };
+    });
+    assert.equal(conflictVisibility.visibleInsideDialog, true,
+      "source-conflict warning should be visible when scrolled inside the detail dialog");
+    await page.screenshot({ path: outputDir + "/details-source-conflict-visible-" + viewport.name + ".png" });
     await page.locator("#closeModal").click();
     await page.locator('.catalog-tab[data-view="available"]').click();
-    report.interactions.push({ check: "detail close size, shared labels, sRGB, missing specs, provenance and ASUS source-conflict warning", viewport: viewport.name, conflictText, result: "passed" });
+    report.interactions.push({ check: "detail close size, shared labels, sRGB, missing specs, provenance and visible ASUS source-conflict warning", viewport: viewport.name, conflictText, conflictVisibility, result: "passed" });
 
     // Repeated-price history: all four controls must use real date windows and remain unchanged.
     await openProduct(page, "90NB15Z1-M003H0-RF");
@@ -348,7 +362,9 @@ try {
   // Icon-only controls: every visible icon button must provide a circular 44×44 target.
   for (const viewport of [viewports[2], viewports[4]]) {
     const { context, page } = await newPage(viewport, "light");
-    await page.locator("#search").fill("TUF");
+    await page.locator("#search").fill("90NB16B1-M00150-RF");
+    assert.ok(await page.locator("#products .product").count() > 0,
+      "icon-control audit needs at least one visible product card");
     await page.locator("#filtersToggle").click();
     const filterClose = page.locator("#closeFilters");
     await filterClose.waitFor({ state: "visible" });
