@@ -15,8 +15,8 @@ import requests
 
 
 MESSAGES_FILE = Path("data/discord_messages.json")
-MAX_CLEANUP_REQUESTS = 20
-EXPECTED_CLEANUP_FEATURE = "one-time-global-product-card-reconciliation-v6"
+MAX_CLEANUP_REQUESTS = 50
+EXPECTED_CLEANUP_FEATURE = "one-time-global-product-card-reconciliation-v7"
 
 EVENT_WEBHOOK_ENV = {
     "new_listings_restocks": "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS",
