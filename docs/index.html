@@ -502,8 +502,8 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
 }
 @media(max-width:700px){
   .nav-inner{
-    display:grid;grid-template-columns:minmax(0,1fr) 44px;
-    grid-template-areas:"brand theme" "status discord";
+    display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"brand discord theme" "status status status";
     align-items:center;justify-content:initial;gap:6px 10px;
     min-height:60px;padding-block:8px;
   }
@@ -513,8 +513,7 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
   .status-wrap{grid-area:status;justify-self:start;max-width:100%}
   .live-pill{max-width:100%;min-height:40px;padding:0 9px;font-size:12px;gap:6px}
   .theme-toggle{grid-area:theme;justify-self:end;width:44px;height:44px;flex-basis:44px}
-  .discord-join{grid-area:discord;justify-self:end;width:44px;height:44px;min-height:44px;padding:0}
-  .discord-join-label{display:none}
+  .discord-join{grid-area:discord;justify-self:end;min-height:44px}
 }
 @media(max-width:600px){
   .container{width:calc(100% - 28px)}
