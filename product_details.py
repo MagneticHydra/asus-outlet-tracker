@@ -72,8 +72,9 @@ ASUS_PUBLIC_ROG_PAGES = {
 }
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
-OFFICIAL_PARSER_VERSION = 2
-PUBLIC_PARSER_VERSION = 2
+OFFICIAL_PARSER_VERSION = 3
+PUBLIC_PARSER_VERSION = 3
+CORE_SPEC_KEYS = ("cpu", "gpu", "ram", "storage", "display")
 REQUEST_PAUSE_SECONDS = 0.25
 
 CPU_PATTERNS = (
@@ -616,7 +617,18 @@ def should_fetch_public_page(
     )
     fetched_at = parse_time(cached.get("public_fetched_at"))
     if same_model and same_part and fetched_at:
-        return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
+        age = (now - fetched_at).total_seconds()
+        cached_specs = cached.get("public_specs")
+        core_complete = isinstance(cached_specs, dict) and all(
+            str(cached_specs.get(key) or "").strip() for key in CORE_SPEC_KEYS
+        )
+        refresh_due = age >= REFRESH_DAYS * 86400 or not core_complete
+        if not refresh_due:
+            return False
+        attempted_at = parse_time(cached.get("public_last_attempt_at"))
+        if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
+            return False
+        return True
     attempted_at = parse_time(cached.get("public_last_attempt_at"))
     if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
         return False
@@ -893,7 +905,18 @@ def should_fetch_page(
     same_model = cached.get("verified_model_number") == model_number
     fetched_at = parse_time(cached.get("fetched_at"))
     if same_source and same_part and same_model and fetched_at:
-        return (now - fetched_at).total_seconds() >= REFRESH_DAYS * 86400
+        age = (now - fetched_at).total_seconds()
+        cached_specs = cached.get("official_specs")
+        core_complete = isinstance(cached_specs, dict) and all(
+            str(cached_specs.get(key) or "").strip() for key in CORE_SPEC_KEYS
+        )
+        refresh_due = age >= REFRESH_DAYS * 86400 or not core_complete
+        if not refresh_due:
+            return False
+        attempted_at = parse_time(cached.get("last_attempt_at"))
+        if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
+            return False
+        return True
 
     attempted_at = parse_time(cached.get("last_attempt_at"))
     if attempted_at and (now - attempted_at) < timedelta(hours=FAILED_RETRY_HOURS):
