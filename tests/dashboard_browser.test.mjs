@@ -577,7 +577,7 @@ try {
     report.interactions.push({ check: "detail close size, shared labels, sRGB, missing specs, provenance and visible ASUS source-conflict warning", viewport: viewport.name, conflictText, conflictVisibility, result: "passed" });
 
     // Repeated-price history: all four controls must use real date windows and remain unchanged.
-    await openProduct(page, "90NB15Z1-M003H0-RF");
+    await openProduct(page, "90NB17I3-M00RU0-RF");
     for (const range of ["1M", "3M", "1Y", "Overall"]) {
       await page.locator('[data-history-range="' + range + '"]').click();
       assert.equal(await page.locator('[data-history-range="' + range + '"]').getAttribute("aria-pressed"), "true");
