@@ -43,7 +43,7 @@ This Worker is the source-change monitor and Discord interactions layer. It chec
 In GitHub → repository Settings → Secrets and variables → Actions, add:
 
 - WATCH_EVENTS_URL: https://YOUR-WORKER.workers.dev/watch-events
-- WATCH_EVENTS_TOKEN: the same random value configured on the Worker. The workflow also uses the existing category and legacy event webhook secrets to identify which bot-authored webhook messages are safe to remove during the one-time migration.
+- WATCH_EVENTS_TOKEN: the same random value configured on the Worker. The separate **One-time Discord cleanup** workflow uses the existing category and legacy event webhook secrets to identify which tracker messages are safe to remove during the one-time migration. Routine tracker runs do not invoke cleanup.
 
 These are separate from the existing Discord webhook secrets. Until these two secrets and the Worker are configured, personal watch alerts remain disabled; existing category and event-channel notifications continue as before.
 
