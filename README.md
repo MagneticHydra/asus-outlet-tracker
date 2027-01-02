@@ -8,7 +8,7 @@
 - Retains products that disappear from the page so a returning product can be recognised by its product code.
 - Rotates through up to eight official ASUS product-page checks per scrape. A separate warning appears only after two consecutive HTTP 404/410 responses; HTTP 403, 429, network errors and off-domain redirects remain unknown and never change stock availability.
 - Publishes a separate dashboard archive for explicit Notify Me/unavailable listings, recently removed listings and products confirmed absent across multiple successful checks. Archive prices are labelled as last-observed prices, never current offers.
-- Maintains editable Discord product cards and separate event notifications.
+- Maintains one canonical editable Discord product card per model; price and availability changes edit that same message.
 - Saves the current snapshot in `data/latest.json`, comparison state in `data/history.json`, and Discord message IDs in `data/discord_messages.json`.
 
 ## Run on Windows
@@ -30,31 +30,23 @@ Availability times are based on when the tracker observed a change, not an exact
 
 ## Persistent Discord product cards
 
-The tracker keeps one editable product card per item in its matching category channel only. The `#new-listings-restocks` channel is an event-only feed and receives only new-listing, restock and listing-return notices. It does not mirror every product card. Hardware fields use explicit outlet copy and, where safely matched, official ASUS model-spec tables; any field without reliable evidence remains not specified.
+The tracker keeps exactly one canonical editable product card per model in its matching category channel. There are no new public event embeds in `#new-listings-restocks`, `#price-drops`, `#price-hikes` or `#unavailable`. Old event-channel webhook secrets may remain in repository settings, but routine tracker runs no longer use them.
 
-The card is edited in place when its price, extracted specifications, image or availability changes. A product
-that disappears from the outlet listing is retained as unavailable; if it returns with the
-same product code, the existing card turns green again. A missing listing is shown in yellow
-as recently removed for two hours, then red as temporarily unavailable. A product still shown
-on ASUS with a Notify Me/unavailable state is shown red immediately. All transition times are
-based on tracker observations, not exact ASUS inventory timestamps.
+The canonical card is edited in place when price, specifications, image or availability changes. This keeps the current availability state in the same message instead of leaving an older “Available” embed above a newer “Unavailable” embed. If a product is reclassified into a different category, the tracker creates its card in the correct category first and then deletes its previously tracked card from the old category.
 
-Derived specifications are saved in `data/product_details.json`. Discord message IDs and
-lifecycle timestamps are stored in `data/discord_messages.json`, allowing future runs to edit
-the same messages. Existing alert messages created before the persistent message index was
-saved cannot be edited by the tracker.
+A product that disappears from the outlet listing is retained in its existing card as recently removed or not listed, depending on confirmation age. If it returns with the same product code, that same card updates again. An explicit ASUS Notify Me/unavailable state is shown directly in the card. All transition times are based on tracker observations, not exact ASUS inventory timestamps.
 
-Category channels hold the persistent product cards. `#new-listings-restocks` receives only new-listing, restock and listing-return event notices. The dedicated price-drop, price-hike, and unavailable channels receive short event notifications with the configured role mentions. During migration, GitHub Actions still has its 15-minute fallback schedule. Once the Cloudflare one-minute source-change monitor is deployed and verified, that fixed schedule should be removed so full tracker runs happen only after detected ASUS page changes (or manual dispatch).
+Derived specifications are saved in `data/product_details.json`. Discord message IDs and lifecycle timestamps are stored in `data/discord_messages.json`, allowing future runs to edit the same messages. A one-time Cloudflare Worker migration automatically scans the configured ASUS tracker webhook channels and deletes only historical event embeds posted by those webhooks with the known old event titles. It preserves permanent product cards and unrelated messages. The migration is resumable and its completion state is stored in Cloudflare KV; the bot needs temporary View Channel, Read Message History and Manage Messages permissions in the relevant channels until the migration reports complete.
+
+Personal watchlist alerts remain separate and can still be delivered privately by DM when the Cloudflare Worker and GitHub Actions watchlist secrets are configured.
 
 ## Discord notifications
 
-The GitHub Actions workflow maintains product cards only in the category channels. The `#new-listings-restocks` channel is reserved for new-listing, restock and listing-return notifications; price changes and unavailable events go to their own event channels. The initial baseline and no-change runs do not send
-event notifications. If no webhook is configured, that destination is safely skipped.
+The GitHub Actions workflow maintains one editable product card per model in its category channel. Every scrape edits that same message when observed price, specifications or availability changes. Public event-channel embeds and public event-role pings are disabled so users do not see stale status posts. Product cards are edited silently; they do not create a new message or role ping on each change.
 
 ### Configure GitHub Actions secrets
 
-In the repository, open **Settings → Secrets and variables → Actions → New repository secret**.
-Create the following secrets using Discord webhook URLs:
+In the repository, open **Settings → Secrets and variables → Actions → New repository secret**. Add the category webhook URLs:
 
 - `DISCORD_WEBHOOK_VIVOBOOK`
 - `DISCORD_WEBHOOK_ZENBOOK`
@@ -63,45 +55,13 @@ Create the following secrets using Discord webhook URLs:
 - `DISCORD_WEBHOOK_AIO`
 - `DISCORD_WEBHOOK_OTHER`
 
-Each URL should be a webhook for the matching Discord channel. You may instead configure
-one `DISCORD_WEBHOOK_URL` as a shared fallback channel.
+Each URL should be a webhook for the matching category channel. You may instead configure one `DISCORD_WEBHOOK_URL` as a shared fallback channel.
 
-Optional category-role mentions can be configured with numeric Discord role IDs:
+### Legacy event-channel secrets
 
-- `DISCORD_ROLE_VIVOBOOK`
-- `DISCORD_ROLE_ZENBOOK`
-- `DISCORD_ROLE_TUF`
-- `DISCORD_ROLE_ROG`
-- `DISCORD_ROLE_AIO`
-- `DISCORD_ROLE_OTHER`
+The old `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS`, `DISCORD_WEBHOOK_PRICE_DROPS`, `DISCORD_WEBHOOK_PRICE_HIKES` and `DISCORD_WEBHOOK_UNAVAILABLE` secrets are used only by the one-time legacy cleanup migration to locate the old channels. Keep them until the workflow reports that cleanup is complete. They do not cause any new event messages to be posted. Once complete, those webhook secrets and event-role secrets can be removed.
 
-### General alert channels and event roles
-
-The notifier can mirror events into four general alert channels. These webhook secrets should
-contain the URL for their matching channel:
-
-- `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS` → `#new-listings-restocks`
-- `DISCORD_WEBHOOK_PRICE_DROPS` → `#price-drops`
-- `DISCORD_WEBHOOK_PRICE_HIKES` → `#price-hikes`
-- `DISCORD_WEBHOOK_UNAVAILABLE` → `#unavailable`
-
-Users can optionally subscribe to the first three event types with separate Discord roles.
-Create these roles in Discord, then add their numeric role IDs as repository Actions secrets:
-
-- `DISCORD_ROLE_NEW_LISTINGS_RESTOCKS` → role for `#new-listings-restocks` (new listings and restocks)
-- `DISCORD_ROLE_PRICE_DROPS` → role for `#price-drops`
-- `DISCORD_ROLE_PRICE_HIKES` → role for `#price-hikes`
-
-When configured, the notifier pings the matching event role in its general alert channel.
-Category roles continue to be pinged separately in product-category channels. The `#unavailable`
-channel currently receives alerts without a dedicated event-role ping.
-
-Only explicitly configured numeric role IDs are allowed to be mentioned. Do not commit webhook
-URLs, bot tokens, or other secrets to this repository. If a webhook URL is exposed, delete/regenerate
-that webhook in Discord immediately.
-
-The notifier creates one rich editable card per product in its category channel only. The main `#new-listings-restocks` channel is an event-only feed for new listings, restocks and listing returns. Event notices are sent to the configured category and event channels. It validates webhook URLs before sending. It does not create Discord servers or channels; those must exist before their webhooks can be configured.
-
+Do not commit webhook URLs, bot tokens or other secrets to this repository. If a webhook URL is exposed, delete/regenerate that webhook in Discord immediately.
 
 ## Long-term price history
 

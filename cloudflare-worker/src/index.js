@@ -64,6 +64,256 @@ function githubHeaders(env) {
   };
 }
 
+
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-event-embeds:v1";
+const LEGACY_EVENT_EMBED_TITLES = new Set([
+  "🆕 Product Added",
+  "🟢 Product Back in Stock",
+  "🔄 Listing Back on Outlet",
+  "📉 Price Drop",
+  "📈 Price Increase",
+  "⚪ Listing Removed",
+  "⚠️ Now Unavailable",
+]);
+const LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST = 6;
+const LEGACY_CLEANUP_MAX_INDIVIDUAL_DELETES_PER_REQUEST = 15;
+const DISCORD_BULK_DELETE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
+
+function parseDiscordWebhookUrl(value) {
+  let url;
+  try {
+    url = new URL(String(value || ""));
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" ||
+      !["discord.com", "discordapp.com"].includes(url.hostname.toLowerCase())) {
+    return null;
+  }
+  const match = url.pathname.match(/^\/api\/webhooks\/(\d+)\/([^/]+)\/?$/);
+  if (!match) return null;
+  return { id: match[1], token: decodeURIComponent(match[2]) };
+}
+
+async function discordBotApi(path, env, options = {}) {
+  if (!env.DISCORD_BOT_TOKEN) throw new Error("Discord bot token is not configured.");
+  const headers = {
+    Authorization: "Bot " + env.DISCORD_BOT_TOKEN,
+    ...(options.headers || {}),
+  };
+  if (options.body !== undefined) headers["Content-Type"] = "application/json";
+  const response = await fetch("https://discord.com/api/v10" + path, {
+    ...options,
+    headers,
+  });
+  const raw = response.status === 204 ? "" : await response.text();
+  let body = null;
+  if (raw) {
+    try { body = JSON.parse(raw); } catch { body = { message: raw.slice(0, 200) }; }
+  }
+  if (!response.ok) {
+    const code = body && typeof body.code === "number" ? body.code : null;
+    const detail = body && body.message ? String(body.message) : "Discord API request failed";
+    if (response.status === 403 || code === 50013) {
+      throw new Error(
+        "Discord bot is missing channel permissions. Grant it View Channel, Read Message History, and Manage Messages in the ASUS tracker channels. (" +
+        detail + ")",
+      );
+    }
+    if (response.status === 429) {
+      throw new Error("Discord rate limit reached during legacy cleanup; the next tracker run will resume.");
+    }
+    throw new Error("Discord API HTTP " + response.status + ": " + detail);
+  }
+  return body;
+}
+
+function isLegacyTrackerEventMessage(message, webhookIds) {
+  if (!message || !webhookIds.has(String(message.webhook_id || ""))) return false;
+  const embeds = Array.isArray(message.embeds) ? message.embeds : [];
+  return embeds.some((embed) => LEGACY_EVENT_EMBED_TITLES.has(String(embed?.title || "")));
+}
+
+async function handleLegacyEventCleanupRequest(request, env) {
+  if (!env.WATCH_EVENTS_TOKEN) {
+    return json({ error: "Legacy cleanup authentication is not configured." }, 503);
+  }
+  const authorization = request.headers.get("Authorization") || "";
+  if (!constantTimeEqual(authorization, "Bearer " + env.WATCH_EVENTS_TOKEN)) {
+    return json({ error: "Unauthorized" }, 401);
+  }
+  if (!env.DISCORD_BOT_TOKEN || !env.WATCHLISTS) {
+    return json({ error: "Discord bot token or KV storage is not configured." }, 503);
+  }
+
+  const declaredLength = Number(request.headers.get("Content-Length") || 0);
+  if (declaredLength > 64 * 1024) return json({ error: "Request body is too large." }, 413);
+  const rawBody = await request.text();
+  if (new TextEncoder().encode(rawBody).length > 64 * 1024) {
+    return json({ error: "Request body is too large." }, 413);
+  }
+
+  let payload;
+  try { payload = JSON.parse(rawBody); } catch {
+    return json({ error: "Invalid JSON" }, 400);
+  }
+  const supplied = payload && typeof payload.webhooks === "object" && !Array.isArray(payload.webhooks)
+    ? payload.webhooks
+    : {};
+  const webhookEntries = Object.entries(supplied)
+    .filter(([, value]) => typeof value === "string" && value.trim());
+  if (!webhookEntries.length || webhookEntries.length > 16) {
+    return json({ error: "Supply between 1 and 16 configured ASUS Discord webhook URLs." }, 400);
+  }
+
+  try {
+    const stored = await env.WATCHLISTS.get(LEGACY_EVENT_CLEANUP_KEY, "json");
+    const state = stored && typeof stored === "object"
+      ? { ...stored, channels: { ...(stored.channels || {}) } }
+      : { completed: false, channels: {}, scanned: 0, deleted: 0 };
+    if (state.completed) {
+      return json({
+        complete: true,
+        already_complete: true,
+        scanned: Number(state.scanned || 0),
+        deleted: Number(state.deleted || 0),
+      });
+    }
+
+    const channelWebhookIds = new Map();
+    for (const [name, value] of webhookEntries) {
+      const parsed = parseDiscordWebhookUrl(value);
+      if (!parsed) throw new Error("A configured " + name + " value is not a valid Discord webhook URL.");
+      const info = await discordBotApi(
+        "/webhooks/" + encodeURIComponent(parsed.id) + "/" + encodeURIComponent(parsed.token),
+        env,
+      );
+      const channelId = String(info?.channel_id || "");
+      if (!/^\d{5,30}$/.test(channelId)) {
+        throw new Error("Discord did not return a valid channel for configured webhook " + name + ".");
+      }
+      if (!channelWebhookIds.has(channelId)) channelWebhookIds.set(channelId, new Set());
+      channelWebhookIds.get(channelId).add(parsed.id);
+    }
+
+    for (const [channelId, ids] of channelWebhookIds) {
+      const current = state.channels[channelId] && typeof state.channels[channelId] === "object"
+        ? state.channels[channelId]
+        : { before: null, done: false, scanned: 0, deleted: 0, webhook_ids: [] };
+      current.webhook_ids = [...new Set([...(current.webhook_ids || []), ...ids])];
+      state.channels[channelId] = current;
+    }
+
+    let pagesThisRequest = 0;
+    let scannedThisRequest = 0;
+    let deletedThisRequest = 0;
+    let individualDeletesThisRequest = 0;
+
+    for (const [channelId, channelState] of Object.entries(state.channels)) {
+      if (channelState.done || pagesThisRequest >= LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST) continue;
+      const webhookIds = new Set((channelState.webhook_ids || []).map(String));
+
+      while (!channelState.done && pagesThisRequest < LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST) {
+        let path = "/channels/" + encodeURIComponent(channelId) + "/messages?limit=100";
+        if (channelState.before) path += "&before=" + encodeURIComponent(channelState.before);
+        const messages = await discordBotApi(path, env);
+        pagesThisRequest += 1;
+
+        if (!Array.isArray(messages)) throw new Error("Discord returned an invalid channel-history response.");
+        if (!messages.length) {
+          channelState.done = true;
+          await env.WATCHLISTS.put(LEGACY_EVENT_CLEANUP_KEY, JSON.stringify(state));
+          break;
+        }
+
+        const targets = messages.filter((message) => isLegacyTrackerEventMessage(message, webhookIds));
+        const recent = [];
+        const older = [];
+        const bulkCutoff = Date.now() - DISCORD_BULK_DELETE_MAX_AGE_MS;
+        for (const message of targets) {
+          const timestamp = Date.parse(message.timestamp || "");
+          if (Number.isFinite(timestamp) && timestamp >= bulkCutoff) recent.push(message);
+          else older.push(message);
+        }
+
+        if (recent.length === 1) {
+          await discordBotApi(
+            "/channels/" + encodeURIComponent(channelId) + "/messages/" + encodeURIComponent(recent[0].id),
+            env,
+            { method: "DELETE" },
+          );
+          deletedThisRequest += 1;
+          channelState.deleted = Number(channelState.deleted || 0) + 1;
+        } else if (recent.length > 1) {
+          await discordBotApi(
+            "/channels/" + encodeURIComponent(channelId) + "/messages/bulk-delete",
+            env,
+            { method: "POST", body: JSON.stringify({ messages: recent.map((message) => String(message.id)) }) },
+          );
+          deletedThisRequest += recent.length;
+          channelState.deleted = Number(channelState.deleted || 0) + recent.length;
+        }
+
+        const remainingIndividualBudget = LEGACY_CLEANUP_MAX_INDIVIDUAL_DELETES_PER_REQUEST -
+          individualDeletesThisRequest;
+        const olderToDelete = older.slice(0, Math.max(0, remainingIndividualBudget));
+        for (const message of olderToDelete) {
+          await discordBotApi(
+            "/channels/" + encodeURIComponent(channelId) + "/messages/" + encodeURIComponent(message.id),
+            env,
+            { method: "DELETE" },
+          );
+          individualDeletesThisRequest += 1;
+          deletedThisRequest += 1;
+          channelState.deleted = Number(channelState.deleted || 0) + 1;
+        }
+
+        scannedThisRequest += messages.length;
+        channelState.scanned = Number(channelState.scanned || 0) + messages.length;
+        state.scanned = Number(state.scanned || 0) + messages.length;
+        state.deleted = Number(state.deleted || 0) + (recent.length + olderToDelete.length);
+
+        // If a page contains more old messages than this invocation can safely
+        // delete, keep its cursor unchanged. Already-deleted entries disappear
+        // from the next page fetch, so a later invocation can finish the page.
+        if (olderToDelete.length < older.length) {
+          await env.WATCHLISTS.put(LEGACY_EVENT_CLEANUP_KEY, JSON.stringify(state));
+          return json({
+            complete: false,
+            scanned: scannedThisRequest,
+            deleted: deletedThisRequest,
+            total_scanned: state.scanned,
+            total_deleted: state.deleted,
+            pending: true,
+          });
+        }
+
+        channelState.before = String(messages[messages.length - 1].id || "");
+        if (messages.length < 100) channelState.done = true;
+        await env.WATCHLISTS.put(LEGACY_EVENT_CLEANUP_KEY, JSON.stringify(state));
+      }
+    }
+
+    state.completed = Object.values(state.channels).length > 0 &&
+      Object.values(state.channels).every((channel) => channel.done === true);
+    if (state.completed) state.completed_at = new Date().toISOString();
+    await env.WATCHLISTS.put(LEGACY_EVENT_CLEANUP_KEY, JSON.stringify(state));
+    return json({
+      complete: Boolean(state.completed),
+      scanned: scannedThisRequest,
+      deleted: deletedThisRequest,
+      total_scanned: Number(state.scanned || 0),
+      total_deleted: Number(state.deleted || 0),
+      channels_complete: Object.values(state.channels).filter((channel) => channel.done).length,
+      channels_total: Object.values(state.channels).length,
+      pending: !state.completed,
+    });
+  } catch (error) {
+    console.error("Legacy Discord event cleanup failed:", String(error.message || error));
+    return json({ error: String(error.message || error).slice(0, 350) }, 503);
+  }
+}
+
 async function recentRuns(env) {
   const url =
     API + "/repos/" + OWNER + "/" + REPOSITORY +
@@ -783,18 +1033,22 @@ export default {
         watchlist_storage: Boolean(env.WATCHLISTS),
         watch_dm: Boolean(env.DISCORD_BOT_TOKEN),
         watch_event_auth: Boolean(env.WATCH_EVENTS_TOKEN),
+        discord_message_cleanup: Boolean(env.DISCORD_BOT_TOKEN && env.WATCHLISTS && env.WATCH_EVENTS_TOKEN),
       };
       return json({
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_event_cleanup: "one-time-history-scan-v1" },
         checks,
       });
     }
 
     if (request.method === "POST" && url.pathname === "/watch-events") {
       return handleWatchEventsRequest(request, env);
+    }
+    if (request.method === "POST" && url.pathname === "/cleanup-legacy-events") {
+      return handleLegacyEventCleanupRequest(request, env);
     }
     if (request.method !== "POST" || url.pathname !== "/discord") {
       return json({ error: "Not found" }, 404);
