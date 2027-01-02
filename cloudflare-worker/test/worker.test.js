@@ -301,6 +301,7 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
   };
   const originalFetch = globalThis.fetch;
   const deleted = [];
+  globalThis.__cleanupRateLimitUsed = false;
   globalThis.fetch = async (url, options = {}) => {
     const target = String(url);
     if (target.includes("/webhooks/111111111111111111/price-drop-hook")) {
@@ -314,6 +315,10 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
     }
     if (target === "https://discord.com/api/v10/channels/444444444444444444") {
       return new Response(JSON.stringify({ id: "444444444444444444", name: "tuf" }), { status: 200 });
+    }
+    if (target.includes("/channels/222222222222222222/messages?limit=100") && !globalThis.__cleanupRateLimitUsed) {
+      globalThis.__cleanupRateLimitUsed = true;
+      return new Response(JSON.stringify({ message: "rate limited", retry_after: 0.001 }), { status: 429, headers: { "Retry-After": "0.001" } });
     }
     if (target.includes("/channels/222222222222222222/messages?limit=100")) {
       return new Response(JSON.stringify([
@@ -388,12 +393,13 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
     assert.deepEqual(deleted, [
       "https://discord.com/api/v10/channels/222222222222222222/messages/555555555555555551",
     ]);
-    const saved = await kv.get("migration:legacy-discord-cards:v6", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v7", "json");
     assert.equal(saved?.completed, true);
     assert.equal(saved?.channels?.["222222222222222222"]?.legacy_event_channel, true);
     assert.equal(saved?.channels?.["444444444444444444"]?.legacy_event_channel, false);
   } finally {
     globalThis.fetch = originalFetch;
+    delete globalThis.__cleanupRateLimitUsed;
   }
 });
 
@@ -432,7 +438,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v6", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v7", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;

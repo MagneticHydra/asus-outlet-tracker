@@ -65,7 +65,7 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v6";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v7";
 const LEGACY_EVENT_WEBHOOK_NAMES = new Set([
   "new_listings_restocks",
   "price_drops",
@@ -81,8 +81,8 @@ const LEGACY_EVENT_EMBED_TITLES = new Set([
   "⚪ Listing Removed",
   "⚠️ Now Unavailable",
 ]);
-const LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST = 6;
-const LEGACY_CLEANUP_MAX_INDIVIDUAL_DELETES_PER_REQUEST = 15;
+const LEGACY_CLEANUP_MAX_PAGES_PER_REQUEST = 2;
+const LEGACY_CLEANUP_MAX_INDIVIDUAL_DELETES_PER_REQUEST = 5;
 const DISCORD_BULK_DELETE_MAX_AGE_MS = 14 * 24 * 60 * 60 * 1000;
 
 function parseDiscordWebhookUrl(value) {
@@ -108,16 +108,31 @@ async function discordBotApi(path, env, options = {}) {
     ...(options.headers || {}),
   };
   if (options.body !== undefined) headers["Content-Type"] = "application/json";
-  const response = await fetch("https://discord.com/api/v10" + path, {
-    ...options,
-    headers,
-  });
-  const raw = response.status === 204 ? "" : await response.text();
-  let body = null;
-  if (raw) {
-    try { body = JSON.parse(raw); } catch { body = { message: raw.slice(0, 200) }; }
-  }
-  if (!response.ok) {
+
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    const response = await fetch("https://discord.com/api/v10" + path, {
+      ...options,
+      headers,
+    });
+    const raw = response.status === 204 ? "" : await response.text();
+    let body = null;
+    if (raw) {
+      try { body = JSON.parse(raw); } catch { body = { message: raw.slice(0, 200) }; }
+    }
+    if (response.ok) return body;
+
+    if (response.status === 429 && attempt < 3) {
+      const bodyDelay = Number(body?.retry_after);
+      const headerDelay = Number(response.headers.get("Retry-After"));
+      const retryMs = Number.isFinite(bodyDelay) && bodyDelay > 0
+        ? bodyDelay * 1000
+        : Number.isFinite(headerDelay) && headerDelay > 0
+          ? headerDelay * 1000
+          : 500 * (2 ** attempt);
+      await new Promise((resolve) => setTimeout(resolve, Math.min(Math.max(retryMs, 250), 8000)));
+      continue;
+    }
+
     const code = body && typeof body.code === "number" ? body.code : null;
     const detail = body && body.message ? String(body.message) : "Discord API request failed";
     if (response.status === 403 || code === 50013) {
@@ -127,11 +142,11 @@ async function discordBotApi(path, env, options = {}) {
       );
     }
     if (response.status === 429) {
-      throw new Error("Discord rate limit reached during legacy cleanup; the next tracker run will resume.");
+      throw new Error("Discord rate limit reached after automatic backoff; saved cleanup progress will resume on the next run.");
     }
     throw new Error("Discord API HTTP " + response.status + ": " + detail);
   }
-  return body;
+  throw new Error("Discord rate limit reached after automatic backoff; saved cleanup progress will resume on the next run.");
 }
 
 function productCodeFromMessage(message) {
@@ -1205,7 +1220,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-global-product-card-reconciliation-v6" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-global-product-card-reconciliation-v7" },
         checks,
       });
     }
