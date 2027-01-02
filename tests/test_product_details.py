@@ -275,6 +275,10 @@ class CachedSpecGuardTests(unittest.TestCase):
             "verified_part_number": "90NB17T2-M000D0-RF",
             "verified_model_number": "X1504VAP-IN011WS",
             "fetched_at": "2026-12-23T17:59:00+00:00",
+            "official_specs": {
+                "cpu": "Intel Core 5 120U", "gpu": "Intel Graphics",
+                "ram": "16GB DDR5", "storage": "512GB SSD", "display": "FHD",
+            },
         }
         self.assertFalse(should_fetch_page(
             cached,
