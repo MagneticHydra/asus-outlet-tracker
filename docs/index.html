@@ -503,15 +503,15 @@ body.has-compare .back-top{bottom:calc(94px + env(safe-area-inset-bottom))}
 @media(max-width:700px){
   .nav-inner{
     display:grid;grid-template-columns:minmax(0,1fr) auto auto;
-    grid-template-areas:"brand discord theme" "status status status";
+    grid-template-areas:"brand discord theme" ". status status";
     align-items:center;justify-content:initial;gap:6px 10px;
     min-height:60px;padding-block:8px;
   }
   .brand{grid-area:brand;font-size:14px;gap:7px}
   .brand-mark{width:25px;height:25px}
   .nav-actions{display:contents}
-  .status-wrap{grid-area:status;justify-self:start;max-width:100%}
-  .live-pill{max-width:100%;min-height:40px;padding:0 9px;font-size:12px;gap:6px}
+  .status-wrap{grid-area:status;justify-self:stretch;width:100%;max-width:100%}
+  .live-pill{width:100%;max-width:100%;min-height:40px;padding:0 9px;font-size:12px;gap:6px}
   .theme-toggle{grid-area:theme;justify-self:end;width:44px;height:44px;flex-basis:44px}
   .discord-join{grid-area:discord;justify-self:end;min-height:44px}
 }
