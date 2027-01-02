@@ -287,17 +287,18 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "41e1945299747a93b16dbbdd0b16d986b98e69e749669e20177603c1e4d57c50"
+          "embed_hash": "12653cc5a4a626ff2557e136edddf5397b3b00393a8e8b3f1485f56ff87e9ed4"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "available",
-        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
-        "available_since": "2026-12-18T07:37:24.261641+00:00",
-        "unavailable_since": null,
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2027-01-02T12:31:06.844234+00:00",
+        "available_since": null,
+        "unavailable_since": "2027-01-02T12:31:06.844234+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2027-01-02T12:31:06.844234+00:00",
+        "listed_for_seconds": 1313622
       }
     },
     "90NB15Z2-M005U0-RF": {
@@ -432,18 +433,18 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387861707784476",
-          "embed_hash": "0e2e45745e2afc2b339eeffa64598a2c1647d309db682430242250508a09c69a"
+          "embed_hash": "5e5b7177e6d26f8aa1e0028c445b86ed81032016ce34ccb6b75dfdfc89949b7f"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "available",
-        "status_changed_at": "2026-12-24T16:39:12.574410+00:00",
-        "available_since": "2026-12-24T16:39:12.574410+00:00",
-        "unavailable_since": null,
-        "last_transition": "restock",
-        "last_transition_at": "2026-12-24T16:39:12.574410+00:00",
-        "listed_for_seconds": 524477,
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2027-01-02T12:31:06.844234+00:00",
+        "available_since": null,
+        "unavailable_since": "2027-01-02T12:31:06.844234+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2027-01-02T12:31:06.844234+00:00",
+        "listed_for_seconds": 762714,
         "restocked_after_seconds": 26431
       }
     },
