@@ -244,11 +244,12 @@ try {
       mobileColumnWidths = await body.evaluate(el => ({
         label: el.querySelector("thead th:first-child").getBoundingClientRect().width,
         product: el.querySelector("thead th:nth-child(2)").getBoundingClientRect().width,
+        availableProductWidth: el.clientWidth - el.querySelector("thead th:first-child").getBoundingClientRect().width,
       }));
       assert.ok(Math.abs(mobileColumnWidths.label - 136) <= 1,
         "mobile specification column should use its compact fixed width: " + JSON.stringify(mobileColumnWidths));
-      assert.ok(Math.abs(mobileColumnWidths.product - 210) <= 1,
-        "mobile product columns should retain a readable fixed width: " + JSON.stringify(mobileColumnWidths));
+      assert.ok(Math.abs(mobileColumnWidths.product - Math.min(210, mobileColumnWidths.availableProductWidth)) <= 1,
+        "mobile product columns should fit the visible pane beside the pinned label: " + JSON.stringify(mobileColumnWidths));
     }
 
     const edgeBeforeScroll = await body.evaluate(el => {
@@ -269,10 +270,13 @@ try {
       const head = el.querySelector("thead th:first-child").getBoundingClientRect();
       const row = el.querySelector("tbody tr:first-child th:first-child").getBoundingClientRect();
       const lastProduct = el.querySelector("thead th:last-child").getBoundingClientRect();
+      const pinnedLabel = el.querySelector("thead th:first-child").getBoundingClientRect();
       return {
         bodyLeft: box.left,
         headerLeft: head.left,
         rowLabelLeft: row.left,
+        pinnedLabelRight: pinnedLabel.right,
+        lastProductLeft: lastProduct.left,
         lastProductRight: lastProduct.right,
         bodyRight: box.right,
         scrollLeft: el.scrollLeft,
@@ -285,9 +289,9 @@ try {
       "sticky specification header must stay flush left after sideways scrolling: " + JSON.stringify(edgeAfterScroll));
     assert.ok(Math.abs(edgeAfterScroll.rowLabelLeft - edgeAfterScroll.bodyLeft) <= 1,
       "sticky specification labels must stay flush left after sideways scrolling: " + JSON.stringify(edgeAfterScroll));
-    assert.ok(edgeAfterScroll.lastProductRight > edgeAfterScroll.bodyLeft &&
+    assert.ok(edgeAfterScroll.lastProductLeft >= edgeAfterScroll.pinnedLabelRight - 1 &&
       edgeAfterScroll.lastProductRight <= edgeAfterScroll.bodyRight + 1,
-      "the final product column should be reachable by horizontal scrolling: " + JSON.stringify(edgeAfterScroll));
+      "the final product column should be fully visible to the right of the pinned label: " + JSON.stringify(edgeAfterScroll));
 
     const before = await page.locator("#compareTitle").boundingBox();
     await body.evaluate(el => {
@@ -331,13 +335,22 @@ try {
     const threeSticky = await threeBody.evaluate(el => {
       const box = el.getBoundingClientRect();
       const label = el.querySelector("tbody tr:first-child th:first-child").getBoundingClientRect();
+      const pinnedLabel = el.querySelector("thead th:first-child").getBoundingClientRect();
       const last = el.querySelector("thead th:last-child").getBoundingClientRect();
-      return { bodyLeft: box.left, labelLeft: label.left, lastRight: last.right, bodyRight: box.right };
+      return {
+        bodyLeft: box.left,
+        labelLeft: label.left,
+        pinnedLabelRight: pinnedLabel.right,
+        lastLeft: last.left,
+        lastRight: last.right,
+        bodyRight: box.right,
+      };
     });
     assert.ok(Math.abs(threeSticky.labelLeft - threeSticky.bodyLeft) <= 1,
       "three-product row labels must stay pinned to the far-left edge: " + JSON.stringify(threeSticky));
-    assert.ok(threeSticky.lastRight > threeSticky.bodyLeft && threeSticky.lastRight <= threeSticky.bodyRight + 1,
-      "third product must be reachable by horizontal scrolling: " + JSON.stringify(threeSticky));
+    assert.ok(threeSticky.lastLeft >= threeSticky.pinnedLabelRight - 1 &&
+      threeSticky.lastRight <= threeSticky.bodyRight + 1,
+      "third product column must be fully visible to the right of the pinned label: " + JSON.stringify(threeSticky));
     await page.screenshot({ path: outputDir + "/compare-three-products-" + viewport.name + ".png", fullPage: true });
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#compareModal")?.open === false);
