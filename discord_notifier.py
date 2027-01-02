@@ -111,7 +111,7 @@ def discord_configuration_status(environ=None) -> list[dict]:
             webhook_state = "valid" if webhook else "missing"
         except ValueError:
             webhook_state = "invalid"
-        role_state = "numeric ID configured" if role_for(category, env) else "missing/invalid"
+        role_state = "not used; product card updates are silent"
         results.append({
             "destination": f"#{category}",
             "webhook": webhook_state,
