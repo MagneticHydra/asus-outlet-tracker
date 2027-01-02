@@ -1210,7 +1210,7 @@ function historyPointsInRange(points,range,now){
 function historyWindowLabel(points,range,now){
   if(range==="Overall"){
     if(!points.length)return "Overall recorded history · no dated observations";
-    return "Overall recorded history: "+dateLabel(points[0].checked_at)+" – "+dateLabel(points[points.length-1].checked_at);
+    return "All available tracker history: "+dateLabel(points[0].checked_at)+" – "+dateLabel(points[points.length-1].checked_at)+" (the feed supplies up to 90 recent checks)";
   }
   const end=now instanceof Date?now:new Date();
   const start=new Date(end.getTime());
@@ -1264,6 +1264,9 @@ function renderPriceHistory(product,range,panel){
     '<div class="history-row"><span>'+esc(dateLabel(point.checked_at))+'</span><strong>'+esc(fmt(point.price_inr))+'</strong></div>'
   ).join("");
 }
+/* Small desktop-only magnetic offset (max 1.35px); touch and reduced-motion users get no movement.
+   The interaction follows Motion's reduced-motion guidance and SmoothUI's fine-pointer/touch gating,
+   without shipping a React animation dependency into this static dashboard. */
 function bindMagneticControls(root){
   if(!root||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
   if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
