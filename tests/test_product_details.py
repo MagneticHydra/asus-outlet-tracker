@@ -11,6 +11,7 @@ from product_details import (
     values_for_public_field,
     verified_public_specs,
     verified_official_specs,
+    display_attributes_from_text,
     should_fetch_page,
 )
 
@@ -287,6 +288,29 @@ class ModelNumberAndCopyParsingTests(unittest.TestCase):
             parse_asus_where_to_buy_specs(
                 html, "X1504VAP-IN006WS", "90NB17T1-WRONG-RF"
             )
+
+    def test_display_metadata_extracts_only_explicit_asus_values(self):
+        display = (
+            "40.64cm (16), WUXGA, sRGB:100.00%, NTSC:72.00%, "
+            "Adobe:75.35%, Refresh Rate:144Hz"
+        )
+        self.assertEqual(
+            display_attributes_from_text(display),
+            {
+                "color_gamut": "sRGB: 100.00%; NTSC: 72.00%; Adobe RGB: 75.35%",
+                "refresh_rate": "144 Hz",
+            },
+        )
+
+    def test_display_metadata_does_not_invent_missing_gamut_values(self):
+        self.assertEqual(
+            display_attributes_from_text("15.6 FHD, Refresh Rate:60Hz, anti-glare"),
+            {"refresh_rate": "60 Hz"},
+        )
+        self.assertEqual(
+            display_attributes_from_text("15.6 FHD anti-glare display"),
+            {},
+        )
 
 
 if __name__ == "__main__":
