@@ -238,7 +238,7 @@ async function run() {
     check(detailClose390.width >= 44 && detailClose390.height >= 44 && Math.abs(detailClose390.width - detailClose390.height) < 0.5, "Detail close button is a 44px circle at 390px", JSON.stringify(detailClose390));
     check(["OS", "CPU", "GPU", "RAM", "Display", "Expansion slots"].every(label => labels.includes(label)), "Detail uses shared explicit specification labels", labels.join(", "));
     check(/sRGB:\s*100%/i.test(detailText) && /Color gamut/i.test(detailText), "Sourced 100% sRGB remains visible and structured");
-    check(/ASUS.*specification source/i.test(detailText), "Specification provenance is visible");
+    check(/Specification provenance/i.test(detailText) && /ASUS.*Tech Specs/i.test(detailText), "Specification provenance is visible");
     await page.keyboard.press("Escape");
 
     await page.setViewportSize({ width: 320, height: 700 });
@@ -246,7 +246,7 @@ async function run() {
     const detailClose320 = await page.locator("#closeModal").boundingBox();
     const missingText = await page.locator("#detailBody").innerText();
     check(detailClose320.width >= 44 && detailClose320.height >= 44 && Math.abs(detailClose320.width - detailClose320.height) < 0.5, "Detail close button is a 44px circle at 320px", JSON.stringify(detailClose320));
-    check(["CPU", "GPU", "RAM", "Storage"].every(label => new RegExp(label + "\\\\s+Not reported by ASUS").test(missingText)), "Missing core specifications are shown as unavailable, not invented");
+    check(["CPU", "GPU", "RAM", "Storage"].every(label => new RegExp(label + "\\s+Not reported by ASUS").test(missingText)), "Missing core specifications are shown as unavailable, not invented");
     await page.keyboard.press("Escape");
 
     // Repeated observations and real price changes.
