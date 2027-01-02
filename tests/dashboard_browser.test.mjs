@@ -237,9 +237,47 @@ try {
       clientWidth: el.clientWidth,
     }));
     assert.ok(dimensions.scrollHeight > dimensions.clientHeight, "comparison body should scroll vertically");
-    if (viewport.width <= 600) {
-      assert.ok(dimensions.scrollWidth > dimensions.clientWidth, "mobile comparison body should scroll horizontally");
-    }
+    assert.ok(dimensions.scrollWidth > dimensions.clientWidth,
+      "four-product comparison should support horizontal scrolling at every tested width: " + JSON.stringify(dimensions));
+
+    const edgeBeforeScroll = await body.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const head = el.querySelector("thead th:first-child").getBoundingClientRect();
+      const row = el.querySelector("tbody tr:first-child th:first-child").getBoundingClientRect();
+      return { bodyLeft: box.left, headerLeft: head.left, rowLabelLeft: row.left, scrollLeft: el.scrollLeft };
+    });
+    assert.ok(Math.abs(edgeBeforeScroll.headerLeft - edgeBeforeScroll.bodyLeft) <= 1,
+      "specification header must start flush with the comparison box: " + JSON.stringify(edgeBeforeScroll));
+    assert.ok(Math.abs(edgeBeforeScroll.rowLabelLeft - edgeBeforeScroll.bodyLeft) <= 1,
+      "specification row labels must start flush with the comparison box: " + JSON.stringify(edgeBeforeScroll));
+
+    await body.evaluate(el => { el.scrollLeft = el.scrollWidth; });
+    await page.waitForTimeout(80);
+    const edgeAfterScroll = await body.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const head = el.querySelector("thead th:first-child").getBoundingClientRect();
+      const row = el.querySelector("tbody tr:first-child th:first-child").getBoundingClientRect();
+      const lastProduct = el.querySelector("thead th:last-child").getBoundingClientRect();
+      return {
+        bodyLeft: box.left,
+        headerLeft: head.left,
+        rowLabelLeft: row.left,
+        lastProductRight: lastProduct.right,
+        bodyRight: box.right,
+        scrollLeft: el.scrollLeft,
+        maxScrollLeft: el.scrollWidth - el.clientWidth,
+      };
+    });
+    assert.ok(edgeAfterScroll.scrollLeft > 0 && edgeAfterScroll.maxScrollLeft > 0,
+      "comparison should have a working horizontal scroll range: " + JSON.stringify(edgeAfterScroll));
+    assert.ok(Math.abs(edgeAfterScroll.headerLeft - edgeAfterScroll.bodyLeft) <= 1,
+      "sticky specification header must stay flush left after sideways scrolling: " + JSON.stringify(edgeAfterScroll));
+    assert.ok(Math.abs(edgeAfterScroll.rowLabelLeft - edgeAfterScroll.bodyLeft) <= 1,
+      "sticky specification labels must stay flush left after sideways scrolling: " + JSON.stringify(edgeAfterScroll));
+    assert.ok(edgeAfterScroll.lastProductRight > edgeAfterScroll.bodyLeft &&
+      edgeAfterScroll.lastProductRight <= edgeAfterScroll.bodyRight + 1,
+      "the final product column should be reachable by horizontal scrolling: " + JSON.stringify(edgeAfterScroll));
+
     const before = await page.locator("#compareTitle").boundingBox();
     await body.evaluate(el => {
       el.scrollTop = 500;
