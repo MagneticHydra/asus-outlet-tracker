@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Maintain one editable ASUS product card per product and send compact event pings."""
+"""Maintain one canonical editable ASUS product card per product; avoid duplicate event embeds."""
 from __future__ import annotations
 
 import hashlib
@@ -118,24 +118,13 @@ def discord_configuration_status(environ=None) -> list[dict]:
             "role": role_state,
         })
 
-    event_destinations = (
-        ("#new-listings-restocks", "new_listing"),
-        ("#price-drops", "price_drop"),
-        ("#price-hikes", "price_hike"),
-        ("#unavailable", "became_unavailable_or_notify"),
-    )
-    for destination, event_type in event_destinations:
-        try:
-            webhook = event_webhook_for(event_type, env)
-            webhook_state = "valid" if webhook else "missing"
-        except ValueError:
-            webhook_state = "invalid"
-        role_id = event_role_for(event_type, env)
-        role_state = "numeric ID configured" if role_id else "not configured"
+    # Public event channels are intentionally disabled: each product card is
+    # the single canonical status message for that model.
+    for destination in ("#new-listings-restocks", "#price-drops", "#price-hikes", "#unavailable"):
         results.append({
             "destination": destination,
-            "webhook": webhook_state,
-            "role": role_state,
+            "webhook": "disabled",
+            "role": "not used",
         })
 
     return results
@@ -666,108 +655,21 @@ def event_delivery_key(event: dict) -> str:
 
 
 def send_events(events: list[dict], environ=None, store: dict | None = None) -> int:
-    """Deliver events through a persistent outbox, tracking success per destination.
+    """Disable public per-event embeds; product-card edits carry the current state.
 
-    Discord webhooks do not provide an idempotency key, so a process crash after
-    Discord accepts a message but before the local save can still cause one retry.
+    Personal watchlist DMs are delivered separately by send_watch_events().
+    Any old queued public events are discarded so they cannot be replayed as
+    stale availability embeds during a later run.
     """
-    env = environ if environ is not None else os.environ
     if store is None:
         store = read_json(MESSAGES_FILE, {"products": {}})
-    if not isinstance(store, dict):
-        store = {"products": {}}
-    outbox = store.setdefault("event_outbox", {})
-    if not isinstance(outbox, dict):
-        outbox = {}
-        store["event_outbox"] = outbox
-
-    now = datetime.now(timezone.utc).isoformat()
-    for event in events:
-        key = event_delivery_key(event)
-        outbox.setdefault(key, {
-            "event": event,
-            "delivered_targets": [],
-            "created_at": event.get("checked_at") or now,
-        })
-    # Save queued events before attempting network delivery.
-    write_store(store)
-
-    # Event snapshots are written by scraper.py before product_details.py enriches
-    # latest.json. Merge the enriched current product into both fresh and retried
-    # outbox events so every destination receives the verified specs and image.
-    latest_snapshot = read_json(LATEST_FILE, {})
-    latest_products = latest_snapshot.get("products", []) if isinstance(latest_snapshot, dict) else []
-    latest_by_key = {
-        str(product.get("part_number") or product.get("url") or product.get("name") or ""): product
-        for product in latest_products
-        if isinstance(product, dict)
-    }
-    price_history = read_json(PRICE_HISTORY_FILE, {"products": {}})
-    if not isinstance(price_history, dict) or not isinstance(price_history.get("products"), dict):
-        price_history = {"products": {}}
-
-    sent = 0
-    for key, item in list(outbox.items()):
-        event = item.get("event") or {}
-        event_product = event.get("product") or {}
-        current_product = latest_by_key.get(event_product_key(event))
-        if current_product:
-            product = {**event_product, **current_product}
-            event["product"] = product
-            item["event"] = event
-        else:
-            product = event_product
-
-        category = str(product.get("category") or "other").lower()
-        category = category if category in CATEGORIES else "other"
-        embed = make_rich_event_embed(event, product, store, price_history)
-
-        targets = [
-            (f"category:{category}", webhook_for(category, env), role_for(category, env)),
-            (f"event:{EVENT_CHANNELS.get(event.get('type', 'unknown'), '')}", event_webhook_for(event.get("type", "unknown"), env), event_role_for(event.get("type", "unknown"), env)),
-        ]
-        seen_webhooks = set()
-        delivered = set(item.get("delivered_targets", []))
-        for target_key, webhook, role_id in targets:
-            if not webhook or webhook in seen_webhooks:
-                continue
-            seen_webhooks.add(webhook)
-            if target_key in delivered:
-                continue
-            mention = f"<@&{role_id}>" if role_id else ""
-            send_notice(webhook, mention, role_id, embed=embed)
-            delivered.add(target_key)
-            item["delivered_targets"] = sorted(delivered)
-            write_store(store)
-            sent += 1
-
-        # Keep unfinished events for the next scheduled run; completed events
-        # remain briefly for dedupe, then are pruned to bound the state file.
-        expected = [target for target, hook, _ in targets if hook]
-        expected_unique = []
-        seen = set()
-        for target, hook, _ in targets:
-            if hook and hook not in seen:
-                expected_unique.append(target)
-                seen.add(hook)
-        if expected_unique and all(target in delivered for target in expected_unique):
-            item["completed_at"] = now
-
-    cutoff = datetime.now(timezone.utc).timestamp() - 30 * 86400
-    for key, item in list(outbox.items()):
-        completed = parse_time(item.get("completed_at"))
-        if completed and completed.timestamp() < cutoff:
-            del outbox[key]
-    write_store(store)
-    return sent
+    if isinstance(store, dict) and store.pop("event_outbox", None) is not None:
+        write_store(store)
+    return 0
 
 
 def card_targets(product: dict, environ=None) -> list[tuple[str, str]]:
-    """Persistent product cards live only in category channels.
-
-    #new-listings-restocks is an event feed, not a catalogue mirror. New-listing
-    and restock notices are sent there by send_events().
-    """
+    """Return the single canonical category-channel destination for this product."""
     env = environ if environ is not None else os.environ
     category = str(product.get("category") or "other").lower()
     category = category if category in CATEGORIES else "other"
@@ -1234,10 +1136,15 @@ def sync_product_cards(
         embed_hash = hashlib.sha256(json.dumps(embed, sort_keys=True).encode("utf-8")).hexdigest()
 
         messages = record.setdefault("messages", {})
-        for target_key, webhook in card_targets(product, env):
+        targets = card_targets(product, env)
+        desired_target_keys = {target_key for target_key, _ in targets}
+        synced_target_keys = set()
+
+        for target_key, webhook in targets:
             existing = messages.get(target_key) or {}
             old_id = existing.get("message_id")
             if old_id and existing.get("embed_hash") == embed_hash:
+                synced_target_keys.add(target_key)
                 continue
             if old_id and edit_card(webhook, str(old_id), embed):
                 messages[target_key] = {"message_id": str(old_id), "embed_hash": embed_hash}
@@ -1246,7 +1153,28 @@ def sync_product_cards(
                 new_id = create_card(webhook, embed)
                 messages[target_key] = {"message_id": new_id, "embed_hash": embed_hash}
                 created += 1
+            synced_target_keys.add(target_key)
             write_store(store)
+
+        # If a product was reclassified, ensure its new canonical card exists
+        # before deleting the old category-channel copy.
+        if synced_target_keys:
+            for stale_key, stale_record in list(messages.items()):
+                if not stale_key.startswith("category_") or stale_key in desired_target_keys:
+                    continue
+                old_category = stale_key.removeprefix("category_")
+                old_message_id = stale_record.get("message_id") if isinstance(stale_record, dict) else None
+                if not old_message_id:
+                    messages.pop(stale_key, None)
+                    write_store(store)
+                    continue
+                try:
+                    old_webhook = webhook_for(old_category, env)
+                except ValueError:
+                    old_webhook = None
+                if old_webhook and delete_card(old_webhook, str(old_message_id)):
+                    messages.pop(stale_key, None)
+                    write_store(store)
 
         # Persist state even when no webhook is configured yet.
         write_store(store)
@@ -1345,9 +1273,10 @@ def build_notification_status(
     return {
         "generated_at": checked_at,
         "public_events": {
-            "status": "failed" if event_error else "success",
-            "deliveries": int(event_deliveries),
-            "destinations_configured": int(event_destinations_configured),
+            "status": "disabled",
+            "deliveries": 0,
+            "destinations_configured": 0,
+            "mode": "single_editable_product_card",
         },
         "personal_watchlists": {
             "status": (
@@ -1436,8 +1365,10 @@ def main() -> None:
         checked_at,
         price_history=price_history,
     )
+    category_destinations = {f"#{category}" for category in CATEGORIES}
     configured_destinations = sum(
-        item.get("webhook") == "valid"
+        item.get("destination") in category_destinations
+        and item.get("webhook") == "valid"
         for item in discord_configuration_status()
     )
     notification_status = build_notification_status(
@@ -1454,7 +1385,7 @@ def main() -> None:
     save_notification_status(notification_status)
     print(f"Event notification deliveries: {sent}")
     print(f"Category product cards synced: {created} created, {edited} edited.")
-    print("New-listing/restock feed contains event notices only.")
+    print("Public event embeds are disabled; each product has one editable category card.")
     if delivery_error:
         raise delivery_error
 
