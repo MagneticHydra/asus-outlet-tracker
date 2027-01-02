@@ -2,6 +2,9 @@ name: One-time Discord cleanup
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy ASUS tracker Worker"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -12,6 +15,7 @@ concurrency:
 
 jobs:
   cleanup:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
