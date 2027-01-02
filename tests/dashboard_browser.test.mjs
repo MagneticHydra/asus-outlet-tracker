@@ -23,7 +23,9 @@ async function newPage(viewport, theme, reducedMotion = "no-preference") {
     deviceScaleFactor: 1,
   });
   const page = await context.newPage();
-  await page.addInitScript(value => localStorage.setItem("outlet-theme", value), theme);
+  await page.addInitScript(value => {
+    if (!localStorage.getItem("outlet-theme")) localStorage.setItem("outlet-theme", value);
+  }, theme);
   const pageErrors = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   await page.goto(baseUrl, { waitUntil: "domcontentloaded" });
@@ -108,6 +110,7 @@ try {
     assert.equal(await page.locator("#system-status").isVisible(), false, "Escape should close status popover");
     await page.locator("#themeToggle").click();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "theme toggle should switch theme");
+    assert.equal(await page.evaluate(() => localStorage.getItem("outlet-theme")), "dark", "theme choice should be stored");
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction(() => document.querySelector("#products")?.getAttribute("aria-busy") === "false");
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark", "theme should persist after reload");
