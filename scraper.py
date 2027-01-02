@@ -274,6 +274,52 @@ def classify_category(name: str) -> str:
     return "other"
 
 
+
+# Some ASUS outlet cards expose a generic promotional badge as the anchor text.
+# Recover a name only from the title immediately preceding this exact card's
+# part number; never borrow a model name from a neighbouring listing.
+GENERIC_CARD_NAMES = {"hot pick"}
+PRODUCT_IDENTITY_OVERRIDES = {
+    # Exact part/model pairing verified on the live ASUS outlet and Store pages.
+    "90NB16P1-M00250-RF": {
+        "name": "ASUS Vivobook S14 M3407KA-SF044WS",
+        "url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws-refurbished-laptop.html",
+        # The scraped image was ASUS's generic ROG logo, not this laptop.
+        "image_url": None,
+    },
+}
+
+
+def recover_name_from_description(description: str, part_number: str | None) -> str | None:
+    """Recover a generic card title from the text directly before its exact part number."""
+    if not description or not part_number:
+        return None
+    part_match = re.search(re.escape(str(part_number)), description, re.I)
+    if not part_match:
+        return None
+
+    heading = description[:part_match.start()]
+    if "Refurbished Devices" in heading:
+        heading = heading.rsplit("Refurbished Devices", 1)[-1]
+    heading = heading.strip()
+    heading = re.split(r"\s*[;|]\s*", heading, maxsplit=1)[0].strip()
+    heading = re.sub(r"\s*\(Refurbished Laptop\)\s*$", "", heading, flags=re.I).strip()
+    model = re.search(r"\b[A-Z0-9]{5,10}-[A-Z0-9]{3,15}\b", heading, re.I)
+    if not model:
+        return None
+    candidate = heading[:model.end()].strip(" -|;")
+    return candidate if candidate else None
+
+
+def apply_verified_product_identity(product: dict) -> dict:
+    """Apply an exact ASUS identity correction keyed by the refurbished part number."""
+    part_number = str(product.get("part_number") or "").strip().upper()
+    override = PRODUCT_IDENTITY_OVERRIDES.get(part_number)
+    if override:
+        product.update(override)
+    return product
+
+
 def parse_card(anchor, page_url: str) -> dict | None:
     card = get_card_for_anchor(anchor)
     card_text = clean_text(card)
@@ -310,7 +356,15 @@ def parse_card(anchor, page_url: str) -> dict | None:
         "availability": parse_status(card_text),
         "description": description,
     }
-    product["category"] = classify_category(name)
+    if product["name"].strip().lower() in GENERIC_CARD_NAMES:
+        recovered_name = recover_name_from_description(
+            description, product.get("part_number")
+        )
+        if recovered_name:
+            product["name"] = recovered_name
+
+    apply_verified_product_identity(product)
+    product["category"] = classify_category(product["name"])
     return product
 
 
