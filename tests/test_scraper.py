@@ -1,11 +1,62 @@
 import unittest
 from unittest.mock import Mock, patch
 
+from bs4 import BeautifulSoup
+
 from scraper import (
     check_product_url, compact_product, detect_events, update_price_history,
     validate_product_count, verify_product_urls, parse_status, normalize_availability,
+    parse_card, recover_name_from_description,
 )
 
+
+
+
+class ProductNameParsingTests(unittest.TestCase):
+    def test_generic_hot_pick_name_is_recovered_from_its_exact_part_number_heading(self):
+        description = (
+            "Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS; "
+            "Copilot+ PC (Refurbished Laptop) Part Number: "
+            "90NB16P1-M00250-RF"
+        )
+        self.assertEqual(
+            recover_name_from_description(description, "90NB16P1-M00250-RF"),
+            "ASUS Vivobook S14 M3407KA-SF044WS",
+        )
+
+    def test_description_name_recovery_does_not_use_a_neighbouring_listing(self):
+        description = (
+            "Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS; "
+            "Part Number: 90NB16P1-M00250-RF "
+            "Buy ASUS Vivobook S14 M3407HA-LY751WS"
+        )
+        self.assertEqual(
+            recover_name_from_description(description, "90NB16P1-M00250-RF"),
+            "ASUS Vivobook S14 M3407KA-SF044WS",
+        )
+        self.assertIsNone(
+            recover_name_from_description(description, "90NB16E2-M009P0-RF")
+        )
+
+    def test_hot_pick_card_gets_verified_product_name_category_and_asus_link(self):
+        html = """
+        <div class="product-card">
+          <a href="https://www.asus.com/in/deals/clearance/">Hot Pick</a>
+          <img src="https://www.asus.com/media/Odin/images/header/ROG_normal.svg">
+          <p>Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS;
+          Copilot+ PC (Refurbished Laptop) Part Number:
+          90NB16P1-M00250-RF ₹60,792.00 ₹93,990.00 Notify Me</p>
+        </div>
+        """
+        soup = BeautifulSoup(html, "html.parser")
+        product = parse_card(soup.find("a"), "https://www.asus.com/in/deals/outlet/")
+        self.assertEqual(product["name"], "ASUS Vivobook S14 M3407KA-SF044WS")
+        self.assertEqual(product["category"], "vivobook")
+        self.assertEqual(
+            product["url"],
+            "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws-refurbished-laptop.html",
+        )
+        self.assertIsNone(product["image_url"])
 
 
 class AvailabilityParsingTests(unittest.TestCase):
