@@ -33,6 +33,11 @@ async function newPage(viewport, theme, reducedMotion = "no-preference") {
     document.querySelector("#products")?.getAttribute("aria-busy") === "false"
   );
   assert.ok(await page.locator("#products .product").count() > 0, "product feed should render");
+  const closedDialogs = await page.locator("#detailModal, #compareModal").evaluateAll(nodes =>
+    nodes.map(node => ({ id: node.id, display: getComputedStyle(node).display, open: node.open }))
+  );
+  assert.ok(closedDialogs.every(dialog => !dialog.open && dialog.display === "none"),
+    "closed dialogs must not occupy page layout: " + JSON.stringify(closedDialogs));
   return { context, page, pageErrors };
 }
 
