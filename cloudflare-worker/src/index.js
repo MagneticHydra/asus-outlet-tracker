@@ -145,7 +145,7 @@ function productCodeFromMessage(message) {
 
     // Older tracker versions placed "Product code: ..." in the description.
     const descriptionMatch = String(embed?.description || "").toUpperCase()
-      .match(/(?:PRODUCT\s+CODE|PART\s+(?:NUMBER|NO\\.?))\s*[:：]\s*([A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+)/);
+      .match(/(?:PRODUCT\s+CODE|PART\s+(?:NUMBER|NO\.?))\s*[:：]\s*([A-Z0-9]{3,}(?:-[A-Z0-9]{2,})+)/);
     if (descriptionMatch) return descriptionMatch[1];
   }
   return null;
