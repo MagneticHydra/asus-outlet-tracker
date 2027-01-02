@@ -392,11 +392,11 @@ try {
 
     await openProduct(page, "90NB0ZR1-M07NA0-RF");
     const missingText = await page.locator("#detailBody").innerText();
-    assert.match(missingText, /Not reported by ASUS/);
+    assert.match(missingText, /Not captured yet/);
     for (const label of ["CPU", "GPU", "RAM", "Storage"]) {
       const row = page.locator("#detailBody .spec-item").filter({ has: page.locator("small", { hasText: label }) });
       assert.ok(await row.count() > 0, "missing core specification row should be visible: " + label);
-      assert.match(await row.first().innerText(), /Not reported by ASUS/);
+      assert.match(await row.first().innerText(), /Not captured yet/);
     }
     assert.ok(await page.locator("#detailBody .spec-provenance").count() === 1);
     await page.locator("#closeModal").click();
