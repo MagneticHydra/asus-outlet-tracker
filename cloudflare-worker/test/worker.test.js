@@ -195,6 +195,15 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
             footer: { text: "ASUS India • Refurbished Outlet Tracker" },
           }],
         },
+        {
+          id: "300000000000000007",
+          author: { username: "Nakime", bot: true },
+          timestamp: new Date().toISOString(),
+          embeds: [{
+            title: "📉 Price Drop",
+            fields: [{ name: "Product Code", value: "90NB-TEST-RF" }],
+          }],
+        },
       ]), { status: 200 });
     }
     if (target.endsWith("/channels/234567890123456789/messages/bulk-delete")) {
@@ -204,6 +213,7 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
         "300000000000000001",
         "300000000000000004",
         "300000000000000006",
+        "300000000000000007",
       ]);
       deleted.push(...ids.map((id) =>
         "https://discord.com/api/v10/channels/234567890123456789/messages/" + id
@@ -249,14 +259,15 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     assert.equal(response.status, 200);
     const result = await response.json();
     assert.equal(result.complete, true);
-    assert.equal(result.deleted, 3);
-    assert.equal(result.duplicate_cards_deleted, 2);
-    assert.equal(result.total_duplicate_cards_deleted, 2);
-    assert.equal(result.scanned, 6);
-    assert.equal(deleted.length, 3);
+    assert.equal(result.deleted, 4);
+    assert.equal(result.duplicate_cards_deleted, 3);
+    assert.equal(result.total_duplicate_cards_deleted, 3);
+    assert.equal(result.scanned, 7);
+    assert.equal(deleted.length, 4);
     assert.ok(deleted.some((url) => url.endsWith("/300000000000000001")));
     assert.ok(deleted.some((url) => url.endsWith("/300000000000000004")));
     assert.ok(deleted.some((url) => url.endsWith("/300000000000000006")));
+    assert.ok(deleted.some((url) => url.endsWith("/300000000000000007")));
     assert.ok(!deleted.some((url) => url.endsWith("/300000000000000002")));
     assert.equal(historyFetches, 1);
 
@@ -310,12 +321,13 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
           id: "555555555555555551",
           timestamp: new Date().toISOString(),
           author: { username: "Nakime", bot: true },
-          embeds: [{ title: "📉 Price Drop" }],
+          embeds: [],
+          components: [{ type: 1, components: [] }],
         },
         {
           id: "555555555555555552",
           timestamp: new Date().toISOString(),
-          author: { username: "Another App", bot: true },
+          author: { username: "Human Moderator", bot: false },
           embeds: [{ title: "Server Notice" }],
         },
       ]), { status: 200 });
@@ -372,11 +384,11 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
     const eventChannel = result.channels.find((channel) => channel.webhook_names.includes("price_drops"));
     assert.equal(eventChannel.channel_name, "price-drops");
     assert.equal(eventChannel.legacy_event_messages_matched, 1);
-    assert.deepEqual(eventChannel.legacy_event_titles_seen, ["📉 Price Drop", "Server Notice"]);
+    assert.deepEqual(eventChannel.legacy_event_titles_seen, ["Server Notice"]);
     assert.deepEqual(deleted, [
       "https://discord.com/api/v10/channels/222222222222222222/messages/555555555555555551",
     ]);
-    const saved = await kv.get("migration:legacy-discord-cards:v5", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v6", "json");
     assert.equal(saved?.completed, true);
     assert.equal(saved?.channels?.["222222222222222222"]?.legacy_event_channel, true);
     assert.equal(saved?.channels?.["444444444444444444"]?.legacy_event_channel, false);
@@ -420,7 +432,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v5", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v6", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
