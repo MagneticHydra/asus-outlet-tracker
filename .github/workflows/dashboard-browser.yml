@@ -1,0 +1,58 @@
+name: Dashboard browser acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/index.html"
+      - "docs/data/**"
+      - "tests/dashboard_browser.test.mjs"
+      - ".github/workflows/dashboard-browser.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+
+      - name: Serve dashboard locally
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/dashboard-http.log 2>&1 &
+          echo $! > /tmp/dashboard-http.pid
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then
+              exit 0
+            fi
+            sleep 1
+          done
+          cat /tmp/dashboard-http.log
+          exit 1
+
+      - name: Run Chromium acceptance checks
+        run: node tests/dashboard_browser.test.mjs
+        env:
+          DASHBOARD_URL: http://127.0.0.1:4173/
+
+      - name: Upload viewport and interaction screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dashboard-browser-screenshots
+          path: browser-artifacts/
+          if-no-files-found: warn
+          retention-days: 14
