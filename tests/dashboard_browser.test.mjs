@@ -91,6 +91,7 @@ try {
         const linkBox = link?.getBoundingClientRect();
         const brandBox = brand?.getBoundingClientRect();
         const statusBox = status?.getBoundingClientRect();
+        const livePillBox = status?.querySelector(".live-pill")?.getBoundingClientRect();
         const themeBox = theme?.getBoundingClientRect();
         return {
           width: window.innerWidth,
@@ -104,6 +105,7 @@ try {
           linkBox: linkBox ? { x: linkBox.x, y: linkBox.y, right: linkBox.right, bottom: linkBox.bottom, width: linkBox.width } : null,
           brandBox: brandBox ? { x: brandBox.x, right: brandBox.right, bottom: brandBox.bottom } : null,
           statusBox: statusBox ? { x: statusBox.x, y: statusBox.y, right: statusBox.right, bottom: statusBox.bottom } : null,
+          livePillBox: livePillBox ? { x: livePillBox.x, y: livePillBox.y, right: livePillBox.right, bottom: livePillBox.bottom, width: livePillBox.width } : null,
           themeBox: themeBox ? { x: themeBox.x, y: themeBox.y, right: themeBox.right, bottom: themeBox.bottom } : null,
           mobileLabelHidden: link ? getComputedStyle(link.querySelector(".discord-join-label")).display === "none" : false,
           iconColor: icon ? getComputedStyle(icon).color : null,
@@ -125,7 +127,7 @@ try {
       assert.ok(headerAudit.pathCount > 0, "inline Discord logo path must render");
       assert.equal(headerAudit.externalIconAssets, false, "Discord logo must not depend on an external image");
       if (viewport.width <= 700) {
-        assert.ok(headerAudit.statusBox.y >= headerAudit.brandBox.bottom - 1,
+        assert.ok(headerAudit.statusBox.y >= headerAudit.linkBox.bottom - 1,
           "mobile scraper status must sit below the brand/action row");
         assert.ok(Math.abs(headerAudit.linkBox.y - headerAudit.themeBox.y) <= 1,
           "mobile expanded Discord button must sit beside the theme toggle");
@@ -133,8 +135,12 @@ try {
           "mobile Join Discord button must sit immediately before the theme toggle");
         assert.ok(headerAudit.brandBox.right <= headerAudit.linkBox.x - 8,
           "mobile brand must remain separated from the Discord button");
-        assert.ok(Math.abs(headerAudit.statusBox.x - headerAudit.brandBox.x) <= 1,
-          "mobile scraper status should align with the brand");
+        assert.ok(Math.abs(headerAudit.livePillBox.x - headerAudit.linkBox.x) <= 1,
+          "mobile scraper pill must start at the Discord button's left edge");
+        assert.ok(Math.abs(headerAudit.livePillBox.right - headerAudit.themeBox.right) <= 1,
+          "mobile scraper pill must end at the theme toggle's right edge");
+        assert.ok(Math.abs(headerAudit.livePillBox.y - headerAudit.statusBox.y) <= 1,
+          "mobile scraper pill must fill its aligned status row");
         assert.ok(headerAudit.linkBox.width > 100,
           "mobile Discord control must remain expanded with its label");
         assert.equal(headerAudit.mobileLabelHidden, false, "mobile Join Discord label must remain visible");
