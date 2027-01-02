@@ -4,7 +4,10 @@ from datetime import datetime
 from product_details import (
     parse_asus_public_spec_page,
     parse_rog_public_spec_page,
+    parse_official_product_page,
+    official_product_page_candidates,
     public_spec_url,
+    public_where_to_buy_url,
     extract_model_number,
     extract_specs_from_text,
     public_page_lines,
@@ -13,7 +16,59 @@ from product_details import (
     verified_official_specs,
     display_attributes_from_text,
     should_fetch_page,
+    should_fetch_public_page,
 )
+
+
+class ExactSkuStoreFallbackTests(unittest.TestCase):
+    def test_standard_store_page_matches_refurbished_base_part_and_exact_model(self):
+        html = """
+        <html><body>
+          <h1>ASUS Vivobook Go 15 E1504FA-BQ5489WS</h1>
+          <div>Model Number - E1504FA-BQ5489WS</div>
+          <div>Part Number - 90NB0ZR1-M07NA0</div>
+          <div>Processor： AMD Ryzen 3 30 Processor 2.4GHz</div>
+          <div>Graphics： AMD Radeon Graphics</div>
+          <div>Display： 15.6 inch FHD, 60Hz, 250nits</div>
+          <div>Memory： 8GB LPDDR5 on board RAM</div>
+          <div>Storage： 256GB M.2 NVMe PCIe SSD</div>
+        </body></html>
+        """
+        specs, benefit = parse_official_product_page(
+            html,
+            "90NB0ZR1-M07NA0-RF",
+            "E1504FA-BQ5489WS",
+        )
+        self.assertIn("Ryzen 3 30", specs["cpu"])
+        self.assertIn("Radeon", specs["gpu"])
+        self.assertIn("8GB LPDDR5", specs["ram"])
+        self.assertIn("256GB", specs["storage"])
+        self.assertIn("FHD", specs["display"])
+        self.assertIsNone(benefit)
+
+    def test_store_candidates_include_standard_and_rog_mirror_urls(self):
+        candidates = official_product_page_candidates(
+            "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+        )
+        self.assertEqual(
+            candidates,
+            [
+                "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+                "https://in.store.asus.com/rog/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+                "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop.html",
+                "https://in.store.asus.com/rog/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop.html",
+            ],
+        )
+
+    def test_public_where_to_buy_url_is_derived_for_every_mapped_family(self):
+        self.assertEqual(
+            public_where_to_buy_url("E1504FA-BQ5489WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/where-to-buy/",
+        )
+        self.assertEqual(
+            public_where_to_buy_url("X1504VAP-IN006WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+        )
 
 
 class AsusPublicSpecPageTests(unittest.TestCase):
@@ -123,6 +178,23 @@ class PublicSpecUrlTests(unittest.TestCase):
         )
 
 
+
+
+class PublicParserRefreshTests(unittest.TestCase):
+    def test_old_public_cache_is_retried_after_parser_upgrade(self):
+        now = datetime.fromisoformat("2027-01-02T06:00:00+00:00")
+        cached = {
+            "public_parser_version": 1,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_specs": {"display": "FHD"},
+        }
+        self.assertTrue(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
 
 
 class CachedSpecGuardTests(unittest.TestCase):
