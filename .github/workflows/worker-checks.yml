@@ -1,6 +1,11 @@
 name: Cloudflare Worker checks
 
 on:
+  pull_request:
+    paths:
+      - "cloudflare-worker/**"
+      - "wrangler.toml"
+      - ".github/workflows/worker-checks.yml"
   push:
     branches:
       - main
