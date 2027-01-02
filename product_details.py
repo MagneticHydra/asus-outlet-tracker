@@ -606,6 +606,272 @@ ASUS_VERIFIED_SKU_SPECS = {
             "display": "14-inch WUXGA OLED touchscreen (1920 x 1200), 60Hz, 400 nits, 500 nits HDR peak",
         },
     },
+
+    # Additional archived listings: exact model + refurbished part-number pairs
+    "90NB16J1-M003B0-RF": {
+        "model_number": "S3407CA-LY060WS",
+        "source_url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-s14-s3407ca-ly060ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "Intel Core Ultra 5 225H",
+                  "gpu": "Intel Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200) IPS, 60Hz, 300 nits"
+        },
+    },
+    "90NR0M53-M00680-RF": {
+        "model_number": "GA403WR-QS123WS",
+        "source_url": "https://in.store.asus.com/rog/gaming-laptop-rog-zephyrus-g14-ga403wr-qs123ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen AI 9 HX 370",
+                  "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU 12GB GDDR7",
+                  "ram": "32GB LPDDR5X 8000MHz onboard",
+                  "storage": "2TB PCIe 4.0 NVMe M.2 SSD",
+                  "display": "14-inch 3K OLED (2880 x 1800), 120Hz, 500 nits"
+        },
+    },
+    "90NB14W3-M01H50-RF": {
+        "model_number": "UX3405CA-QL1014WS",
+        "source_url": "https://in.store.asus.com/asus-zenbook-14-ux3405ca-ql1014ws-oled-touchscreen-ai-laptop.html",
+        "specs": {
+                  "cpu": "Intel Core Ultra 5 225H",
+                  "gpu": "Intel Arc Graphics",
+                  "ram": "16GB LPDDR5X onboard",
+                  "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch FHD+ (1920 x 1200) OLED touchscreen, 60Hz, 400 nits, 500 nits HDR peak"
+        },
+    },
+    "90NR0L81-M00710-RF": {
+        "model_number": "G635LX-RW158WS",
+        "source_url": "https://in.store.asus.com/gaming-laptop-rog-strix-scar-16-g635lx-rw158ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "Intel Core Ultra 9 275HX",
+                  "gpu": "NVIDIA GeForce RTX 5090 Laptop GPU 24GB GDDR7, 175W",
+                  "ram": "32GB DDR5-5600 SO-DIMM, expandable to 64GB",
+                  "storage": "2TB PCIe 4.0 NVMe M.2 SSD",
+                  "display": "16-inch 2.5K Mini LED ROG Nebula HDR, 240Hz, 1200 nits"
+        },
+    },
+    "90NR0MZ6-M009N0-RF": {
+        "model_number": "FX607VJB-RL179WS",
+        "source_url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl179ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "Intel Core 5 210H",
+                  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU 6GB GDDR6, 65W",
+                  "ram": "16GB DDR5-5600 SO-DIMM, expandable to 64GB",
+                  "storage": "512GB PCIe 4.0 NVMe M.2 SSD",
+                  "display": "16-inch WUXGA (1920 x 1200), 144Hz, 300 nits"
+        },
+    },
+    "90NB14I2-M00070-RF": {
+        "model_number": "E1504FA-BQ2490WS",
+        "source_url": "https://in.store.asus.com/student-laptop-asus-vivobook-go-15-e1504fa-bq2490ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen 5 7520U",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB LPDDR5 onboard",
+                  "storage": "512GB M.2 NVMe PCIe 3.0 SSD",
+                  "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits"
+        },
+    },
+    "90NB15H3-M006K0-RF": {
+        "model_number": "M1407KA-LY131WS",
+        "source_url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-14-m1407ka-ly131ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen AI 5 330",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200), 60Hz, 300 nits"
+        },
+    },
+    "90NR0KX7-M00330-RF": {
+        "model_number": "G614PH-RV073WS",
+        "source_url": "https://in.store.asus.com/rog/gaming-laptop-rog-strix-g16-g614ph-rv073ws.html",
+        "specs": {
+                  "cpu": "AMD Ryzen 9 8940HX",
+                  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU 8GB GDDR7",
+                  "ram": "16GB DDR5-5200 SO-DIMM, expandable to 64GB",
+                  "storage": "1TB PCIe NVMe SSD",
+                  "display": "16-inch WUXGA (1920 x 1200), 165Hz, 300 nits"
+        },
+    },
+    "90NB10W1-M00SK0-RF": {
+        "model_number": "TP3402VAO-LZ619WS",
+        "source_url": "https://in.store.asus.com/2-in-1-laptop-asus-vivobook-s14-flip-tp3402vao-lz619ws.html",
+        "specs": {
+                  "cpu": "Intel Core i5-13420H",
+                  "gpu": "Intel UHD Graphics",
+                  "ram": "16GB DDR4 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200) touchscreen, 60Hz, 300 nits"
+        },
+    },
+    "90NB1582-M006U0-RF": {
+        "model_number": "X1407CA-LY1581WS",
+        "source_url": "https://in.store.asus.com/intel-ai-powered-light-weight-laptop-asus-vivobook-14-x1407ca-ly1581ws.html",
+        "specs": {
+                  "cpu": "Intel Core Ultra 5 225H",
+                  "gpu": "Intel Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200), 60Hz, 300 nits"
+        },
+    },
+    "90NB16J2-M00330-RF": {
+        "model_number": "S3407CA-LY057WS",
+        "source_url": "https://in.store.asus.com/rog/catalog/product/view/id/10978",
+        "specs": {
+                  "cpu": "Intel Core Ultra 5 225H",
+                  "gpu": "Intel Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200), 60Hz, 300 nits"
+        },
+    },
+    "90NR0MD1-M000M0-RF": {
+        "model_number": "FA608PP-QT014WS",
+        "source_url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-a16-fa608pp-qt014ws-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen 9 8940HX",
+                  "gpu": "NVIDIA GeForce RTX 5070 Laptop GPU 8GB GDDR7, 115W",
+                  "ram": "16GB DDR5-5200 SO-DIMM, expandable to 64GB",
+                  "storage": "1TB PCIe 4.0 NVMe M.2 SSD",
+                  "display": "16-inch 2.5K (2560 x 1600), 165Hz, 400 nits"
+        },
+    },
+    "90NB16T2-M00660-RF": {
+        "model_number": "M3607KA-SH099WS",
+        "source_url": "https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s16-m3607ka-sh099ws.html",
+        "specs": {
+                  "cpu": "AMD Ryzen AI 5 330",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "16-inch FHD+ (1920 x 1200) OLED, 60Hz, 300 nits, 500 nits HDR peak"
+        },
+    },
+    "90NB16T2-M007Z0-RF": {
+        "model_number": "M3607KA-SH115WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-s16-m3607ka-sh115ws-oled-ai-laptop-refurbished-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen AI 5 330",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "16-inch FHD+ (1920 x 1200) OLED, 60Hz, 300 nits"
+        },
+    },
+    "90NB10J2-M021Z0-RF": {
+        "model_number": "X1504VA-NJ546WS",
+        "source_url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj546ws.html",
+        "specs": {
+                  "cpu": "Intel Core i5-1335U",
+                  "gpu": "Intel Iris Xe Graphics",
+                  "ram": "16GB DDR4 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits"
+        },
+    },
+    "90NB14G2-M00010-RF": {
+        "model_number": "X1504VA-NJ320WS",
+        "source_url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504va-nj320ws-010.html",
+        "specs": {
+                  "cpu": "Intel Core i3-1315U",
+                  "gpu": "Intel UHD Graphics",
+                  "ram": "8GB DDR4 onboard, expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits"
+        },
+    },
+    "90NB13Y2-M00TS0-RF": {
+        "model_number": "X1504VAP-NJ2861WS",
+        "source_url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws.html",
+        "specs": {
+                  "cpu": "Intel Core 5 120U",
+                  "gpu": "Intel Graphics",
+                  "ram": "8GB DDR4 onboard, expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits"
+        },
+    },
+    "90NB1842-M006E0-RF": {
+        "model_number": "M1502NAQ-BQ119WS",
+        "source_url": "https://in.store.asus.com/rog/asus-vivobook-15-m1502naq-bq119ws-amd-ryzen-laptop-html.html",
+        "specs": {
+                  "cpu": "AMD Ryzen 5 150",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+                  "storage": "512GB PCIe NVMe SSD",
+                  "display": "15.6-inch FHD (1920 x 1080), 60Hz, 250 nits"
+        },
+    },
+    "90NB14Y1-M00D90-RF": {
+        "model_number": "TP3407SA-SG183WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-14-flip-tp3407sa-sg183ws-oled-touchscreen-copilot-pc.html",
+        "specs": {
+                  "cpu": "Intel Core Ultra 7 256V",
+                  "gpu": "Intel Arc Graphics",
+                  "ram": "16GB LPDDR5X memory on package",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch FHD+ (1920 x 1200) OLED touchscreen, 60Hz, 300 nits"
+        },
+    },
+    "90NB13U2-M00MD0-RF": {
+        "model_number": "X1404VAP-EB1541WS",
+        "source_url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1541ws.html",
+        "specs": {
+                  "cpu": "Intel Core 5 120U",
+                  "gpu": "Intel Graphics",
+                  "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch FHD (1920 x 1080) IPS, 60Hz, 250 nits, 45% NTSC"
+        },
+    },
+    "90NB13U2-M00MF0-RF": {
+        "model_number": "X1404VAP-EB1521WS",
+        "source_url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-14-x1404vap-eb1521ws.html",
+        "specs": {
+                  "cpu": "Intel Core 5 120U",
+                  "gpu": "Intel Graphics",
+                  "ram": "8GB DDR5 onboard, expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch FHD (1920 x 1080) IPS, 60Hz, 250 nits, 45% NTSC"
+        },
+    },
+    "90NB1832-M003R0-RF": {
+        "model_number": "M1605NAQ-MB095WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-16-m1605naq-mb095ws-amd-ryzen-student-laptop.html",
+        "specs": {
+                  "cpu": "AMD Ryzen 5 150",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 (8GB onboard + 8GB SO-DIMM), expandable to 24GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "16-inch FHD+ (1920 x 1200), 60Hz, 300 nits"
+        },
+    },
+    "90NB16P1-M00250-RF": {
+        "model_number": "M3407KA-SF044WS",
+        "source_url": "https://in.store.asus.com/asus-vivobook-s14-m3407ka-sf044ws-copilot-pc.html",
+        "specs": {
+                  "cpu": "AMD Ryzen AI 5 330",
+                  "gpu": "AMD Radeon Graphics",
+                  "ram": "16GB DDR5 onboard, expandable to 32GB",
+                  "storage": "512GB M.2 NVMe PCIe 4.0 SSD",
+                  "display": "14-inch WUXGA (1920 x 1200) OLED, 60Hz, 300 nits"
+        },
+    },
+    "90NR0MZ6-M00BS0-RF": {
+        "model_number": "FX607VJB-RL215WS",
+        "source_url": "https://in.store.asus.com/gaming-laptop-asus-tuf-gaming-f16-fx607vjb-rl215ws.html",
+        "specs": {
+                  "cpu": "Intel Core 5 210H",
+                  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU 6GB GDDR6, 65W",
+                  "ram": "16GB DDR5-5600 SO-DIMM, expandable to 64GB",
+                  "storage": "1TB PCIe 4.0 NVMe M.2 SSD",
+                  "display": "16-inch WUXGA (1920 x 1200), 144Hz, 300 nits"
+        },
+    },
 }
 
 
