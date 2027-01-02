@@ -527,6 +527,7 @@ try {
     await page.waitForFunction(() => document.querySelector("#detailModal")?.open === false);
     assert.equal(await trigger.evaluate(el => el === document.activeElement), true, "detail focus should return to opener");
 
+    await page.locator('.catalog-tab[data-view="archive"]').click();
     await openProduct(page, "90NB17T2-M00070-RF");
     const missingText = await page.locator("#detailBody").innerText();
     assert.match(missingText, /Not captured yet/);
