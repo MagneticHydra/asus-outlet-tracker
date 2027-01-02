@@ -16,6 +16,7 @@ import requests
 
 MESSAGES_FILE = Path("data/discord_messages.json")
 MAX_CLEANUP_REQUESTS = 20
+EXPECTED_CLEANUP_FEATURE = "one-time-event-alert-and-duplicate-card-scan-v5"
 
 EVENT_WEBHOOK_ENV = {
     "new_listings_restocks": "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS",
@@ -45,6 +46,49 @@ def cleanup_endpoint(watch_events_url: str) -> str:
         raise ValueError("WATCH_EVENTS_URL must be the HTTPS Worker /watch-events endpoint.")
     path = parsed.path.rstrip("/")[: -len("/watch-events")] + "/cleanup-legacy-events"
     return urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
+
+
+def verify_worker_version(environ: dict[str, str] | None = None) -> str:
+    """Refuse cleanup unless the configured host is running the expected Worker code."""
+    env = environ if environ is not None else os.environ
+    endpoint_value = env.get("WATCH_EVENTS_URL", "").strip()
+    if not endpoint_value:
+        raise ValueError("WATCH_EVENTS_URL is required to verify the current Cloudflare Worker.")
+
+    cleanup_endpoint(endpoint_value)
+    parsed = urlsplit(endpoint_value)
+    health_url = urlunsplit((parsed.scheme, parsed.netloc, "/health", "", ""))
+    try:
+        response = requests.get(health_url, timeout=20)
+    except requests.RequestException as exc:
+        raise RuntimeError(
+            f"Could not verify the Cloudflare Worker at https://{parsed.netloc}: {exc}"
+        ) from exc
+
+    try:
+        health = response.json()
+    except ValueError as exc:
+        raise RuntimeError(
+            f"The Worker health endpoint at https://{parsed.netloc}/health did not return JSON."
+        ) from exc
+
+    if not response.ok:
+        raise RuntimeError(
+            f"Worker health check at https://{parsed.netloc}/health returned HTTP {response.status_code}."
+        )
+    actual = (health.get("features") or {}).get("legacy_card_cleanup")
+    if actual != EXPECTED_CLEANUP_FEATURE:
+        raise RuntimeError(
+            f"Refusing to run cleanup against https://{parsed.netloc}: "
+            f"Worker reports legacy_card_cleanup={actual!r}, "
+            f"but {EXPECTED_CLEANUP_FEATURE!r} is required. "
+            "The cleanup endpoint is stale or points to the wrong Worker."
+        )
+    print(
+        f"Verified current ASUS tracker Worker at https://{parsed.netloc} ({actual}).",
+        flush=True,
+    )
+    return actual
 
 
 def webhook_payload(environ: dict[str, str]) -> dict[str, str]:
@@ -214,6 +258,7 @@ def main() -> None:
     args = parser.parse_args()
 
     try:
+        verify_worker_version()
         if args.until_complete:
             result = run_cleanup_until_complete(on_progress=print_progress)
         else:
