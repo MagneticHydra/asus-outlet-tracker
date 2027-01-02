@@ -65,7 +65,13 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v3";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v4";
+const LEGACY_EVENT_WEBHOOK_NAMES = new Set([
+  "new_listings_restocks",
+  "price_drops",
+  "price_hikes",
+  "unavailable",
+]);
 const LEGACY_EVENT_EMBED_TITLES = new Set([
   "🆕 Product Added",
   "🟢 Product Back in Stock",
@@ -158,9 +164,13 @@ function hasTrackerProductCardSignature(message) {
   );
 }
 
-function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) {
-  if (!message || !webhookIds.has(String(message.webhook_id || ""))) return false;
+function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds, isLegacyEventChannel = false) {
+  if (!message) return false;
   if (canonicalMessageIds.has(String(message.id || ""))) return false;
+  // In the dedicated legacy event channels, historical alerts may have been
+  // posted by an application bot (not one of the old webhook IDs). Their
+  // exact tracker event title plus the channel identity is sufficient.
+  if (!isLegacyEventChannel && !webhookIds.has(String(message.webhook_id || ""))) return false;
   const embeds = Array.isArray(message.embeds) ? message.embeds : [];
   return embeds.some((embed) => LEGACY_EVENT_EMBED_TITLES.has(String(embed?.title || "")));
 }
@@ -236,6 +246,7 @@ async function handleLegacyEventCleanupRequest(request, env) {
     }
 
     const channelWebhookIds = new Map();
+    const legacyEventChannelIds = new Set();
     for (const [name, value] of webhookEntries) {
       const parsed = parseDiscordWebhookUrl(value);
       if (!parsed) throw new Error("A configured " + name + " value is not a valid Discord webhook URL.");
@@ -249,6 +260,7 @@ async function handleLegacyEventCleanupRequest(request, env) {
       }
       if (!channelWebhookIds.has(channelId)) channelWebhookIds.set(channelId, new Set());
       channelWebhookIds.get(channelId).add(parsed.id);
+      if (LEGACY_EVENT_WEBHOOK_NAMES.has(name)) legacyEventChannelIds.add(channelId);
     }
 
     for (const [channelId, ids] of channelWebhookIds) {
@@ -256,6 +268,7 @@ async function handleLegacyEventCleanupRequest(request, env) {
         ? state.channels[channelId]
         : { before: null, done: false, scanned: 0, deleted: 0, webhook_ids: [] };
       current.webhook_ids = [...new Set([...(current.webhook_ids || []), ...ids])];
+      current.legacy_event_channel = Boolean(current.legacy_event_channel || legacyEventChannelIds.has(channelId));
       current.canonical_product_cards = {
         ...(current.canonical_product_cards || {}),
         ...canonicalProductCards,
@@ -297,7 +310,9 @@ async function handleLegacyEventCleanupRequest(request, env) {
             .map((message) => String(message.id)),
         );
         const targets = messages.filter((message) =>
-          isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds) ||
+          isLegacyTrackerEventMessage(
+            message, webhookIds, canonicalMessageIds, Boolean(channelState.legacy_event_channel),
+          ) ||
           duplicateTargetIds.has(String(message.id)),
         );
         const recent = [];
@@ -1123,7 +1138,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-duplicate-card-scan-v3" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-event-alert-and-duplicate-card-scan-v4" },
         checks,
       });
     }
