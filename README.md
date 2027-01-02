@@ -10,6 +10,7 @@
 - Publishes a separate dashboard archive for explicit Notify Me/unavailable listings, recently removed listings and products confirmed absent across multiple successful checks. Archive prices are labelled as last-observed prices, never current offers.
 - Maintains one canonical editable Discord product card per model; price and availability changes edit that same message.
 - Saves the current snapshot in `data/latest.json`, comparison state in `data/history.json`, and Discord message IDs in `data/discord_messages.json`.
+- Nakime provides `/help` for command guidance, personal `/watch` lists, and administrator-only tracker controls.
 
 ## Run on Windows
 1. Install Python 3.11 or newer.
