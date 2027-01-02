@@ -85,11 +85,13 @@ try {
       const headerAudit = await page.evaluate(() => {
         const link = document.querySelector(".discord-join");
         const brand = document.querySelector(".brand");
-        const actions = document.querySelector(".nav-actions");
+        const status = document.querySelector(".status-wrap");
+        const theme = document.querySelector(".theme-toggle");
         const icon = link?.querySelector("svg.discord-icon");
         const linkBox = link?.getBoundingClientRect();
         const brandBox = brand?.getBoundingClientRect();
-        const actionsBox = actions?.getBoundingClientRect();
+        const statusBox = status?.getBoundingClientRect();
+        const themeBox = theme?.getBoundingClientRect();
         return {
           width: window.innerWidth,
           theme: document.documentElement.dataset.theme,
@@ -99,9 +101,11 @@ try {
           ariaLabel: link?.getAttribute("aria-label"),
           visibleText: link?.querySelector(".discord-join-label")?.textContent.trim(),
           minHeight: linkBox?.height,
-          linkBox: linkBox ? { x: linkBox.x, y: linkBox.y, right: linkBox.right, bottom: linkBox.bottom } : null,
-          brandBox: brandBox ? { right: brandBox.right, bottom: brandBox.bottom } : null,
-          actionsBox: actionsBox ? { x: actionsBox.x, y: actionsBox.y, bottom: actionsBox.bottom } : null,
+          linkBox: linkBox ? { x: linkBox.x, y: linkBox.y, right: linkBox.right, bottom: linkBox.bottom, width: linkBox.width } : null,
+          brandBox: brandBox ? { x: brandBox.x, right: brandBox.right, bottom: brandBox.bottom } : null,
+          statusBox: statusBox ? { x: statusBox.x, y: statusBox.y, right: statusBox.right, bottom: statusBox.bottom } : null,
+          themeBox: themeBox ? { x: themeBox.x, y: themeBox.y, right: themeBox.right, bottom: themeBox.bottom } : null,
+          mobileLabelHidden: link ? getComputedStyle(link.querySelector(".discord-join-label")).display === "none" : false,
           iconColor: icon ? getComputedStyle(icon).color : null,
           svgAriaHidden: icon?.getAttribute("aria-hidden"),
           svgFocusable: icon?.getAttribute("focusable"),
@@ -120,16 +124,26 @@ try {
       assert.equal(headerAudit.svgFocusable, "false");
       assert.ok(headerAudit.pathCount > 0, "inline Discord logo path must render");
       assert.equal(headerAudit.externalIconAssets, false, "Discord logo must not depend on an external image");
-      if (viewport.width <= 600) {
-        assert.ok(headerAudit.linkBox.y >= Math.max(headerAudit.brandBox.bottom, headerAudit.actionsBox.bottom) - 1,
-          "mobile Join Discord control must use its own second header row");
-        assert.ok(Math.abs((headerAudit.linkBox.x + headerAudit.linkBox.right) / 2 - viewport.width / 2) <= 1,
-          "mobile Join Discord control should be centered");
+      if (viewport.width <= 700) {
+        assert.ok(headerAudit.statusBox.y >= headerAudit.brandBox.bottom - 1,
+          "mobile scraper status must sit below the brand row");
+        assert.ok(headerAudit.linkBox.y >= headerAudit.themeBox.bottom - 1,
+          "mobile Discord icon must sit below the theme toggle");
+        assert.ok(Math.abs(headerAudit.linkBox.right - headerAudit.themeBox.right) <= 1,
+          "mobile Discord icon should align with the theme toggle edge");
+        assert.ok(Math.abs(headerAudit.statusBox.x - headerAudit.brandBox.x) <= 1,
+          "mobile scraper status should align with the brand");
+        assert.equal(headerAudit.linkBox.width, 44, "mobile Discord control must be a 44px icon button");
+        assert.equal(headerAudit.linkBox.minHeight, undefined);
+        assert.equal(headerAudit.mobileLabelHidden, true, "mobile hides only the visible Join Discord text");
       } else {
-        assert.ok(headerAudit.brandBox.right <= headerAudit.linkBox.x + 1,
-          "desktop Join Discord control must follow the brand");
-        assert.ok(headerAudit.linkBox.right <= headerAudit.actionsBox.x + 1,
-          "desktop Join Discord control must precede scraper and theme controls");
+        assert.ok(headerAudit.brandBox.right <= headerAudit.statusBox.x + 1,
+          "desktop scraper control must follow the brand");
+        assert.ok(headerAudit.statusBox.right <= headerAudit.linkBox.x + 1,
+          "desktop Join Discord control must follow scraper status");
+        assert.ok(headerAudit.linkBox.right <= headerAudit.themeBox.x + 1,
+          "desktop theme toggle must follow Join Discord");
+        assert.equal(headerAudit.mobileLabelHidden, false, "desktop Join Discord label should remain visible");
       }
       await page.locator(".site-header").screenshot({
         path: outputDir + "/header-" + viewport.name + "-" + theme + ".png",
