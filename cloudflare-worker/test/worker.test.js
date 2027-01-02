@@ -182,6 +182,18 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
         },
       ]), { status: 200 });
     }
+    if (target.endsWith("/channels/234567890123456789/messages/bulk-delete")) {
+      assert.equal(options.method, "POST");
+      const ids = JSON.parse(options.body).messages;
+      assert.deepEqual(ids.sort(), [
+        "300000000000000001",
+        "300000000000000004",
+      ]);
+      deleted.push(...ids.map((id) =>
+        "https://discord.com/api/v10/channels/234567890123456789/messages/" + id
+      ));
+      return new Response(null, { status: 204 });
+    }
     if (
       target.endsWith("/channels/234567890123456789/messages/300000000000000001") ||
       target.endsWith("/channels/234567890123456789/messages/300000000000000004")
