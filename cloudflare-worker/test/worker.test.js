@@ -507,7 +507,7 @@ async function discordInteractionRequest(interaction) {
   });
 }
 
-test("help command is available to non-admin members and replies privately", async () => {
+test("help command is available to non-admin members and replies privately with a dashboard button", async () => {
   const env = {
     DISCORD_PUBLIC_KEY: publicKeyHex,
     DISCORD_APPLICATION_ID: "app-id",
@@ -534,13 +534,15 @@ test("help command is available to non-admin members and replies privately", asy
   const help = result.data.embeds[0];
   assert.equal(help.title, "Nakime • Help Centre");
   assert.equal(help.color, 0x5865f2);
-  assert.match(help.description, /ASUS India refurbished outlet tracker/i);
-  assert.deepEqual(help.fields.map((field) => field.name), [
+  assert.match(help.description, /ASUS India refurbished listings/i);
+  assert.deepEqual(help.fields.filter((field) => field.name !== "\u200b").map((field) => field.name), [
     "PERSONAL WATCHLIST",
-    "TRACKER CONTROLS • ADMIN ONLY",
     "LIVE PRODUCT CARDS",
+    "ADMIN TOOLS",
     "NOTIFICATIONS",
   ]);
+  assert.equal(help.fields.filter((field) => field.name === "\u200b").length, 3);
+  assert.ok(help.fields.every((field) => field.inline === false));
   const helpText = help.fields.map((field) => field.value).join("\n");
   assert.ok(helpText.includes("/watch"));
   assert.ok(helpText.includes("/watchlist"));
@@ -551,6 +553,15 @@ test("help command is available to non-admin members and replies privately", asy
   assert.match(helpText, /#vivobook/);
   assert.match(helpText, /DM/);
   assert.equal(help.footer.text, "ASUS India Outlet Tracker • Nakime");
+  assert.equal(result.data.components.length, 1);
+  assert.equal(result.data.components[0].type, 1);
+  assert.equal(result.data.components[0].components.length, 1);
+  assert.deepEqual(result.data.components[0].components[0], {
+    type: 2,
+    style: 5,
+    label: "View dashboard",
+    url: "https://magnetichydra.github.io/asus-outlet-tracker/",
+  });
 });
 
 test("watch, watchlist and unwatch are private and scoped by Discord user", async () => {

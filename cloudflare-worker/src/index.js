@@ -3,6 +3,7 @@ const OWNER = "MagneticHydra";
 const REPOSITORY = "asus-outlet-tracker";
 const WORKFLOW = "test-scraper.yml";
 const BRANCH = "main";
+const DASHBOARD_URL = "https://magnetichydra.github.io/asus-outlet-tracker/";
 
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -885,35 +886,49 @@ async function autocompleteWatchModel(interaction, env) {
 }
 
 function helpCommandEmbed() {
+  const spacer = () => ({ name: "\u200b", value: "\u200b", inline: false });
   return {
     title: "Nakime • Help Centre",
-    description: "Your guide to the ASUS India refurbished outlet tracker. Pick a command below to get started.",
+    description: "A quick guide to tracking ASUS India refurbished listings.",
     color: 0x5865f2,
     fields: [
       {
         name: "PERSONAL WATCHLIST",
         value: [
-          "`/watch` — Add a model and get private DM updates.",
-          "`/watchlist` — View your saved models.",
-          "`/unwatch` — Remove a model from your list.",
+          "`/watch` — Follow a model and get matching updates by DM.",
           "",
-          "You can save up to **20 models**.",
+          "`/watchlist` — View your saved models.",
+          "",
+          "`/unwatch` — Stop following a model.",
+          "",
+          "**Limit:** 20 models per member.",
         ].join("\n"),
+        inline: false,
       },
-      {
-        name: "TRACKER CONTROLS • ADMIN ONLY",
-        value: [
-          "`/check` — Run an ASUS outlet check now.",
-          "`/trackerstatus` — View the latest tracker run.",
-        ].join("\n"),
-      },
+      spacer(),
       {
         name: "LIVE PRODUCT CARDS",
-        value: "Browse `#vivobook`, `#zenbook`, `#tuf`, `#rog`, `#aio` and `#other`. Each model has one live card that Nakime edits when its price or availability changes.",
+        value: [
+          "Browse the category channels:",
+          "",
+          "`#vivobook`  ·  `#zenbook`  ·  `#tuf`",
+          "`#rog`  ·  `#aio`  ·  `#other`",
+          "",
+          "Each model has one live card. Nakime updates that same card when price or availability changes.",
+        ].join("\n"),
+        inline: false,
       },
+      spacer(),
+      {
+        name: "ADMIN TOOLS",
+        value: "`/check` — Run an outlet check now.\n\n`/trackerstatus` — See the latest tracker run.",
+        inline: false,
+      },
+      spacer(),
       {
         name: "NOTIFICATIONS",
-        value: "Watchlist replies are private, and matching updates arrive by DM. Status reflects the latest successful tracker observation.",
+        value: "Watchlist commands reply privately. Matching updates are sent by DM, and card status reflects the latest successful tracker observation.",
+        inline: false,
       },
     ],
     footer: {
@@ -1183,7 +1198,22 @@ async function handleInteraction(interaction, env, ctx) {
 
   const command = interaction.data?.name;
   if (command === "help") {
-    return json({ type: 4, data: { embeds: [helpCommandEmbed()], flags: 64 } });
+    return json({
+      type: 4,
+      data: {
+        embeds: [helpCommandEmbed()],
+        components: [{
+          type: 1,
+          components: [{
+            type: 2,
+            style: 5,
+            label: "View dashboard",
+            url: DASHBOARD_URL,
+          }],
+        }],
+        flags: 64,
+      },
+    });
   }
   if (command === "watch" || command === "unwatch" || command === "watchlist") {
     ctx.waitUntil((async () => {
