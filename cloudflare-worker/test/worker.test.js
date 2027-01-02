@@ -20,6 +20,7 @@ test("health endpoint returns service status", async () => {
     watchlist_storage: false,
     watch_dm: false,
     watch_event_auth: false,
+    discord_message_cleanup: false,
   });
 });
 
@@ -119,6 +120,139 @@ test("scheduled monitor dispatches only when the ASUS outlet page changes", asyn
 
     await runPoll(); // same changed page: still no duplicate run
     assert.equal(dispatchCount, 2);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+
+test("legacy Discord cleanup is authenticated and deletes only matching ASUS event embeds", async () => {
+  const kv = new MemoryKV();
+  const env = {
+    WATCHLISTS: kv,
+    WATCH_EVENTS_TOKEN: "migration-secret",
+    DISCORD_BOT_TOKEN: "private-bot-token",
+  };
+  const originalFetch = globalThis.fetch;
+  const deleted = [];
+  let historyFetches = 0;
+  globalThis.fetch = async (url, options = {}) => {
+    const target = String(url);
+    if (target.includes("/webhooks/123456789012345678/webhook-token")) {
+      return new Response(JSON.stringify({ id: "123456789012345678", channel_id: "234567890123456789" }), { status: 200 });
+    }
+    if (target.includes("/channels/234567890123456789/messages?limit=100")) {
+      historyFetches += 1;
+      return new Response(JSON.stringify([
+        {
+          id: "300000000000000001",
+          webhook_id: "123456789012345678",
+          timestamp: new Date().toISOString(),
+          embeds: [{ title: "📉 Price Drop" }],
+        },
+        {
+          id: "300000000000000002",
+          webhook_id: "123456789012345678",
+          timestamp: new Date().toISOString(),
+          embeds: [{ title: "ASUS Vivobook product card" }],
+        },
+        {
+          id: "300000000000000003",
+          webhook_id: "999999999999999999",
+          timestamp: new Date().toISOString(),
+          embeds: [{ title: "📉 Price Drop" }],
+        },
+      ]), { status: 200 });
+    }
+    if (target.endsWith("/channels/234567890123456789/messages/300000000000000001")) {
+      assert.equal(options.method, "DELETE");
+      deleted.push(target);
+      return new Response(null, { status: 204 });
+    }
+    throw new Error("Unexpected fetch: " + target);
+  };
+
+  try {
+    const unauthorized = await source.default.fetch(
+      new Request("https://example.workers.dev/cleanup-legacy-events", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+      }),
+      env,
+      {},
+    );
+    assert.equal(unauthorized.status, 401);
+
+    const response = await source.default.fetch(
+      new Request("https://example.workers.dev/cleanup-legacy-events", {
+        method: "POST",
+        headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
+        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+      }),
+      env,
+      {},
+    );
+    assert.equal(response.status, 200);
+    const result = await response.json();
+    assert.equal(result.complete, true);
+    assert.equal(result.deleted, 1);
+    assert.equal(result.scanned, 3);
+    assert.equal(deleted.length, 1);
+    assert.equal(historyFetches, 1);
+
+    const secondResponse = await source.default.fetch(
+      new Request("https://example.workers.dev/cleanup-legacy-events", {
+        method: "POST",
+        headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
+        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+      }),
+      env,
+      {},
+    );
+    const secondResult = await secondResponse.json();
+    assert.equal(secondResult.already_complete, true);
+    assert.equal(deleted.length, 1);
+    assert.equal(historyFetches, 1);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("legacy Discord cleanup remains pending when the bot cannot read or manage channel messages", async () => {
+  const kv = new MemoryKV();
+  const env = {
+    WATCHLISTS: kv,
+    WATCH_EVENTS_TOKEN: "migration-secret",
+    DISCORD_BOT_TOKEN: "private-bot-token",
+  };
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const target = String(url);
+    if (target.includes("/webhooks/123456789012345678/webhook-token")) {
+      return new Response(JSON.stringify({ id: "123456789012345678", channel_id: "234567890123456789" }), { status: 200 });
+    }
+    if (target.includes("/channels/234567890123456789/messages?limit=100")) {
+      return new Response(JSON.stringify({ message: "Missing Permissions", code: 50013 }), { status: 403 });
+    }
+    throw new Error("Unexpected fetch: " + target);
+  };
+
+  try {
+    const response = await source.default.fetch(
+      new Request("https://example.workers.dev/cleanup-legacy-events", {
+        method: "POST",
+        headers: { Authorization: "Bearer migration-secret", "content-type": "application/json" },
+        body: JSON.stringify({ webhooks: { vivobook: "https://discord.com/api/webhooks/123456789012345678/webhook-token" } }),
+      }),
+      env,
+      {},
+    );
+    assert.equal(response.status, 503);
+    const result = await response.json();
+    assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
+    const saved = await kv.get("migration:legacy-event-embeds:v1", "json");
+    assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
   }
