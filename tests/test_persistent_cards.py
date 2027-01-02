@@ -867,7 +867,7 @@ class PersistentCardTests(unittest.TestCase):
             for item in discord_configuration_status(env)
         }
         self.assertEqual(status["#vivobook"]["webhook"], "valid")
-        self.assertEqual(status["#vivobook"]["role"], "numeric ID configured")
+        self.assertEqual(status["#vivobook"]["role"], "not used; product card updates are silent")
         self.assertEqual(status["#price-drops"]["webhook"], "disabled")
         self.assertEqual(status["#price-drops"]["role"], "not used")
         self.assertEqual(status["#price-hikes"]["webhook"], "disabled")
