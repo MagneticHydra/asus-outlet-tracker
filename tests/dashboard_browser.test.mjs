@@ -11,7 +11,7 @@ const viewports = [
   { name: "360x800", width: 360, height: 800 },
   { name: "320x700", width: 320, height: 700 },
 ];
-const report = { viewportRuns: [], imageChecks: [], interactions: [], warnings: [] };
+const report = { viewportRuns: [], headerChecks: [], imageChecks: [], interactions: [], warnings: [] };
 await mkdir(outputDir, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
 
@@ -82,6 +82,60 @@ try {
   for (const viewport of viewports) {
     for (const theme of ["light", "dark"]) {
       const { context, page, pageErrors } = await newPage(viewport, theme);
+      const headerAudit = await page.evaluate(() => {
+        const link = document.querySelector(".discord-join");
+        const brand = document.querySelector(".brand");
+        const actions = document.querySelector(".nav-actions");
+        const icon = link?.querySelector("svg.discord-icon");
+        const linkBox = link?.getBoundingClientRect();
+        const brandBox = brand?.getBoundingClientRect();
+        const actionsBox = actions?.getBoundingClientRect();
+        return {
+          width: window.innerWidth,
+          theme: document.documentElement.dataset.theme,
+          href: link?.getAttribute("href"),
+          target: link?.getAttribute("target"),
+          rel: link?.getAttribute("rel"),
+          ariaLabel: link?.getAttribute("aria-label"),
+          visibleText: link?.querySelector(".discord-join-label")?.textContent.trim(),
+          minHeight: linkBox?.height,
+          linkBox: linkBox ? { x: linkBox.x, y: linkBox.y, right: linkBox.right, bottom: linkBox.bottom } : null,
+          brandBox: brandBox ? { right: brandBox.right, bottom: brandBox.bottom } : null,
+          actionsBox: actionsBox ? { x: actionsBox.x, y: actionsBox.y, bottom: actionsBox.bottom } : null,
+          iconColor: icon ? getComputedStyle(icon).color : null,
+          svgAriaHidden: icon?.getAttribute("aria-hidden"),
+          svgFocusable: icon?.getAttribute("focusable"),
+          pathCount: icon?.querySelectorAll("path").length || 0,
+          externalIconAssets: Boolean(link?.querySelector("img, image, use[href], iframe")),
+        };
+      });
+      assert.equal(headerAudit.href, "https://discord.gg/aTuFtvQGF4", "Discord invite href must be exact");
+      assert.equal(headerAudit.target, "_blank", "Discord invite must open a new tab");
+      assert.deepEqual(headerAudit.rel.split(/\\s+/).sort(), ["noopener", "noreferrer"]);
+      assert.equal(headerAudit.ariaLabel, "Join the ASUS Outlet Radar Discord server");
+      assert.equal(headerAudit.visibleText, "Join Discord");
+      assert.ok(headerAudit.minHeight >= 44, "Discord link must be at least 44px high");
+      assert.equal(headerAudit.iconColor, "rgb(88, 101, 242)", "Discord icon must remain blurple in both themes");
+      assert.equal(headerAudit.svgAriaHidden, "true");
+      assert.equal(headerAudit.svgFocusable, "false");
+      assert.ok(headerAudit.pathCount > 0, "inline Discord logo path must render");
+      assert.equal(headerAudit.externalIconAssets, false, "Discord logo must not depend on an external image");
+      if (viewport.width <= 600) {
+        assert.ok(headerAudit.linkBox.y >= Math.max(headerAudit.brandBox.bottom, headerAudit.actionsBox.bottom) - 1,
+          "mobile Join Discord control must use its own second header row");
+        assert.ok(Math.abs((headerAudit.linkBox.x + headerAudit.linkBox.right) / 2 - viewport.width / 2) <= 1,
+          "mobile Join Discord control should be centered");
+      } else {
+        assert.ok(headerAudit.brandBox.right <= headerAudit.linkBox.x + 1,
+          "desktop Join Discord control must follow the brand");
+        assert.ok(headerAudit.linkBox.right <= headerAudit.actionsBox.x + 1,
+          "desktop Join Discord control must precede scraper and theme controls");
+      }
+      await page.locator(".site-header").screenshot({
+        path: outputDir + "/header-" + viewport.name + "-" + theme + ".png",
+      });
+      report.headerChecks = report.headerChecks || [];
+      report.headerChecks.push(headerAudit);
       for (const view of ["available", "archive"]) {
         await page.locator('.catalog-tab[data-view="' + (view === "archive" ? "archive" : "available") + '"]').click();
         await page.waitForTimeout(100);
@@ -95,6 +149,73 @@ try {
       assert.deepEqual(pageErrors, [], "uncaught page errors at " + viewport.name + " " + theme);
       await context.close();
     }
+  }
+
+  // Discord link: keyboard focus, hover/active states and real _blank target behavior.
+  {
+    const { context, page } = await newPage(viewports[0], "light");
+    const link = page.locator(".discord-join");
+    await page.keyboard.press("Tab");
+    assert.equal(await page.evaluate(() => document.activeElement?.classList.contains("brand")), true,
+      "brand should be the first keyboard focus target");
+    await page.keyboard.press("Tab");
+    assert.equal(await link.evaluate(el => el === document.activeElement), true,
+      "Join Discord should be keyboard reachable immediately after the brand");
+    const focusStyle = await link.evaluate(el => ({
+      outlineStyle: getComputedStyle(el).outlineStyle,
+      outlineWidth: getComputedStyle(el).outlineWidth,
+      outlineColor: getComputedStyle(el).outlineColor,
+    }));
+    assert.notEqual(focusStyle.outlineStyle, "none", "keyboard focus ring must be visible");
+    assert.ok(parseFloat(focusStyle.outlineWidth) >= 2, "keyboard focus ring must be clearly visible");
+
+    await page.mouse.move(0, 0);
+    const baseStyle = await link.evaluate(el => ({
+      background: getComputedStyle(el).backgroundColor,
+      border: getComputedStyle(el).borderColor,
+    }));
+    await link.hover();
+    const hoverStyle = await link.evaluate(el => ({
+      background: getComputedStyle(el).backgroundColor,
+      border: getComputedStyle(el).borderColor,
+    }));
+    assert.ok(baseStyle.background !== hoverStyle.background || baseStyle.border !== hoverStyle.border,
+      "hover state must visibly change the button surface or border");
+
+    const box = await link.boundingBox();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.down();
+    const activeStyle = await link.evaluate(el => ({
+      active: el.matches(":active"),
+      transform: getComputedStyle(el).transform,
+    }));
+    assert.equal(activeStyle.active, true, "pressed link should enter its active state");
+    assert.notEqual(activeStyle.transform, "none", "pressed link should show its active feedback");
+    await page.mouse.up();
+
+    await context.route("https://discord.gg/**", route => route.fulfill({
+      status: 200,
+      contentType: "text/html",
+      body: "<!doctype html><title>Invite target test</title>",
+    }));
+    const popupPromise = context.waitForEvent("page");
+    await link.click();
+    const invitePage = await popupPromise;
+    await invitePage.waitForLoadState("load");
+    assert.equal(invitePage.url(), "https://discord.gg/aTuFtvQGF4",
+      "clicking Join Discord must open the exact invite URL in a separate tab");
+    assert.equal(await invitePage.evaluate(() => window.opener === null), true,
+      "noopener must leave the new invite page without an opener");
+    await invitePage.close();
+    report.interactions.push({
+      check: "Discord invite exact href, target=_blank, noopener/noreferrer, opener isolation, inline blurple icon, keyboard focus, hover and active states",
+      focusStyle,
+      baseStyle,
+      hoverStyle,
+      activeStyle,
+      result: "passed",
+    });
+    await context.close();
   }
 
   // Search, filter, sort, theme persistence and status popover.
@@ -211,6 +332,11 @@ try {
     const dialog = page.locator("#compareModal");
     await dialog.waitFor({ state: "visible" });
     await checkCloseButton(page, viewport.name, "compareModal");
+    if (viewport.width <= 600) {
+      await page.locator(".site-header").screenshot({
+        path: outputDir + "/header-under-compare-modal-" + viewport.name + ".png",
+      });
+    }
     await page.waitForFunction(() => Array.from(document.querySelectorAll("#compareBody .compare-product img"))
       .every(img => img.complete && img.naturalWidth > 0), null, { timeout: 10000 });
     const compareThumbStats = await page.locator("#compareBody .compare-product .compare-thumb-frame").evaluateAll(frames => frames.map(frame => {
@@ -378,6 +504,9 @@ try {
     const { context, page } = await newPage(viewport, "light");
     const { trigger } = await openProduct(page, "90NB16B1-M00150-RF");
     await checkCloseButton(page, viewport.name, "detailModal");
+    await page.locator(".site-header").screenshot({
+      path: outputDir + "/header-under-detail-modal-" + viewport.name + ".png",
+    });
     const labels = await page.locator("#detailBody .spec-item small").allTextContents();
     for (const required of ["OS", "CPU", "GPU", "RAM", "Display", "Expansion slots"]) {
       assert.ok(labels.includes(required), "shared specification label missing: " + required);
