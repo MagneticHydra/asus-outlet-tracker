@@ -184,13 +184,53 @@ class PublicParserRefreshTests(unittest.TestCase):
     def test_old_public_cache_is_retried_after_parser_upgrade(self):
         now = datetime.fromisoformat("2027-01-02T06:00:00+00:00")
         cached = {
-            "public_parser_version": 1,
+            "public_parser_version": 2,
             "public_verified_model": "E1504FA-BQ5489WS",
             "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
             "public_fetched_at": "2027-01-01T06:00:00+00:00",
             "public_specs": {"display": "FHD"},
         }
         self.assertTrue(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+
+    def test_incomplete_public_cache_retries_after_failure_cooldown(self):
+        now = datetime.fromisoformat("2027-01-02T08:00:00+00:00")
+        cached = {
+            "public_parser_version": 3,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_last_attempt_at": "2027-01-02T01:00:00+00:00",
+            "public_specs": {"display": "FHD", "gpu": "Radeon Graphics"},
+        }
+        self.assertTrue(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+        cached["public_last_attempt_at"] = "2027-01-02T07:30:00+00:00"
+        self.assertFalse(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+
+    def test_complete_public_cache_waits_for_normal_refresh(self):
+        now = datetime.fromisoformat("2027-01-02T08:00:00+00:00")
+        cached = {
+            "public_parser_version": 3,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_specs": {
+                "cpu": "AMD Ryzen 3", "gpu": "AMD Radeon Graphics",
+                "ram": "8GB LPDDR5", "storage": "256GB SSD", "display": "FHD",
+            },
+        }
+        self.assertFalse(
             should_fetch_public_page(
                 cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
             )
