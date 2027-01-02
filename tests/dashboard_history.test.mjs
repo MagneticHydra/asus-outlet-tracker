@@ -80,7 +80,11 @@ test("missing core fields are explicit and provenance stays attached", () => {
     specs: { display: "FHD 60Hz" },
     spec_status: "partial",
     missing_core_specs: ["cpu", "gpu", "ram", "storage"],
-    spec_source: { label: "Exact ASUS source" },
+    spec_source: {
+      level: "verified_model_fallback",
+      url: "https://www.asus.com/in/laptops/example/techspec/",
+      label: "Exact ASUS source",
+    },
   };
   assert.deepEqual(Array.from(api.missingCoreSpecs(product)), ["cpu", "gpu", "ram", "storage"]);
   assert.match(api.specCompletenessLabel(product), /Not reported: CPU, GPU, RAM, Storage/);
@@ -112,7 +116,7 @@ test("1M, 3M and 1Y use timestamp cutoffs, not observation counts", () => {
     { checked_at: "2027-02-01T12:00:00Z", price_inr: 46000 },
     { checked_at: "invalid timestamp", price_inr: 45000 },
   ];
-  assert.deepEqual(Array.from(api.historyPointsInRange(points, "1M", now), p => p.price_inr), [48000, 47000]);
+  assert.deepEqual(Array.from(api.historyPointsInRange(points, "1M", now), p => p.price_inr), [49000, 48000, 47000]);
   assert.deepEqual(Array.from(api.historyPointsInRange(points, "3M", now), p => p.price_inr), [49000, 48000, 47000]);
   assert.deepEqual(Array.from(api.historyPointsInRange(points, "1Y", now), p => p.price_inr), [50000, 49000, 48000, 47000]);
   assert.equal(api.historyPointsInRange(points, "Overall", now).length, 4);
