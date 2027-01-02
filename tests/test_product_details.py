@@ -15,6 +15,8 @@ from product_details import (
     values_for_public_field,
     verified_public_specs,
     verified_official_specs,
+    verified_exact_sku_specs,
+    exact_sku_reference,
     display_attributes_from_text,
     should_fetch_page,
     should_fetch_public_page,
@@ -112,6 +114,28 @@ class ExactSkuStoreFallbackTests(unittest.TestCase):
             public_where_to_buy_url("G635LX-RW158WS"),
             "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/wtb/",
         )
+
+
+class ExactSkuReferenceFallbackTests(unittest.TestCase):
+    def test_exact_part_and_full_model_unlocks_official_sku_specs(self):
+        product = {"part_number": "90NB0ZR1-M07NA0-RF"}
+        specs = verified_exact_sku_specs(product, "E1504FA-BQ5489WS")
+        self.assertEqual(specs["ram"], "8GB LPDDR5 onboard")
+        self.assertEqual(specs["storage"], "256GB M.2 NVMe PCIe SSD")
+        self.assertIsNotNone(exact_sku_reference(product, "E1504FA-BQ5489WS"))
+
+    def test_part_number_with_wrong_model_does_not_unlock_specs(self):
+        product = {"part_number": "90NB0ZR1-M07NA0-RF"}
+        self.assertEqual(verified_exact_sku_specs(product, "E1504FA-BQ2117WS"), {})
+        self.assertIsNone(exact_sku_reference(product, "E1504FA-BQ2117WS"))
+
+    def test_model_can_be_recovered_from_listing_description(self):
+        model = extract_model_number(
+            "Hot Pick",
+            "https://www.asus.com/in/deals/clearance/",
+            "Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS; Part Number: 90NB16P1-M00250-RF",
+        )
+        self.assertEqual(model, "M3407KA-SF044WS")
 
 
 class AsusPublicSpecPageTests(unittest.TestCase):
