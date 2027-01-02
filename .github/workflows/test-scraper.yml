@@ -1,6 +1,12 @@
 name: ASUS outlet tracker
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "product_details.py"
+      - "tests/test_product_details.py"
+      - ".github/workflows/test-scraper.yml"
   workflow_dispatch:
     inputs:
       test_discord:
