@@ -36,7 +36,7 @@ The canonical card is edited in place when price, specifications, image or avail
 
 A product that disappears from the outlet listing is retained in its existing card as recently removed or not listed, depending on confirmation age. If it returns with the same product code, that same card updates again. An explicit ASUS Notify Me/unavailable state is shown directly in the card. All transition times are based on tracker observations, not exact ASUS inventory timestamps.
 
-Derived specifications are saved in `data/product_details.json`. Discord message IDs and lifecycle timestamps are stored in `data/discord_messages.json`, allowing future runs to edit the same messages. Existing event embeds posted before this change are not automatically removable because their message IDs were not saved by the old event sender; new tracker runs will stop creating them.
+Derived specifications are saved in `data/product_details.json`. Discord message IDs and lifecycle timestamps are stored in `data/discord_messages.json`, allowing future runs to edit the same messages. A one-time Cloudflare Worker migration automatically scans the configured ASUS tracker webhook channels and deletes only historical event embeds posted by those webhooks with the known old event titles. It preserves permanent product cards and unrelated messages. The migration is resumable and its completion state is stored in Cloudflare KV; the bot needs temporary View Channel, Read Message History and Manage Messages permissions in the relevant channels until the migration reports complete.
 
 Personal watchlist alerts remain separate and can still be delivered privately by DM when the Cloudflare Worker and GitHub Actions watchlist secrets are configured.
 
@@ -59,7 +59,7 @@ Each URL should be a webhook for the matching category channel. You may instead 
 
 ### Legacy event-channel secrets
 
-The old `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS`, `DISCORD_WEBHOOK_PRICE_DROPS`, `DISCORD_WEBHOOK_PRICE_HIKES`, `DISCORD_WEBHOOK_UNAVAILABLE` and corresponding event-role secrets are no longer used by routine tracker runs. They can be removed from GitHub Actions secrets at your convenience; leaving them configured does not cause any messages to be posted.
+The old `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS`, `DISCORD_WEBHOOK_PRICE_DROPS`, `DISCORD_WEBHOOK_PRICE_HIKES` and `DISCORD_WEBHOOK_UNAVAILABLE` secrets are used only by the one-time legacy cleanup migration to locate the old channels. Keep them until the workflow reports that cleanup is complete. They do not cause any new event messages to be posted. Once complete, those webhook secrets and event-role secrets can be removed.
 
 Do not commit webhook URLs, bot tokens or other secrets to this repository. If a webhook URL is exposed, delete/regenerate that webhook in Discord immediately.
 
