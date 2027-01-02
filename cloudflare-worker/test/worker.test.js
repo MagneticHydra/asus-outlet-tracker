@@ -529,13 +529,28 @@ test("help command is available to non-admin members and replies privately", asy
   const result = await response.json();
   assert.equal(result.type, 4);
   assert.equal(result.data.flags, 64);
-  assert.ok(result.data.content.includes("/watch"));
-  assert.ok(result.data.content.includes("/watchlist"));
-  assert.ok(result.data.content.includes("/unwatch"));
-  assert.ok(result.data.content.includes("/check"));
-  assert.ok(result.data.content.includes("/trackerstatus"));
-  assert.match(result.data.content, /up to 20 models/i);
-  assert.match(result.data.content, /admin commands/i);
+  assert.equal(result.data.content, undefined);
+  assert.equal(result.data.embeds.length, 1);
+  const help = result.data.embeds[0];
+  assert.equal(help.title, "Nakime • Help Centre");
+  assert.equal(help.color, 0x5865f2);
+  assert.match(help.description, /ASUS India refurbished outlet tracker/i);
+  assert.deepEqual(help.fields.map((field) => field.name), [
+    "PERSONAL WATCHLIST",
+    "TRACKER CONTROLS • ADMIN ONLY",
+    "LIVE PRODUCT CARDS",
+    "NOTIFICATIONS",
+  ]);
+  const helpText = help.fields.map((field) => field.value).join("\n");
+  assert.ok(helpText.includes("/watch"));
+  assert.ok(helpText.includes("/watchlist"));
+  assert.ok(helpText.includes("/unwatch"));
+  assert.ok(helpText.includes("/check"));
+  assert.ok(helpText.includes("/trackerstatus"));
+  assert.match(helpText, /20 models/i);
+  assert.match(helpText, /#vivobook/);
+  assert.match(helpText, /DM/);
+  assert.equal(help.footer.text, "ASUS India Outlet Tracker • Nakime");
 });
 
 test("watch, watchlist and unwatch are private and scoped by Discord user", async () => {

@@ -48,7 +48,7 @@ This token is separate from the existing Discord webhook secrets. Until it and t
 
 ## Commands
 
-- /help: privately show Nakime command help and usage.
+- /help: privately show Nakime command help in a structured Discord embed.
 - /watch model: add a personal watch. Up to 20 entries per Discord user.
 - /unwatch model: remove that exact saved entry.
 - /watchlist: view your own saved entries.
