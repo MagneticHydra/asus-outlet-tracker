@@ -1,6 +1,10 @@
 import unittest
 
-from discord_legacy_cleanup import cleanup_endpoint, webhook_payload
+from discord_legacy_cleanup import (
+    canonical_product_cards_payload,
+    cleanup_endpoint,
+    webhook_payload,
+)
 
 
 class LegacyDiscordCleanupConfigTests(unittest.TestCase):
@@ -41,3 +45,28 @@ class LegacyDiscordCleanupConfigTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CanonicalProductCardPayloadTests(unittest.TestCase):
+    def test_payload_keeps_only_one_unambiguous_category_card_per_part_number(self):
+        store = {
+            "products": {
+                "90NB-ONE-RF": {
+                    "messages": {
+                        "category_vivobook": {"message_id": "1583387705574821982"},
+                        "master_listings": {"message_id": "1583387705574821983"},
+                    }
+                },
+                "90NB-MULTI-RF": {
+                    "messages": {
+                        "category_vivobook": {"message_id": "1583387705574821984"},
+                        "category_zenbook": {"message_id": "1583387705574821985"},
+                    }
+                },
+                "90NB-NONE-RF": {"messages": {}},
+            }
+        }
+        self.assertEqual(
+            canonical_product_cards_payload(store),
+            {"90NB-ONE-RF": "1583387705574821982"},
+        )
