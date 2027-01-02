@@ -141,6 +141,9 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     if (target.includes("/webhooks/123456789012345678/webhook-token")) {
       return new Response(JSON.stringify({ id: "123456789012345678", channel_id: "234567890123456789" }), { status: 200 });
     }
+    if (target === "https://discord.com/api/v10/channels/234567890123456789") {
+      return new Response(JSON.stringify({ id: "234567890123456789", name: "vivobook" }), { status: 200 });
+    }
     if (target.includes("/channels/234567890123456789/messages?limit=100")) {
       historyFetches += 1;
       return new Response(JSON.stringify([
@@ -295,6 +298,12 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
     if (target.includes("/webhooks/333333333333333333/tuf-hook")) {
       return new Response(JSON.stringify({ id: "333333333333333333", channel_id: "444444444444444444" }), { status: 200 });
     }
+    if (target === "https://discord.com/api/v10/channels/222222222222222222") {
+      return new Response(JSON.stringify({ id: "222222222222222222", name: "price-drops" }), { status: 200 });
+    }
+    if (target === "https://discord.com/api/v10/channels/444444444444444444") {
+      return new Response(JSON.stringify({ id: "444444444444444444", name: "tuf" }), { status: 200 });
+    }
     if (target.includes("/channels/222222222222222222/messages?limit=100")) {
       return new Response(JSON.stringify([
         {
@@ -360,10 +369,14 @@ test("legacy event-channel cleanup removes app-authored alerts but preserves cat
     assert.equal(result.complete, true);
     assert.equal(result.deleted, 1);
     assert.equal(result.scanned, 4);
+    const eventChannel = result.channels.find((channel) => channel.webhook_names.includes("price_drops"));
+    assert.equal(eventChannel.channel_name, "price-drops");
+    assert.equal(eventChannel.legacy_event_messages_matched, 1);
+    assert.deepEqual(eventChannel.legacy_event_titles_seen, ["📉 Price Drop", "Server Notice"]);
     assert.deepEqual(deleted, [
       "https://discord.com/api/v10/channels/222222222222222222/messages/555555555555555551",
     ]);
-    const saved = await kv.get("migration:legacy-discord-cards:v4", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v5", "json");
     assert.equal(saved?.completed, true);
     assert.equal(saved?.channels?.["222222222222222222"]?.legacy_event_channel, true);
     assert.equal(saved?.channels?.["444444444444444444"]?.legacy_event_channel, false);
@@ -385,6 +398,9 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     if (target.includes("/webhooks/123456789012345678/webhook-token")) {
       return new Response(JSON.stringify({ id: "123456789012345678", channel_id: "234567890123456789" }), { status: 200 });
     }
+    if (target === "https://discord.com/api/v10/channels/234567890123456789") {
+      return new Response(JSON.stringify({ id: "234567890123456789", name: "vivobook" }), { status: 200 });
+    }
     if (target.includes("/channels/234567890123456789/messages?limit=100")) {
       return new Response(JSON.stringify({ message: "Missing Permissions", code: 50013 }), { status: 403 });
     }
@@ -404,7 +420,7 @@ test("legacy Discord cleanup remains pending when the bot cannot read or manage 
     assert.equal(response.status, 503);
     const result = await response.json();
     assert.match(result.error, /View Channel, Read Message History, and Manage Messages/);
-    const saved = await kv.get("migration:legacy-discord-cards:v4", "json");
+    const saved = await kv.get("migration:legacy-discord-cards:v5", "json");
     assert.notEqual(saved?.completed, true);
   } finally {
     globalThis.fetch = originalFetch;
