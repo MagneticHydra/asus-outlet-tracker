@@ -322,6 +322,7 @@ try {
       "conflict warning should retain the ASUS source link");
     await page.screenshot({ path: outputDir + "/details-source-conflict-" + viewport.name + ".png", fullPage: true });
     await page.locator("#closeModal").click();
+    await page.locator('.catalog-tab[data-view="available"]').click();
     report.interactions.push({ check: "detail close size, shared labels, sRGB, missing specs, provenance and ASUS source-conflict warning", viewport: viewport.name, conflictText, result: "passed" });
 
     // Repeated-price history: all four controls must use real date windows and remain unchanged.
