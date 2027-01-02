@@ -1,11 +1,12 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from discord_legacy_cleanup import (
     canonical_product_cards_payload,
     cleanup_endpoint,
     webhook_payload,
     run_cleanup_until_complete,
+    verify_worker_version,
 )
 
 
@@ -21,6 +22,43 @@ class LegacyDiscordCleanupConfigTests(unittest.TestCase):
             cleanup_endpoint("http://tracker.example.workers.dev/watch-events")
         with self.assertRaises(ValueError):
             cleanup_endpoint("https://tracker.example.workers.dev/discord")
+
+    @patch("discord_legacy_cleanup.requests.get")
+    def test_worker_version_check_accepts_expected_cleanup_feature(self, get):
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "ok": True,
+            "features": {
+                "legacy_card_cleanup": "one-time-event-alert-and-duplicate-card-scan-v5"
+            },
+        }
+        get.return_value = response
+
+        result = verify_worker_version({
+            "WATCH_EVENTS_URL": "https://asus-outlet-tracker-scheduler.magnetichydra59.workers.dev/watch-events"
+        })
+
+        self.assertEqual(result, "one-time-event-alert-and-duplicate-card-scan-v5")
+        get.assert_called_once_with(
+            "https://asus-outlet-tracker-scheduler.magnetichydra59.workers.dev/health",
+            timeout=20,
+        )
+
+    @patch("discord_legacy_cleanup.requests.get")
+    def test_worker_version_check_rejects_stale_or_wrong_worker(self, get):
+        response = Mock()
+        response.ok = True
+        response.json.return_value = {
+            "ok": True,
+            "features": {"legacy_card_cleanup": "one-time-duplicate-card-scan-v3"},
+        }
+        get.return_value = response
+
+        with self.assertRaisesRegex(RuntimeError, "stale or points to the wrong Worker"):
+            verify_worker_version({
+                "WATCH_EVENTS_URL": "https://old-worker.example.workers.dev/watch-events"
+            })
 
     def test_payload_includes_all_legacy_event_hooks_and_configured_categories(self):
         env = {
