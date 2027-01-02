@@ -644,7 +644,7 @@ try {
   // Reduced motion disables magnetic tracking and transform-based movement.
   {
     const { context, page } = await newPage(viewports[2], "light", "reduce");
-    await openProduct(page, "90NB15Z1-M003H0-RF");
+    await openProduct(page, "90NB17I3-M00RU0-RF");
     const pill = page.locator('[data-history-range="1M"]');
     const before = await pill.boundingBox();
     await pill.hover();
