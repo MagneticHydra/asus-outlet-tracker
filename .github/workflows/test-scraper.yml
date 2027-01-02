@@ -6,6 +6,8 @@ on:
     paths:
       - "product_details.py"
       - "tests/test_product_details.py"
+      - "scraper.py"
+      - "tests/test_scraper.py"
       - ".github/workflows/test-scraper.yml"
   workflow_dispatch:
     inputs:
