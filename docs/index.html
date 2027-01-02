@@ -433,7 +433,9 @@ main{padding-top:35px}
     width:136px;min-width:136px;max-width:136px;
   }
   .compare-table thead th:not(:first-child),.compare-table tbody td:not(:first-child){
-    width:210px;min-width:210px;max-width:210px;
+    width:min(210px,calc(100vw - 181px));
+    min-width:min(210px,calc(100vw - 181px));
+    max-width:min(210px,calc(100vw - 181px));
   }
 }
 .compare-table td.different{background:var(--accent-soft)}
