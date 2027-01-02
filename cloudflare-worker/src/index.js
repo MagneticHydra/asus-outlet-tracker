@@ -65,7 +65,7 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v5";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v6";
 const LEGACY_EVENT_WEBHOOK_NAMES = new Set([
   "new_listings_restocks",
   "price_drops",
@@ -164,23 +164,42 @@ function hasTrackerProductCardSignature(message) {
   );
 }
 
+function isBotOrWebhookAuthored(message) {
+  return Boolean(
+    message?.webhook_id ||
+    message?.application_id ||
+    message?.author?.bot === true
+  );
+}
+
 function isLegacyTrackerEventMessage(message, webhookIds, canonicalMessageIds, isLegacyEventChannel = false) {
   if (!message) return false;
   if (canonicalMessageIds.has(String(message.id || ""))) return false;
-  // In the dedicated legacy event channels, historical alerts may have been
-  // posted by an application bot (not one of the old webhook IDs). Their
-  // exact tracker event title plus the channel identity is sufficient.
-  if (!isLegacyEventChannel && !webhookIds.has(String(message.webhook_id || ""))) return false;
   const embeds = Array.isArray(message.embeds) ? message.embeds : [];
-  return embeds.some((embed) => LEGACY_EVENT_EMBED_TITLES.has(String(embed?.title || "")));
+  const knownEventTitle = embeds.some((embed) =>
+    LEGACY_EVENT_EMBED_TITLES.has(String(embed?.title || ""))
+  );
+
+  // The four event channels are retired, dedicated alert feeds. Remove old
+  // bot/webhook/application posts there even when Discord returns a v2
+  // components message with no traditional embeds or title metadata.
+  if (isLegacyEventChannel) {
+    return knownEventTitle || isBotOrWebhookAuthored(message);
+  }
+
+  return webhookIds.has(String(message.webhook_id || "")) && knownEventTitle;
 }
 
 function isDuplicateTrackerProductCard(message, webhookIds, canonicalProductCards) {
   if (!message) return false;
-  const knownTrackerWebhook = webhookIds.has(String(message.webhook_id || ""));
-  // Retired webhooks can leave old tracker cards behind. The exact historical
-  // footer is an alternate ownership marker, but still requires a known SKU.
-  if (!knownTrackerWebhook && !hasTrackerProductCardSignature(message)) return false;
+  const trackerAuthored =
+    webhookIds.has(String(message.webhook_id || "")) ||
+    hasTrackerProductCardSignature(message) ||
+    isBotOrWebhookAuthored(message);
+  if (!trackerAuthored) return false;
+
+  // A bot/webhook post with an exact SKU already covered by the canonical
+  // index is a duplicate unless it is the one saved live category card.
   const productCode = productCodeFromMessage(message);
   if (!productCode) return false;
   const canonicalMessageId = canonicalProductCards?.[productCode];
@@ -1186,7 +1205,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-event-alert-and-duplicate-card-scan-v5" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-global-product-card-reconciliation-v6" },
         checks,
       });
     }

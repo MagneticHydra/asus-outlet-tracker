@@ -30,7 +30,7 @@ class LegacyDiscordCleanupConfigTests(unittest.TestCase):
         response.json.return_value = {
             "ok": True,
             "features": {
-                "legacy_card_cleanup": "one-time-event-alert-and-duplicate-card-scan-v5"
+                "legacy_card_cleanup": "one-time-global-product-card-reconciliation-v6"
             },
         }
         get.return_value = response
@@ -39,7 +39,7 @@ class LegacyDiscordCleanupConfigTests(unittest.TestCase):
             "WATCH_EVENTS_URL": "https://asus-outlet-tracker-scheduler.magnetichydra59.workers.dev/watch-events"
         })
 
-        self.assertEqual(result, "one-time-event-alert-and-duplicate-card-scan-v5")
+        self.assertEqual(result, "one-time-global-product-card-reconciliation-v6")
         get.assert_called_once_with(
             "https://asus-outlet-tracker-scheduler.magnetichydra59.workers.dev/health",
             timeout=20,
