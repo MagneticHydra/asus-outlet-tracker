@@ -8,6 +8,7 @@ from product_details import (
     official_product_page_candidates,
     public_spec_url,
     public_where_to_buy_url,
+    has_exact_rog_part_config,
     extract_model_number,
     extract_specs_from_text,
     public_page_lines,
@@ -68,6 +69,48 @@ class ExactSkuStoreFallbackTests(unittest.TestCase):
         self.assertEqual(
             public_where_to_buy_url("X1504VAP-IN006WS"),
             "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+        )
+
+
+    def test_catalog_indexed_store_page_is_first_exact_sku_candidate(self):
+        candidates = official_product_page_candidates(
+            "https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html",
+            "90NB0VR1-M00170-RF",
+        )
+        self.assertEqual(
+            candidates[0],
+            "https://in.store.asus.com/rog/catalog/product/view/id/11488",
+        )
+
+    def test_s3407va_uses_exact_asus_model_family_page_and_where_to_buy(self):
+        product = {"part_number": "90NB1681-M00650-RF"}
+        self.assertEqual(
+            public_spec_url(product, "S3407VA-LY075WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+        )
+        self.assertEqual(
+            public_where_to_buy_url("S3407VA-LY075WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/where-to-buy/",
+        )
+
+    def test_g635lx_uses_exact_part_config_and_rog_where_to_buy(self):
+        product = {"part_number": "90NR0L81-M00710-RF"}
+        spec_url = public_spec_url(product, "G635LX-RW158WS")
+        self.assertEqual(
+            spec_url,
+            "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/spec/?config=90NR0L81-M00710",
+        )
+        self.assertTrue(has_exact_rog_part_config(product, "G635LX-RW158WS", spec_url))
+        self.assertFalse(
+            has_exact_rog_part_config(
+                product,
+                "G635LX-RW158WS",
+                spec_url.replace("90NR0L81-M00710", "90NR0L81-M00000"),
+            )
+        )
+        self.assertEqual(
+            public_where_to_buy_url("G635LX-RW158WS"),
+            "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/wtb/",
         )
 
 
