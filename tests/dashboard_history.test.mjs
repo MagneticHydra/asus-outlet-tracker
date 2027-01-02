@@ -93,6 +93,15 @@ test("missing core fields are explicit and provenance stays attached", () => {
   }, "gpu"), "Unknown");
 });
 
+test("Overall range is accurately labelled as the feed's available history", () => {
+  const points = [
+    { checked_at: "2026-12-01T00:00:00Z", price_inr: 50000 },
+    { checked_at: "2027-01-01T00:00:00Z", price_inr: 49000 },
+  ];
+  assert.match(api.historyWindowLabel(points, "Overall", new Date("2027-01-02T00:00:00Z")), /All available tracker history/);
+  assert.match(api.historyWindowLabel(points, "Overall", new Date("2027-01-02T00:00:00Z")), /up to 90 recent checks/);
+});
+
 test("1M, 3M and 1Y use timestamp cutoffs, not observation counts", () => {
   const now = new Date("2027-01-02T12:00:00Z");
   const points = [
