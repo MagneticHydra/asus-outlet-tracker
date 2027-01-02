@@ -257,7 +257,7 @@ try {
     assert.ok(await page.locator("#detailBody .spec-source-links a").count() > 0, "ASUS spec source should be linked");
     await page.screenshot({ path: outputDir + "/details-srgb-" + viewport.name + ".png", fullPage: true });
     await page.locator("#closeModal").click();
-    await page.locator("#detailModal:not([open])").waitFor();
+    await page.waitForFunction(() => document.querySelector("#detailModal")?.open === false);
     assert.equal(await trigger.evaluate(el => el === document.activeElement), true, "detail focus should return to opener");
 
     await openProduct(page, "90NB0ZR1-M07NA0-RF");
