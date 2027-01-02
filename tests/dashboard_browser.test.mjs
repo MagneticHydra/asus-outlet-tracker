@@ -111,7 +111,7 @@ try {
       });
       assert.equal(headerAudit.href, "https://discord.gg/aTuFtvQGF4", "Discord invite href must be exact");
       assert.equal(headerAudit.target, "_blank", "Discord invite must open a new tab");
-      assert.deepEqual(headerAudit.rel.split(/\\s+/).sort(), ["noopener", "noreferrer"]);
+      assert.deepEqual(headerAudit.rel.split(" ").sort(), ["noopener", "noreferrer"]);
       assert.equal(headerAudit.ariaLabel, "Join the ASUS Outlet Radar Discord server");
       assert.equal(headerAudit.visibleText, "Join Discord");
       assert.ok(headerAudit.minHeight >= 44, "Discord link must be at least 44px high");
@@ -183,6 +183,7 @@ try {
       "hover state must visibly change the button surface or border");
 
     const box = await link.boundingBox();
+    await link.evaluate(el => el.addEventListener("click", event => event.preventDefault(), { once: true }));
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
     const activeStyle = await link.evaluate(el => ({
