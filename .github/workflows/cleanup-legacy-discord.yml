@@ -1,0 +1,48 @@
+name: One-time Discord cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asus-one-time-discord-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Test cleanup configuration and batching
+        run: python -m unittest discover -s tests -p "test_discord_legacy_cleanup.py" -v
+
+      - name: Finish the one-time Discord migration
+        run: python discord_legacy_cleanup.py --until-complete
+        env:
+          WATCH_EVENTS_URL: ${{ secrets.WATCH_EVENTS_URL }}
+          WATCH_EVENTS_TOKEN: ${{ secrets.WATCH_EVENTS_TOKEN }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_VIVOBOOK: ${{ secrets.DISCORD_WEBHOOK_VIVOBOOK }}
+          DISCORD_WEBHOOK_ZENBOOK: ${{ secrets.DISCORD_WEBHOOK_ZENBOOK }}
+          DISCORD_WEBHOOK_TUF: ${{ secrets.DISCORD_WEBHOOK_TUF }}
+          DISCORD_WEBHOOK_ROG: ${{ secrets.DISCORD_WEBHOOK_ROG }}
+          DISCORD_WEBHOOK_AIO: ${{ secrets.DISCORD_WEBHOOK_AIO }}
+          DISCORD_WEBHOOK_OTHER: ${{ secrets.DISCORD_WEBHOOK_OTHER }}
+          DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS: ${{ secrets.DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS }}
+          DISCORD_WEBHOOK_PRICE_DROPS: ${{ secrets.DISCORD_WEBHOOK_PRICE_DROPS }}
+          DISCORD_WEBHOOK_PRICE_HIKES: ${{ secrets.DISCORD_WEBHOOK_PRICE_HIKES }}
+          DISCORD_WEBHOOK_UNAVAILABLE: ${{ secrets.DISCORD_WEBHOOK_UNAVAILABLE }}
