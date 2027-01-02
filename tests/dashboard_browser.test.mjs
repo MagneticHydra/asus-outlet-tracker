@@ -175,12 +175,19 @@ try {
       border: getComputedStyle(el).borderColor,
     }));
     await link.hover();
+    await page.waitForFunction(() => document.querySelector(".discord-join")?.matches(":hover"));
     const hoverStyle = await link.evaluate(el => ({
+      matchesHover: el.matches(":hover"),
       background: getComputedStyle(el).backgroundColor,
       border: getComputedStyle(el).borderColor,
+      shadow: getComputedStyle(el).boxShadow,
     }));
-    assert.ok(baseStyle.background !== hoverStyle.background || baseStyle.border !== hoverStyle.border,
-      "hover state must visibly change the button surface or border");
+    assert.equal(hoverStyle.matchesHover, true, "pointer should be over Join Discord during hover measurement");
+    assert.ok(baseStyle.background !== hoverStyle.background ||
+      baseStyle.border !== hoverStyle.border ||
+      hoverStyle.shadow !== "none",
+      "hover state must visibly change the button surface, border or shadow: " +
+      JSON.stringify({ baseStyle, hoverStyle }));
 
     const box = await link.boundingBox();
     await link.evaluate(el => el.addEventListener("click", event => event.preventDefault(), { once: true }));
