@@ -4,7 +4,11 @@ from datetime import datetime
 from product_details import (
     parse_asus_public_spec_page,
     parse_rog_public_spec_page,
+    parse_official_product_page,
+    official_product_page_candidates,
     public_spec_url,
+    public_where_to_buy_url,
+    has_exact_rog_part_config,
     extract_model_number,
     extract_specs_from_text,
     public_page_lines,
@@ -13,7 +17,101 @@ from product_details import (
     verified_official_specs,
     display_attributes_from_text,
     should_fetch_page,
+    should_fetch_public_page,
 )
+
+
+class ExactSkuStoreFallbackTests(unittest.TestCase):
+    def test_standard_store_page_matches_refurbished_base_part_and_exact_model(self):
+        html = """
+        <html><body>
+          <h1>ASUS Vivobook Go 15 E1504FA-BQ5489WS</h1>
+          <div>Model Number - E1504FA-BQ5489WS</div>
+          <div>Part Number - 90NB0ZR1-M07NA0</div>
+          <div>Processor： AMD Ryzen 3 30 Processor 2.4GHz</div>
+          <div>Graphics： AMD Radeon Graphics</div>
+          <div>Display： 15.6 inch FHD, 60Hz, 250nits</div>
+          <div>Memory： 8GB LPDDR5 on board RAM</div>
+          <div>Storage： 256GB M.2 NVMe PCIe SSD</div>
+        </body></html>
+        """
+        specs, benefit = parse_official_product_page(
+            html,
+            "90NB0ZR1-M07NA0-RF",
+            "E1504FA-BQ5489WS",
+        )
+        self.assertIn("Ryzen 3 30", specs["cpu"])
+        self.assertIn("Radeon", specs["gpu"])
+        self.assertIn("8GB LPDDR5", specs["ram"])
+        self.assertIn("256GB", specs["storage"])
+        self.assertIn("FHD", specs["display"])
+        self.assertIsNone(benefit)
+
+    def test_store_candidates_include_standard_and_rog_mirror_urls(self):
+        candidates = official_product_page_candidates(
+            "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html"
+        )
+        self.assertEqual(
+            candidates,
+            [
+                "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+                "https://in.store.asus.com/rog/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop-refurbished-laptop.html",
+                "https://in.store.asus.com/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop.html",
+                "https://in.store.asus.com/rog/asus-vivobook-go-15-e1504fa-bq5489ws-amd-ryzen-student-laptop.html",
+            ],
+        )
+
+    def test_public_where_to_buy_url_is_derived_for_every_mapped_family(self):
+        self.assertEqual(
+            public_where_to_buy_url("E1504FA-BQ5489WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/vivobook-go-15-oled-e1504f/where-to-buy/",
+        )
+        self.assertEqual(
+            public_where_to_buy_url("X1504VAP-IN006WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-15-x1504/where-to-buy/",
+        )
+
+
+    def test_catalog_indexed_store_page_is_first_exact_sku_candidate(self):
+        candidates = official_product_page_candidates(
+            "https://in.store.asus.com/asus-zenbook-pro-duo-15-oled-ux582zm-h901ws-refurbished-laptop.html",
+            "90NB0VR1-M00170-RF",
+        )
+        self.assertEqual(
+            candidates[0],
+            "https://in.store.asus.com/rog/catalog/product/view/id/11488",
+        )
+
+    def test_s3407va_uses_exact_asus_model_family_page_and_where_to_buy(self):
+        product = {"part_number": "90NB1681-M00650-RF"}
+        self.assertEqual(
+            public_spec_url(product, "S3407VA-LY075WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/techspec/",
+        )
+        self.assertEqual(
+            public_where_to_buy_url("S3407VA-LY075WS"),
+            "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-s14-s3407/where-to-buy/",
+        )
+
+    def test_g635lx_uses_exact_part_config_and_rog_where_to_buy(self):
+        product = {"part_number": "90NR0L81-M00710-RF"}
+        spec_url = public_spec_url(product, "G635LX-RW158WS")
+        self.assertEqual(
+            spec_url,
+            "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/spec/?config=90NR0L81-M00710",
+        )
+        self.assertTrue(has_exact_rog_part_config(product, "G635LX-RW158WS", spec_url))
+        self.assertFalse(
+            has_exact_rog_part_config(
+                product,
+                "G635LX-RW158WS",
+                spec_url.replace("90NR0L81-M00710", "90NR0L81-M00000"),
+            )
+        )
+        self.assertEqual(
+            public_where_to_buy_url("G635LX-RW158WS"),
+            "https://rog.asus.com/laptops/rog-strix/rog-strix-scar-16-2025/wtb/",
+        )
 
 
 class AsusPublicSpecPageTests(unittest.TestCase):
@@ -125,6 +223,63 @@ class PublicSpecUrlTests(unittest.TestCase):
 
 
 
+class PublicParserRefreshTests(unittest.TestCase):
+    def test_old_public_cache_is_retried_after_parser_upgrade(self):
+        now = datetime.fromisoformat("2027-01-02T06:00:00+00:00")
+        cached = {
+            "public_parser_version": 2,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_specs": {"display": "FHD"},
+        }
+        self.assertTrue(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+
+    def test_incomplete_public_cache_retries_after_failure_cooldown(self):
+        now = datetime.fromisoformat("2027-01-02T08:00:00+00:00")
+        cached = {
+            "public_parser_version": 3,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_last_attempt_at": "2027-01-02T01:00:00+00:00",
+            "public_specs": {"display": "FHD", "gpu": "Radeon Graphics"},
+        }
+        self.assertTrue(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+        cached["public_last_attempt_at"] = "2027-01-02T07:30:00+00:00"
+        self.assertFalse(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+
+    def test_complete_public_cache_waits_for_normal_refresh(self):
+        now = datetime.fromisoformat("2027-01-02T08:00:00+00:00")
+        cached = {
+            "public_parser_version": 3,
+            "public_verified_model": "E1504FA-BQ5489WS",
+            "public_verified_part_number": "90NB0ZR1-M07NA0-RF",
+            "public_fetched_at": "2027-01-01T06:00:00+00:00",
+            "public_specs": {
+                "cpu": "AMD Ryzen 3", "gpu": "AMD Radeon Graphics",
+                "ram": "8GB LPDDR5", "storage": "256GB SSD", "display": "FHD",
+            },
+        }
+        self.assertFalse(
+            should_fetch_public_page(
+                cached, "E1504FA-BQ5489WS", now, "90NB0ZR1-M07NA0-RF"
+            )
+        )
+
+
 class CachedSpecGuardTests(unittest.TestCase):
     def test_public_specs_are_reused_only_for_the_same_full_model(self):
         cached = {
@@ -160,9 +315,14 @@ class CachedSpecGuardTests(unittest.TestCase):
         now = datetime.fromisoformat("2026-12-23T18:00:00+00:00")
         cached = {
             "source_url": "https://in.store.asus.com/example.html",
+            "official_parser_version": 3,
             "verified_part_number": "90NB17T2-M000D0-RF",
             "verified_model_number": "X1504VAP-IN011WS",
             "fetched_at": "2026-12-23T17:59:00+00:00",
+            "official_specs": {
+                "cpu": "Intel Core 5 120U", "gpu": "Intel Graphics",
+                "ram": "16GB DDR5", "storage": "512GB SSD", "display": "FHD",
+            },
         }
         self.assertFalse(should_fetch_page(
             cached,

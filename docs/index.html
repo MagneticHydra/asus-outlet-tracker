@@ -1194,15 +1194,15 @@ function specSourceLabel(product){
 function missingSpecValue(product,key){
   const source=product.spec_source&&typeof product.spec_source==="object"?product.spec_source:{};
   const urls=Array.isArray(source.urls)?source.urls:[];
-  const verified=Boolean(source.level&&source.level!=="unverified"&&(source.url||urls.length));
-  return CORE_SPEC_KEYS.includes(key)&&verified?"Not reported by ASUS":"Unknown";
+  const hasSource=Boolean(source.level&&source.level!=="unverified"&&(source.url||urls.length));
+  return CORE_SPEC_KEYS.includes(key)&&hasSource?"Not captured yet":"Needs verification";
 }
 function specCompletenessLabel(product){
   const missing=missingCoreSpecs(product);
-  if(product.spec_status==="unverified"&&!product.spec_source)return "Source not recorded";
+  if(product.spec_status==="unverified"&&!product.spec_source)return "Source not verified";
   if(product.spec_status==="ok"&&!missing.length)return "Core specifications recorded";
-  if(missing.length)return "Partial · Not reported: "+missing.map(specLabel).join(", ");
-  return product.spec_status==="partial"?"Partial · Some fields unavailable":"Not confirmed";
+  if(missing.length)return "Partial · Missing from feed: "+missing.map(specLabel).join(", ");
+  return product.spec_status==="partial"?"Partial · Some fields need verification":"Not confirmed";
 }
 function trustedSpecUrls(source){
   if(!source||typeof source!=="object")return [];
@@ -1328,7 +1328,7 @@ function openDetails(key,trigger){
   const urls=trustedSpecUrls(source);
   const sourceHTML='<div class="spec-provenance"><strong>Specification provenance · '+esc(product.spec_status||"not recorded")+'</strong>'+
     '<p>'+esc(specSourceLabel(product))+'</p>'+
-    (missing.length?'<p>Not reported by ASUS: '+esc(missing.map(specLabel).join(", "))+'.</p>':"")+
+    (missing.length?'<p>Not captured in this feed yet: '+esc(missing.map(specLabel).join(", "))+'.</p>':"")+
     (urls.length?'<div class="spec-source-links">'+urls.map((url,index)=>
       '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+(index===0?"ASUS specification source":"Additional ASUS source")+' ↗</a>'
     ).join("")+'</div>':"")+
@@ -1452,7 +1452,7 @@ document.querySelector("#compareOpen").addEventListener("click",()=>{
   '<tr><th>ASUS listing</th>'+products.map(product=>
     '<td class="compare-actions-row"><a href="'+esc(product.url||"https://www.asus.com/in/deals/outlet/")+'" target="_blank" rel="noopener noreferrer">View on ASUS ↗</a></td>'
   ).join("")+'</tr></tbody>';
-  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. Missing core fields are labelled “Not reported by ASUS”; other absent fields are “Unknown”. Scroll inside this comparison to inspect all fields.</p>';
+  document.querySelector("#compareBody").innerHTML='<table>'+header+body+'</table><p class="history-note">Highlighted values differ. Missing core fields are labelled “Not captured yet”; other absent fields are marked “Needs verification”. Scroll inside this comparison to inspect all fields.</p>';
   showDialog(document.querySelector("#compareModal"),document.querySelector("#compareOpen"));
 });
 document.querySelector("#compareClose").addEventListener("click",()=>document.querySelector("#compareModal").close());
