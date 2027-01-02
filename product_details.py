@@ -72,6 +72,8 @@ ASUS_PUBLIC_ROG_PAGES = {
 }
 REFRESH_DAYS = 30
 FAILED_RETRY_HOURS = 6
+OFFICIAL_PARSER_VERSION = 2
+PUBLIC_PARSER_VERSION = 2
 REQUEST_PAUSE_SECONDS = 0.25
 
 CPU_PATTERNS = (
@@ -355,6 +357,35 @@ def trusted_product_url(value: str | None) -> bool:
     return parsed.scheme == "https" and parsed.hostname in ALLOWED_PRODUCT_HOSTS
 
 
+def normalize_part_number(value: str | None) -> str:
+    """Normalize ASUS refurbished SKUs to their underlying retail part number."""
+    return re.sub(r"-RF$", "", str(value or "").strip().upper())
+
+
+def official_product_page_candidates(product_url: str | None) -> list[str]:
+    """Try the exact refurbished URL plus its matching standard ASUS Store SKU URL."""
+    if not trusted_product_url(product_url):
+        return []
+    parsed = urlparse(str(product_url))
+    paths = [parsed.path]
+    retail_path = re.sub(
+        r"-refurbished-(?:laptop|all-in-one|desktop|aio)\.html$",
+        ".html",
+        parsed.path,
+        flags=re.I,
+    )
+    if retail_path != parsed.path:
+        paths.append(retail_path)
+
+    candidates = []
+    for path in paths:
+        for candidate_path in (path, path if path.startswith("/rog/") else f"/rog{path}"):
+            url = f"https://{parsed.netloc}{candidate_path}"
+            if url not in candidates:
+                candidates.append(url)
+    return candidates
+
+
 def parse_official_product_page(
     html: str,
     expected_part_number: str,
@@ -364,12 +395,14 @@ def parse_official_product_page(
     page_text = soup.get_text("\n", strip=True)
     upper_text = page_text.upper()
 
-    # Do not trust a similarly named product page. The refurbished ASUS part
-    # number must be present, and when available the exact model must match too.
-    if expected_part_number.upper() not in upper_text:
-        raise ValueError("Official product page did not contain the exact refurbished part number.")
+    # ASUS lists the non-refurbished retail part number on its standard product
+    # page. Matching the exact base P/N plus exact model is still an SKU-level
+    # identity check; the "-RF" suffix is only the refurbishment marker.
+    expected_base_part = normalize_part_number(expected_part_number)
+    if not expected_base_part or expected_base_part not in upper_text:
+        raise ValueError("Official ASUS page did not contain the matching base part number.")
     if expected_model_number and expected_model_number.upper() not in upper_text:
-        raise ValueError("Official product page did not contain the exact model number.")
+        raise ValueError("Official ASUS page did not contain the exact model number.")
 
     specs = parse_labeled_specs(page_text)
     if not specs:
@@ -573,6 +606,9 @@ def should_fetch_public_page(
     now: datetime,
     expected_part_number: str | None = None,
 ) -> bool:
+    if cached.get("public_parser_version") != PUBLIC_PARSER_VERSION:
+        return True
+
     same_model = cached.get("public_verified_model") == expected_model_number
     same_part = (
         expected_part_number is None
@@ -708,6 +744,18 @@ def verify_outlet_sku_identity(
     return False
 
 
+def public_where_to_buy_url(model_number: str) -> str | None:
+    """Return the matching ASUS family Where-to-Buy page, not a guessed SKU URL."""
+    family = model_family(model_number)
+    explicit = ASUS_PUBLIC_WHERE_TO_BUY_PAGES.get(family or "")
+    if explicit:
+        return explicit
+    techspec = ASUS_PUBLIC_SPEC_PAGES.get(family or "")
+    if techspec:
+        return techspec.replace("/techspec/", "/where-to-buy/")
+    return None
+
+
 def fetch_public_specs(
     product: dict,
     cached: dict,
@@ -716,43 +764,58 @@ def fetch_public_specs(
     session: requests.Session,
     page_cache: dict[str, tuple[str | None, str | None]],
 ) -> dict:
-    """Use an official ASUS public family page when exact-model mapping is possible."""
+    """Use exact ASUS SKU rows first, then the matching public model-family Tech Specs."""
     page_url = public_spec_url(product, model_number)
     if not page_url:
         cached["public_last_error"] = "No ASUS public Tech Specs mapping exists for this model family."
         return cached
     cached["public_last_attempt_at"] = now.isoformat()
-    try:
-        if not verify_outlet_sku_identity(product, model_number, session, page_cache):
-            raise ValueError("ASUS outlet catalogue did not verify this exact model and refurbished part-number pair.")
+    cached["public_parser_version"] = PUBLIC_PARSER_VERSION
 
-        where_specs: dict[str, str] = {}
-        where_url = ASUS_PUBLIC_WHERE_TO_BUY_PAGES.get(model_family(model_number))
-        if where_url:
-            try:
-                if where_url not in page_cache:
-                    where_response = session.get(
-                        where_url,
-                        headers={
-                            "User-Agent": USER_AGENT,
-                            "Accept": "text/html,application/xhtml+xml",
-                            "Accept-Language": "en-IN,en;q=0.9",
-                        },
-                        timeout=20,
-                    )
-                    where_response.raise_for_status()
-                    if urlparse(where_response.url).hostname not in ALLOWED_PUBLIC_HOSTS:
-                        raise ValueError("ASUS Where to Buy page redirected outside approved ASUS domains.")
-                    page_cache[where_url] = (where_response.text, None)
-                where_html, where_error = page_cache[where_url]
-                if where_error or not where_html:
-                    raise ValueError(where_error or "ASUS Where to Buy page returned no HTML.")
-                where_specs = parse_asus_where_to_buy_specs(
-                    where_html, model_number, str(product.get("part_number") or "")
+    where_specs: dict[str, str] = {}
+    where_url = public_where_to_buy_url(model_number)
+    where_verified = False
+    if where_url:
+        try:
+            if where_url not in page_cache:
+                where_response = session.get(
+                    where_url,
+                    headers={
+                        "User-Agent": USER_AGENT,
+                        "Accept": "text/html,application/xhtml+xml",
+                        "Accept-Language": "en-IN,en;q=0.9",
+                    },
+                    timeout=20,
                 )
-            except (requests.RequestException, ValueError) as where_exc:
-                cached["public_where_to_buy_last_error"] = str(where_exc)[:300]
+                where_response.raise_for_status()
+                if urlparse(where_response.url).hostname not in ALLOWED_PUBLIC_HOSTS:
+                    raise ValueError("ASUS Where to Buy page redirected outside approved ASUS domains.")
+                page_cache[where_url] = (where_response.text, None)
+            where_html, where_error = page_cache[where_url]
+            if where_error or not where_html:
+                raise ValueError(where_error or "ASUS Where to Buy page returned no HTML.")
+            where_specs = parse_asus_where_to_buy_specs(
+                where_html, model_number, str(product.get("part_number") or "")
+            )
+            where_verified = bool(where_specs)
+            if where_verified:
+                cached["public_where_to_buy_last_error"] = None
+                cached["public_where_to_buy_source_url"] = where_url
+        except (requests.RequestException, ValueError) as where_exc:
+            cached["public_where_to_buy_last_error"] = str(where_exc)[:300]
 
+    # A Where-to-Buy row is itself an exact model + base part-number proof.
+    # Only fall back to the outlet index when ASUS has no matching exact row.
+    if not where_verified and not verify_outlet_sku_identity(
+        product, model_number, session, page_cache
+    ):
+        raise ValueError(
+            "No exact ASUS Where-to-Buy model/part row or verified outlet SKU pair was found."
+        )
+
+    page_specs: dict[str, str] = {}
+    techspec_error = None
+    try:
         if page_url not in page_cache:
             response = session.get(
                 page_url,
@@ -772,30 +835,33 @@ def fetch_public_specs(
         page_html, page_error = page_cache[page_url]
         if page_error or not page_html:
             raise ValueError(page_error or "ASUS public spec page returned no HTML.")
-
         if model_family(model_number) in ASUS_PUBLIC_ROG_PAGES:
             page_specs = parse_rog_public_spec_page(page_html, model_number)
         else:
             page_specs = parse_asus_public_spec_page(page_html, model_number)
-        # Exact Where-to-Buy SKU values override family-level values.
-        page_specs.update(where_specs)
+    except (requests.RequestException, ValueError) as tech_exc:
+        techspec_error = str(tech_exc)[:300]
+        # Exact SKU row data remains valid even when ASUS has a stale or
+        # differently named family Tech Specs page (for example QA vs RA).
+        if not where_verified:
+            raise
 
-        cached.update({
-            "public_source_url": where_url if where_specs and where_url else page_url,
-            "public_techspec_source_url": page_url,
-            "public_verified_model": model_number,
-            "public_verified_part_number": str(product.get("part_number") or "").strip(),
-            "public_sku_identity_verified": True,
-            "public_where_to_buy_verified": bool(where_specs),
-            "public_fetched_at": now.isoformat(),
-            "public_last_error": None,
-            "public_specs": page_specs,
-        })
-    except (requests.RequestException, ValueError) as exc:
-        cached["public_last_error"] = str(exc)[:300]
-        page_cache.setdefault(page_url, (None, str(exc)[:300]))
-    finally:
-        time.sleep(REQUEST_PAUSE_SECONDS)
+    # Exact Where-to-Buy SKU values override model-family options.
+    page_specs.update(where_specs)
+    cached.update({
+        "public_source_url": where_url if where_verified and where_url else page_url,
+        "public_where_to_buy_source_url": where_url if where_verified else None,
+        "public_techspec_source_url": page_url,
+        "public_techspec_last_error": techspec_error,
+        "public_verified_model": model_number,
+        "public_verified_part_number": str(product.get("part_number") or "").strip(),
+        "public_sku_identity_verified": True,
+        "public_where_to_buy_verified": where_verified,
+        "public_fetched_at": now.isoformat(),
+        "public_last_error": None,
+        "public_specs": page_specs,
+    })
+    time.sleep(REQUEST_PAUSE_SECONDS)
     return cached
 
 
@@ -818,6 +884,9 @@ def should_fetch_page(
 ) -> bool:
     if not trusted_product_url(product_url):
         return False
+
+    if cached.get("official_parser_version") != OFFICIAL_PARSER_VERSION:
+        return True
 
     same_source = cached.get("source_url") == product_url
     same_part = cached.get("verified_part_number") == part_number
@@ -845,39 +914,47 @@ def fetch_official_specs(
         return cached
 
     cached["last_attempt_at"] = now.isoformat()
-    try:
-        response = session.get(
-            product_url,
-            headers={
-                "User-Agent": USER_AGENT,
-                "Accept": "text/html,application/xhtml+xml",
-                "Accept-Language": "en-IN,en;q=0.9",
-            },
-            timeout=20,
-        )
-        response.raise_for_status()
-        final_host = urlparse(response.url).hostname
-        if final_host not in ALLOWED_PRODUCT_HOSTS:
-            raise ValueError("ASUS product page redirected outside the official ASUS Store host.")
+    cached["official_parser_version"] = OFFICIAL_PARSER_VERSION
+    errors = []
+    for candidate_url in official_product_page_candidates(product_url):
+        try:
+            response = session.get(
+                candidate_url,
+                headers={
+                    "User-Agent": USER_AGENT,
+                    "Accept": "text/html,application/xhtml+xml",
+                    "Accept-Language": "en-IN,en;q=0.9",
+                    "Referer": "https://www.asus.com/in/",
+                },
+                timeout=20,
+            )
+            response.raise_for_status()
+            final_host = urlparse(response.url).hostname
+            if final_host not in ALLOWED_PRODUCT_HOSTS:
+                raise ValueError("ASUS product page redirected outside the official ASUS Store host.")
 
-        page_specs, included_benefit = parse_official_product_page(
-            response.text,
-            expected_part_number=part_number,
-            expected_model_number=model_number,
-        )
-        cached.update({
-            "source_url": product_url,
-            "verified_part_number": part_number,
-            "verified_model_number": model_number,
-            "fetched_at": now.isoformat(),
-            "last_error": None,
-            "official_specs": page_specs,
-            "included_benefit": included_benefit,
-        })
-    except (requests.RequestException, ValueError) as exc:
-        cached["last_error"] = str(exc)[:300]
-    finally:
-        time.sleep(REQUEST_PAUSE_SECONDS)
+            page_specs, included_benefit = parse_official_product_page(
+                response.text,
+                expected_part_number=part_number,
+                expected_model_number=model_number,
+            )
+            cached.update({
+                "source_url": candidate_url,
+                "verified_part_number": part_number,
+                "verified_model_number": model_number,
+                "fetched_at": now.isoformat(),
+                "official_parser_version": OFFICIAL_PARSER_VERSION,
+                "last_error": None,
+                "official_specs": page_specs,
+                "included_benefit": included_benefit,
+            })
+            return cached
+        except (requests.RequestException, ValueError) as exc:
+            errors.append(f"{candidate_url}: {str(exc)[:180]}")
+        finally:
+            time.sleep(REQUEST_PAUSE_SECONDS)
+
+    cached["last_error"] = " | ".join(errors)[-300:] if errors else "No candidate ASUS Store SKU URL was available."
     return cached
 
 
@@ -954,7 +1031,7 @@ def main() -> None:
         if existing.get("verified_part_number") == part_number and existing.get("verified_model_number") == model_number:
             spec_level = "exact_sku_page"
             spec_url = existing.get("source_url")
-            spec_label = "Exact refurbished ASUS product page (part + model verified)"
+            spec_label = "Exact ASUS Store SKU page (base part + model verified)"
         elif public_specs:
             spec_level = "verified_model_fallback"
             spec_url = existing.get("public_source_url")
@@ -983,6 +1060,7 @@ def main() -> None:
             "urls": list(dict.fromkeys(
                 url for url in (
                     spec_url,
+                    existing.get("public_where_to_buy_source_url"),
                     existing.get("public_techspec_source_url"),
                 )
                 if url
