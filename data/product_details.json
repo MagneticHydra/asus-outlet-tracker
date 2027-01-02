@@ -2698,8 +2698,8 @@
     "official_parser_version": 3
   },
   "90NB16P1-M00250-RF": {
-    "last_attempt_at": "2027-01-01T02:56:00.491064+00:00",
-    "last_error": "403 Client Error: Forbidden for url: https://in.store.asus.com/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws-refurbished-laptop.html",
+    "last_attempt_at": "2027-01-02T08:42:15.580212+00:00",
+    "last_error": "weight-laptop-asus-vivobook-s14-m3407ka-sf044ws.html | https://in.store.asus.com/rog/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws.html: 403 Client Error: Forbidden for url: https://in.store.asus.com/rog/amd-ai-powered-light-weight-laptop-asus-vivobook-s14-m3407ka-sf044ws.html",
     "status": "ok",
     "specs": {
       "cpu": "AMD Ryzen AI 5 330",
@@ -2710,7 +2710,7 @@
       "refresh_rate": "60 Hz"
     },
     "description": "Refurbished Devices ASUS Vivobook S14 M3407KA-SF044WS; Copilot+ PC (Refurbished Laptop) Part Number: 90NB16P1-M00250-RF ₹ 60,792.00 ₹ 93,990.00 SAVE ₹ 33,198.00 Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Experience effortless productivity with the refurbished ASUS Vivobook S14, your ideal companion for everyday life. Whether for work, study, or play, this laptop helps you power through any task, designed to be more productive, intelligent, and secure. Its sleek metallic design is both practical and stylish, with AMD Ryzen™ AI 5 330 processor and up to 50 TOPS NPU, to ensure all-day productivity. Buy ASUS Vivobook S14 M3407HA-LY751WS",
-    "image_url": "https://www.asus.com/media/Odin/images/header/ROG_normal.svg",
+    "image_url": null,
     "condition": "ASUS refurbished",
     "missing_core_specs": [],
     "spec_source": {
@@ -2722,7 +2722,8 @@
       "urls": [
         "https://in.store.asus.com/asus-vivobook-s14-m3407ka-sf044ws-copilot-pc.html"
       ]
-    }
+    },
+    "official_parser_version": 3
   },
   "90NB16E2-M009P0-RF": {
     "last_attempt_at": "2027-01-02T08:06:42.589832+00:00",
