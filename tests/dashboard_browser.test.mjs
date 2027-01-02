@@ -352,7 +352,9 @@ try {
     const filterClose = page.locator("#closeFilters");
     await filterClose.waitFor({ state: "visible" });
     const controls = await page.locator('button[aria-label]').evaluateAll(nodes => nodes
-      .filter(button => button.children.length === 1 && button.querySelector(":scope > svg.icon"))
+      .filter(button => button.getClientRects().length > 0 &&
+        !button.closest("dialog:not([open])") &&
+        button.children.length === 1 && button.querySelector(":scope > svg.icon"))
       .map(button => {
         const rect = button.getBoundingClientRect();
         return {
