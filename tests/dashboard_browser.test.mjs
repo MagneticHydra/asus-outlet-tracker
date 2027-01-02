@@ -176,6 +176,7 @@ try {
     }));
     await link.hover();
     await page.waitForFunction(() => document.querySelector(".discord-join")?.matches(":hover"));
+    await page.waitForTimeout(200); // let the 150ms surface transition finish before measuring.
     const hoverStyle = await link.evaluate(el => ({
       matchesHover: el.matches(":hover"),
       background: getComputedStyle(el).backgroundColor,
@@ -185,20 +186,23 @@ try {
     assert.equal(hoverStyle.matchesHover, true, "pointer should be over Join Discord during hover measurement");
     assert.ok(baseStyle.background !== hoverStyle.background ||
       baseStyle.border !== hoverStyle.border ||
-      hoverStyle.shadow !== "none",
-      "hover state must visibly change the button surface, border or shadow: " +
+      (hoverStyle.shadow !== "none" && !hoverStyle.shadow.includes(", 0)")),
+      "hover state must visibly change the button surface, border or non-transparent shadow: " +
       JSON.stringify({ baseStyle, hoverStyle }));
 
     const box = await link.boundingBox();
     await link.evaluate(el => el.addEventListener("click", event => event.preventDefault(), { once: true }));
     await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
     await page.mouse.down();
+    await page.waitForTimeout(25);
     const activeStyle = await link.evaluate(el => ({
       active: el.matches(":active"),
       transform: getComputedStyle(el).transform,
     }));
     assert.equal(activeStyle.active, true, "pressed link should enter its active state");
     assert.notEqual(activeStyle.transform, "none", "pressed link should show its active feedback");
+    assert.notEqual(activeStyle.transform, "matrix(1, 0, 0, 1, 0, 0)",
+      "pressed link should actually scale while active");
     await page.mouse.up();
 
     await context.route("https://discord.gg/**", route => route.fulfill({
