@@ -87,14 +87,14 @@ test("missing core fields are explicit and provenance stays attached", () => {
     },
   };
   assert.deepEqual(Array.from(api.missingCoreSpecs(product)), ["cpu", "gpu", "ram", "storage"]);
-  assert.match(api.specCompletenessLabel(product), /Not reported: CPU, GPU, RAM, Storage/);
+  assert.match(api.specCompletenessLabel(product), /Missing from feed: CPU, GPU, RAM, Storage/);
   assert.equal(api.specSourceLabel(product), "Exact ASUS source");
-  assert.equal(api.missingSpecValue(product, "gpu"), "Not reported by ASUS");
+  assert.equal(api.missingSpecValue(product, "gpu"), "Not captured yet");
   assert.equal(api.missingSpecValue({
     ...product,
     spec_status: "unverified",
     spec_source: { level: "unverified", label: "No verified page" },
-  }, "gpu"), "Unknown");
+  }, "gpu"), "Needs verification");
 });
 
 test("Overall range is accurately labelled as the feed's available history", () => {
