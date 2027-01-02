@@ -289,19 +289,19 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "d2e1969755d9bf627b1a99b5637ba4f31661ba2508cb45bc702861bd9156f14c"
+          "embed_hash": "5bbcbaae91a1f3846cc7252f75785c7a1fedce671923f68e7e28fa5e178829d3"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2027-01-02T14:33:05.373761+00:00",
-        "available_since": null,
-        "unavailable_since": "2027-01-02T14:33:05.373761+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2027-01-02T14:33:05.373761+00:00",
+        "availability": "available",
+        "status_changed_at": "2027-01-02T15:33:07.420336+00:00",
+        "available_since": "2027-01-02T15:33:07.420336+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2027-01-02T15:33:07.420336+00:00",
         "listed_for_seconds": 3642,
-        "restocked_after_seconds": 3675
+        "restocked_after_seconds": 3602
       }
     },
     "90NB15Z2-M005U0-RF": {
