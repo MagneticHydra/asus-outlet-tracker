@@ -2,6 +2,11 @@ name: One-time Discord cleanup
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/cleanup-legacy-discord.yml"
+      - "discord_legacy_cleanup.py"
   workflow_run:
     workflows: ["Deploy ASUS tracker Worker"]
     types: [completed]
@@ -37,7 +42,7 @@ jobs:
       - name: Finish the one-time Discord migration
         run: python discord_legacy_cleanup.py --until-complete
         env:
-          WATCH_EVENTS_URL: ${{ secrets.WATCH_EVENTS_URL }}
+          WATCH_EVENTS_URL: https://asus-outlet-tracker-scheduler.magnetichydra59.workers.dev/watch-events
           WATCH_EVENTS_TOKEN: ${{ secrets.WATCH_EVENTS_TOKEN }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           DISCORD_WEBHOOK_VIVOBOOK: ${{ secrets.DISCORD_WEBHOOK_VIVOBOOK }}
