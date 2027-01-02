@@ -401,7 +401,7 @@ def parse_official_product_page(
     # identity check; the "-RF" suffix is only the refurbishment marker.
     expected_base_part = normalize_part_number(expected_part_number)
     if not expected_base_part or expected_base_part not in upper_text:
-        raise ValueError("Official ASUS page did not contain the matching base part number.")
+        raise ValueError("Official ASUS page did not contain the exact refurbished part number (matching base part number).")
     if expected_model_number and expected_model_number.upper() not in upper_text:
         raise ValueError("Official ASUS page did not contain the exact model number.")
 
