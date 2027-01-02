@@ -256,7 +256,7 @@ test("legacy Discord cleanup preserves canonical product cards and deletes prior
     );
     const secondResult = await secondResponse.json();
     assert.equal(secondResult.already_complete, true);
-    assert.equal(deleted.length, 1);
+    assert.equal(deleted.length, 2);
     assert.equal(historyFetches, 1);
   } finally {
     globalThis.fetch = originalFetch;
