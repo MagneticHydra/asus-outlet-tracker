@@ -59,7 +59,7 @@ Each URL should be a webhook for the matching category channel. You may instead 
 
 ### Legacy event-channel secrets
 
-The old `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS`, `DISCORD_WEBHOOK_PRICE_DROPS`, `DISCORD_WEBHOOK_PRICE_HIKES` and `DISCORD_WEBHOOK_UNAVAILABLE` secrets are used only by the manually dispatched **One-time Discord cleanup** workflow to locate the old channels. Keep them until that workflow reports that cleanup is complete. They do not cause any new event messages to be posted. Once complete, those webhook secrets and event-role secrets can be removed.
+The old `DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS`, `DISCORD_WEBHOOK_PRICE_DROPS`, `DISCORD_WEBHOOK_PRICE_HIKES` and `DISCORD_WEBHOOK_UNAVAILABLE` secrets are used only by the **One-time Discord cleanup** workflow to locate the old channels. Keep them until the cleanup reports that it has scanned all four event channels and removed the historical alerts. They do not cause any new event messages to be posted. Once verified complete, those webhook secrets and event-role secrets can be removed.
 
 Do not commit webhook URLs, bot tokens or other secrets to this repository. If a webhook URL is exposed, delete/regenerate that webhook in Discord immediately.
 
