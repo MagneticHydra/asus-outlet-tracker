@@ -220,7 +220,7 @@ try {
     assert.equal(hitTest, true, "compare header should remain above sticky table cells");
     await page.screenshot({ path: outputDir + "/compare-" + viewport.name + ".png", fullPage: true });
     await page.keyboard.press("Escape");
-    await page.locator("#compareModal:not([open])").waitFor();
+    await page.waitForFunction(() => document.querySelector("#compareModal")?.open === false);
     assert.equal(await page.evaluate(() => document.activeElement?.id), "compareOpen",
       "focus should return to comparison opener after Escape");
     await page.locator("#compareClear").click();
@@ -229,7 +229,7 @@ try {
     await compareButtons.nth(1).click();
     await page.locator("#compareOpen").click();
     await page.locator("#compareClose").click();
-    await page.locator("#compareModal:not([open])").waitFor();
+    await page.waitForFunction(() => document.querySelector("#compareModal")?.open === false);
     await page.locator("#compareClear").click();
     report.interactions.push({
       check: "compare selection, four-item cap, vertical/horizontal scroll, header stacking, fixed dock, Escape/focus return, clear/reselect",
