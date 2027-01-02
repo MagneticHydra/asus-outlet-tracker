@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:07:03.066443+00:00",
+  "generated_at": "2027-01-02T05:56:40.871725+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
   "available_priced_count": 23,
@@ -407,7 +407,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -440,7 +440,7 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         49592.0,
         49592.0,
@@ -506,6 +506,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
         }
       ],
       "highest_recorded_price_inr": 49592.0,
@@ -551,7 +555,7 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         50392.0,
         50392.0,
@@ -617,6 +621,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
@@ -625,7 +633,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -876,7 +884,7 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         52792.0,
         52792.0,
@@ -941,6 +949,10 @@
         },
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -1064,7 +1076,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T18:30:01.756801+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1174,7 +1186,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1377,7 +1389,7 @@
       "recorded_low_inr": 66392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         66392.0,
         66392.0,
@@ -1442,6 +1454,10 @@
         },
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
           "price_inr": 66392.0
         }
       ],
@@ -1539,7 +1555,7 @@
       "recorded_low_inr": 72792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         72792.0,
         72792.0,
@@ -1605,6 +1621,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 72792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 72792.0
         }
       ],
       "highest_recorded_price_inr": 72792.0,
@@ -1637,7 +1657,7 @@
       "recorded_low_inr": 83993.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         83993.0,
         83993.0,
@@ -1703,6 +1723,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 83993.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 83993.0
         }
       ],
       "highest_recorded_price_inr": 83993.0,
@@ -1733,7 +1757,7 @@
       "recorded_low_inr": 86992.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         86992.0,
         86992.0,
@@ -1799,6 +1823,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 86992.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 86992.0
         }
       ],
       "highest_recorded_price_inr": 86992.0,
@@ -1807,7 +1835,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -1844,8 +1872,9 @@
       "recorded_low_inr": 94493.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 8,
+      "observations": 9,
       "price_trend": [
+        94493.0,
         94493.0,
         94493.0,
         94493.0,
@@ -1887,6 +1916,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 94493.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 94493.0
         }
       ],
       "highest_recorded_price_inr": 94493.0,
@@ -1927,7 +1960,7 @@
       "recorded_low_inr": 105592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         105592.0,
         105592.0,
@@ -1993,6 +2026,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 105592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 105592.0
         }
       ],
       "highest_recorded_price_inr": 105592.0,
@@ -2001,7 +2038,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2125,7 +2162,7 @@
       "recorded_low_inr": 137592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         137592.0,
         137592.0,
@@ -2191,6 +2228,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 137592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 137592.0
         }
       ],
       "highest_recorded_price_inr": 137592.0,
@@ -2199,7 +2240,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2233,7 +2274,7 @@
       "recorded_low_inr": 209993.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         209993.0,
         209993.0,
@@ -2299,6 +2340,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 209993.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 209993.0
         }
       ],
       "highest_recorded_price_inr": 209993.0,
@@ -2307,7 +2352,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2740,7 +2785,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2773,7 +2818,7 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         49592.0,
         49592.0,
@@ -2839,6 +2884,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
         }
       ],
       "highest_recorded_price_inr": 49592.0,
@@ -2884,7 +2933,7 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         50392.0,
         50392.0,
@@ -2950,6 +2999,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
@@ -2958,7 +3011,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3209,7 +3262,7 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         52792.0,
         52792.0,
@@ -3274,6 +3327,10 @@
         },
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -3397,7 +3454,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T18:30:01.756801+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3824,7 +3881,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3857,7 +3914,7 @@
       "recorded_low_inr": 49592.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         49592.0,
         49592.0,
@@ -3923,6 +3980,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
         }
       ],
       "highest_recorded_price_inr": 49592.0,
@@ -3968,7 +4029,7 @@
       "recorded_low_inr": 50392.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         50392.0,
         50392.0,
@@ -4034,6 +4095,10 @@
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
           "price_inr": 50392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 50392.0
         }
       ],
       "highest_recorded_price_inr": 50392.0,
@@ -4042,7 +4107,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T17:23:11.737726+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4293,7 +4358,7 @@
       "recorded_low_inr": 52792.0,
       "above_recorded_low_inr": 0.0,
       "at_recorded_low": true,
-      "observations": 13,
+      "observations": 14,
       "price_trend": [
         52792.0,
         52792.0,
@@ -4358,6 +4423,10 @@
         },
         {
           "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
           "price_inr": 52792.0
         }
       ],
@@ -4481,7 +4550,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-01T18:30:01.756801+00:00",
+        "checked_at": "2027-01-02T05:56:40.871725+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4511,6 +4580,516 @@
     "not_listed": 16
   },
   "archive_products": [
+    {
+      "part_number": "90NB17H6-M00C20-RF",
+      "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "zenbook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 118993.0,
+      "last_seen_price_inr": 118993.0,
+      "original_price_inr": 273990.0,
+      "recorded_low_inr": 118993.0,
+      "highest_recorded_price_inr": 118993.0,
+      "observations": 9,
+      "price_trend": [
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0,
+        118993.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 118993.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 118993.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-zenbook-s16-um5606ga-sr248ws-thin-light-weight-touchscreen-ai-laptop-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-um5606ga_atrm_gry_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "cpu": "AMD Ryzen™ AI 9 465 Processor 2.0GHz (34MB Cache, up to 5.0GHz, 10 cores, 20 Threads); AMD XDNA™ NPU up to 50TOPS",
+        "gpu": "AMD Radeon™ 880M Graphics",
+        "npu": "AMD XDNA™ NPU up to 50TOPS",
+        "display": "40.64 cms (16), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Glossy display, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)90%, With stylus support",
+        "ram": "32GB LPDDR5X on board",
+        "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.1mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "83WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details., Fast-charge capable with 100W USB-C power delivery adapter",
+        "weight": "1.50 kg (3.31 lbs)",
+        "dimensions": "35.36 x 24.30 x 1.19 ~ 1.29 cm (13.92\" x 9.57\" x 0.47\" ~ 0.51\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB1502-M00FL0-RF",
+      "name": "ASUS Zenbook A14 OLED UX3407QA-QD259WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "zenbook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 65093.0,
+      "last_seen_price_inr": 65093.0,
+      "original_price_inr": 122990.0,
+      "recorded_low_inr": 65093.0,
+      "highest_recorded_price_inr": 65093.0,
+      "observations": 14,
+      "price_trend": [
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0,
+        65093.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 65093.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 65093.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-30T00:29:28.780087+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, - (Screen-to-body ratio)90%",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello",
+        "battery": "70WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Ultra Mini Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, TYPE-C Cable: 240W, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "0.98 kg (2.16 lbs)",
+        "dimensions": "31.07 x 21.39 x 1.34 ~ 1.59 cm (12.23\" x 8.42\" x 0.53\" ~ 0.63\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB15Z2-M005U0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB050WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 49592.0,
+      "last_seen_price_inr": 49592.0,
+      "original_price_inr": 84990.0,
+      "recorded_low_inr": 49592.0,
+      "highest_recorded_price_inr": 49592.0,
+      "observations": 14,
+      "price_trend": [
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
+        }
+      ],
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2026-12-30T21:29:44.059379+00:00",
+        "hard_not_found_checks": 0
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X RAM",
+        "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB13Y2-M00TS0-RF",
+      "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 40792.0,
+      "last_seen_price_inr": 40792.0,
+      "original_price_inr": 64990.0,
+      "recorded_low_inr": 40792.0,
+      "highest_recorded_price_inr": 40792.0,
+      "observations": 11,
+      "price_trend": [
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0,
+        40792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 40792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 40792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "camera": "720p HD camera, With privacy shutter",
+        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
+        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.70 kg (3.75 lbs)",
+        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
+        "built_in_apps": "MyASUS",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB14Y1-M00D90-RF",
+      "name": "ASUS Vivobook 14 Flip TP3407SA-SG183WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 67193.0,
+      "last_seen_price_inr": 67193.0,
+      "original_price_inr": 176990.0,
+      "recorded_low_inr": 67193.0,
+      "highest_recorded_price_inr": 67193.0,
+      "observations": 9,
+      "price_trend": [
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0,
+        67193.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 67193.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 67193.0
+        }
+      ],
+      "url": "https://in.store.asus.com/asus-vivobook-14-flip-tp3407sa-sg183ws-oled-touchscreen-copilot-pc-refurbished-laptop.html",
+      "url_check": null,
+      "image_url": "https://in.store.asus.com/media/catalog/product/t/p/tp3407sa_rf_main.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Intel® Core™ Ultra processor",
+        "display": "35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Intel® Graphics",
+        "ram": "16GB LPDDR5X Memory on Package",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "70WHrs, 4S1P, 4-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.57 kg (3.46 lbs)",
+        "dimensions": "31.26 x 22.09 x 1.69 ~ 1.71 cm (12.31\" x 8.70\" x 0.67\" ~ 0.67\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "color": "Matte Gray"
+      },
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
+      "condition": "ASUS refurbished"
+    },
     {
       "part_number": "90NB16P1-M00250-RF",
       "name": "Hot Pick",
@@ -5497,493 +6076,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB17H6-M00C20-RF",
-      "name": "ASUS Zenbook S16 UM5606GA-SR248WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "zenbook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T02:55:55.993962+00:00",
-      "price_inr": 118993.0,
-      "last_seen_price_inr": 118993.0,
-      "original_price_inr": 273990.0,
-      "recorded_low_inr": 118993.0,
-      "highest_recorded_price_inr": 118993.0,
-      "observations": 8,
-      "price_trend": [
-        118993.0,
-        118993.0,
-        118993.0,
-        118993.0,
-        118993.0,
-        118993.0,
-        118993.0,
-        118993.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 118993.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 118993.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-zenbook-s16-um5606ga-sr248ws-thin-light-weight-touchscreen-ai-laptop-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-um5606ga_atrm_gry_2_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "cpu": "AMD Ryzen™ AI 9 465 Processor 2.0GHz (34MB Cache, up to 5.0GHz, 10 cores, 20 Threads); AMD XDNA™ NPU up to 50TOPS",
-        "gpu": "AMD Radeon™ 880M Graphics",
-        "npu": "AMD XDNA™ NPU up to 50TOPS",
-        "display": "40.64 cms (16), 3K (2880 x 1800) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:120Hz refresh rate, 500nits, 1100nits HDR peak brightness, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 1000, 1.07 billion colors, PANTONE Validated, Glossy display, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, Touch screen, - (Screen-to-body ratio)90%, With stylus support",
-        "ram": "32GB LPDDR5X on board",
-        "storage": "1TB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, 1.1mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello",
-        "battery": "83WHrs, 4S1P, 4-cell Li-ion",
-        "power": "TYPE-C, 68W AC Adapter, Output: 20V DC, 3.4A, 68W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details., Fast-charge capable with 100W USB-C power delivery adapter",
-        "weight": "1.50 kg (3.31 lbs)",
-        "dimensions": "35.36 x 24.30 x 1.19 ~ 1.29 cm (13.92\" x 9.57\" x 0.47\" ~ 0.51\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop The refurbished Zenbook S16 is ASUS’s first ultra-thin 40.64 cm (16) new-era AI PC, blending premium performance with refined sophistication in a complete inside-out redesign. Its chassis features Ceraluminum™—a high-tech ceramic in nature-inspired colours—engineered for lasting hardness and durability while maintaining an ultra-slim profile. Powered by the latest AMD Ryzen™ AI processor and quiet ambient cooling, it’s built to elevate life on the move. All of this fits into an incredibly thin 1.1 cm chassis, paired with an advanced 3K ASUS Lumina OLED display and immersive six-speaker audi",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1502-M00FL0-RF",
-      "name": "ASUS Zenbook A14 OLED UX3407QA-QD259WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "zenbook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T02:55:55.993962+00:00",
-      "price_inr": 65093.0,
-      "last_seen_price_inr": 65093.0,
-      "original_price_inr": 122990.0,
-      "recorded_low_inr": 65093.0,
-      "highest_recorded_price_inr": 65093.0,
-      "observations": 13,
-      "price_trend": [
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0,
-        65093.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 65093.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 65093.0
-        }
-      ],
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-zenbook-a14-ux3407qa-qd259ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-30T00:29:28.780087+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-ux3407qa_iclnd_gry_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) OLED 16:10 aspect ratio, 0.2ms response time, Refresh Rate:60Hz refresh rate, peak brightness 600nits, 100% DCI-P3 color gamut, 1,000,000:1, VESA CERTIFIED Display HDR True Black 600, 1.07 billion colors, 70% less harmful blue light, TÜV Rheinland-certified, SGS Eye Care Display, - (Screen-to-body ratio)90%",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year.",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello",
-        "battery": "70WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Ultra Mini Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, TYPE-C Cable: 240W, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "0.98 kg (2.16 lbs)",
-        "dimensions": "31.07 x 21.39 x 1.34 ~ 1.59 cm (12.23\" x 8.42\" x 0.53\" ~ 0.63\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Achieve more with the lightweight, refurbished Zenbook A14—built to go anywhere at just under a kilogram. Powered by the Snapdragon® X Series processor, it unlocks the full benefits of Copilot+ and delivers multi-day battery life for your busy lifestyle. The all-new minimalist design, with tone-on-tone colors and nature-inspired materials, gives the refurbished Zenbook A14 an elegant and modern look.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB15Z2-M005U0-RF",
-      "name": "ASUS Vivobook 16 X1607QA-MB050WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T02:55:55.993962+00:00",
-      "price_inr": 49592.0,
-      "last_seen_price_inr": 49592.0,
-      "original_price_inr": 84990.0,
-      "recorded_low_inr": 49592.0,
-      "highest_recorded_price_inr": 49592.0,
-      "observations": 13,
-      "price_trend": [
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 49592.0
-        }
-      ],
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb050ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2026-12-30T21:29:44.059379+00:00",
-        "hard_not_found_checks": 0
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_cl_slvr_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "ram": "16GB LPDDR5X RAM",
-        "storage": "512GB PCIe SSD",
-        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
-        "weight": "1.88 kg (4.14 lbs)",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Discover the refurbished, sleek, and lightweight 1.88kg laptop designed for outstanding power and portability. Equipped with a Snapdragon® X Series CPU, 512GB PCIe SSD, 16GB LPDDR5X RAM, and a 16:10 WUXGA NanoEdge display with Dolby Atmos® audio, this refurbished device offers smooth performance, immersive visuals, and reliable connectivity for enhanced productivity.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB13Y2-M00TS0-RF",
-      "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T02:55:55.993962+00:00",
-      "price_inr": 40792.0,
-      "last_seen_price_inr": 40792.0,
-      "original_price_inr": 64990.0,
-      "recorded_low_inr": 40792.0,
-      "highest_recorded_price_inr": 40792.0,
-      "observations": 10,
-      "price_trend": [
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0,
-        40792.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 40792.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 40792.0
-        }
-      ],
-      "url": "https://in.store.asus.com/light-weight-laptop-asus-vivobook-15-x1504vap-nj2861ws-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1504vap_cl_slvr_fngrprnt_1__3.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "camera": "720p HD camera, With privacy shutter",
-        "battery": "42WHrs, 3S1P, 3-cell Li-ion",
-        "power": "ø4.5, 45W AC Adapter, Output: 19V DC, 2.37A, 45W, Input: 100~240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.70 kg (3.75 lbs)",
-        "dimensions": "35.97 x 23.25 x 1.79 ~ 1.79 cm (14.16\" x 9.15\" x 0.70\" ~ 0.70\")",
-        "built_in_apps": "MyASUS",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "in_the_box": "* Included accessories vary according to country and territory. Please check with your local ASUS retailer for details."
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB14Y1-M00D90-RF",
-      "name": "ASUS Vivobook 14 Flip TP3407SA-SG183WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-01T02:55:55.993962+00:00",
-      "price_inr": 67193.0,
-      "last_seen_price_inr": 67193.0,
-      "original_price_inr": 176990.0,
-      "recorded_low_inr": 67193.0,
-      "highest_recorded_price_inr": 67193.0,
-      "observations": 8,
-      "price_trend": [
-        67193.0,
-        67193.0,
-        67193.0,
-        67193.0,
-        67193.0,
-        67193.0,
-        67193.0,
-        67193.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 67193.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 67193.0
-        }
-      ],
-      "url": "https://in.store.asus.com/asus-vivobook-14-flip-tp3407sa-sg183ws-oled-touchscreen-copilot-pc-refurbished-laptop.html",
-      "url_check": null,
-      "image_url": "https://in.store.asus.com/media/catalog/product/t/p/tp3407sa_rf_main.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Intel® Core™ Ultra processor",
-        "display": "35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Intel® Graphics",
-        "ram": "16GB LPDDR5X Memory on Package",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "70WHrs, 4S1P, 4-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.57 kg (3.46 lbs)",
-        "dimensions": "31.26 x 22.09 x 1.69 ~ 1.71 cm (12.31\" x 8.70\" x 0.67\" ~ 0.67\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "color": "Matte Gray"
-      },
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NR0M53-M00680-RF",
       "name": "ROG Zephyrus G14 GA403WR-QS123WS (Refurbished Laptop)",
       "category": "rog",
@@ -5991,7 +6083,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -6034,7 +6126,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -6080,7 +6172,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -6126,7 +6218,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -6169,7 +6261,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -6215,7 +6307,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -6260,7 +6352,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -6305,7 +6397,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -6350,7 +6442,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -6395,7 +6487,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -6440,7 +6532,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -6483,7 +6575,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -6529,7 +6621,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -6575,7 +6667,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -6621,7 +6713,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -6667,7 +6759,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 47,
+      "missing_checks": 48,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,
