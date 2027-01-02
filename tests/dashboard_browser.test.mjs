@@ -371,7 +371,8 @@ try {
     const controls = await page.locator('button[aria-label]').evaluateAll(nodes => nodes
       .filter(button => button.getClientRects().length > 0 &&
         !button.closest("dialog:not([open])") &&
-        button.children.length === 1 && button.querySelector(":scope > svg.icon"))
+        button.children.length > 0 &&
+        Array.from(button.children).every(child => child.matches("svg.icon")))
       .map(button => {
         const rect = button.getBoundingClientRect();
         return {
