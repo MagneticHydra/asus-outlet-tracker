@@ -29,7 +29,7 @@ This Worker is the source-change monitor and Discord interactions layer. It chec
 6. Deploy from the repository root with `npx wrangler deploy`.
 7. Open https://YOUR-WORKER.workers.dev/health. It returns service health plus boolean readiness checks for the scheduler, Discord interactions, KV watchlist storage and DM delivery. It never returns secret values.
 8. In Discord Developer Portal → General Information, set Interactions Endpoint URL to https://YOUR-WORKER.workers.dev/discord.
-9. Add the application to your server with both applications.commands and bot scopes. The bot needs no server channel permissions; the bot account is used only to open/send private DMs.
+9. Add the application to your server with both applications.commands and bot scopes. For the one-time legacy event cleanup, temporarily grant the bot **View Channel**, **Read Message History** and **Manage Messages** in the product-category and old event channels. The migration only deletes messages posted by the tracker's configured webhooks whose embed titles match the old tracker event format. It preserves ordinary messages and canonical product cards. Once the migration reports complete in a GitHub Actions run, you can remove those three channel permissions; the bot otherwise only needs to open/send private DMs.
 10. Register commands once from a local Windows PowerShell terminal. Set the two local environment variables, then run:
     ~~~powershell
     $env:DISCORD_BOT_TOKEN="YOUR_BOT_TOKEN"
@@ -43,7 +43,7 @@ This Worker is the source-change monitor and Discord interactions layer. It chec
 In GitHub → repository Settings → Secrets and variables → Actions, add:
 
 - WATCH_EVENTS_URL: https://YOUR-WORKER.workers.dev/watch-events
-- WATCH_EVENTS_TOKEN: the same random value configured on the Worker.
+- WATCH_EVENTS_TOKEN: the same random value configured on the Worker. The workflow also uses the existing category and legacy event webhook secrets to identify which bot-authored webhook messages are safe to remove during the one-time migration.
 
 These are separate from the existing Discord webhook secrets. Until these two secrets and the Worker are configured, personal watch alerts remain disabled; existing category and event-channel notifications continue as before.
 
@@ -60,7 +60,7 @@ Watchlist commands work in the server and reply privately. Each list is keyed by
 
 Discord must allow the bot to DM the member. A member may need to share the server with the bot and allow server-member DMs. If DMs are blocked, the watchlist remains saved but that alert cannot be delivered. The Worker reports such delivery failures in its logs; it does not post personal watch terms in public channels.
 
-The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user. The event matcher scans up to 500 saved user lists per run; empty lists are deleted when a user removes their final entry.
+The event endpoint accepts only requests with the shared bearer secret. It sends tracked product events and suppresses duplicate event/user deliveries for 45 days. The authenticated `/cleanup-legacy-events` endpoint uses the same shared bearer secret to run a resumable, one-time cleanup of old public event embeds. It scans only channels resolved from configured ASUS tracker webhooks and deletes only messages from those webhooks with the known historical event titles. Cleanup progress is stored in the existing KV namespace, so interrupted scans resume automatically on the next tracker run. Up to 25 DMs are sent per request; larger batches continue on the next workflow retry. The watchlist is capped at 20 entries per user. The event matcher scans up to 500 saved user lists per run; empty lists are deleted when a user removes their final entry.
 
 ## Change-monitor behavior
 
