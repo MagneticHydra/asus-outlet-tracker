@@ -353,15 +353,21 @@ try {
     await filterClose.waitFor({ state: "visible" });
     const controls = await page.locator('button[aria-label]').evaluateAll(nodes => nodes
       .filter(button => button.children.length === 1 && button.querySelector(":scope > svg.icon"))
-      .map(button => ({ id: button.id, label: button.getAttribute("aria-label") })));
+      .map(button => {
+        const rect = button.getBoundingClientRect();
+        return {
+          id: button.id,
+          label: button.getAttribute("aria-label"),
+          width: rect.width,
+          height: rect.height,
+          borderRadius: getComputedStyle(button).borderRadius,
+        };
+      }));
+    assert.ok(controls.length > 0, "icon-only controls should be present");
     for (const control of controls) {
-      const button = control.id ? page.locator("#" + control.id) :
-        page.locator('button[aria-label="' + control.label.replace(/"/g, '\\"') + '"]').filter({ has: page.locator(":scope > svg.icon") }).first();
-      const rect = await button.boundingBox();
-      const radius = await button.evaluate(el => getComputedStyle(el).borderRadius);
-      assert.ok(rect && rect.width >= 44 && rect.height >= 44,
-        "icon control must be at least 44×44: " + JSON.stringify({ control, rect }));
-      assert.equal(radius, "50%", "icon control must be circular: " + JSON.stringify(control));
+      assert.ok(control.width >= 44 && control.height >= 44,
+        "icon control must be at least 44×44: " + JSON.stringify(control));
+      assert.equal(control.borderRadius, "50%", "icon control must be circular: " + JSON.stringify(control));
     }
     const filterRemove = page.locator("#activeFilters .filter-pill button").first();
     const filterRemoveBox = await filterRemove.boundingBox();
