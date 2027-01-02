@@ -65,7 +65,7 @@ function githubHeaders(env) {
 }
 
 
-const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v4";
+const LEGACY_EVENT_CLEANUP_KEY = "migration:legacy-discord-cards:v5";
 const LEGACY_EVENT_WEBHOOK_NAMES = new Set([
   "new_listings_restocks",
   "price_drops",
@@ -187,6 +187,22 @@ function isDuplicateTrackerProductCard(message, webhookIds, canonicalProductCard
   return Boolean(canonicalMessageId && String(message.id || "") !== String(canonicalMessageId));
 }
 
+function cleanupChannelDiagnostics(state) {
+  return Object.entries(state.channels || {}).map(([channelId, channel]) => ({
+    channel_id: channelId,
+    channel_name: String(channel.channel_name || ""),
+    webhook_names: Array.isArray(channel.webhook_names) ? channel.webhook_names : [],
+    legacy_event_channel: Boolean(channel.legacy_event_channel),
+    scanned: Number(channel.scanned || 0),
+    deleted: Number(channel.deleted || 0),
+    legacy_event_messages_matched: Number(channel.legacy_event_messages_matched || 0),
+    legacy_event_titles_seen: Array.isArray(channel.legacy_event_titles_seen)
+      ? channel.legacy_event_titles_seen
+      : [],
+    done: channel.done === true,
+  }));
+}
+
 async function handleLegacyEventCleanupRequest(request, env) {
   if (!env.WATCH_EVENTS_TOKEN) {
     return json({ error: "Legacy cleanup authentication is not configured." }, 503);
@@ -242,10 +258,13 @@ async function handleLegacyEventCleanupRequest(request, env) {
         deleted: Number(state.deleted || 0),
         duplicate_cards_deleted: 0,
         total_duplicate_cards_deleted: Number(state.duplicate_cards_deleted || 0),
+        channels: cleanupChannelDiagnostics(state),
       });
     }
 
     const channelWebhookIds = new Map();
+    const channelWebhookNames = new Map();
+    const channelNames = new Map();
     const legacyEventChannelIds = new Set();
     for (const [name, value] of webhookEntries) {
       const parsed = parseDiscordWebhookUrl(value);
@@ -259,8 +278,14 @@ async function handleLegacyEventCleanupRequest(request, env) {
         throw new Error("Discord did not return a valid channel for configured webhook " + name + ".");
       }
       if (!channelWebhookIds.has(channelId)) channelWebhookIds.set(channelId, new Set());
+      if (!channelWebhookNames.has(channelId)) channelWebhookNames.set(channelId, new Set());
       channelWebhookIds.get(channelId).add(parsed.id);
+      channelWebhookNames.get(channelId).add(name);
       if (LEGACY_EVENT_WEBHOOK_NAMES.has(name)) legacyEventChannelIds.add(channelId);
+      if (!channelNames.has(channelId)) {
+        const channel = await discordBotApi("/channels/" + encodeURIComponent(channelId), env);
+        channelNames.set(channelId, String(channel?.name || ""));
+      }
     }
 
     for (const [channelId, ids] of channelWebhookIds) {
@@ -268,7 +293,11 @@ async function handleLegacyEventCleanupRequest(request, env) {
         ? state.channels[channelId]
         : { before: null, done: false, scanned: 0, deleted: 0, webhook_ids: [] };
       current.webhook_ids = [...new Set([...(current.webhook_ids || []), ...ids])];
+      current.webhook_names = [...new Set([...(current.webhook_names || []), ...(channelWebhookNames.get(channelId) || [])])];
+      current.channel_name = channelNames.get(channelId) || current.channel_name || "";
       current.legacy_event_channel = Boolean(current.legacy_event_channel || legacyEventChannelIds.has(channelId));
+      current.legacy_event_titles_seen = Array.isArray(current.legacy_event_titles_seen) ? current.legacy_event_titles_seen : [];
+      current.legacy_event_messages_matched = Number(current.legacy_event_messages_matched || 0);
       current.canonical_product_cards = {
         ...(current.canonical_product_cards || {}),
         ...canonicalProductCards,
@@ -309,10 +338,27 @@ async function handleLegacyEventCleanupRequest(request, env) {
             ))
             .map((message) => String(message.id)),
         );
+        const legacyEventTargetIds = new Set(
+          messages
+            .filter((message) => isLegacyTrackerEventMessage(
+              message, webhookIds, canonicalMessageIds, Boolean(channelState.legacy_event_channel),
+            ))
+            .map((message) => String(message.id)),
+        );
+        channelState.legacy_event_messages_matched =
+          Number(channelState.legacy_event_messages_matched || 0) + legacyEventTargetIds.size;
+        if (channelState.legacy_event_channel) {
+          const seenTitles = new Set(channelState.legacy_event_titles_seen || []);
+          for (const message of messages) {
+            for (const embed of (Array.isArray(message?.embeds) ? message.embeds : [])) {
+              const title = String(embed?.title || "").trim();
+              if (title && seenTitles.size < 12) seenTitles.add(title);
+            }
+          }
+          channelState.legacy_event_titles_seen = [...seenTitles];
+        }
         const targets = messages.filter((message) =>
-          isLegacyTrackerEventMessage(
-            message, webhookIds, canonicalMessageIds, Boolean(channelState.legacy_event_channel),
-          ) ||
+          legacyEventTargetIds.has(String(message.id)) ||
           duplicateTargetIds.has(String(message.id)),
         );
         const recent = [];
@@ -382,6 +428,7 @@ async function handleLegacyEventCleanupRequest(request, env) {
             total_deleted: state.deleted,
             total_duplicate_cards_deleted: Number(state.duplicate_cards_deleted || 0),
             pending: true,
+            channels: cleanupChannelDiagnostics(state),
           });
         }
 
@@ -406,6 +453,7 @@ async function handleLegacyEventCleanupRequest(request, env) {
       channels_complete: Object.values(state.channels).filter((channel) => channel.done).length,
       channels_total: Object.values(state.channels).length,
       pending: !state.completed,
+      channels: cleanupChannelDiagnostics(state),
     });
   } catch (error) {
     console.error("Legacy Discord event cleanup failed:", String(error.message || error));
@@ -1138,7 +1186,7 @@ export default {
         ok: true,
         ready: Object.values(checks).every(Boolean),
         service: "asus-outlet-tracker-scheduler",
-        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-event-alert-and-duplicate-card-scan-v4" },
+        features: { model_autocomplete: "catalogue-cache-v1", unwatch_autocomplete: "saved-only-v1", model_category_filter: "category-first-v1", legacy_card_cleanup: "one-time-event-alert-and-duplicate-card-scan-v5" },
         checks,
       });
     }
