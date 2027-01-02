@@ -1,8 +1,8 @@
 {
-  "generated_at": "2027-01-02T13:22:24.897005+00:00",
+  "generated_at": "2027-01-02T13:32:22.769646+00:00",
   "source": "https://www.asus.com/in/deals/outlet/",
   "currency": "INR",
-  "available_priced_count": 21,
+  "available_priced_count": 22,
   "products": [
     {
       "part_number": "90NB0ZR1-M07NA0-RF",
@@ -84,7 +84,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -459,7 +459,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -496,6 +496,134 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB15Z1-M003H0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 49592.0,
+      "original_price_inr": 126990.0,
+      "savings_inr": 77398.0,
+      "recorded_low_inr": 49592.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 14,
+      "price_trend": [
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
+        }
+      ],
+      "highest_recorded_price_inr": 49592.0,
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X RAM",
+        "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
+        "wifi": "Wi-Fi 6E",
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "verified_model_fallback",
+        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
+        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+        "model_number": "X1607QA-MB049WS",
+        "part_number": "90NB15Z1-M003H0-RF",
+        "urls": [
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
     },
     {
@@ -586,7 +714,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -876,133 +1004,6 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1602-M006R0-RF",
-      "name": "ASUS Vivobook 14 X1407QA-LY088WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 52792.0,
-      "original_price_inr": 122990.0,
-      "savings_inr": 70198.0,
-      "recorded_low_inr": 52792.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 14,
-      "price_trend": [
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 52792.0
-        }
-      ],
-      "highest_recorded_price_inr": 52792.0,
-      "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
-        "wifi": "Wi-Fi 6E",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.49 kg (3.28 lbs)",
-        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "verified_model_fallback",
-        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
-        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
-        "model_number": "X1407QA-LY088WS",
-        "part_number": "90NB1602-M006R0-RF",
-        "urls": [
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
     },
     {
@@ -1463,6 +1464,124 @@
       "condition": "ASUS refurbished"
     },
     {
+      "part_number": "90PT03W1-M00FP0-RF",
+      "name": "ASUS AiO V470 V470VA-KWPE005WS (Refurbished All-In-One)",
+      "category": "aio",
+      "price_inr": 66392.0,
+      "original_price_inr": 82990.0,
+      "savings_inr": 16598.0,
+      "recorded_low_inr": 66392.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 14,
+      "price_trend": [
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0,
+        66392.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 66392.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 66392.0
+        }
+      ],
+      "highest_recorded_price_inr": 66392.0,
+      "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
+        "color": "White",
+        "cpu": "Intel Core i5-13420H",
+        "gpu": "Intel UHD Graphics",
+        "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
+        "display": "27-inch FHD (1920 x 1080), 100Hz, 300 nits",
+        "refresh_rate": "100 Hz"
+      },
+      "spec_source": {
+        "level": "exact_sku_reference",
+        "label": "Exact ASUS SKU reference (full model + part number matched)",
+        "url": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+        "model_number": "V470VA-KWPE005WS",
+        "part_number": "90PT03W1-M00FP0-RF",
+        "urls": [
+          "https://in.store.asus.com/rog/catalog/product/view/id/10822",
+          "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
+      "condition": "ASUS refurbished"
+    },
+    {
       "part_number": "90NB16E2-M009P0-RF",
       "name": "ASUS Vivobook S14 M3407HA-LY751WS; Copilot+ PC (Refurbished Laptop)",
       "category": "vivobook",
@@ -1867,7 +1986,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2099,7 +2218,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2459,7 +2578,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2581,7 +2700,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2956,7 +3075,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -2993,6 +3112,134 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB15Z1-M003H0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 49592.0,
+      "original_price_inr": 126990.0,
+      "savings_inr": 77398.0,
+      "recorded_low_inr": 49592.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 14,
+      "price_trend": [
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
+        }
+      ],
+      "highest_recorded_price_inr": 49592.0,
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X RAM",
+        "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
+        "wifi": "Wi-Fi 6E",
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "verified_model_fallback",
+        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
+        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+        "model_number": "X1607QA-MB049WS",
+        "part_number": "90NB15Z1-M003H0-RF",
+        "urls": [
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
     },
     {
@@ -3083,7 +3330,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -3373,133 +3620,6 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90NB1602-M006R0-RF",
-      "name": "ASUS Vivobook 14 X1407QA-LY088WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 52792.0,
-      "original_price_inr": 122990.0,
-      "savings_inr": 70198.0,
-      "recorded_low_inr": 52792.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 14,
-      "price_trend": [
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 52792.0
-        }
-      ],
-      "highest_recorded_price_inr": 52792.0,
-      "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
-        "wifi": "Wi-Fi 6E",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.49 kg (3.28 lbs)",
-        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "verified_model_fallback",
-        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
-        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
-        "model_number": "X1407QA-LY088WS",
-        "part_number": "90NB1602-M006R0-RF",
-        "urls": [
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
       "condition": "ASUS refurbished"
     },
     {
@@ -3840,7 +3960,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4215,7 +4335,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4252,6 +4372,134 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Elevate your daily workflow and conquer everyday tasks with the refursbished Vivobook 15 laptop, your indispensable essential tool for seamless productivity wherever life takes you. Designed for efficiency, this portable notebook makes getting things done easier, transforming routine operations into an enjoyable experience. Whether you''re working from home, the office, or on-the-go, the refursbished Vivobook 15 is engineered to keep you productive and connected.",
+      "condition": "ASUS refurbished"
+    },
+    {
+      "part_number": "90NB15Z1-M003H0-RF",
+      "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "price_inr": 49592.0,
+      "original_price_inr": 126990.0,
+      "savings_inr": 77398.0,
+      "recorded_low_inr": 49592.0,
+      "above_recorded_low_inr": 0.0,
+      "at_recorded_low": true,
+      "observations": 14,
+      "price_trend": [
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0,
+        49592.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 49592.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 49592.0
+        }
+      ],
+      "highest_recorded_price_inr": 49592.0,
+      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X RAM",
+        "storage": "512GB PCIe SSD",
+        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
+        "wifi": "Wi-Fi 6E",
+        "weight": "1.88 kg (4.14 lbs)",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "military_grade": "US MIL-STD 810H military-grade standard",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "verified_model_fallback",
+        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
+        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
+        "model_number": "X1607QA-MB049WS",
+        "part_number": "90NB15Z1-M003H0-RF",
+        "urls": [
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
       "condition": "ASUS refurbished"
     },
     {
@@ -4342,7 +4590,7 @@
         "status": "unknown",
         "result": "http_403",
         "http_status": 403,
-        "checked_at": "2027-01-02T13:03:50.492692+00:00",
+        "checked_at": "2027-01-02T13:32:22.769646+00:00",
         "hard_not_found_checks": 0,
         "availability": "unknown"
       },
@@ -4635,133 +4883,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB1602-M006R0-RF",
-      "name": "ASUS Vivobook 14 X1407QA-LY088WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "price_inr": 52792.0,
-      "original_price_inr": 122990.0,
-      "savings_inr": 70198.0,
-      "recorded_low_inr": 52792.0,
-      "above_recorded_low_inr": 0.0,
-      "at_recorded_low": true,
-      "observations": 14,
-      "price_trend": [
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0,
-        52792.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 52792.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 52792.0
-        }
-      ],
-      "highest_recorded_price_inr": 52792.0,
-      "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T13:20:06.668098+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "ram": "16GB LPDDR5X on board",
-        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
-        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
-        "wifi": "Wi-Fi 6E",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "weight": "1.49 kg (3.28 lbs)",
-        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "verified_model_fallback",
-        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
-        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
-        "model_number": "X1407QA-LY088WS",
-        "part_number": "90NB1602-M006R0-RF",
-        "urls": [
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB0ZR1-M04J40-RF",
       "name": "ASUS Vivobook Go 15 E1504FA-BQ2113WS (Refurbished Laptop)",
       "category": "vivobook",
@@ -5018,10 +5139,10 @@
       "condition": "ASUS refurbished"
     }
   ],
-  "at_or_below_recorded_low_count": 21,
-  "archive_count": 35,
+  "at_or_below_recorded_low_count": 22,
+  "archive_count": 34,
   "archive_status_counts": {
-    "notify_me": 19,
+    "notify_me": 18,
     "not_listed": 16
   },
   "archive_products": [
@@ -5502,140 +5623,6 @@
       "condition": "ASUS refurbished"
     },
     {
-      "part_number": "90NB15Z1-M003H0-RF",
-      "name": "ASUS Vivobook 16 X1607QA-MB049WS; Copilot+ PC (Refurbished Laptop)",
-      "category": "vivobook",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
-      "price_inr": 49592.0,
-      "last_seen_price_inr": 49592.0,
-      "original_price_inr": 126990.0,
-      "recorded_low_inr": 49592.0,
-      "highest_recorded_price_inr": 49592.0,
-      "observations": 14,
-      "price_trend": [
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0,
-        49592.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 49592.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 49592.0
-        }
-      ],
-      "url": "https://in.store.asus.com/ai-powered-light-weight-laptop-asus-vivobook-16-x1607qa-mb049ws-refurbished-laptop.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T11:48:37.327368+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-x1607qa_qt_blu_1a_.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
-        "ram": "16GB LPDDR5X RAM",
-        "storage": "512GB PCIe SSD",
-        "display": "40.64 cms (16), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display",
-        "wifi": "Wi-Fi 6E",
-        "weight": "1.88 kg (4.14 lbs)",
-        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
-        "gpu": "Qualcomm® Adreno™ GPU",
-        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
-        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
-        "keyboard": "Backlit Chiclet Keyboard with Num-key, 1.7mm Key-travel, Precision touchpad, With Copilot key",
-        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
-        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
-        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
-        "dimensions": "35.70 x 25.06 x 1.79 ~ 1.99 cm (14.06\" x 9.87\" x 0.70\" ~ 0.78\")",
-        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
-        "military_grade": "US MIL-STD 810H military-grade standard",
-        "refresh_rate": "60 Hz"
-      },
-      "spec_source": {
-        "level": "verified_model_fallback",
-        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
-        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/",
-        "model_number": "X1607QA-MB049WS",
-        "part_number": "90NB15Z1-M003H0-RF",
-        "urls": [
-          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-16-x1607q/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Refurbished lightweight 1.88kg laptop with Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth, efficient performance. Features 16:10 WUXGA NanoEdge display, Dolby Atmos® audio, WiFi 6E, IR camera, and Smart Gesture support. Durable, eco-friendly, and military-grade certified.",
-      "condition": "ASUS refurbished"
-    },
-    {
       "part_number": "90NB13Y2-M00TS0-RF",
       "name": "ASUS Vivobook 15 X1504VAP-NJ2861WS (Refurbished Laptop)",
       "category": "vivobook",
@@ -5748,6 +5735,139 @@
       "condition": "ASUS refurbished"
     },
     {
+      "part_number": "90NB1602-M006R0-RF",
+      "name": "ASUS Vivobook 14 X1407QA-LY088WS; Copilot+ PC (Refurbished Laptop)",
+      "category": "vivobook",
+      "archive_status": "notify_me",
+      "status_label": "Notify Me / unavailable",
+      "availability": "sold_out_or_notify",
+      "missing_from_outlet": false,
+      "missing_checks": 0,
+      "missing_since": null,
+      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
+      "price_inr": 52792.0,
+      "last_seen_price_inr": 52792.0,
+      "original_price_inr": 122990.0,
+      "recorded_low_inr": 52792.0,
+      "highest_recorded_price_inr": 52792.0,
+      "observations": 14,
+      "price_trend": [
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0,
+        52792.0
+      ],
+      "price_history_points": [
+        {
+          "checked_at": "2026-12-18T14:22:50.421463+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-19T17:53:56.570511+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-20T18:56:22.919889+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-21T23:32:30.487391+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-23T03:26:48.041934+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-24T09:18:41.348956+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-25T15:43:24.459100+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-26T18:30:01.955370+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-27T19:14:44.182650+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-28T21:06:59.666890+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-30T00:29:28.780087+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2026-12-31T01:55:09.040112+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2027-01-01T02:55:55.993962+00:00",
+          "price_inr": 52792.0
+        },
+        {
+          "checked_at": "2027-01-02T05:56:40.871725+00:00",
+          "price_inr": 52792.0
+        }
+      ],
+      "url": "https://in.store.asus.com/qualcomm-ai-powered-light-weight-laptop-asus-vivobook-14-x1407qa-ly088ws-refurbished-laptop.html",
+      "url_check": {
+        "status": "unknown",
+        "result": "http_403",
+        "http_status": 403,
+        "checked_at": "2027-01-02T13:20:06.668098+00:00",
+        "hard_not_found_checks": 0,
+        "availability": "unknown"
+      },
+      "image_url": "https://in.store.asus.com/media/catalog/product/x/1/x1407ca_rf_2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
+      "specs": {
+        "cpu": "Snapdragon® X X1 26 100 Processor (30MB Cache, up to 2.97GHz, 8 cores, 8 Threads)",
+        "ram": "16GB LPDDR5X on board",
+        "storage": "512GB M.2 NVMe™ PCIe® 4.0 SSD + 100GB Cloud Storage with Microsoft 365 Basic for 1 Year*.",
+        "display": "35.56cm (14), FHD+ (1920 x 1200) 16:10 aspect ratio, Refresh Rate:60Hz refresh rate, 300nits, Anti-glare display, - (Screen-to-body ratio)87%",
+        "wifi": "Wi-Fi 6E",
+        "os": "Windows 11 Home - ASUS recommends Windows 11 Pro for business, *Windows 11 Home is available only as the Single Language edition in selected markets. Learn more about Windows 11 Home Single language: https://support.microsoft.com/article/eaf060a6-3642-4612-6b75-b34e57a08abf",
+        "gpu": "Qualcomm® Adreno™ GPU",
+        "npu": "Qualcomm® Hexagon™ NPU up to 45TOPS",
+        "expansion_slots": "1x M.2 2280 PCIe 4.0x4",
+        "keyboard": "Backlit Chiclet Keyboard, 1.7mm Key-travel, Precision touchpad, With Copilot key",
+        "camera": "FHD camera with IR function to support Windows Hello, With privacy shutter",
+        "battery": "50WHrs, 3S1P, 3-cell Li-ion",
+        "power": "TYPE-C, 65W AC Adapter, Output: 20V DC, 3.25A, 65W, Input: 100-240V AC 50/60Hz universal, *Whether a charger is included varies according to country, region and model. Please check with your local ASUS retailer for details.",
+        "weight": "1.49 kg (3.28 lbs)",
+        "dimensions": "31.52 x 22.34 x 1.79 ~ 1.99 cm (12.41\" x 8.80\" x 0.70\" ~ 0.78\")",
+        "office": "Microsoft Office Home 2024 for lifetime + Microsoft 365 Basic with 100GB Cloud Storage for 1 Year*",
+        "refresh_rate": "60 Hz"
+      },
+      "spec_source": {
+        "level": "verified_model_fallback",
+        "label": "ASUS outlet exact part/model match + ASUS model-family Tech Specs",
+        "url": "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/",
+        "model_number": "X1407QA-LY088WS",
+        "part_number": "90NB1602-M006R0-RF",
+        "urls": [
+          "https://www.asus.com/in/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/"
+        ]
+      },
+      "spec_status": "ok",
+      "missing_core_specs": [],
+      "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Checkout sleek and lightweight refurbished laptop which is designed for power and portability, featuring a Snapdragon® X Series CPU, 512GB PCIe SSD, and 16GB LPDDR5X RAM for smooth performance and extended battery life. The 16:10 FHD+ NanoEdge display with Dolby Atmos® audio delivers stunning visuals and immersive sound. Stay connected with WiFi 6E and full I/O ports, while the IR camera, larger touchpad, and Smart Gesture support enhance productivity.",
+      "condition": "ASUS refurbished"
+    },
+    {
       "part_number": "90NB14Y1-M00D90-RF",
       "name": "ASUS Vivobook 14 Flip TP3407SA-SG183WS; Copilot+ PC (Refurbished Laptop)",
       "category": "vivobook",
@@ -5849,130 +5969,6 @@
       "spec_status": "ok",
       "missing_core_specs": [],
       "description": "Product Description ASUS Refurbished Laptop Please read the FAQs to know details of Refurbished Laptop Meet the ultra-versatile, AI-powered refurbished ASUS Vivobook 14 Flip. Designed to streamline your workflow and transform the way you tackle tasks, it has a 360 degree hinge for maximum flexibility and supports ASUS Pen 2.01, adapting effortlessly to your needs. Equipped with the latest Intel® Core™ Ultra processor (Series 2) with a NPU boasting up to 40 TOPS, it also features a stunning 35.56 cm (14) FHD+ ASUS Lumina OLED NanoEdge touchscreen.",
-      "condition": "ASUS refurbished"
-    },
-    {
-      "part_number": "90PT03W1-M00FP0-RF",
-      "name": "ASUS AiO V470 V470VA-KWPE005WS (Refurbished All-In-One)",
-      "category": "aio",
-      "archive_status": "notify_me",
-      "status_label": "Notify Me / unavailable",
-      "availability": "sold_out_or_notify",
-      "missing_from_outlet": false,
-      "missing_checks": 0,
-      "missing_since": null,
-      "last_seen_at": "2027-01-02T05:56:40.871725+00:00",
-      "price_inr": 66392.0,
-      "last_seen_price_inr": 66392.0,
-      "original_price_inr": 82990.0,
-      "recorded_low_inr": 66392.0,
-      "highest_recorded_price_inr": 66392.0,
-      "observations": 14,
-      "price_trend": [
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0,
-        66392.0
-      ],
-      "price_history_points": [
-        {
-          "checked_at": "2026-12-18T14:22:50.421463+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-19T17:53:56.570511+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-20T18:56:22.919889+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-21T23:32:30.487391+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-23T03:26:48.041934+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-24T09:18:41.348956+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-25T15:43:24.459100+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-26T18:30:01.955370+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-27T19:14:44.182650+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-28T21:06:59.666890+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-30T00:29:28.780087+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2026-12-31T01:55:09.040112+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2027-01-01T02:55:55.993962+00:00",
-          "price_inr": 66392.0
-        },
-        {
-          "checked_at": "2027-01-02T05:56:40.871725+00:00",
-          "price_inr": 66392.0
-        }
-      ],
-      "url": "https://in.store.asus.com/all-in-one-asus-aio-v470-v470va-kwpe005ws-refurbished-all-in-one.html",
-      "url_check": {
-        "status": "unknown",
-        "result": "http_403",
-        "http_status": 403,
-        "checked_at": "2027-01-02T12:27:12.738833+00:00",
-        "hard_not_found_checks": 0,
-        "availability": "unknown"
-      },
-      "image_url": "https://in.store.asus.com/media/catalog/product/r/f/rf-v440va_tch_wht_1__2.png?quality=80&bg-color=255,255,255&fit=bounds&height=&width=&width=184",
-      "specs": {
-        "ram": "16GB DDR5 SO-DIMM, expandable to 32GB",
-        "color": "White",
-        "cpu": "Intel Core i5-13420H",
-        "gpu": "Intel UHD Graphics",
-        "storage": "1TB M.2 NVMe PCIe 4.0 SSD",
-        "display": "27-inch FHD (1920 x 1080), 100Hz, 300 nits",
-        "refresh_rate": "100 Hz"
-      },
-      "spec_source": {
-        "level": "exact_sku_reference",
-        "label": "Exact ASUS SKU reference (full model + part number matched)",
-        "url": "https://in.store.asus.com/rog/catalog/product/view/id/10822",
-        "model_number": "V470VA-KWPE005WS",
-        "part_number": "90PT03W1-M00FP0-RF",
-        "urls": [
-          "https://in.store.asus.com/rog/catalog/product/view/id/10822",
-          "https://www.asus.com/in/displays-desktops/all-in-one-pcs/asus-aio/asus-v400-aio-v470va/techspec/"
-        ]
-      },
-      "spec_status": "ok",
-      "missing_core_specs": [],
-      "description": "Product Description ASUS Refurbished All-In-One Please read the FAQs to know details of Refurbished AIO The refurbished ASUS V470 AiO is a stylish, compact all‑in‑one PC designed for modern workspaces. Its user‑friendly touch display makes navigation, collaboration, and multimedia effortless. With powerful performance for heavy applications, super‑fast Wi‑Fi 6E, and smooth multitasking, this refurbished desktop ensures efficiency and reliability. Enhanced with Dolby® Atmos audio and AI noise‑canceling technology, the refurbished ASUS V470 AiO delivers immersive sound and an exceptional entertainment experience.",
       "condition": "ASUS refurbished"
     },
     {
@@ -7071,7 +7067,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 195993.0,
@@ -7133,7 +7129,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 314993.0,
@@ -7195,7 +7191,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 152593.0,
@@ -7257,7 +7253,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 153993.0,
@@ -7318,7 +7314,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 88193.0,
@@ -7380,7 +7376,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 57393.0,
@@ -7442,7 +7438,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 63742.0,
@@ -7504,7 +7500,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7566,7 +7562,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 64792.0,
@@ -7628,7 +7624,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 53592.0,
@@ -7690,7 +7686,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 34392.0,
@@ -7752,7 +7748,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 59992.0,
@@ -7814,7 +7810,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 52792.0,
@@ -7876,7 +7872,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 76293.0,
@@ -7938,7 +7934,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 62293.0,
@@ -8000,7 +7996,7 @@
       "status_label": "Not listed · confirmed absent",
       "availability": "sold_out_or_notify",
       "missing_from_outlet": true,
-      "missing_checks": 62,
+      "missing_checks": 63,
       "missing_since": "2026-12-21T16:59:00.054704+00:00",
       "last_seen_at": "2026-12-20T18:56:22.919889+00:00",
       "price_inr": 164493.0,

@@ -72,17 +72,18 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387731143168083",
-          "embed_hash": "8ff4f785241221762a1b23eca95eac327207dd6dfb215e52a423817d6bb6a9f1"
+          "embed_hash": "5b9aa2d523fee88cfee78adda714fe7de61042bbf87bde8f8c7fae82e691a06a"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "available",
-        "status_changed_at": "2026-12-18T07:37:24.261641+00:00",
-        "available_since": "2026-12-18T07:37:24.261641+00:00",
-        "unavailable_since": null,
-        "last_transition": "baseline",
-        "last_transition_at": "2026-12-18T07:37:24.261641+00:00"
+        "availability": "sold_out_or_notify",
+        "status_changed_at": "2027-01-02T13:32:22.769646+00:00",
+        "available_since": null,
+        "unavailable_since": "2027-01-02T13:32:22.769646+00:00",
+        "last_transition": "unavailable",
+        "last_transition_at": "2027-01-02T13:32:22.769646+00:00",
+        "listed_for_seconds": 1317298
       }
     },
     "90NB17T2-M000D0-RF": {
@@ -287,18 +288,19 @@
       "messages": {
         "category_aio": {
           "message_id": "1583387805067780279",
-          "embed_hash": "12653cc5a4a626ff2557e136edddf5397b3b00393a8e8b3f1485f56ff87e9ed4"
+          "embed_hash": "8ef17c8269310ec074766bff370b27e1fc987fe6431edc48cbf51ae3daaf6e06"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2027-01-02T12:31:06.844234+00:00",
-        "available_since": null,
-        "unavailable_since": "2027-01-02T12:31:06.844234+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2027-01-02T12:31:06.844234+00:00",
-        "listed_for_seconds": 1313622
+        "availability": "available",
+        "status_changed_at": "2027-01-02T13:32:22.769646+00:00",
+        "available_since": "2027-01-02T13:32:22.769646+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2027-01-02T13:32:22.769646+00:00",
+        "listed_for_seconds": 1313622,
+        "restocked_after_seconds": 3675
       }
     },
     "90NB15Z2-M005U0-RF": {
@@ -433,19 +435,19 @@
       "messages": {
         "category_vivobook": {
           "message_id": "1583387861707784476",
-          "embed_hash": "5e5b7177e6d26f8aa1e0028c445b86ed81032016ce34ccb6b75dfdfc89949b7f"
+          "embed_hash": "3d4e7017a78aaf0d9d500ad2f3055218fbe5fd61590cb68a74e658fb6c1d9627"
         }
       },
       "state": {
         "first_seen_at": "2026-12-18T07:37:24.261641+00:00",
-        "availability": "sold_out_or_notify",
-        "status_changed_at": "2027-01-02T12:31:06.844234+00:00",
-        "available_since": null,
-        "unavailable_since": "2027-01-02T12:31:06.844234+00:00",
-        "last_transition": "unavailable",
-        "last_transition_at": "2027-01-02T12:31:06.844234+00:00",
+        "availability": "available",
+        "status_changed_at": "2027-01-02T13:32:22.769646+00:00",
+        "available_since": "2027-01-02T13:32:22.769646+00:00",
+        "unavailable_since": null,
+        "last_transition": "restock",
+        "last_transition_at": "2027-01-02T13:32:22.769646+00:00",
         "listed_for_seconds": 762714,
-        "restocked_after_seconds": 26431
+        "restocked_after_seconds": 3675
       }
     },
     "90NB0ZR3-M05810-RF": {
