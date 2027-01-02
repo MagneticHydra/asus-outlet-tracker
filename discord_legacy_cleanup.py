@@ -3,9 +3,11 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
@@ -13,6 +15,7 @@ import requests
 
 
 MESSAGES_FILE = Path("data/discord_messages.json")
+MAX_CLEANUP_REQUESTS = 20
 
 EVENT_WEBHOOK_ENV = {
     "new_listings_restocks": "DISCORD_WEBHOOK_NEW_LISTINGS_RESTOCKS",
@@ -145,26 +148,71 @@ def run_cleanup(environ: dict[str, str] | None = None) -> dict:
     return result
 
 
+
+def run_cleanup_until_complete(
+    environ: dict[str, str] | None = None,
+    *,
+    max_requests: int = MAX_CLEANUP_REQUESTS,
+    delay_seconds: float = 1.0,
+    on_progress=None,
+) -> dict:
+    """Advance the resumable migration in bounded batches until it finishes."""
+    if max_requests < 1:
+        raise ValueError("max_requests must be at least 1")
+
+    for request_number in range(1, max_requests + 1):
+        result = run_cleanup(environ)
+        if on_progress is not None:
+            on_progress(result, request_number, max_requests)
+        if result.get("complete") or result.get("already_complete"):
+            return result
+        if request_number < max_requests and delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+    raise RuntimeError(
+        f"Legacy Discord cleanup is still pending after {max_requests} batches. "
+        "Its progress is saved; rerun the One-time Discord cleanup workflow to resume."
+    )
+
+
+def print_progress(result: dict, request_number: int | None = None, max_requests: int | None = None) -> None:
+    batch = f"batch {request_number}/{max_requests}: " if request_number is not None else ""
+    print(
+        "Legacy Discord cleanup "
+        + batch
+        + f"{int(result.get('deleted', 0) or 0)} tracker messages deleted in this batch; "
+        + f"{int(result.get('duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted in this batch; "
+        + f"{int(result.get('total_duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted overall; "
+        + f"{int(result.get('total_scanned', 0) or 0)} messages scanned overall.",
+        flush=True,
+    )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Run the one-time resumable Discord cleanup.")
+    parser.add_argument(
+        "--until-complete",
+        action="store_true",
+        help="Keep advancing the saved migration cursor until the one-time cleanup is complete.",
+    )
+    args = parser.parse_args()
+
     try:
-        result = run_cleanup()
+        if args.until_complete:
+            result = run_cleanup_until_complete(on_progress=print_progress)
+        else:
+            result = run_cleanup()
+            print_progress(result)
     except Exception as exc:
         print("Legacy Discord message cleanup is pending: " + str(exc), file=sys.stderr)
         raise SystemExit(1)
 
-    print(
-        "Legacy Discord cleanup progress: "
-        f"{int(result.get('deleted', 0) or 0)} tracker messages deleted in this run; "
-        f"{int(result.get('duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted in this run; "
-        f"{int(result.get('total_duplicate_cards_deleted', 0) or 0)} duplicate product cards deleted overall; "
-        f"{int(result.get('total_scanned', 0) or 0)} messages scanned overall."
-    )
-    if result.get("complete"):
+    if result.get("complete") or result.get("already_complete"):
         print("Legacy Discord cleanup is complete; one canonical editable card remains for each indexed product.")
-    elif result.get("already_complete"):
-        print("Legacy Discord event cleanup was already completed; no messages were changed.")
     else:
-        print("Legacy Discord cleanup will resume automatically on the next tracker run.")
+        print(
+            "Legacy Discord cleanup is not finished. Run the One-time Discord cleanup workflow again to resume."
+        )
 
 
 if __name__ == "__main__":
