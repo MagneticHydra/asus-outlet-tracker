@@ -666,7 +666,8 @@ class PersistentCardTests(unittest.TestCase):
             "last_transition": "baseline",
             "last_transition_at": self.now,
         }
-        embed = make_product_embed(self.product, state, self.now)
+        unavailable_product = dict(self.product, availability="sold_out_or_notify")
+        embed = make_product_embed(unavailable_product, state, self.now)
         embed_hash = hashlib.sha256(
             json.dumps(embed, sort_keys=True).encode("utf-8")
         ).hexdigest()
@@ -685,7 +686,7 @@ class PersistentCardTests(unittest.TestCase):
         }
 
         created, edited = sync_product_cards(
-            [self.product], [], self.now, environ={}
+            [unavailable_product], [], self.now, environ={}
         )
 
         self.assertEqual((created, edited), (0, 1))
@@ -696,6 +697,8 @@ class PersistentCardTests(unittest.TestCase):
         )
         mock_create.assert_not_called()
         self.assertNotEqual(embed_hash, "old-hash")
+        self.assertIn("Temporarily Unavailable", embed["title"])
+        self.assertEqual(embed["color"], 0xE74C3C)
 
     @patch("discord_notifier.write_store")
     @patch("discord_notifier.delete_card", return_value=True)
